@@ -109,6 +109,13 @@ function Criteria({ item: i }: { item: Signal }) {
       >
         Consultar eventos na NASA ↗
       </a>
+      {["10526648", "7199010", "7031714", "7869590", "8254901"].includes(
+        i.kic,
+      ) && (
+        <p>
+          <a href={"#revisao/" + i.kic}>Ver revisão dos trimestres ↓</a>
+        </p>
+      )}
     </div>
   );
 }

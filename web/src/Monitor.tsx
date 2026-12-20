@@ -178,8 +178,10 @@ export function Monitor({
           <p>
             Última verificação em {date(reports[0].finished)} ·{" "}
             {reports[0].events.length} novas curvas nesta verificação ·{" "}
-            {watch.records.length} no histórico. A consulta diária depende de o
-            servidor local estar ativo com o monitor ligado.
+            {watch.records.length} no histórico.{" "}
+            {import.meta.env.MODE === "pages"
+              ? "O GitHub verifica novos setores toda segunda-feira. O relatório mantém a data da última coleta publicada."
+              : "A consulta diária depende de o servidor local estar ativo com o monitor ligado."}
           </p>
           {watch.excluded?.length ? (
             <details>

@@ -1,12 +1,16 @@
-name: Monitorar TESS e revisar o ranking Kepler
+name: Atualizar observações e publicar dados validados
 on:
   workflow_dispatch:
   schedule:
     - cron: '41 10 * * 1'
 permissions:
   contents: read
+concurrency:
+  group: asteria-refresh
+  cancel-in-progress: false
 jobs:
-  run:
+  collect:
+    if: github.ref == 'refs/heads/main'
     runs-on: ubuntu-24.04
     timeout-minutes: 60
     steps:
@@ -15,30 +19,56 @@ jobs:
           persist-credentials: false
       - run: pipx install uv==0.14.0
       - run: uv sync --frozen --python 3.13 --extra ml
+      - run: .venv/bin/python -m asteria.catalog
+      - run: .venv/bin/python -m asteria.universe
       - run: .venv/bin/python -m asteria.monitor
-      - run: .venv/bin/python -m pytest -q tests/test_monitor.py tests/test_dossiers.py tests/test_expansion.py
-      - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
-        if: always()
+      - run: .venv/bin/python -m asteria.expansion
+      - run: .venv/bin/python -m pytest -q
+      - uses: actions/setup-node@49933ea5288caeca8642d1e84afbd3f7d6820020
         with:
-          name: asteria-monitor-tess
-          path: web/public/research/watch/
+          node-version: '24'
+      - run: npm ci --prefix web
+      - run: npm run build --prefix web
+      - run: |
+          (cd web && npx playwright install --with-deps chromium)
+          .venv/bin/python -m asteria serve &
+          trap 'kill $!' EXIT
+          curl --retry 10 --retry-connrefused --retry-delay 1 -fsS http://127.0.0.1:8765/
+          npm test --prefix web
+      - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        with:
+          name: observations
+          path: |
+            web/public/catalog.json
+            web/public/universe.json
+            web/public/research/expansion.json
+            web/public/research/watch/
           if-no-files-found: error
-
-
-  kepler:
+  record:
+    needs: collect
     runs-on: ubuntu-24.04
-    timeout-minutes: 30
+    permissions:
+      contents: write
+    outputs:
+      revision: ${{ steps.save.outputs.revision }}
     steps:
       - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
+      - uses: actions/download-artifact@634f93cb2916e3fdff6788551b99b062d0335ce0
         with:
-          persist-credentials: false
-      - run: pipx install uv==0.14.0
-      - run: uv sync --frozen --python 3.13
-      - run: .venv/bin/python -m asteria.expansion
-      - run: .venv/bin/python -m pytest -q tests/test_expansion.py
-      - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
-        with:
-          name: asteria-kepler-ranking
-          path: web/public/research/expansion.json
-          if-no-files-found: error
-
+          name: observations
+          path: web/public
+      - id: save
+        run: |
+          git add -- web/public/catalog.json web/public/universe.json web/public/research/expansion.json web/public/research/watch/*.json web/public/research/watch/curves/*.npz
+          git -c user.name="github-actions[bot]" -c user.email="41898282+github-actions[bot]@users.noreply.github.com" commit -m "Atualiza observações validadas de Kepler, TESS e Gaia"
+          git push origin HEAD:main
+          echo "revision=$(git rev-parse HEAD)" >> "$GITHUB_OUTPUT"
+  publish:
+    needs: record
+    permissions:
+      contents: read
+      pages: write
+      id-token: write
+    uses: ./.github/workflows/pages.yml
+    with:
+      revision: ${{ needs.record.outputs.revision }}

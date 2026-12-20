@@ -92,4 +92,13 @@ Abra [o ranking local](http://127.0.0.1:8765/#expansao). Execute `python -m aste
 
 O monitor TESS atualiza automaticamente research/watch/follow.json ao incorporar curvas ou repetir consultas pendentes. O ranking Kepler em research/expansion.json é uma fotografia datada e independente do monitor. O arquivo JSON guarda os hashes das tabelas usadas.
 
-O fluxo monitor.yml tem tarefas independentes para TESS e Kepler. Quando habilitado no GitHub, gera às segundas às 10h41 UTC um ranking para revisão no artefato asteria-kepler-ranking. Cada execução hospedada usa o retrato versionado como base e a publicação continua manual.
+
+## Publicação semanal
+
+Às segundas, às 10h41 UTC, `monitor.yml` busca o catálogo PS, a vizinhança Gaia, novos produtos TESS e os cruzamentos Kepler. O fluxo também aceita disparo manual em main. A coleta não tem permissão de escrita. Após as verificações dos dados, os testes Python, a compilação e os testes de interface, outra tarefa grava somente os arquivos de dados autorizados. O Git rejeita avanços concorrentes em main. O fluxo chama `pages.yml` com a revisão gravada, pois envios feitos pelo bot não ativam automaticamente os demais fluxos. Falhas antes da publicação mantêm o site anterior. Consulte o histórico de execuções e repita a coleta após resolver o problema.
+
+A verificação diária de alterações no catálogo e no piloto continua em `refresh.yml`. As amostras fixas de pesquisa, o estudo 10.1 e os pesos dos modelos não são substituídos pela rotina semanal.
+
+## Revisão do Kepler
+
+Execute `python -m asteria.investigation` para repetir a etapa 10 com os cinco alvos registrados em `web/public/research/investigation.json`. A primeira execução em um ambiente novo consulta o MAST e o arquivo da NASA. A reprodução verifica os hashes originais, o período, a época e a duração antes de gravar o relatório. Recompile o site com `npm.cmd --prefix web run build`. Abra [a revisão](https://yucavalcante.com/project-asteria/#revisao/7199010).

@@ -1,3 +1,4 @@
+import { Review as KeplerReview } from "./Review";
 import { Expansion } from "./Expansion";
 import { MultiSector, useMulti } from "./MultiSector";
 import { Dossier } from "./Dossier";
@@ -267,6 +268,9 @@ export const Discoveries = memo(function Discoveries({
         <a className="studyjump" href="#investigacao">
           Dossiês ↓
         </a>
+        <a className="studyjump" href="#revisao">
+          Revisão Kepler ↓
+        </a>
         <a className="studyjump" href="#expansao">
           Ranking de sinais ↓
         </a>
@@ -434,6 +438,7 @@ export const Discoveries = memo(function Discoveries({
       />
       <MultiSector {...multi} />
       <Expansion />
+      <KeplerReview />
     </>
   );
 });

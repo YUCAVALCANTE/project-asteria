@@ -471,3 +471,31 @@ for (const width of [1366, 390]) {
     );
   });
 }
+for (const width of [390, 1366]) {
+  test("Revisão Kepler " + width, async ({ page }) => {
+    await page.setViewportSize({ width, height: 870 });
+    await page.goto("http://127.0.0.1:8765/#revisao/7199010");
+    const r = page.locator("#revisao");
+    await expect(r.locator(".rvhead")).toContainText("14 de 14", {
+      timeout: 15000,
+    });
+    await expect(r.locator("h2")).toBeInViewport();
+    await r.screenshot({ path: "test-results/review" + width + ".png" });
+    await r.locator(".rvchoices button").nth(2).click();
+    await expect(r.locator(".rvhead")).toContainText("18 de 18");
+    await r.getByRole("button", { name: /Trimestre 5 ·/ }).click();
+    await expect(r.locator(".rvread")).toContainText("Q5");
+    await r.locator("summary").first().click();
+    await expect(r.locator("tbody tr").first()).toBeVisible();
+    await r.locator(".rvchoices button").last().click();
+    await expect(r).toContainText("resultado fica em aberto");
+    await expect(r.locator(".rvhead")).toContainText("Fora da faixa");
+    expect(
+      await page.evaluate(() => document.documentElement.scrollWidth),
+    ).toBe(width);
+    await r.getByText("Busca cega", { exact: true }).click();
+    await expect(page.getByRole("tooltip")).toContainText(
+      "Busca cega por trimestre",
+    );
+  });
+}

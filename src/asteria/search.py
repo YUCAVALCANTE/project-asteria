@@ -30,7 +30,9 @@ def phase(t, period, epoch):
     return (t - epoch + period / 2) % period - period / 2
 
 
-def search(t, flux, error, mask):
+def search(t, flux, error, mask, *, minimum=1.0):
+    if not 0.5 <= minimum <= 1.0:
+        raise ValueError("Limite de período inválido")
     t, y, e = prepare(t, flux, error, mask)
     if len(t) < 6 or np.ptp(t) <= 2:
         return []
@@ -38,15 +40,16 @@ def search(t, flux, error, mask):
     durations = np.array([1, 2, 4, 6]) / 24
     limit = min(30, np.ptp(t) / 2)
     step = 1 / (32 * np.ptp(t))
-    grid = np.arange(1 / limit, 1, step)
-    scan = bls.power(1 / np.r_[grid, 1.0], durations, oversample=5)
+    grid = np.arange(1 / limit, 1 / minimum, step)
+    scan = bls.power(1 / np.r_[grid, 1 / minimum], durations, oversample=5)
     peaks = []
     for i in np.argsort(scan.power)[::-1]:
         p = scan.period[i]
         if any(abs(p / a["period"] - 1) < 0.01 for a in peaks):
             continue
         fine = bls.power(
-            np.clip(1 / (1 / p + np.linspace(-step, step, 81)), 1, limit), durations
+            np.clip(1 / (1 / p + np.linspace(-step, step, 81)), minimum, limit),
+            durations,
         )
         j = fine.power.argmax()
         period, epoch, duration, depth, power, snr = (

@@ -1,5 +1,25 @@
 // The short definition and the worked example are shared by help popovers and the glossary.
 export const concepts = {
+  blindQuarter: [
+    "Busca cega por trimestre",
+    "O programa recebe só a curva de luz daquele trecho e procura um intervalo regular entre quedas. Só depois comparamos o resultado com o período registrado pelo Kepler.",
+    "Se o catálogo indica 10 dias e a busca encontra 10,04 dias, a diferença é menor que 1%. A coincidência sozinha não identifica a causa.",
+  ],
+  reviewQuarter: [
+    "Trimestres do Kepler",
+    "O Kepler dividiu as observações em campanhas numeradas de 0 a 17, identificadas pela letra Q. A maioria durou cerca de três meses.",
+    "Q4 é uma dessas campanhas. Uma estrela pode ficar fora de alguns arquivos ou ter poucos dados em um trimestre.",
+  ],
+  sapPair: [
+    "Duas medidas da mesma luz",
+    "O fluxo de abertura soma a luz dos pixels escolhidos para acompanhar a estrela. O fluxo corrigido tenta retirar efeitos do telescópio. Usamos as mesmas passagens nas duas leituras quando disponíveis.",
+    "Se a queda só aparece após a correção, vale olhar o processamento com mais cuidado. As duas versões vêm do mesmo telescópio.",
+  ],
+  resistance: [
+    "Sem a maior queda",
+    "Recalculamos a mediana depois de retirar a queda mais profunda. Isso ajuda a perceber se um único episódio pesa muito no resultado. Exigimos três passagens úteis.",
+    "Com quedas de 10, 30 e 500 ppm, a mediana é 30. Sem a maior, passa a 20 ppm.",
+  ],
   archiveEvent: [
     "Evento do Kepler · TCE",
     "Quando uma série de quedas de brilho passa pelos critérios do detector do Kepler, ela ganha um número dentro daquela estrela. É uma pista que ainda precisa ser investigada.",

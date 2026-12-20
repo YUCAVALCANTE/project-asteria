@@ -192,6 +192,7 @@ function App() {
     if (
       ![
         "expansao",
+        "revisao",
         "multissetorial",
         "monitoramento",
         "investigacao",

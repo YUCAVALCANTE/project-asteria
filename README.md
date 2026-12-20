@@ -2,7 +2,7 @@
 
 [Abrir o laboratório](https://yucavalcante.com/project-asteria/) · [Ranking de sinais](https://yucavalcante.com/project-asteria/#expansao) · [Open source](https://yucavalcante.com/#project-asteria)
 
-A edição pública usa os mesmos dados observados e resultados calculados na preparação da página. A simulação interativa usa Python no navegador com Pyodide 0.29.3, Astropy, SciPy e NumPy. O navegador baixa essas bibliotecas do próprio site apenas ao iniciar a simulação. O monitor contínuo e o treino permanecem disponíveis em Python. As tarefas agendadas produzem artefatos para revisão. A publicação só muda quando uma nova versão é enviada para main ou o fluxo de publicação é executado.
+A edição pública usa os mesmos dados observados e resultados calculados na preparação da página. A simulação interativa usa Python no navegador com Pyodide 0.29.3, Astropy, SciPy e NumPy. O navegador baixa essas bibliotecas do próprio site apenas ao iniciar a simulação. O monitor contínuo e o treino permanecem disponíveis em Python. O fluxo semanal valida e publica a atualização dos dados. O histórico do Git registra cada versão. A [revisão dos trimestres](https://yucavalcante.com/project-asteria/#revisao) preserva as cinco estrelas do primeiro ranking para permitir reprodução.
 
 O Asteria permite investigar como o brilho das estrelas varia ao longo do tempo. A seção **Pesquisa** reúne 240 estrelas do Kepler e do TESS com 1.205.978 exposições reais. O laboratório interativo mantém separadamente seis estrelas do Kepler com 21.278 exposições. O primeiro gráfico usa o fluxo PDCSAP normalizado. As amostras reduzidas acompanham o código e funcionam sem rede.
 
