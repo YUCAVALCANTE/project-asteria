@@ -5,7 +5,7 @@ requires-python = ">=3.12,<3.14"
 dependencies = ["numpy>=2,<3","astropy>=7,<8","scipy>=1.15","requests>=2.32","pyarrow>=19"]
 
 [project.optional-dependencies]
-ml = ["scikit-learn>=1.6","torch>=2.7,<2.10"]
+ml = ["scikit-learn>=1.6","torch>=2.7,<2.14"]
 
 [dependency-groups]
 dev = [
