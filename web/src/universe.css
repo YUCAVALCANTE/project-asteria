@@ -1,0 +1,238 @@
+.universe {
+  border-top: 1px solid;
+  padding: 32px 0;
+  scroll-margin-top: 12px;
+}
+.universe h2 {
+  font-size: clamp(32px, 3.8vw, 52px);
+  letter-spacing: -0.055em;
+  margin: 10px 0;
+}
+.skyhead {
+  flex-wrap: wrap;
+  margin-bottom: 12px;
+}
+.universe small {
+  flex-wrap: wrap;
+}
+.universe h3 {
+  font: 600 clamp(23px, 2.6vw, 40px)/1.08 Inter;
+  letter-spacing: -0.05em;
+  margin: 16px 0;
+}
+.universe p {
+  font: 14px/1.5 Inter;
+  color: #41444c;
+}
+.atlas {
+  display: grid;
+  grid-template-columns: minmax(0, 1.55fr) minmax(340px, 1fr);
+  border-block: 1px solid;
+}
+.atlas > div:first-child > p {
+  padding: 0 18px;
+}
+.sky,
+.tracks {
+  position: relative;
+  isolation: isolate;
+}
+.sky {
+  background: radial-gradient(
+    ellipse at 50% 130%,
+    #9a265c,
+    #311b52 34%,
+    #151831 66%,
+    #101122
+  );
+  color: white;
+}
+.sky > svg,
+.tracks > svg {
+  width: 100%;
+  display: block;
+  height: clamp(390px, 38vw, 570px);
+}
+.sky > svg {
+  touch-action: none;
+  cursor: grab;
+}
+.sky > svg:active {
+  cursor: grabbing;
+}
+.sky text {
+  font: 17px "IBM Plex Mono";
+  fill: white;
+  stroke: #16172d;
+  stroke-width: 5;
+  paint-order: stroke;
+  pointer-events: none;
+}
+.tools {
+  position: absolute;
+  left: 14px;
+  top: 14px;
+  display: flex;
+  gap: 5px;
+}
+.tools button {
+  padding: 0 12px;
+  background: #faf9ee;
+}
+.tools button:hover {
+  background: #ffca42;
+  color: #17172b;
+}
+
+.tracks {
+  background: linear-gradient(160deg, #f2eedd, #e8f4d9 53%, #a2e9e3);
+}
+.tracks output {
+  right: 14px;
+  top: auto;
+  bottom: 14px;
+}
+.skyinfo {
+  border-left: 1px solid;
+  padding: clamp(16px, 2.4vw, 36px);
+  min-width: 0;
+}
+.skyinfo select {
+  width: 100%;
+  font-weight: 600;
+}
+.skyinfo dl div {
+  display: flex;
+  justify-content: space-between;
+  padding: 12px 0;
+  border-top: 1px solid var(--edge);
+  font-size: 14px;
+  gap: 8px;
+}
+.skyinfo dd {
+  margin: 0;
+  text-align: right;
+  font: 13px "IBM Plex Mono";
+}
+.sizes {
+  padding: 12px 0;
+}
+.sizegrid {
+  display: grid;
+  grid-template-columns: 1.3fr repeat(4, 1fr);
+  text-align: center;
+  --diam: clamp(58px, 10vw, 134px);
+}
+.sizegrid > div {
+  display: grid;
+  grid-template-rows: var(--diam) 52px repeat(3, 36px);
+  align-items: center;
+  min-width: 0;
+}
+.sizegrid > div:first-child {
+  text-align: left;
+}
+.sizegrid strong {
+  overflow-wrap: anywhere;
+}
+.sizegrid > div:nth-child(2) {
+  background: #eeebdc;
+}
+.disc {
+  width: min(14vw, var(--diam));
+  margin: auto;
+}
+.disc div {
+  aspect-ratio: 1;
+  margin: auto;
+  border-radius: 50%;
+  background-image: radial-gradient(
+    ellipse at 29% 21%,
+    #ffffff6b,
+    transparent 46%,
+    #090c31b5 93%
+  );
+}
+.planet button.term {
+  width: auto;
+}
+@media (max-width: 1240px) {
+  header .local > span {
+    display: none;
+  }
+  header nav {
+    gap: 17px;
+  }
+}
+@media (max-width: 940px) {
+  header > div {
+    flex-wrap: wrap;
+    height: auto;
+    padding-top: 10px;
+  }
+  header nav {
+    width: 100%;
+    order: 3;
+    justify-content: space-between;
+    height: 46px;
+  }
+}
+@media (max-width: 800px) {
+  .atlas {
+    grid-template-columns: 100%;
+  }
+  .skyinfo {
+    border-left: 0;
+    border-top: 1px solid;
+  }
+  .sky > svg,
+  .tracks > svg {
+    height: auto;
+    min-height: 356px;
+  }
+  .sky text {
+    font-size: 21px;
+  }
+  .skyhead .switches {
+    padding: 0;
+  }
+  .sizegrid,
+  .sizegrid strong {
+    font-size: 12px;
+  }
+  .sizegrid > div {
+    grid-template-rows: var(--diam) 57px repeat(3, 43px);
+  }
+  .sizegrid {
+    grid-template-columns: 1.45fr 1.25fr repeat(3, 1fr);
+  }
+  .tools button {
+    font-size: 12px;
+    padding: 0 10px;
+  }
+  .tools {
+    left: 8px;
+    top: 8px;
+  }
+}
+@media (max-width: 520px) {
+  header nav {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 0;
+    height: auto;
+  }
+  header nav button {
+    justify-content: center;
+  }
+  .skyhead small {
+    font-size: 11px;
+  }
+  .sizegrid,
+  .sizegrid strong {
+    font-size: 11px;
+  }
+  .sizegrid > div:first-child {
+    font-size: 12px;
+  }
+}

@@ -1,0 +1,73 @@
+import pytest
+
+from asteria import monitor as m
+
+
+def test_plan_and_parser():
+    assert m.plan([95, 107, 108, 109], []) == [95, 107, 108, 109]
+    assert m.plan([95, 107, 108, 109], [95, 107, 108, 109]) == []
+    assert m.plan(list(range(90, 115)), [95, 107, 108, 109]) == [
+        110,
+        111,
+        112,
+        113,
+        114,
+    ]
+    listing = [f"tess123-s0109-{i:016}-0311-s_lc.fits" for i in range(1, 10)]
+    p = m.products(" ".join(listing), 109, {1})
+    assert len(p) == 4 and 1 in p
+    assert p == m.products(" ".join(reversed(listing)), 109, {1})
+    with pytest.raises(ValueError):
+        m.products(" ".join(listing), 108, {1})
+
+
+def test_history_and_model():
+    index = m.read(m.OUT / "index.json")
+    base = m.read(m.ROOT / "scores.json")
+    entries = index["records"]
+    assert len(entries) == len({e["row"]["id"] for e in entries}) > 0
+    assert {e["row"]["id"] for e in entries} == {
+        i for r in index["reports"] for i in r["added"]
+    }
+    for item in entries:
+        row = item["row"]
+        info = row["info"]
+        assert (
+            info["sector"] > 1
+            and info["BJDREFI"] == 2457000
+            and info["TIMESYS"] == "TDB"
+        )
+        assert len(m.load_curve(row["id"], row["sha256"], m.OUT)[0]) == info["usable"]
+        assert item["comparison"]["category"] == m.classify(
+            item["peaks"][0], item["score"], base["thresholds"]
+        )
+    pytest.importorskip("torch")
+    models = m.frozen()
+    for row in [m.read(m.ROOT / "tess.json")[0], m.read(m.ROOT / "kepler.json")[0]]:
+        target = row["id"]
+        curve = m.load_curve(target, row["sha256"])
+        peak = m.read(m.ROOT / "detections.json")[target]["peaks"][0]
+        old = next(i for i in base["items"] if i["id"] == target)
+        assert m.predict(models, curve, peak) == pytest.approx(old["score"], abs=1e-6)
+
+
+def test_replay_and_offline(monkeypatch, tmp_path):
+    import shutil
+
+    out = tmp_path / "watch"
+    shutil.copytree(m.OUT, out)
+    monkeypatch.setattr(m, "OUT", out)
+    monkeypatch.setattr(m, "publish", lambda _s: None)
+    snapshot = m.read(out / "index.json")
+    monkeypatch.setattr(m, "available", lambda: sorted(snapshot["done"]))
+    monkeypatch.setattr(m, "get", lambda *_: pytest.fail("repeated download"))
+    assert m.run()["added"] == []
+
+    def offline():
+        raise OSError("offline")
+
+    monkeypatch.setattr(m, "available", offline)
+    assert m.run()["failures"]
+    result = m.read(out / "index.json")
+    assert len(result["reports"]) == len(snapshot["reports"]) + 2
+    assert result["records"] == snapshot["records"]

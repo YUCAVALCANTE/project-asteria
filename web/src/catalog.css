@@ -1,0 +1,173 @@
+.catalog {
+  border-top: 1px solid;
+  padding: 36px 0 20px;
+  scroll-margin-top: 16px;
+}
+.catalog h2 {
+  font-size: clamp(31px, 3.6vw, 52px);
+  letter-spacing: -0.055em;
+  line-height: 1.05;
+  margin: 10px 0;
+}
+.catalog p {
+  font-size: 14px;
+  color: #43474b;
+}
+.filters,
+.browser {
+  display: grid;
+  grid-template-columns: 1.4fr 1fr;
+  gap: 28px;
+}
+.filters {
+  grid-template-columns: minmax(280px, 1fr) auto auto;
+  gap: 12px;
+  margin: 24px 0;
+}
+.filters label {
+  border: 1px solid;
+  border-radius: 30px;
+  display: flex;
+  gap: 12px;
+  align-items: center;
+  padding: 0 16px;
+}
+.filters input {
+  cursor: text;
+  min-width: 0;
+  font: 14px Inter;
+  border: 0;
+  color: inherit;
+}
+.filters input:focus {
+  outline: none;
+}
+.filters label:focus-within {
+  outline: 2px solid var(--blue);
+}
+.catalog .entry,
+.headings {
+  display: grid;
+  width: 100%;
+  grid-template-columns: minmax(0, 1fr) 115px 65px;
+  gap: 8px;
+  text-align: right;
+  align-items: center;
+  border: 0;
+  border-bottom: 1px solid var(--edge);
+  border-radius: 0;
+  padding: 12px;
+  font: 13px "IBM Plex Mono";
+}
+.catalog .entry {
+  min-height: 52px;
+}
+.entry span:first-child,
+.headings span:first-child {
+  text-align: left;
+  overflow-wrap: anywhere;
+}
+.entry span:first-child {
+  font: 600 15px Inter;
+}
+.entry svg {
+  vertical-align: middle;
+  margin-left: 8px;
+  color: var(--blue);
+}
+.entry[aria-pressed="true"] {
+  background: #ffdf60;
+}
+.planet {
+  margin: 0;
+  padding: 26px;
+  background: #eaf0d9;
+  border-top: 1px solid;
+  overflow-wrap: anywhere;
+}
+.planet h3 {
+  margin: 20px 0 0;
+  font-size: clamp(26px, 3vw, 40px);
+  letter-spacing: -0.055em;
+}
+.planet dl div {
+  display: flex;
+  gap: 8px;
+  justify-content: space-between;
+  padding: 12px 0;
+  border-top: 1px solid var(--edge);
+  font-size: 14px;
+}
+.planet dd {
+  margin: 0;
+  text-align: right;
+  font: 14px "IBM Plex Mono";
+}
+.planet dd small {
+  display: block;
+  text-transform: none;
+  letter-spacing: 0;
+  margin-top: 5px;
+}
+.planet a {
+  color: var(--blue);
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+}
+.planet button {
+  margin-top: 20px;
+  width: 100%;
+}
+.pager {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  padding: 12px 0;
+  font: 13px "IBM Plex Mono";
+}
+.pager span {
+  margin-right: auto;
+}
+@media (max-width: 960px) {
+  .filters {
+    grid-template-columns: 1fr 1fr;
+  }
+  .filters label {
+    grid-column: 1/-1;
+  }
+  .browser {
+    grid-template-columns: 1fr 1fr;
+    gap: 14px;
+  }
+  .catalog .entry,
+  .headings {
+    grid-template-columns: minmax(0, 1fr) 100px 40px;
+    padding: 10px 4px;
+  }
+}
+@media (max-width: 760px) {
+  .browser,
+  .filters {
+    grid-template-columns: minmax(0, 1fr);
+  }
+  .planet {
+    padding: 18px;
+  }
+  .catalog .entry span:first-child {
+    font-size: 13px;
+  }
+  .catalog .entry,
+  .headings {
+    font-size: 12px;
+  }
+  .catalog .entry {
+    min-height: 44px;
+  }
+  .wrap nav {
+    gap: 8px;
+  }
+  .wrap nav button {
+    font-size: 12px;
+  }
+}

@@ -1,0 +1,165 @@
+.validation {
+  padding: 36px 0 26px;
+  border-top: 1px solid;
+  scroll-margin-top: 14px;
+}
+.validation .sectiontitle {
+  align-items: flex-end;
+  flex-wrap: wrap;
+}
+.validation .sectiontitle a {
+  margin-bottom: 14px;
+  display: inline-flex;
+  align-items: center;
+  gap: 7px;
+  color: #164593;
+  font-size: 14px;
+}
+.validation h2 {
+  font-size: clamp(32px, 3.8vw, 52px);
+  letter-spacing: -0.055em;
+  margin: 10px 0;
+}
+.switches {
+  display: flex;
+  gap: 8px;
+  flex-wrap: wrap;
+  padding: 16px 0 22px;
+}
+.switches button[aria-pressed="true"] {
+  background: #161923;
+  color: white;
+}
+.study {
+  display: grid;
+  grid-template-columns: 28% 1fr;
+  border-block: 1px solid;
+}
+.studyintro {
+  background: #eaf0d9;
+  padding: 26px;
+  border-right: 1px solid;
+}
+.studyintro > strong {
+  display: block;
+  font: 600 clamp(60px, 6vw, 88px) Inter;
+  letter-spacing: -0.08em;
+  margin: 24px 0 0;
+}
+.studyintro h3 {
+  font: 600 23px Inter;
+  margin: 0;
+  letter-spacing: -0.05em;
+}
+.validation p {
+  font-size: 14px;
+  line-height: 1.55;
+  color: #3d404b;
+}
+.studybody {
+  padding: 10px 0 12px 28px;
+  min-width: 0;
+}
+.diagnosis > div,
+.comparison > div {
+  display: grid;
+  grid-template-columns: 1fr 1fr 75px;
+  align-items: center;
+  gap: 16px;
+  padding: 12px 0;
+  border-top: 1px solid var(--edge);
+  font-size: 14px;
+}
+.comparison > div {
+  grid-template-columns: 1fr 1.45fr 1.45fr 76px;
+}
+.comparison b {
+  height: auto;
+  width: auto;
+  border-radius: 0;
+  background: none;
+  font-weight: 600;
+}
+.studybody strong,
+.comparison b:last-child {
+  text-align: right;
+}
+.meter > span {
+  font: 13px "IBM Plex Mono";
+}
+.meter > div {
+  margin-top: 6px;
+  height: 7px;
+  background: #dfdfd7;
+}
+.meter > div > div {
+  height: 100%;
+}
+.scope {
+  display: flex;
+  gap: 12px;
+  align-items: center;
+  flex-wrap: wrap;
+  margin: 16px 0;
+}
+.decision {
+  border-left: 5px solid #ffb21a;
+  padding: 6px 16px;
+}
+.studyjump {
+  font-size: 14px;
+  color: #154096;
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  min-height: 44px;
+}
+@media (max-width: 850px) {
+  .study {
+    grid-template-columns: minmax(0, 1fr);
+  }
+  .studyintro {
+    padding: 18px;
+    border: 0;
+  }
+  .studyintro > strong {
+    font-size: 44px;
+    display: inline-block;
+    margin: 10px 12px 0 0;
+  }
+  .studyintro h3 {
+    display: inline-block;
+    font-size: 19px;
+  }
+  .studybody {
+    padding: 0;
+  }
+  .studyintro p {
+    margin-bottom: 0;
+  }
+  .diagnosis > div,
+  .comparison > div {
+    gap: 6px;
+    font-size: 12px;
+  }
+  .comparison > div {
+    grid-template-columns: 1fr 1.12fr 1.1fr 57px;
+  }
+  .studybody strong,
+  .meter > span {
+    font-size: 12px;
+  }
+  .diagnosis > div {
+    grid-template-columns: 1.4fr 1fr 50px;
+  }
+  .switches button {
+    padding: 0 10px;
+    font-size: 12px;
+  }
+  .switches {
+    gap: 5px;
+  }
+  .scope select {
+    font-size: 13px;
+  }
+}

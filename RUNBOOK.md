@@ -1,0 +1,95 @@
+# Operação local
+
+Use a raiz do repositório e o ambiente descrito no README. Os dados reduzidos acompanham o pacote. A execução local dispensa consultas e credenciais. Se a porta 8765 estiver ocupada pelo Asteria, use a aba existente ou inicie com outra porta via --port 8766.
+
+## Conferir a coleta
+
+```powershell
+$py = ".\.venv\Scripts\python.exe"
+& $py -m asteria pilot --target 11904151
+& $py -m asteria.maintenance audit
+& $py -m asteria pilot --target 10874614
+& $py -m asteria pilot --target 5780885
+& $py -m asteria pilot --target 8191672
+& $py -m asteria pilot --target 6922244
+& $py -m asteria pilot --target 11804465
+```
+
+Cada comando pilot limita-se a um FITS. O cache fica em cache/ para Kepler-10 e em cache/KIC/ para as outras estrelas. Sem --refresh, hashes idênticos evitam nova coleta. O conector repete falhas transitórias até três vezes. Se a verificação falhar, examine quarantine.fits. A gravação do manifesto ocorre por último. Preserve o último manifesto válido e seus produtos antes de atualizar.
+
+Os dados da interface são congelados em src/asteria/samples/. Após revisar as seis coletas, gere as reduções em uma cópia de trabalho com `python -c "from asteria.data import freeze; freeze()"` dentro da venv. Confira os JSON, revise as diferenças e execute todos os testes. Para restaurar uma edição, recupere os pares JSON e NPZ validados da mesma versão. A simples atualização do cache não troca os dados da página.
+
+## Automações
+
+Os seis arquivos locais em .github/workflows usam permissões de leitura. A CI testa build, Python e Chromium. refresh consulta diariamente a tabela PS e os registros PS e DR25 das seis estrelas, verifica a presença dos produtos Q2 e compara com as versões locais. process gera um pacote candidato apenas quando há mudanças ou acionamento manual. audit compara os seis FITS com as reduções aos sábados. train é manual e produz pesos candidatos e relatório do Kepler real. publish prepara um pacote manual para revisão local. Nenhum workflow foi enviado ao GitHub ou disparado nesta instalação. Não há implantação, credenciais ou armazenamento remoto configurados.
+
+O servidor Python é local e de usuário único. Não o exponha à internet. O identificador da resposta de uma simulação dura até reiniciar o servidor ou atingir o limite de 256 respostas. Exporte o JSON antes de encerrar.
+
+
+## Atualização do catálogo
+
+Na raiz e com o ambiente ativado, execute `python -m asteria.maintenance check` para consultar mudanças sem gravar arquivos. O comando `python -m asteria.maintenance audit` verifica as cópias locais. A opção `remote` baixa os seis FITS temporariamente e compara cada vetor de tempo, fluxo e erro com a amostra local.
+
+Para atualizar só o catálogo, use `python -m asteria.catalog` e depois `npm.cmd run build --prefix web`. A consulta preserva a cópia anterior em caso de truncamento ou erro. Para reprocessar o conjunto em uma cópia isolada, use `python -m asteria.maintenance process`. Ele escreve no diretório de trabalho e reexecuta a análise das seis estrelas. Revise o pacote candidato antes de incorporar os arquivos de web/public e src/asteria/samples e refazer o build. O fluxo não faz push nem publica a página.
+
+
+
+## Reproduzir a pesquisa
+
+As 240 curvas e as pontuações já acompanham o repositório. O navegador lê a versão empacotada por Vite e a API local confere o hash antes de entregar uma série. Para repetir o treino em uma cópia isolada, use os comandos abaixo. O teste desta versão já foi avaliado e não deve orientar a seleção de novos modelos.
+
+```powershell
+python -m uv sync --frozen --extra ml
+$py = ".\.venv\Scripts\python.exe"
+& $py -m asteria.research
+& $py -m asteria.observed_ml
+& $py -m pytest -q
+npm.cmd run build --prefix web
+```
+
+O comando research refaz o BLS com os NPZ locais. observed_ml grava os modelos em runs/kepler-v1, o registro de congelamento em frozen.json e as pontuações em web/public/research/scores.json. O site exibe as pontuações pré-calculadas. Os modelos não são carregados pelo servidor. O workflow manual train usa os picos versionados e treina um candidato em CPU.
+
+A coleta é separada do ciclo diário das seis estrelas. Para reconstruir a partir dos arquivos originais, asteria.batch usa a lista Kepler e asteria.tess usa a lista SPOC. Esses módulos podem acessar a rede. Revise a divisão, os erros, as correspondências em web/src/curve-index.json e as contagens das métricas antes de promover uma nova edição.
+
+
+## Reprodução offline da etapa 3
+
+Em uma cópia de trabalho isolada, na raiz, use o ambiente com o extra ml. Execute nessa ordem os comandos abaixo. As entradas reduzidas, as divisões e os resultados originais ficam em experiments/v2. A execução grava novos pesos em cache/v2 e substitui relatórios na cópia de trabalho.
+
+```powershell
+python -m uv sync --frozen --extra ml
+$py = ".\.venv\Scripts\python.exe"
+& $py -m asteria.vetting
+& $py -m asteria.impulses
+& $py -m asteria.hybrid
+& $py -m pytest -q
+npm.cmd run build --prefix web
+```
+
+O workflow manual train gera candidatos v1 e v2 sem promoção. A coleta de FITS é separada. Os módulos stage3_data e stage3_features podem reconstruir as curvas e as vistas em uma cópia isolada usando o manifesto de alvos. O primeiro faz acesso externo. Reproduzir um teste já aberto não produz outra avaliação independente.
+
+## Reconstruir o atlas
+
+Na raiz, execute `.venv/Scripts/python.exe -m asteria.universe` com acesso à NASA e à ESA. A coleta substitui web/public/universe.json após validação das respostas e grava a data UTC. Confira as contagens, rode os testes e reconstrua a interface. A consulta diária do catálogo dispara o processamento quando há mudança detectada na fonte monitorada. A execução manual de process.yml também gera o atlas. O artefato candidato exige revisão local e não atualiza uma publicação automaticamente.
+
+## Monitoramento local
+
+Instale com uv sync --frozen --extra ml. O lançador usa o argumento --monitor. A cada hora o servidor verifica se a coleta completou 24 horas desde o término da última execução. A primeira verificação ocorre ao iniciar. O computador precisa estar ligado e conectado no momento da consulta. Para uma execução isolada com o servidor encerrado, rode .venv/Scripts/python.exe -m asteria.monitor na raiz. Não rode duas coletas simultâneas.
+
+O diretório web/public/research/watch deve ser preservado junto com experiments/monitor-v1.npz. O arquivo index.json guarda produtos, diagnósticos, exclusões e relatórios. As séries em curves ficam vinculadas por SHA-256. Uma falha de rede não remove o histórico. Confira pending e failures no índice. O cache de arquivos originais está em cache/watch. O fluxo monitor.yml prepara um artefato semanal ou manual a partir do estado versionado no GitHub. Ele não envia as notas do navegador, não faz commit e não substitui o histórico do computador. Repetições remotas podem encontrar os mesmos dados até a integração do artefato revisado.
+
+## Dossiês
+
+Para reconstruir a análise local, execute .venv/Scripts/python.exe -m asteria.dossiers na raiz e depois npm.cmd --prefix web run build. O arquivo web/public/research/watch/dossiers.json acompanha o índice do monitor. Na rotina diária, a geração e a cópia para o site são automáticas. Alterações no método exigem incremento da versão em src/asteria/dossiers.py e repetição dos testes. O relatório docs/nove-sinais.md descreve exclusivamente a coleta inicial.
+
+## Reproduzir a etapa 8
+
+Na raiz, execute .venv/Scripts/python.exe -m asteria.multisector para processar a cópia local verificada das curvas. Para reconstruir também a amostra histórica com as listas do MAST e o cache local, use o argumento --collect. O script depende das observações originais de referência do setor 95 no índice do monitor. Execute npm.cmd --prefix web run build após alterações. Para os testes específicos use .venv/Scripts/python.exe -m pytest -q tests/test_multisector.py. A análise permanece fixa para evitar que cada coleta reabra a avaliação.
+
+## Expansão da busca
+
+Abra [o ranking local](http://127.0.0.1:8765/#expansao). Execute `python -m asteria.expansion` na raiz com o ambiente ativo para renovar os cruzamentos com Kepler Names e KOI cumulativa e verificar o acompanhamento. As duas tabelas DR25 são reutilizadas do cache após a primeira coleta. Rode `npm.cmd --prefix web run build` para distribuir o novo ranking no servidor local. Consulte o [protocolo 9.1](docs/decisions.md).
+
+O monitor TESS atualiza automaticamente research/watch/follow.json ao incorporar curvas ou repetir consultas pendentes. O ranking Kepler em research/expansion.json é uma fotografia datada e independente do monitor. O arquivo JSON guarda os hashes das tabelas usadas.
+
+O fluxo monitor.yml tem tarefas independentes para TESS e Kepler. Quando habilitado no GitHub, gera às segundas às 10h41 UTC um ranking para revisão no artefato asteria-kepler-ranking. Cada execução hospedada usa o retrato versionado como base e a publicação continua manual.

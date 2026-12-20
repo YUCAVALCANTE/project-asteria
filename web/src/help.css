@@ -1,0 +1,148 @@
+body button.term,
+body button.term:hover {
+  display: inline;
+  color: inherit;
+  font: inherit;
+  text-align: inherit;
+  letter-spacing: inherit;
+  text-transform: inherit;
+  line-height: inherit;
+  background: transparent;
+  min-height: 0;
+  max-width: 100%;
+  margin: 0;
+  padding: 0;
+  border: 0;
+  border-radius: 0;
+  text-decoration: underline dotted #707b89 1px;
+  text-underline-offset: 0.23em;
+  cursor: help;
+  overflow-wrap: anywhere;
+}
+body button.term:hover,
+body button.term[aria-describedby] {
+  color: #004bb2;
+  text-decoration: underline solid currentColor 1px;
+}
+.hint {
+  position: fixed;
+  z-index: 9999;
+  width: min(348px, calc(100vw - 24px));
+  max-height: calc(100dvh - 20px);
+  overflow: auto;
+  border: 1px solid #131823;
+  border-radius: 12px;
+  background: #fffef6;
+  color: #171a25;
+  padding: 18px 20px;
+  box-shadow: 0 8px 30px #13182326;
+  overscroll-behavior: contain;
+}
+.hintTitle {
+  font: 600 18px/1.22 Inter;
+  letter-spacing: -0.5px;
+}
+.hint p,
+.dictionary p {
+  font: 14px/1.55 Inter;
+  color: #293144;
+  margin: 10px 0 0;
+  letter-spacing: normal;
+  text-transform: none;
+}
+.hint p + p,
+.dictionary article p + p {
+  border-left: 3px solid #ffb317;
+  padding-left: 12px;
+}
+.dictionary {
+  max-height: 85dvh;
+  padding: 0 22px 22px;
+}
+.dictTop {
+  background: #f8f7ef;
+  position: sticky;
+  top: 0;
+  padding: 14px 0;
+  border-bottom: 1px solid;
+}
+.dictionary input {
+  border: 1px solid #555d69;
+  cursor: text;
+  padding: 0 12px;
+  border-radius: 10px;
+  font: 15px Inter;
+  margin-top: 12px;
+}
+.dictionary article {
+  padding: 18px 0;
+  border-bottom: 1px solid #bfc3bd;
+}
+.dictionary h3 {
+  margin: 0;
+  font-size: 18px;
+}
+.glossary {
+  padding: 0 11px;
+  gap: 6px;
+}
+header .local {
+  gap: 16px;
+}
+@media (max-width: 1100px) {
+  header .local > span {
+    display: none;
+  }
+  header .mono.local {
+    display: flex;
+  }
+}
+@media (max-width: 860px) {
+  header .glossary {
+    font-size: 12px;
+  }
+  header nav {
+    gap: 9px;
+  }
+  header .logo {
+    font-size: 20px;
+  }
+  header .logo svg {
+    width: 36px;
+  }
+}
+@media (max-width: 760px) {
+  header > div {
+    flex-wrap: wrap;
+    height: auto;
+    padding-top: 10px;
+  }
+  header nav {
+    width: 100%;
+    order: 3;
+    justify-content: space-between;
+  }
+  header + main .copy small {
+    flex-wrap: wrap;
+  }
+  header nav button {
+    font-size: 12px;
+  }
+}
+@media (max-width: 460px) {
+  .hint {
+    padding: 16px;
+  }
+  .glossary {
+    min-height: 36px;
+  }
+  .dictionary {
+    padding: 0 16px 16px;
+  }
+  .hint p {
+    font-size: 14px;
+  }
+  .comparison button.term {
+    hyphens: auto;
+  }
+}

@@ -1,0 +1,89 @@
+{
+  "BJDREFI": 2454833,
+  "BJDREFF": 0.0,
+  "TIMESYS": "TDB",
+  "TIMEDEL": 0.02043359821692,
+  "TIMEUNIT": "d",
+  "kic": 11904151,
+  "quarter": 2,
+  "version": "svn+ssh://murzim/repo/soc/tags/release/9.3.22 r60269",
+  "exposure_s": 1625.3467838829,
+  "read": 4354,
+  "usable": 3396,
+  "rejected": 958,
+  "gaps": 518,
+  "span": 88.68160603000433,
+  "catalog": {
+    "ps": [
+      {
+        "pl_name": "Kepler-10 c",
+        "hostname": "Kepler-10",
+        "pl_orbper": "45.29430100000",
+        "pl_rade": "2.35500000",
+        "st_rad": "1.065000",
+        "st_teff": "5708.00",
+        "st_mass": "0.910000",
+        "pl_refname": "<a refstr=BONOMO_ET_AL__2025 href=https://ui.adsabs.harvard.edu/abs/2025A&A...696A.233B/abstract target=ref>Bonomo et al. 2025</a>"
+      },
+      {
+        "pl_name": "Kepler-10 d",
+        "hostname": "Kepler-10",
+        "pl_orbper": "151.06000000000",
+        "pl_rade": "",
+        "st_rad": "1.065000",
+        "st_teff": "5708.00",
+        "st_mass": "0.910000",
+        "pl_refname": "<a refstr=BONOMO_ET_AL__2025 href=https://ui.adsabs.harvard.edu/abs/2025A&A...696A.233B/abstract target=ref>Bonomo et al. 2025</a>"
+      },
+      {
+        "pl_name": "Kepler-10 b",
+        "hostname": "Kepler-10",
+        "pl_orbper": "0.83749070000",
+        "pl_rade": "1.47000000",
+        "st_rad": "1.065000",
+        "st_teff": "5708.00",
+        "st_mass": "0.910000",
+        "pl_refname": "<a refstr=BONOMO_ET_AL__2025 href=https://ui.adsabs.harvard.edu/abs/2025A&A...696A.233B/abstract target=ref>Bonomo et al. 2025</a>"
+      }
+    ],
+    "Q1_Q17_DR25_KOI": [
+      {
+        "kepid": "11904151",
+        "kepoi_name": "K00072.01",
+        "koi_disposition": "CONFIRMED",
+        "koi_period": "0.837491225",
+        "koi_time0bk": "131.574858",
+        "koi_duration": "1.796",
+        "koi_depth": "190.4",
+        "koi_impact": "0.022",
+        "koi_sma": "0.0167",
+        "koi_srad": "1.0440",
+        "koi_prad": "1.43",
+        "koi_period_err1": "3.03e-07",
+        "koi_period_err2": "-3.03e-07"
+      },
+      {
+        "kepid": "11904151",
+        "kepoi_name": "K00072.02",
+        "koi_disposition": "CONFIRMED",
+        "koi_period": "45.29422297",
+        "koi_time0bk": "138.678725",
+        "koi_duration": "6.83",
+        "koi_depth": "477.1",
+        "koi_impact": "0.025",
+        "koi_sma": "0.2388",
+        "koi_srad": "1.0440",
+        "koi_prad": "2.26",
+        "koi_period_err1": "5.6e-05",
+        "koi_period_err2": "-5.6e-05"
+      }
+    ]
+  },
+  "url": "https://archive.stsci.edu/missions/kepler/lightcurves/0119/011904151/kplr011904151-2009259160929_llc.fits",
+  "collected": "2026-12-20T09:36:28.021562+00:00",
+  "hashes": {
+    "1c944c1735a13739.fits": "1c944c1735a13739a7e3098bbd02ce021e6c3a529257f6c0c79252208a865ea1",
+    "1c944c1735a13739.parquet": "bcc525641462199667fd42f218ea617a057373890c79f2c5908d511899386d74"
+  },
+  "sample_sha256": "9182ba84d23ef53e02a6acb5a129153928f40512f62760e8ab0fd726abe6abfd"
+}

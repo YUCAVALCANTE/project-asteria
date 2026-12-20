@@ -1,0 +1,80 @@
+# Decisões do piloto
+
+- O manifesto introduz a observação antes da simulação. A direção visual vem dos cartazes enviados pelo usuário. As artes são composições vetoriais originais. O leque colorido é ilustrativo e não representa um espectro medido.
+- As três curvas são observações reais. Os parâmetros do catálogo controlam somente a ilustração e a comparação posterior. A busca não recebe a resposta. A simulação virtual é opcional e identificada. A estrela totalmente sintética permanece restrita a ensaios no terminal.
+- Download limitado a três FITS públicos pelo índice do MAST em vez de descoberta irrestrita de produtos. O Astropy sinalizou inconsistências em extensões do primeiro FITS sem DATASUM. A soma em complemento de um dos bytes originais, incluindo o preenchimento, foi válida em todos os blocos. O teste de corrupção modifica um byte e exige rejeição.
+- React, TypeScript, Canvas e SVG dispensam WebGL. O serviço Python é local. A interface não envia dados a terceiros. O modo de desenvolvimento Vite encaminha /api para a porta 8765.
+- A órbita é uma representação esquemática, com escala ampliada e hipótese circular. A vista frontal usa separação projetada. O piloto não infere massa, atmosfera ou habitabilidade a partir do trânsito.
+- Próximos marcos de pesquisa dependem da seleção de controles reais e falsos positivos com rótulos revisados, uma amostra maior e validação independente. Ficam pendentes a modelagem de escurecimento de bordo, a avaliação das janelas de tendência, M2/M3, TESS, Gaia, os laboratórios adicionais e a publicação. O piloto não justifica operar downloads em massa.
+
+
+## Ampliação em 20/12/2026
+
+O segundo lote adiciona três produtos Q2 ao piloto inicial e uma cópia pesquisável da solução padrão de cada planeta na tabela PS. O protocolo BLS continua o mesmo. A seleção privilegia trânsitos conhecidos, o que limita o uso destes exemplos para avaliar sensibilidade. As verificações automatizadas comparam as seis estrelas e o catálogo. A publicação continua separada da geração de candidatos.
+
+
+
+## Pesquisa com observações reais
+
+Os seis cenários interativos ficam fora do treino. A nova seção Pesquisa usa um lote fixo e separado de 216 curvas Kepler e 24 TESS. As decisões de seleção, exclusões e resultados estão em DATA_SOURCES.md e MODEL_CARD.md. O teste real foi aberto após o congelamento da versão kepler-v1. O teste fictício permanece independente. Os escores são exibidos para revisão científica e não alteram o catálogo. O modelo não é promovido devido à alta aceitação de falsos positivos.
+
+
+## Validação v2
+
+Preservamos os resultados da versão 1. O lote novo separa a triagem de eventos TCE, os modelos de curva e o diagnóstico de impulsos. A seleção por estrela é anterior às injeções. Cada braço usa limiar escolhido com a validação. O teste v2 já foi aberto e não deve orientar a escolha de novos hiperparâmetros. Não houve promoção automática nem construção da fila de revisão.
+
+## Universo interativo
+
+A ligação entre as tabelas PS e gaiadr3.gaia_source usa o identificador DR3 exato em texto, sem arredondar para número de ponto flutuante. A coleta inicial retornou 4.535 fontes Gaia. Excluímos fontes compartilhadas entre nomes de hospedeiros diferentes, distâncias acima de 100 pc, erros relativos de paralaxe maiores que 10% e RUWE acima de 1,4. Os cortes são escolhas do projeto. Podem excluir sistemas múltiplos. A inversão simples da paralaxe não corrige o ponto zero e não substitui uma inferência de distância com incertezas.
+
+O mapa usa a época J2016.0. Para ascensão reta α, declinação δ e paralaxe em mas, usamos d = 1000 / paralaxe e posição d × (cos δ cos α, cos δ sen α, sen δ). A projeção ortográfica gira em dois eixos em torno do Sol. Os anéis estão no plano equatorial. Cor e tamanho distinguem profundidade e seleção. O gráfico de comparação usa escala linear comum para os raios.
+
+Exigimos período positivo e semieixo conhecido ou estimável. Valores publicados como limites não viram medidas pontuais. Em 158 órbitas da primeira coleta, estimamos a em UA pela raiz cúbica de M × (P / 365,25)² com massa estelar em massas solares e período em dias. Em 278 órbitas faltava excentricidade e adotamos o círculo explicitamente. Para 0 ≤ e < 1 resolvemos E − e sen E = 2π (t mod P) / P por bisseção. As coordenadas no plano são a × (cos E − e, √(1 − e²) sen E). A estrela fica no foco. As fases iniciais e orientações são comuns por convenção didática. Não calculamos efemérides nem estabilidade dinâmica.
+
+O atlas e as fichas de referência ficam separados da inferência. Nenhuma posição calculada entra nos modelos ou altera a validação v2.
+
+## Triagem de sinais observados · etapa 5
+
+O painel usa o primeiro pico BLS de cada produto do lote de pesquisa e as pontuações individuais kepler-v1. O processamento v2 produz métricas agregadas e não substitui essas pontuações. As simulações do laboratório ficam de fora. O código exige vínculo por identificador, igualdade do SHA-256 da curva entre manifesto e detecção e igualdade entre o escore BLS e o sinal sobre ruído do pico. Omite registros sem as três pontuações e limites finitos.
+
+Cada método (BLS, RF e CNN) contribui uma vez se atingir seu limite v1. As medições são dependentes. Não interpretamos a contagem como probabilidade. Com menos de três passagens, a classe é Poucas passagens. Em seguida avaliamos os alertas par/ímpar e secundário. Na ausência de alertas, três votos dão Sinal consistente, dois dão Resultado dividido e zero ou um dão Baixo suporte.
+
+A fila prioriza Sinal consistente. A prioridade média reúne os demais com pelo menos três passagens e ao menos dois votos. Os demais recebem prioridade baixa. Em cada nível, ordenamos por votos decrescentes, sinal sobre ruído decrescente e identificador crescente. O lote inicial produz 46, 150 e 44 registros nos três níveis, respectivamente. Esses cortes são escolhas operacionais sem validação como classificador independente. Treino, referência da estrela e controles estão disponíveis para inspeção e filtragem, fora da regra de triagem.
+
+O histórico local é uma sequência de decisões com instante UTC, estado e nota. Sua chave combina versão, alvo, SHA-256 da curva, período e época. O estado atual corresponde à última decisão salva para essa chave. Um produto diferente não herda revisões. O histórico não alimenta a inferência. O JSON exportado contém também as notas pessoais e deve ser revisado antes de compartilhamento.
+
+## Monitoramento de setores TESS
+
+O monitor lê os nomes de produtos SPOC de dois minutos nas listagens públicas do MAST. As listagens são tratadas como texto. A amostra começa no setor 95 para comparação com o lote histórico e nos três setores regulares mais recentes na primeira execução. A cada consulta procura setores posteriores, os três últimos e pendências. Uma vez processado, o setor é fechado. O programa não detecta reedições de um produto já processado. O índice considera os setores regulares de até três dígitos.
+
+A lista de acompanhamento contém os 24 TICs do lote original. Em cada setor selecionado entram os que estiverem disponíveis e até três outros TICs com menor SHA-256 da representação decimal, antes de examinar o brilho. O tamanho limita rede e armazenamento. As primeiras observações da amostra adicional podem ser de objetos já conhecidos em catálogos externos.
+
+O leitor confere TIC, setor, cadência, checksum, qualidade e referência temporal BTJD. Preserva lacunas, sem juntar setores. Uma mediana não positiva em trecho contínuo impede a correção da curva e fica documentada nas exclusões. Falhas transitórias ficam pendentes. As curvas são analisadas com a mesma busca cega e parâmetros da v1. O arquivo experiments/monitor-v1.npz contém matrizes das árvores e os tensores da CNN originais, carregados sem pickle. Os limites permanecem iguais aos de research/scores.json. O nome e período de referência entram somente depois da inferência.
+
+A comparação por TIC usa o período do primeiro pico de cada setor. A razão em relação a qualquer período principal anterior precisa diferir de 1 por menos de 0,01 para indicar semelhança. Não há correção de harmônicos nem teste de coerência de fase entre setores. A mudança de classe usa o setor anterior disponível. A contagem dessas mudanças se sobrepõe à comparação por período. Os relatórios registram a visão de cada execução. A ausência de associação não é evidência de ineditismo astronômico.
+
+Os relatórios e as curvas reduzidas persistem em web/public/research/watch, com cópia para o servidor. O lote científico original e as avaliações ficam intactos. As notas humanas seguem somente no armazenamento do navegador.
+
+## Dossiês de sinais · protocolo 1.0
+
+Cada análise usa o pico principal observado de uma curva, normalizada com a mesma rotina da pesquisa. Usamos as séries reduzidas validadas por SHA-256, sem preencher lacunas e preservando a referência TDB de cada missão. Os rótulos de catálogo entram somente na apresentação. A triagem e o treinamento permanecem inalterados.
+
+Para cada centro previsto dentro do intervalo observado, medimos a mediana do fluxo corrigido entre −0,5 e +0,5 durações. A referência é a média das medianas entre −1,75 e −0,75 e entre +0,75 e +1,75 durações. Os intervalos incluem a borda esquerda e excluem a direita. Cada um precisa de pelo menos duas exposições e 50% do número esperado pela cadência nominal. A diferença entre a referência e o centro, multiplicada por um milhão, é a queda local em ppm. Janelas insuficientes permanecem nulas. O total de centros pode diferir da contagem de eventos do BLS, que usa exposições dentro da passagem.
+
+Calculamos a mediana das quedas locais. Com três ou mais janelas válidas também retiramos a maior queda e recalculamos a mediana para avaliar a dependência de um único evento. Qualquer diferença positiva conta como perda de brilho. Isso não avalia significância estatística. Repetimos o cálculo a meia órbita para apoiar a investigação de eclipses secundários. Os alertas par/ímpar e secundário vêm da busca BLS original. A curva sobreposta mostra medianas em 32 intervalos de largura igual entre −2 e +2 durações, omitindo intervalos vazios.
+
+Para cada outro setor do mesmo TIC, comparamos o período P do relatório com os cinco picos independentes Pj. Aceitamos |fP/Pj − 1| < 0,01 para f em {1, 2, 3, 4, 1/2, 1/3, 1/4}. Também repetimos o teste de queda local com época, período e duração fixos no outro setor. A projeção não otimiza efemérides. O acúmulo de erro entre setores pode esconder uma repetição real. A semelhança de período também pode ocorrer ao acaso. Não excluímos contaminação de outras estrelas, atividade estelar ou sistemáticas instrumentais. Não atribuímos probabilidade de confirmação.
+
+A assinatura por estrela inclui versão do protocolo, produtos e picos. Quando entra um novo setor, o monitor recalcula os dossiês da mesma estrela em ambas as direções. O arquivo público contém apenas observações e verificações derivadas, sem notas de usuário.
+
+## Verificação multissetorial
+
+A etapa 8 é um estudo fixo das cinco mudanças de período sem correspondência simples na etapa 7. O [protocolo 8.1](multissetorial.md) especifica a divisão entre ajuste e teste, a regra de cobertura e o complemento de setores de TOI-1052 feito antes da análise. O setor 1 não participa da avaliação. Os setores históricos têm manifesto próprio e não entram nas estatísticas anteriores do monitor. A avaliação dos cinco períodos já foi aberta. Novas hipóteses ou critérios precisam de outros dados reservados para verificação independente.
+
+## Etapa 9 · expansão e prioridade de revisão
+
+O protocolo 9.1 usa todos os eventos Q1_Q17_DR25_TCE do NASA Exoplanet Archive. O ranking é exploratório e não participa de treino ou avaliação de modelos. As tabelas Q1_Q17_DR25_KOI, cumulative e keplernames servem somente para remover por KIC estrelas com registro, inclusive falsos positivos. Não há verificação de todos os identificadores alternativos ou de publicações externas. A seleção não demonstra novidade científica.
+
+Exigimos período, profundidade, sinal sobre ruído, número de passagens e duração positivos e finitos, com duração inferior ao período. Cada um dos cinco cortes vale um ponto. Exigimos pelo menos cinco passagens, sinal sobre ruído do modelo de pelo menos 10, profundidade de até 2.000 ppm, valor absoluto de tce_bin_oedp_stat abaixo de 3 e impacto entre zero inclusive e 0,9 exclusive. Campos opcionais ausentes não pontuam. Usamos o maior total por estrela, depois o maior sinal sobre ruído e, para desempatar, KIC e número do evento em ordem crescente. Esses cortes favorecem eventos rasos, frequentes e bem definidos. Podem descartar planetas reais e favorecer artefatos.
+
+A amostra TESS é independente da fila Kepler. O monitor mantém os TICs adicionais nas próximas consultas. Para cada estrela fora do conjunto de referência usamos o pico principal da primeira observação incorporada. O período, o instante e a duração ficam fixos. Buscamos curvas SPOC de dois minutos nos setores 13, 27, 28, 67, 68, 94, 102 e 103 e nos demais setores já incorporados para o mesmo TIC. O setor original fica fora da verificação. Reutilizamos os 199 controles e os cortes da etapa 8 sem ajustar períodos. Não há levantamento de todos os setores históricos. Sem cobertura suficiente, o resultado permanece inconclusivo. Falhas ficam registradas para nova tentativa. O relatório mantém URLs, hashes, referências temporais e janelas sem dados.

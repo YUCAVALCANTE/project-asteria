@@ -1,0 +1,35 @@
+name: CI
+on:
+  push:
+  pull_request:
+permissions:
+  contents: read
+jobs:
+  run:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
+        with:
+          persist-credentials: false
+      - run: pipx install uv==0.14.0
+      - run: uv sync --frozen --python 3.13 --extra ml
+      - run: .venv/bin/ruff check src tests
+      - run: .venv/bin/python -m pytest -q
+      - run: |
+          .venv/bin/python -m asteria demo > first.json
+          .venv/bin/python -m asteria demo > second.json
+          cmp first.json second.json
+      - uses: actions/setup-node@49933ea5288caeca8642d1e84afbd3f7d6820020
+        with:
+          node-version: '24'
+      - run: npm ci --prefix web
+      - run: npm run build --prefix web
+      - run: |
+          cd web
+          npx playwright install --with-deps chromium
+          cd ..
+          .venv/bin/python -m asteria serve &
+          trap 'kill $!' EXIT
+          curl --retry 10 --retry-connrefused --retry-delay 1 -fsS http://127.0.0.1:8765/
+          npm test --prefix web

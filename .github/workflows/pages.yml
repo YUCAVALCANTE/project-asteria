@@ -1,0 +1,43 @@
+name: Publicar Asteria
+on:
+  push:
+    branches: [main]
+  workflow_dispatch:
+permissions:
+  contents: read
+concurrency:
+  group: asteria-pages
+  cancel-in-progress: false
+jobs:
+  build:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 30
+    steps:
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
+        with:
+          persist-credentials: false
+      - uses: actions/setup-node@49933ea5288caeca8642d1e84afbd3f7d6820020
+        with:
+          node-version: '24'
+      - run: pipx install uv==0.14.0
+      - run: uv sync --frozen --python 3.13
+      - run: npm ci --prefix web
+      - run: npm run build --prefix web
+      - run: npm run build --prefix web -- --mode pages --outDir ../cache/site/project-asteria
+      - run: .venv/bin/python -m asteria.pages
+      - run: .venv/bin/python -m asteria.runtime
+      - uses: actions/upload-pages-artifact@v3
+        with:
+          path: cache/site/project-asteria
+  deploy:
+    needs: build
+    permissions:
+      pages: write
+      id-token: write
+    environment:
+      name: github-pages
+      url: ${{ steps.publish.outputs.page_url }}
+    runs-on: ubuntu-24.04
+    steps:
+      - id: publish
+        uses: actions/deploy-pages@v4

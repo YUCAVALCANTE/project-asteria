@@ -1,0 +1,22 @@
+{
+ "thresholds": {
+  "RF": 0.7533315040289299,
+  "M2": 0.724181056022644,
+  "M3": 0.8854425549507141
+ },
+ "updates": [
+  72,
+  144
+ ],
+ "training": 168,
+ "validation": 30,
+ "injected": 35,
+ "artifacts": 29,
+ "sha256": {
+  "M2.pt": "374659093daa936fc41b2f83e2d67669306db3c4a9a811f29aaa36f0df7cd0a6",
+  "M3.pt": "dd9fc6c94213cafdd058a4ebcb97355e66733f9b8c414b8b8cc9af3565f757dd",
+  "trees.joblib": "ba12fd0be2af6b9718b968ffd5fe13b66a48121a6e76d1c25e943a2576efd595",
+  "vetting.joblib": "1d245a4b78bca1eb093c969d3a219fe8b2045f5269801ecd25792a21573cb519",
+  "impulse.joblib": "4458b39cba78fe5822332fe485aa174747fd2380345e1232f2ccba4f09a4b3b5"
+ }
+}

@@ -1,0 +1,54 @@
+{
+  "BJDREFI": 2454833,
+  "BJDREFF": 0.0,
+  "TIMESYS": "TDB",
+  "TIMEDEL": 0.02043359821692,
+  "TIMEUNIT": "d",
+  "kic": 8191672,
+  "quarter": 2,
+  "version": "svn+ssh://murzim/repo/soc/tags/release/9.3.22 r60269",
+  "exposure_s": 1625.3467838829,
+  "read": 4354,
+  "usable": 3734,
+  "rejected": 620,
+  "gaps": 273,
+  "span": 88.70297895462136,
+  "catalog": {
+    "ps": [
+      {
+        "pl_name": "Kepler-5 b",
+        "hostname": "Kepler-5",
+        "pl_orbper": "3.54846570000",
+        "pl_rade": "15.98403400",
+        "st_rad": "1.793000",
+        "st_teff": "6297.00",
+        "st_mass": "1.374000",
+        "pl_refname": "<a refstr=ESTEVES_ET_AL__2015 href=https://ui.adsabs.harvard.edu/abs/2015ApJ...804..150E/abstract target=ref>Esteves et al. 2015</a>"
+      }
+    ],
+    "Q1_Q17_DR25_KOI": [
+      {
+        "kepid": "8191672",
+        "kepoi_name": "K00018.01",
+        "koi_disposition": "CONFIRMED",
+        "koi_period": "3.548465446",
+        "koi_time0bk": "122.9014315",
+        "koi_duration": "4.56904",
+        "koi_depth": "7251.5",
+        "koi_impact": "0.075",
+        "koi_sma": "0.05",
+        "koi_srad": "1.7460",
+        "koi_prad": "14.92",
+        "koi_period_err1": "1.83e-07",
+        "koi_period_err2": "-1.83e-07"
+      }
+    ]
+  },
+  "url": "https://archive.stsci.edu/missions/kepler/lightcurves/0081/008191672/kplr008191672-2009259160929_llc.fits",
+  "collected": "2026-12-20T09:44:53.711063+00:00",
+  "hashes": {
+    "5d4d2a31000f56f8.fits": "5d4d2a31000f56f870785a5e73fbeaad011478f47274b0d743c32cf2950f570f",
+    "5d4d2a31000f56f8.parquet": "d76bdde1658e6cb1064db5c8e1ff1f3521d880ce56b4efe17ba24e7bf7364f67"
+  },
+  "sample_sha256": "54b95c7d642ba1e6a4637d6d8a379d7bfb2b342605251bf6bf5f52ce8f0d68d2"
+}

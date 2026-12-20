@@ -1,0 +1,26 @@
+name: Consultar catálogo
+on:
+  workflow_dispatch:
+  schedule:
+    - cron: '17 9 * * *'
+permissions:
+  contents: read
+jobs:
+  run:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
+        with:
+          persist-credentials: false
+      - run: pipx install uv==0.14.0
+      - run: uv sync --frozen --python 3.13
+      - id: check
+        run: .venv/bin/python -m asteria.maintenance check >> "$GITHUB_OUTPUT"
+    outputs:
+      changed: ${{ steps.check.outputs.changed }}
+  process:
+    needs: run
+    if: needs.run.outputs.changed == 'true'
+    uses: ./.github/workflows/process.yml
+

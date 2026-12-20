@@ -1,0 +1,4602 @@
+[
+ {
+  "id": "TIC141527965",
+  "group": "false",
+  "label": {
+   "tid": "141527965",
+   "toi": "1216.01",
+   "tfopwg_disp": "FP",
+   "pl_tranmid": "2458325.4241660",
+   "pl_orbper": "4.5541831",
+   "pl_trandurh": "7.8146963",
+   "pl_trandep": "187.8286128",
+   "ra": "87.7148490",
+   "dec": "-75.6885630",
+   "koi_period": "4.5541831",
+   "koi_time0bk": 1325.4241659999825,
+   "koi_duration": "7.8146963"
+  },
+  "url": "https://mast.stsci.edu/api/v0.1/Download/file/?uri=mast:TESS/product/tess2018206045859-s0001-0000000141527965-0120-s_lc.fits",
+  "split": "external"
+ },
+ {
+  "id": "TIC231663901",
+  "group": "planet",
+  "label": {
+   "tid": "231663901",
+   "toi": "101.01",
+   "tfopwg_disp": "KP",
+   "pl_tranmid": "2458326.0091170",
+   "pl_orbper": "1.4303699",
+   "pl_trandurh": "1.6165994",
+   "pl_trandep": "18960.7122944",
+   "ra": "318.7370120",
+   "dec": "-55.8718630",
+   "koi_period": "1.4303699",
+   "koi_time0bk": 1326.009116999805,
+   "koi_duration": "1.6165994"
+  },
+  "url": "https://mast.stsci.edu/api/v0.1/Download/file/?uri=mast:TESS/product/tess2018206045859-s0001-0000000231663901-0120-s_lc.fits",
+  "split": "external"
+ },
+ {
+  "id": "TIC149603524",
+  "group": "planet",
+  "label": {
+   "tid": "149603524",
+   "toi": "102.01",
+   "tfopwg_disp": "KP",
+   "pl_tranmid": "2460982.0654620",
+   "pl_orbper": "4.4119372",
+   "pl_trandurh": "3.6321285",
+   "pl_trandep": "14711.8810303",
+   "ra": "87.1398210",
+   "dec": "-63.9883290",
+   "koi_period": "4.4119372",
+   "koi_time0bk": 3982.0654620002024,
+   "koi_duration": "3.6321285"
+  },
+  "url": "https://mast.stsci.edu/api/v0.1/Download/file/?uri=mast:TESS/product/tess2018206045859-s0001-0000000149603524-0120-s_lc.fits",
+  "split": "external"
+ },
+ {
+  "id": "TIC231670397",
+  "group": "planet",
+  "label": {
+   "tid": "231670397",
+   "toi": "104.01",
+   "tfopwg_disp": "KP",
+   "pl_tranmid": "2460150.6086770",
+   "pl_orbper": "4.0872956",
+   "pl_trandurh": "5.5861130",
+   "pl_trandep": "3572.1712499",
+   "ra": "319.9496970",
+   "dec": "-58.1489330",
+   "koi_period": "4.0872956",
+   "koi_time0bk": 3150.6086769998074,
+   "koi_duration": "5.5861130"
+  },
+  "url": "https://mast.stsci.edu/api/v0.1/Download/file/?uri=mast:TESS/product/tess2018206045859-s0001-0000000231670397-0120-s_lc.fits",
+  "split": "external"
+ },
+ {
+  "id": "TIC144065872",
+  "group": "planet",
+  "label": {
+   "tid": "144065872",
+   "toi": "105.01",
+   "tfopwg_disp": "KP",
+   "pl_tranmid": "2460904.4126750",
+   "pl_orbper": "2.1846669",
+   "pl_trandurh": "2.6989102",
+   "pl_trandep": "11535.5475157",
+   "ra": "337.4578240",
+   "dec": "-48.0030990",
+   "koi_period": "2.1846669",
+   "koi_time0bk": 3904.412674999796,
+   "koi_duration": "2.6989102"
+  },
+  "url": "https://mast.stsci.edu/api/v0.1/Download/file/?uri=mast:TESS/product/tess2018206045859-s0001-0000000144065872-0120-s_lc.fits",
+  "split": "external"
+ },
+ {
+  "id": "TIC38846515",
+  "group": "planet",
+  "label": {
+   "tid": "38846515",
+   "toi": "106.01",
+   "tfopwg_disp": "KP",
+   "pl_tranmid": "2460988.0682490",
+   "pl_orbper": "2.8493827",
+   "pl_trandurh": "3.5488880",
+   "pl_trandep": "7740.4889995",
+   "ra": "68.9598160",
+   "dec": "-64.0270390",
+   "koi_period": "2.8493827",
+   "koi_time0bk": 3988.0682489997707,
+   "koi_duration": "3.5488880"
+  },
+  "url": "https://mast.stsci.edu/api/v0.1/Download/file/?uri=mast:TESS/product/tess2018206045859-s0001-0000000038846515-0120-s_lc.fits",
+  "split": "external"
+ },
+ {
+  "id": "TIC92352620",
+  "group": "planet",
+  "label": {
+   "tid": "92352620",
+   "toi": "107.01",
+   "tfopwg_disp": "KP",
+   "pl_tranmid": "2460176.9933340",
+   "pl_orbper": "3.9502008",
+   "pl_trandurh": "4.4440000",
+   "pl_trandep": "13914.0000000",
+   "ra": "313.7832390",
+   "dec": "-34.1357510",
+   "koi_period": "3.9502008",
+   "koi_time0bk": 3176.993333999999,
+   "koi_duration": "4.4440000"
+  },
+  "url": "https://mast.stsci.edu/api/v0.1/Download/file/?uri=mast:TESS/product/tess2018206045859-s0001-0000000092352620-0120-s_lc.fits",
+  "split": "external"
+ },
+ {
+  "id": "TIC388104525",
+  "group": "planet",
+  "label": {
+   "tid": "388104525",
+   "toi": "112.01",
+   "tfopwg_disp": "KP",
+   "pl_tranmid": "2460069.7736460",
+   "pl_orbper": "2.4997996",
+   "pl_trandurh": "2.8651710",
+   "pl_trandep": "14621.2059647",
+   "ra": "55.9336390",
+   "dec": "-65.1937800",
+   "koi_period": "2.4997996",
+   "koi_time0bk": 3069.7736459998414,
+   "koi_duration": "2.8651710"
+  },
+  "url": "https://mast.stsci.edu/api/v0.1/Download/file/?uri=mast:TESS/product/tess2018206045859-s0001-0000000388104525-0120-s_lc.fits",
+  "split": "external"
+ },
+ {
+  "id": "TIC97409519",
+  "group": "planet",
+  "label": {
+   "tid": "97409519",
+   "toi": "113.01",
+   "tfopwg_disp": "KP",
+   "pl_tranmid": "2458327.0530850",
+   "pl_orbper": "3.3728770",
+   "pl_trandurh": "2.6342600",
+   "pl_trandep": "17163.6041900",
+   "ra": "332.7143370",
+   "dec": "-30.7497190",
+   "koi_period": "3.3728770",
+   "koi_time0bk": 1327.0530849997886,
+   "koi_duration": "2.6342600"
+  },
+  "url": "https://mast.stsci.edu/api/v0.1/Download/file/?uri=mast:TESS/product/tess2018206045859-s0001-0000000097409519-0120-s_lc.fits",
+  "split": "external"
+ },
+ {
+  "id": "TIC25155310",
+  "group": "planet",
+  "label": {
+   "tid": "25155310",
+   "toi": "114.01",
+   "tfopwg_disp": "KP",
+   "pl_tranmid": "2458327.5199580",
+   "pl_orbper": "3.2887898",
+   "pl_trandurh": "3.4367717",
+   "pl_trandep": "7005.7247902",
+   "ra": "63.3747060",
+   "dec": "-69.2265930",
+   "koi_period": "3.2887898",
+   "koi_time0bk": 1327.5199580001645,
+   "koi_duration": "3.4367717"
+  },
+  "url": "https://mast.stsci.edu/api/v0.1/Download/file/?uri=mast:TESS/product/tess2018206045859-s0001-0000000025155310-0120-s_lc.fits",
+  "split": "external"
+ },
+ {
+  "id": "TIC238176110",
+  "group": "planet",
+  "label": {
+   "tid": "238176110",
+   "toi": "116.01",
+   "tfopwg_disp": "KP",
+   "pl_tranmid": "2458326.6889160",
+   "pl_orbper": "2.7985802",
+   "pl_trandurh": "2.3801043",
+   "pl_trandep": "16708.7151957",
+   "ra": "357.8464340",
+   "dec": "-70.1528620",
+   "koi_period": "2.7985802",
+   "koi_time0bk": 1326.688916000072,
+   "koi_duration": "2.3801043"
+  },
+  "url": "https://mast.stsci.edu/api/v0.1/Download/file/?uri=mast:TESS/product/tess2018206045859-s0001-0000000238176110-0120-s_lc.fits",
+  "split": "external"
+ },
+ {
+  "id": "TIC394137592",
+  "group": "planet",
+  "label": {
+   "tid": "394137592",
+   "toi": "120.01",
+   "tfopwg_disp": "CP",
+   "pl_tranmid": "2458332.0828050",
+   "pl_orbper": "11.5350760",
+   "pl_trandurh": "8.5559580",
+   "pl_trandep": "2389.9061600",
+   "ra": "4.4471630",
+   "dec": "-66.3589280",
+   "koi_period": "11.5350760",
+   "koi_time0bk": 1332.08280499978,
+   "koi_duration": "8.5559580"
+  },
+  "url": "https://mast.stsci.edu/api/v0.1/Download/file/?uri=mast:TESS/product/tess2018206045859-s0001-0000000394137592-0120-s_lc.fits",
+  "split": "external"
+ },
+ {
+  "id": "TIC70440470",
+  "group": "planet",
+  "label": {
+   "tid": "70440470",
+   "toi": "126.01",
+   "tfopwg_disp": "KP",
+   "pl_tranmid": "2458326.7308610",
+   "pl_orbper": "3.0354017",
+   "pl_trandurh": "2.8809533",
+   "pl_trandep": "16196.2158157",
+   "ra": "339.4892750",
+   "dec": "-35.1542030",
+   "koi_period": "3.0354017",
+   "koi_time0bk": 1326.7308609997854,
+   "koi_duration": "2.8809533"
+  },
+  "url": "https://mast.stsci.edu/api/v0.1/Download/file/?uri=mast:TESS/product/tess2018206045859-s0001-0000000070440470-0120-s_lc.fits",
+  "split": "external"
+ },
+ {
+  "id": "TIC391949880",
+  "group": "planet",
+  "label": {
+   "tid": "391949880",
+   "toi": "128.01",
+   "tfopwg_disp": "CP",
+   "pl_tranmid": "2460847.7740930",
+   "pl_orbper": "4.9404801",
+   "pl_trandurh": "2.1221497",
+   "pl_trandep": "417.0085167",
+   "ra": "79.5209380",
+   "dec": "-80.9643840",
+   "koi_period": "4.9404801",
+   "koi_time0bk": 3847.7740930002183,
+   "koi_duration": "2.1221497"
+  },
+  "url": "https://mast.stsci.edu/api/v0.1/Download/file/?uri=mast:TESS/product/tess2018206045859-s0001-0000000391949880-0120-s_lc.fits",
+  "split": "external"
+ },
+ {
+  "id": "TIC219338557",
+  "group": "false",
+  "label": {
+   "tid": "219338557",
+   "toi": "133.01",
+   "tfopwg_disp": "FP",
+   "pl_tranmid": "2460901.9721240",
+   "pl_orbper": "8.1996639",
+   "pl_trandurh": "1.9288110",
+   "pl_trandep": "866.9104696",
+   "ra": "354.3973740",
+   "dec": "-58.9550780",
+   "koi_period": "8.1996639",
+   "koi_time0bk": 3901.97212400008,
+   "koi_duration": "1.9288110"
+  },
+  "url": "https://mast.stsci.edu/api/v0.1/Download/file/?uri=mast:TESS/product/tess2018206045859-s0001-0000000219338557-0120-s_lc.fits",
+  "split": "external"
+ },
+ {
+  "id": "TIC176957796",
+  "group": "false",
+  "label": {
+   "tid": "176957796",
+   "toi": "137.01",
+   "tfopwg_disp": "FA",
+   "pl_tranmid": "2459199.4403150",
+   "pl_orbper": "4.8173797",
+   "pl_trandurh": "1.3230000",
+   "pl_trandep": "1800.0000000",
+   "ra": "101.2974910",
+   "dec": "-66.2383260",
+   "koi_period": "4.8173797",
+   "koi_time0bk": 2199.4403149997815,
+   "koi_duration": "1.3230000"
+  },
+  "url": "https://mast.stsci.edu/api/v0.1/Download/file/?uri=mast:TESS/product/tess2018206045859-s0001-0000000176957796-0120-s_lc.fits",
+  "split": "external"
+ },
+ {
+  "id": "TIC62483237",
+  "group": "planet",
+  "label": {
+   "tid": "62483237",
+   "toi": "139.01",
+   "tfopwg_disp": "CP",
+   "pl_tranmid": "2458334.8915630",
+   "pl_orbper": "11.0708575",
+   "pl_trandurh": "2.1937617",
+   "pl_trandep": "1149.7328034",
+   "ra": "336.4024140",
+   "dec": "-34.9097130",
+   "koi_period": "11.0708575",
+   "koi_time0bk": 1334.8915630001575,
+   "koi_duration": "2.1937617"
+  },
+  "url": "https://mast.stsci.edu/api/v0.1/Download/file/?uri=mast:TESS/product/tess2018206045859-s0001-0000000062483237-0120-s_lc.fits",
+  "split": "external"
+ },
+ {
+  "id": "TIC25375553",
+  "group": "planet",
+  "label": {
+   "tid": "25375553",
+   "toi": "143.01",
+   "tfopwg_disp": "KP",
+   "pl_tranmid": "2460155.8708100",
+   "pl_orbper": "2.3109689",
+   "pl_trandurh": "3.4303821",
+   "pl_trandep": "6829.4236495",
+   "ra": "328.7677390",
+   "dec": "-22.6126000",
+   "koi_period": "2.3109689",
+   "koi_time0bk": 3155.870810000226,
+   "koi_duration": "3.4303821"
+  },
+  "url": "https://mast.stsci.edu/api/v0.1/Download/file/?uri=mast:TESS/product/tess2018206045859-s0001-0000000025375553-0120-s_lc.fits",
+  "split": "external"
+ },
+ {
+  "id": "TIC183979262",
+  "group": "false",
+  "label": {
+   "tid": "183979262",
+   "toi": "183.01",
+   "tfopwg_disp": "FP",
+   "pl_tranmid": "2460878.6245300",
+   "pl_orbper": "3.4308072",
+   "pl_trandurh": "3.1293905",
+   "pl_trandep": "10488.5445678",
+   "ra": "21.6502950",
+   "dec": "-72.7488740",
+   "koi_period": "3.4308072",
+   "koi_time0bk": 3878.6245300001465,
+   "koi_duration": "3.1293905"
+  },
+  "url": "https://mast.stsci.edu/api/v0.1/Download/file/?uri=mast:TESS/product/tess2018206045859-s0001-0000000183979262-0120-s_lc.fits",
+  "split": "external"
+ },
+ {
+  "id": "TIC300871545",
+  "group": "false",
+  "label": {
+   "tid": "300871545",
+   "toi": "184.01",
+   "tfopwg_disp": "FP",
+   "pl_tranmid": "2460880.4229400",
+   "pl_orbper": "4.8170687",
+   "pl_trandurh": "3.2029804",
+   "pl_trandep": "25042.9620890",
+   "ra": "117.6574010",
+   "dec": "-70.5334610",
+   "koi_period": "4.8170687",
+   "koi_time0bk": 3880.4229399999604,
+   "koi_duration": "3.2029804"
+  },
+  "url": "https://mast.stsci.edu/api/v0.1/Download/file/?uri=mast:TESS/product/tess2018206045859-s0001-0000000300871545-0120-s_lc.fits",
+  "split": "external"
+ },
+ {
+  "id": "TIC260304296",
+  "group": "false",
+  "label": {
+   "tid": "260304296",
+   "toi": "187.01",
+   "tfopwg_disp": "FP",
+   "pl_tranmid": "2461045.0747390",
+   "pl_orbper": "1.0251822",
+   "pl_trandurh": "1.6880109",
+   "pl_trandep": "7065.3522073",
+   "ra": "94.6155410",
+   "dec": "-57.0135010",
+   "koi_period": "1.0251822",
+   "koi_time0bk": 4045.0747389998287,
+   "koi_duration": "1.6880109"
+  },
+  "url": "https://mast.stsci.edu/api/v0.1/Download/file/?uri=mast:TESS/product/tess2018206045859-s0001-0000000260304296-0120-s_lc.fits",
+  "split": "external"
+ },
+ {
+  "id": "TIC280830734",
+  "group": "false",
+  "label": {
+   "tid": "280830734",
+   "toi": "188.01",
+   "tfopwg_disp": "FP",
+   "pl_tranmid": "2460930.8589380",
+   "pl_orbper": "1.1619448",
+   "pl_trandurh": "0.6293027",
+   "pl_trandep": "242.6397342",
+   "ra": "44.5555880",
+   "dec": "-70.7607860",
+   "koi_period": "1.1619448",
+   "koi_time0bk": 3930.858938000165,
+   "koi_duration": "0.6293027"
+  },
+  "url": "https://mast.stsci.edu/api/v0.1/Download/file/?uri=mast:TESS/product/tess2018206045859-s0001-0000000280830734-0120-s_lc.fits",
+  "split": "external"
+ },
+ {
+  "id": "TIC278866211",
+  "group": "false",
+  "label": {
+   "tid": "278866211",
+   "toi": "189.01",
+   "tfopwg_disp": "FP",
+   "pl_tranmid": "2460903.1866930",
+   "pl_orbper": "2.1940618",
+   "pl_trandurh": "1.8405144",
+   "pl_trandep": "6009.3837512",
+   "ra": "100.8078110",
+   "dec": "-55.2443760",
+   "koi_period": "2.1940618",
+   "koi_time0bk": 3903.1866930001415,
+   "koi_duration": "1.8405144"
+  },
+  "url": "https://mast.stsci.edu/api/v0.1/Download/file/?uri=mast:TESS/product/tess2018206045859-s0001-0000000278866211-0120-s_lc.fits",
+  "split": "external"
+ },
+ {
+  "id": "TIC260271203",
+  "group": "false",
+  "label": {
+   "tid": "260271203",
+   "toi": "207.01",
+   "tfopwg_disp": "FP",
+   "pl_tranmid": "2458330.0970070",
+   "pl_orbper": "5.6492853",
+   "pl_trandurh": "4.0424046",
+   "pl_trandep": "44346.5599830",
+   "ra": "94.2180820",
+   "dec": "-58.2297980",
+   "koi_period": "5.6492853",
+   "koi_time0bk": 1330.0970069998875,
+   "koi_duration": "4.0424046"
+  },
+  "url": "https://mast.stsci.edu/api/v0.1/Download/file/?uri=mast:TESS/product/tess2018206045859-s0001-0000000260271203-0120-s_lc.fits",
+  "split": "external"
+ },
+ {
+  "id": "TIC52204645",
+  "group": "planet",
+  "label": {
+   "tid": "52204645",
+   "toi": "209.01",
+   "tfopwg_disp": "CP",
+   "pl_tranmid": "2458325.8848390",
+   "pl_orbper": "4.3794298",
+   "pl_trandurh": "1.6639354",
+   "pl_trandep": "969.6957616",
+   "ra": "19.3941780",
+   "dec": "-66.9030660",
+   "koi_period": "4.3794298",
+   "koi_time0bk": 1325.8848390001804,
+   "koi_duration": "1.6639354"
+  },
+  "url": "https://mast.stsci.edu/api/v0.1/Download/file/?uri=mast:TESS/product/tess2018206045859-s0001-0000000052204645-0120-s_lc.fits",
+  "split": "external"
+ },
+ {
+  "id": "TIC260043723",
+  "group": "false",
+  "label": {
+   "tid": "260043723",
+   "toi": "217.01",
+   "tfopwg_disp": "FP",
+   "pl_tranmid": "2460982.3154620",
+   "pl_orbper": "3.1385856",
+   "pl_trandurh": "3.4594079",
+   "pl_trandep": "505.3163401",
+   "ra": "91.6086980",
+   "dec": "-58.9537030",
+   "koi_period": "3.1385856",
+   "koi_time0bk": 3982.3154620002024,
+   "koi_duration": "3.4594079"
+  },
+  "url": "https://mast.stsci.edu/api/v0.1/Download/file/?uri=mast:TESS/product/tess2018206045859-s0001-0000000260043723-0120-s_lc.fits",
+  "split": "external"
+ },
+ {
+  "id": "TIC260609205",
+  "group": "false",
+  "label": {
+   "tid": "260609205",
+   "toi": "219.01",
+   "tfopwg_disp": "FP",
+   "pl_tranmid": "2460184.8522360",
+   "pl_orbper": "4.4617755",
+   "pl_trandurh": "5.4532494",
+   "pl_trandep": "18854.6431909",
+   "ra": "97.4538980",
+   "dec": "-57.2548160",
+   "koi_period": "4.4617755",
+   "koi_time0bk": 3184.8522359998897,
+   "koi_duration": "5.4532494"
+  },
+  "url": "https://mast.stsci.edu/api/v0.1/Download/file/?uri=mast:TESS/product/tess2018206045859-s0001-0000000260609205-0120-s_lc.fits",
+  "split": "external"
+ },
+ {
+  "id": "TIC150098860",
+  "group": "planet",
+  "label": {
+   "tid": "150098860",
+   "toi": "220.01",
+   "tfopwg_disp": "CP",
+   "pl_tranmid": "2460966.9468480",
+   "pl_orbper": "10.6953065",
+   "pl_trandurh": "1.9925230",
+   "pl_trandep": "927.7984537",
+   "ra": "91.7996990",
+   "dec": "-61.9972100",
+   "koi_period": "10.6953065",
+   "koi_time0bk": 3966.946847999934,
+   "koi_duration": "1.9925230"
+  },
+  "url": "https://mast.stsci.edu/api/v0.1/Download/file/?uri=mast:TESS/product/tess2018206045859-s0001-0000000150098860-0120-s_lc.fits",
+  "split": "external"
+ },
+ {
+  "id": "TIC350445771",
+  "group": "false",
+  "label": {
+   "tid": "350445771",
+   "toi": "258.01",
+   "tfopwg_disp": "FP",
+   "pl_tranmid": "2458326.8042710",
+   "pl_orbper": "3.1901569",
+   "pl_trandurh": "1.8262867",
+   "pl_trandep": "3648.2442456",
+   "ra": "85.4674250",
+   "dec": "-56.7404550",
+   "koi_period": "3.1901569",
+   "koi_time0bk": 1326.8042709999718,
+   "koi_duration": "1.8262867"
+  },
+  "url": "https://mast.stsci.edu/api/v0.1/Download/file/?uri=mast:TESS/product/tess2018206045859-s0001-0000000350445771-0120-s_lc.fits",
+  "split": "external"
+ },
+ {
+  "id": "TIC277103955",
+  "group": "false",
+  "label": {
+   "tid": "277103955",
+   "toi": "284.01",
+   "tfopwg_disp": "FP",
+   "pl_tranmid": "2460206.2390130",
+   "pl_orbper": "1.3090665",
+   "pl_trandurh": "2.8440000",
+   "pl_trandep": "209.0000000",
+   "ra": "84.2543560",
+   "dec": "-66.7908530",
+   "koi_period": "1.3090665",
+   "koi_time0bk": 3206.2390129999258,
+   "koi_duration": "2.8440000"
+  },
+  "url": "https://mast.stsci.edu/api/v0.1/Download/file/?uri=mast:TESS/product/tess2018206045859-s0001-0000000277103955-0120-s_lc.fits",
+  "split": "external"
+ },
+ {
+  "id": "TIC150030205",
+  "group": "planet",
+  "label": {
+   "tid": "150030205",
+   "toi": "286.01",
+   "tfopwg_disp": "CP",
+   "pl_tranmid": "2460980.7152270",
+   "pl_orbper": "4.5117295",
+   "pl_trandurh": "1.7906998",
+   "pl_trandep": "306.1299697",
+   "ra": "90.9842760",
+   "dec": "-60.6663350",
+   "koi_period": "4.5117295",
+   "koi_time0bk": 3980.7152269999497,
+   "koi_duration": "1.7906998"
+  },
+  "url": "https://mast.stsci.edu/api/v0.1/Download/file/?uri=mast:TESS/product/tess2018206045859-s0001-0000000150030205-0120-s_lc.fits",
+  "split": "external"
+ },
+ {
+  "id": "TIC167418898",
+  "group": "false",
+  "label": {
+   "tid": "167418898",
+   "toi": "383.01",
+   "tfopwg_disp": "FP",
+   "pl_tranmid": "2459367.9204460",
+   "pl_orbper": "10.9803025",
+   "pl_trandurh": "1.6590000",
+   "pl_trandep": "2390.0000000",
+   "ra": "99.6096040",
+   "dec": "-67.6563960",
+   "koi_period": "10.9803025",
+   "koi_time0bk": 2367.920446000062,
+   "koi_duration": "1.6590000"
+  },
+  "url": "https://mast.stsci.edu/api/v0.1/Download/file/?uri=mast:TESS/product/tess2018206045859-s0001-0000000167418898-0120-s_lc.fits",
+  "split": "external"
+ },
+ {
+  "id": "TIC167754523",
+  "group": "false",
+  "label": {
+   "tid": "167754523",
+   "toi": "409.01",
+   "tfopwg_disp": "FP",
+   "pl_tranmid": "2459193.2237100",
+   "pl_orbper": "6.7992776",
+   "pl_trandurh": "1.5800000",
+   "pl_trandep": "210.0000000",
+   "ra": "104.1816740",
+   "dec": "-60.6879540",
+   "koi_period": "6.7992776",
+   "koi_time0bk": 2193.2237100000493,
+   "koi_duration": "1.5800000"
+  },
+  "url": "https://mast.stsci.edu/api/v0.1/Download/file/?uri=mast:TESS/product/tess2018206045859-s0001-0000000167754523-0120-s_lc.fits",
+  "split": "external"
+ },
+ {
+  "id": "TIC349790953",
+  "group": "false",
+  "label": {
+   "tid": "349790953",
+   "toi": "632.01",
+   "tfopwg_disp": "FP",
+   "pl_tranmid": "2459387.5795730",
+   "pl_orbper": "1.5521101",
+   "pl_trandurh": "2.6990000",
+   "pl_trandep": "5430.0000000",
+   "ra": "113.4547730",
+   "dec": "-61.2924530",
+   "koi_period": "1.5521101",
+   "koi_time0bk": 2387.57957299985,
+   "koi_duration": "2.6990000"
+  },
+  "url": "https://mast.stsci.edu/api/v0.1/Download/file/?uri=mast:TESS/product/tess2018206045859-s0001-0000000349790953-0120-s_lc.fits",
+  "split": "external"
+ },
+ {
+  "id": "TIC391821647",
+  "group": "false",
+  "label": {
+   "tid": "391821647",
+   "toi": "708.01",
+   "tfopwg_disp": "FP",
+   "pl_tranmid": "2458327.6298890",
+   "pl_orbper": "1.9958370",
+   "pl_trandurh": "6.5277544",
+   "pl_trandep": "442.0829981",
+   "ra": "82.7648590",
+   "dec": "-70.3571790",
+   "koi_period": "1.9958370",
+   "koi_time0bk": 1327.6298890002072,
+   "koi_duration": "6.5277544"
+  },
+  "url": "https://mast.stsci.edu/api/v0.1/Download/file/?uri=mast:TESS/product/tess2018206045859-s0001-0000000391821647-0120-s_lc.fits",
+  "split": "external"
+ },
+ {
+  "id": "TIC150271680",
+  "group": "false",
+  "label": {
+   "tid": "150271680",
+   "toi": "735.01",
+   "tfopwg_disp": "FP",
+   "pl_tranmid": "2458543.9673270",
+   "pl_orbper": "2.5936940",
+   "pl_trandurh": "3.0544290",
+   "pl_trandep": "526.7848270",
+   "ra": "94.7547040",
+   "dec": "-63.8647080",
+   "koi_period": "2.5936940",
+   "koi_time0bk": 1543.9673270001076,
+   "koi_duration": "3.0544290"
+  },
+  "url": "https://mast.stsci.edu/api/v0.1/Download/file/?uri=mast:TESS/product/tess2018206045859-s0001-0000000150271680-0120-s_lc.fits",
+  "split": "external"
+ },
+ {
+  "id": "TIC300710077",
+  "group": "planet",
+  "label": {
+   "tid": "300710077",
+   "toi": "789.01",
+   "tfopwg_disp": "CP",
+   "pl_tranmid": "2458329.1045490",
+   "pl_orbper": "5.4470648",
+   "pl_trandurh": "1.5833010",
+   "pl_trandep": "862.2586997",
+   "ra": "115.2702250",
+   "dec": "-71.3037640",
+   "koi_period": "5.4470648",
+   "koi_time0bk": 1329.1045490000397,
+   "koi_duration": "1.5833010"
+  },
+  "url": "https://mast.stsci.edu/api/v0.1/Download/file/?uri=mast:TESS/product/tess2018206045859-s0001-0000000300710077-0120-s_lc.fits",
+  "split": "external"
+ },
+ {
+  "id": "TIC271596225",
+  "group": "planet",
+  "label": {
+   "tid": "271596225",
+   "toi": "797.01",
+   "tfopwg_disp": "CP",
+   "pl_tranmid": "2458326.8206770",
+   "pl_orbper": "1.8007935",
+   "pl_trandurh": "1.1863073",
+   "pl_trandep": "622.5482076",
+   "ra": "108.5630860",
+   "dec": "-74.6030950",
+   "koi_period": "1.8007935",
+   "koi_time0bk": 1326.820677000098,
+   "koi_duration": "1.1863073"
+  },
+  "url": "https://mast.stsci.edu/api/v0.1/Download/file/?uri=mast:TESS/product/tess2018206045859-s0001-0000000271596225-0120-s_lc.fits",
+  "split": "external"
+ },
+ {
+  "id": "TIC41227743",
+  "group": "false",
+  "label": {
+   "tid": "41227743",
+   "toi": "804.01",
+   "tfopwg_disp": "FP",
+   "pl_tranmid": "2458326.2439390",
+   "pl_orbper": "1.4188153",
+   "pl_trandurh": "4.5754288",
+   "pl_trandep": "136.3471608",
+   "ra": "91.5197830",
+   "dec": "-69.4202380",
+   "koi_period": "1.4188153",
+   "koi_time0bk": 1326.2439390001819,
+   "koi_duration": "4.5754288"
+  },
+  "url": "https://mast.stsci.edu/api/v0.1/Download/file/?uri=mast:TESS/product/tess2018206045859-s0001-0000000041227743-0120-s_lc.fits",
+  "split": "external"
+ },
+ {
+  "id": "TIC30312676",
+  "group": "false",
+  "label": {
+   "tid": "30312676",
+   "toi": "817.01",
+   "tfopwg_disp": "FP",
+   "pl_tranmid": "2459126.7692000",
+   "pl_orbper": "1.1022300",
+   "pl_trandurh": "2.5980000",
+   "pl_trandep": "1015.0000000",
+   "ra": "74.2867880",
+   "dec": "-66.3903340",
+   "koi_period": "1.1022300",
+   "koi_time0bk": 2126.7691999999806,
+   "koi_duration": "2.5980000"
+  },
+  "url": "https://mast.stsci.edu/api/v0.1/Download/file/?uri=mast:TESS/product/tess2018206045859-s0001-0000000030312676-0120-s_lc.fits",
+  "split": "external"
+ },
+ {
+  "id": "TIC237920046",
+  "group": "planet",
+  "label": {
+   "tid": "237920046",
+   "toi": "873.01",
+   "tfopwg_disp": "CP",
+   "pl_tranmid": "2458326.2249030",
+   "pl_orbper": "5.9312003",
+   "pl_trandurh": "2.0314487",
+   "pl_trandep": "1021.9253753",
+   "ra": "56.7366360",
+   "dec": "-63.3368780",
+   "koi_period": "5.9312003",
+   "koi_time0bk": 1326.224903000053,
+   "koi_duration": "2.0314487"
+  },
+  "url": "https://mast.stsci.edu/api/v0.1/Download/file/?uri=mast:TESS/product/tess2018206045859-s0001-0000000237920046-0120-s_lc.fits",
+  "split": "external"
+ },
+ {
+  "id": "TIC50309953",
+  "group": "false",
+  "label": {
+   "tid": "50309953",
+   "toi": "1109.01",
+   "tfopwg_disp": "FP",
+   "pl_tranmid": "2459083.3516800",
+   "pl_orbper": "7.0408300",
+   "pl_trandurh": "2.9790000",
+   "pl_trandep": "1580.0000000",
+   "ra": "30.1984860",
+   "dec": "-77.6103760",
+   "koi_period": "7.0408300",
+   "koi_time0bk": 2083.351679999847,
+   "koi_duration": "2.9790000"
+  },
+  "url": "https://mast.stsci.edu/api/v0.1/Download/file/?uri=mast:TESS/product/tess2018206045859-s0001-0000000050309953-0120-s_lc.fits",
+  "split": "external"
+ },
+ {
+  "id": "TIC149539158",
+  "group": "false",
+  "label": {
+   "tid": "149539158",
+   "toi": "2607.01",
+   "tfopwg_disp": "FA",
+   "pl_tranmid": "2459256.9707860",
+   "pl_orbper": "2.2338786",
+   "pl_trandurh": "3.0400001",
+   "pl_trandep": "318.9211436",
+   "ra": "86.0185830",
+   "dec": "-59.9460920",
+   "koi_period": "2.2338786",
+   "koi_time0bk": 2256.9707860001363,
+   "koi_duration": "3.0400001"
+  },
+  "url": "https://mast.stsci.edu/api/v0.1/Download/file/?uri=mast:TESS/product/tess2018206045859-s0001-0000000149539158-0120-s_lc.fits",
+  "split": "external"
+ },
+ {
+  "id": "TIC167009792",
+  "group": "false",
+  "label": {
+   "tid": "167009792",
+   "toi": "1941.01",
+   "tfopwg_disp": "FP",
+   "pl_tranmid": "2460932.5310440",
+   "pl_orbper": "1.1330520",
+   "pl_trandurh": "1.3601919",
+   "pl_trandep": "104.3043949",
+   "ra": "95.1020510",
+   "dec": "-66.4004660",
+   "koi_period": "1.1330520",
+   "koi_time0bk": 3932.5310439998284,
+   "koi_duration": "1.3601919"
+  },
+  "url": "https://mast.stsci.edu/api/v0.1/Download/file/?uri=mast:TESS/product/tess2018206045859-s0001-0000000167009792-0120-s_lc.fits",
+  "split": "external"
+ },
+ {
+  "id": "TIC308919449",
+  "group": "false",
+  "label": {
+   "tid": "308919449",
+   "toi": "1942.01",
+   "tfopwg_disp": "FP",
+   "pl_tranmid": "2460012.0277400",
+   "pl_orbper": "1.6563738",
+   "pl_trandurh": "1.7410000",
+   "pl_trandep": "246.0000000",
+   "ra": "122.6181300",
+   "dec": "-65.8523790",
+   "koi_period": "1.6563738",
+   "koi_time0bk": 3012.027739999816,
+   "koi_duration": "1.7410000"
+  },
+  "url": "https://mast.stsci.edu/api/v0.1/Download/file/?uri=mast:TESS/product/tess2018206045859-s0001-0000000308919449-0120-s_lc.fits",
+  "split": "external"
+ },
+ {
+  "id": "TIC394357918",
+  "group": "planet",
+  "label": {
+   "tid": "394357918",
+   "toi": "4184.01",
+   "tfopwg_disp": "CP",
+   "pl_tranmid": "2458326.7896910",
+   "pl_orbper": "4.9019938",
+   "pl_trandurh": "1.3243804",
+   "pl_trandep": "10774.9512060",
+   "ra": "43.8284750",
+   "dec": "-79.4147040",
+   "koi_period": "4.9019938",
+   "koi_time0bk": 1326.7896909997799,
+   "koi_duration": "1.3243804"
+  },
+  "url": "https://mast.stsci.edu/api/v0.1/Download/file/?uri=mast:TESS/product/tess2018206045859-s0001-0000000394357918-0120-s_lc.fits",
+  "split": "external"
+ },
+ {
+  "id": "TIC144193715",
+  "group": "planet",
+  "label": {
+   "tid": "144193715",
+   "toi": "4308.01",
+   "tfopwg_disp": "CP",
+   "pl_tranmid": "2460163.6748680",
+   "pl_orbper": "9.1512776",
+   "pl_trandurh": "2.6160000",
+   "pl_trandep": "1074.0000000",
+   "ra": "327.7530690",
+   "dec": "-43.5623640",
+   "koi_period": "9.1512776",
+   "koi_time0bk": 3163.6748680002056,
+   "koi_duration": "2.6160000"
+  },
+  "url": "https://mast.stsci.edu/api/v0.1/Download/file/?uri=mast:TESS/product/tess2018206045859-s0001-0000000144193715-0120-s_lc.fits",
+  "split": "external"
+ },
+ {
+  "id": "TIC300011941",
+  "group": "false",
+  "label": {
+   "tid": "300011941",
+   "toi": "4357.01",
+   "tfopwg_disp": "FP",
+   "pl_tranmid": "2458327.1044010",
+   "pl_orbper": "1.8141215",
+   "pl_trandurh": "4.6006154",
+   "pl_trandep": "129.4041201",
+   "ra": "106.9132250",
+   "dec": "-66.4065770",
+   "koi_period": "1.8141215",
+   "koi_time0bk": 1327.104400999844,
+   "koi_duration": "4.6006154"
+  },
+  "url": "https://mast.stsci.edu/api/v0.1/Download/file/?uri=mast:TESS/product/tess2018206045859-s0001-0000000300011941-0120-s_lc.fits",
+  "split": "external"
+ },
+ {
+  "id": "TIC391903064",
+  "group": "planet",
+  "label": {
+   "tid": "391903064",
+   "toi": "3353.01",
+   "tfopwg_disp": "CP",
+   "pl_tranmid": "2460846.0266020",
+   "pl_orbper": "4.6658022",
+   "pl_trandurh": "2.9225200",
+   "pl_trandep": "513.7476343",
+   "ra": "106.5298150",
+   "dec": "-75.8195590",
+   "koi_period": "4.6658022",
+   "koi_time0bk": 3846.026601999998,
+   "koi_duration": "2.9225200"
+  },
+  "url": "https://mast.stsci.edu/api/v0.1/Download/file/?uri=mast:TESS/product/tess2018206045859-s0001-0000000391903064-0120-s_lc.fits",
+  "split": "external"
+ },
+ {
+  "id": "TIC299798795",
+  "group": "planet",
+  "label": {
+   "tid": "299798795",
+   "toi": "1224.01",
+   "tfopwg_disp": "CP",
+   "pl_tranmid": "2458327.7050530",
+   "pl_orbper": "4.1782656",
+   "pl_trandurh": "1.6759040",
+   "pl_trandep": "2537.6781602",
+   "ra": "37.1978360",
+   "dec": "-80.8991050",
+   "koi_period": "4.1782656",
+   "koi_time0bk": 1327.7050529997796,
+   "koi_duration": "1.6759040"
+  },
+  "url": "https://mast.stsci.edu/api/v0.1/Download/file/?uri=mast:TESS/product/tess2018206045859-s0001-0000000299798795-0120-s_lc.fits",
+  "split": "external"
+ },
+ {
+  "id": "4282872",
+  "group": "planet",
+  "label": {
+   "kepid": "4282872",
+   "kepoi_name": "K01325.01",
+   "kepler_name": "Kepler-818 b",
+   "koi_disposition": "CONFIRMED",
+   "koi_period": "10.035381809",
+   "koi_time0bk": "137.471481",
+   "koi_duration": "3.4062",
+   "koi_depth": "2829.7",
+   "koi_fpflag_ss": "0",
+   "koi_fpflag_co": "0",
+   "koi_fpflag_nt": "0"
+  },
+  "split": "train"
+ },
+ {
+  "id": "11554435",
+  "group": "planet",
+  "label": {
+   "kepid": "11554435",
+   "kepoi_name": "K00063.01",
+   "kepler_name": "Kepler-63 b",
+   "koi_disposition": "CONFIRMED",
+   "koi_period": "9.43414171",
+   "koi_time0bk": "177.84346",
+   "koi_duration": "2.8112",
+   "koi_depth": "3977",
+   "koi_fpflag_ss": "0",
+   "koi_fpflag_co": "0",
+   "koi_fpflag_nt": "0"
+  },
+  "split": "train"
+ },
+ {
+  "id": "5794240",
+  "group": "planet",
+  "label": {
+   "kepid": "5794240",
+   "kepoi_name": "K00254.01",
+   "kepler_name": "Kepler-45 b",
+   "koi_disposition": "CONFIRMED",
+   "koi_period": "2.455240626",
+   "koi_time0bk": "170.821762",
+   "koi_duration": "1.72722",
+   "koi_depth": "36911.9",
+   "koi_fpflag_ss": "0",
+   "koi_fpflag_co": "0",
+   "koi_fpflag_nt": "0"
+  },
+  "split": "train"
+ },
+ {
+  "id": "1873513",
+  "group": "planet",
+  "label": {
+   "kepid": "1873513",
+   "kepoi_name": "K04928.01",
+   "kepler_name": "Kepler-1624 b",
+   "koi_disposition": "CONFIRMED",
+   "koi_period": "3.290304098",
+   "koi_time0bk": "131.90944",
+   "koi_duration": "1.7215",
+   "koi_depth": "13552.6",
+   "koi_fpflag_ss": "0",
+   "koi_fpflag_co": "0",
+   "koi_fpflag_nt": "0"
+  },
+  "split": "train"
+ },
+ {
+  "id": "10005788",
+  "group": "planet",
+  "label": {
+   "kepid": "10005788",
+   "kepoi_name": "K01940.01",
+   "kepler_name": "Kepler-1022 b",
+   "koi_disposition": "CONFIRMED",
+   "koi_period": "10.99470891",
+   "koi_time0bk": "137.35769",
+   "koi_duration": "1.5929",
+   "koi_depth": "884.7",
+   "koi_fpflag_ss": "0",
+   "koi_fpflag_co": "0",
+   "koi_fpflag_nt": "0"
+  },
+  "split": "train"
+ },
+ {
+  "id": "10666592",
+  "group": "planet",
+  "label": {
+   "kepid": "10666592",
+   "kepoi_name": "K00002.01",
+   "kepler_name": "Kepler-2 b",
+   "koi_disposition": "CONFIRMED",
+   "koi_period": "2.204735417",
+   "koi_time0bk": "121.3585417",
+   "koi_duration": "3.88864",
+   "koi_depth": "6674.7",
+   "koi_fpflag_ss": "1",
+   "koi_fpflag_co": "0",
+   "koi_fpflag_nt": "0"
+  },
+  "split": "train"
+ },
+ {
+  "id": "5617854",
+  "group": "planet",
+  "label": {
+   "kepid": "5617854",
+   "kepoi_name": "K01588.01",
+   "kepler_name": "Kepler-901 b",
+   "koi_disposition": "CONFIRMED",
+   "koi_period": "3.517494725",
+   "koi_time0bk": "135.546724",
+   "koi_duration": "1.5639",
+   "koi_depth": "532.8",
+   "koi_fpflag_ss": "0",
+   "koi_fpflag_co": "0",
+   "koi_fpflag_nt": "0"
+  },
+  "split": "train"
+ },
+ {
+  "id": "11391957",
+  "group": "planet",
+  "label": {
+   "kepid": "11391957",
+   "kepoi_name": "K00765.01",
+   "kepler_name": "Kepler-668 b",
+   "koi_disposition": "CONFIRMED",
+   "koi_period": "8.35389523",
+   "koi_time0bk": "171.63257",
+   "koi_duration": "2.2514",
+   "koi_depth": "1041.6",
+   "koi_fpflag_ss": "0",
+   "koi_fpflag_co": "0",
+   "koi_fpflag_nt": "0"
+  },
+  "split": "train"
+ },
+ {
+  "id": "9941662",
+  "group": "planet",
+  "label": {
+   "kepid": "9941662",
+   "kepoi_name": "K00013.01",
+   "kepler_name": "Kepler-13 b",
+   "koi_disposition": "CONFIRMED",
+   "koi_period": "1.763587535",
+   "koi_time0bk": "120.5659254",
+   "koi_duration": "3.16877",
+   "koi_depth": "4590.6",
+   "koi_fpflag_ss": "1",
+   "koi_fpflag_co": "0",
+   "koi_fpflag_nt": "0"
+  },
+  "split": "train"
+ },
+ {
+  "id": "8565266",
+  "group": "planet",
+  "label": {
+   "kepid": "8565266",
+   "kepoi_name": "K00578.01",
+   "kepler_name": "Kepler-608 b",
+   "koi_disposition": "CONFIRMED",
+   "koi_period": "6.412512953",
+   "koi_time0bk": "169.879804",
+   "koi_duration": "5.2677",
+   "koi_depth": "1156.4",
+   "koi_fpflag_ss": "0",
+   "koi_fpflag_co": "0",
+   "koi_fpflag_nt": "0"
+  },
+  "split": "train"
+ },
+ {
+  "id": "11497977",
+  "group": "planet",
+  "label": {
+   "kepid": "11497977",
+   "kepoi_name": "K00483.01",
+   "kepler_name": "Kepler-571 b",
+   "koi_disposition": "CONFIRMED",
+   "koi_period": "4.79860021",
+   "koi_time0bk": "173.257466",
+   "koi_duration": "3.0384",
+   "koi_depth": "817.4",
+   "koi_fpflag_ss": "0",
+   "koi_fpflag_co": "0",
+   "koi_fpflag_nt": "0"
+  },
+  "split": "train"
+ },
+ {
+  "id": "8578780",
+  "group": "planet",
+  "label": {
+   "kepid": "8578780",
+   "kepoi_name": "K02023.01",
+   "kepler_name": "Kepler-1784 b",
+   "koi_disposition": "CONFIRMED",
+   "koi_period": "13.59051547",
+   "koi_time0bk": "133.07217",
+   "koi_duration": "3.784",
+   "koi_depth": "621.9",
+   "koi_fpflag_ss": "0",
+   "koi_fpflag_co": "0",
+   "koi_fpflag_nt": "0"
+  },
+  "split": "train"
+ },
+ {
+  "id": "8711794",
+  "group": "planet",
+  "label": {
+   "kepid": "8711794",
+   "kepoi_name": "K00105.01",
+   "kepler_name": "Kepler-463 b",
+   "koi_disposition": "CONFIRMED",
+   "koi_period": "8.981014925",
+   "koi_time0bk": "136.649307",
+   "koi_duration": "1.8478",
+   "koi_depth": "1059.3",
+   "koi_fpflag_ss": "0",
+   "koi_fpflag_co": "0",
+   "koi_fpflag_nt": "0"
+  },
+  "split": "train"
+ },
+ {
+  "id": "5978361",
+  "group": "planet",
+  "label": {
+   "kepid": "5978361",
+   "kepoi_name": "K00558.01",
+   "kepler_name": "Kepler-1722 b",
+   "koi_disposition": "CONFIRMED",
+   "koi_period": "9.17858526",
+   "koi_time0bk": "173.08746",
+   "koi_duration": "2.1945",
+   "koi_depth": "796.5",
+   "koi_fpflag_ss": "0",
+   "koi_fpflag_co": "0",
+   "koi_fpflag_nt": "0"
+  },
+  "split": "train"
+ },
+ {
+  "id": "10155434",
+  "group": "planet",
+  "label": {
+   "kepid": "10155434",
+   "kepoi_name": "K00473.01",
+   "kepler_name": "Kepler-1720 b",
+   "koi_disposition": "CONFIRMED",
+   "koi_period": "12.70636123",
+   "koi_time0bk": "180.63164",
+   "koi_duration": "2.395",
+   "koi_depth": "871.7",
+   "koi_fpflag_ss": "0",
+   "koi_fpflag_co": "0",
+   "koi_fpflag_nt": "0"
+  },
+  "split": "train"
+ },
+ {
+  "id": "2444412",
+  "group": "planet",
+  "label": {
+   "kepid": "2444412",
+   "kepoi_name": "K00103.01",
+   "kepler_name": "Kepler-1710 b",
+   "koi_disposition": "CONFIRMED",
+   "koi_period": "14.91095177",
+   "koi_time0bk": "141.336726",
+   "koi_duration": "3.325",
+   "koi_depth": "864.5",
+   "koi_fpflag_ss": "0",
+   "koi_fpflag_co": "0",
+   "koi_fpflag_nt": "0"
+  },
+  "split": "train"
+ },
+ {
+  "id": "10854555",
+  "group": "planet",
+  "label": {
+   "kepid": "10854555",
+   "kepoi_name": "K00755.01",
+   "kepler_name": "Kepler-664 b",
+   "koi_disposition": "CONFIRMED",
+   "koi_period": "2.525591777",
+   "koi_time0bk": "171.59555",
+   "koi_duration": "1.6545",
+   "koi_depth": "603.3",
+   "koi_fpflag_ss": "0",
+   "koi_fpflag_co": "0",
+   "koi_fpflag_nt": "0"
+  },
+  "split": "train"
+ },
+ {
+  "id": "8030148",
+  "group": "planet",
+  "label": {
+   "kepid": "8030148",
+   "kepoi_name": "K00155.01",
+   "kepler_name": "Kepler-474 b",
+   "koi_disposition": "CONFIRMED",
+   "koi_period": "5.660669429",
+   "koi_time0bk": "137.416045",
+   "koi_duration": "4.6483",
+   "koi_depth": "737.8",
+   "koi_fpflag_ss": "0",
+   "koi_fpflag_co": "0",
+   "koi_fpflag_nt": "0"
+  },
+  "split": "train"
+ },
+ {
+  "id": "8547140",
+  "group": "planet",
+  "label": {
+   "kepid": "8547140",
+   "kepoi_name": "K01266.01",
+   "kepler_name": "Kepler-801 b",
+   "koi_disposition": "CONFIRMED",
+   "koi_period": "11.41926141",
+   "koi_time0bk": "137.66894",
+   "koi_duration": "3.9908",
+   "koi_depth": "915.6",
+   "koi_fpflag_ss": "0",
+   "koi_fpflag_co": "0",
+   "koi_fpflag_nt": "0"
+  },
+  "split": "train"
+ },
+ {
+  "id": "9589323",
+  "group": "planet",
+  "label": {
+   "kepid": "9589323",
+   "kepoi_name": "K01488.01",
+   "kepler_name": "Kepler-861 b",
+   "koi_disposition": "CONFIRMED",
+   "koi_period": "3.949627144",
+   "koi_time0bk": "134.61096",
+   "koi_duration": "1.5485",
+   "koi_depth": "807.2",
+   "koi_fpflag_ss": "0",
+   "koi_fpflag_co": "0",
+   "koi_fpflag_nt": "0"
+  },
+  "split": "train"
+ },
+ {
+  "id": "10748390",
+  "group": "planet",
+  "label": {
+   "kepid": "10748390",
+   "kepoi_name": "K00003.01",
+   "kepler_name": "Kepler-3 b",
+   "koi_disposition": "CONFIRMED",
+   "koi_period": "4.887803076",
+   "koi_time0bk": "124.8130808",
+   "koi_duration": "2.36255",
+   "koi_depth": "4315.8",
+   "koi_fpflag_ss": "0",
+   "koi_fpflag_co": "0",
+   "koi_fpflag_nt": "0"
+  },
+  "split": "train"
+ },
+ {
+  "id": "10616679",
+  "group": "planet",
+  "label": {
+   "kepid": "10616679",
+   "kepoi_name": "K00429.01",
+   "kepler_name": "Kepler-550 b",
+   "koi_disposition": "CONFIRMED",
+   "koi_period": "8.600099313",
+   "koi_time0bk": "172.529281",
+   "koi_duration": "4.0077",
+   "koi_depth": "2791.6",
+   "koi_fpflag_ss": "0",
+   "koi_fpflag_co": "0",
+   "koi_fpflag_nt": "0"
+  },
+  "split": "train"
+ },
+ {
+  "id": "11298298",
+  "group": "planet",
+  "label": {
+   "kepid": "11298298",
+   "kepoi_name": "K01802.01",
+   "kepler_name": "Kepler-956 b",
+   "koi_disposition": "CONFIRMED",
+   "koi_period": "5.248667607",
+   "koi_time0bk": "135.516708",
+   "koi_duration": "1.917",
+   "koi_depth": "601.2",
+   "koi_fpflag_ss": "0",
+   "koi_fpflag_co": "0",
+   "koi_fpflag_nt": "0"
+  },
+  "split": "train"
+ },
+ {
+  "id": "12019440",
+  "group": "planet",
+  "label": {
+   "kepid": "12019440",
+   "kepoi_name": "K00186.01",
+   "kepler_name": "Kepler-485 b",
+   "koi_disposition": "CONFIRMED",
+   "koi_period": "3.24325988",
+   "koi_time0bk": "133.6690203",
+   "koi_duration": "3.03318",
+   "koi_depth": "16450.9",
+   "koi_fpflag_ss": "0",
+   "koi_fpflag_co": "0",
+   "koi_fpflag_nt": "0"
+  },
+  "split": "train"
+ },
+ {
+  "id": "10619192",
+  "group": "planet",
+  "label": {
+   "kepid": "10619192",
+   "kepoi_name": "K00203.01",
+   "kepler_name": "Kepler-17 b",
+   "koi_disposition": "CONFIRMED",
+   "koi_period": "1.485710994",
+   "koi_time0bk": "132.7935653",
+   "koi_duration": "2.2874",
+   "koi_depth": "20823.9",
+   "koi_fpflag_ss": "1",
+   "koi_fpflag_co": "0",
+   "koi_fpflag_nt": "0"
+  },
+  "split": "train"
+ },
+ {
+  "id": "8015907",
+  "group": "planet",
+  "label": {
+   "kepid": "8015907",
+   "kepoi_name": "K00517.01",
+   "kepler_name": "Kepler-585 b",
+   "koi_disposition": "CONFIRMED",
+   "koi_period": "2.752359689",
+   "koi_time0bk": "171.259808",
+   "koi_duration": "2.0722",
+   "koi_depth": "791.9",
+   "koi_fpflag_ss": "0",
+   "koi_fpflag_co": "0",
+   "koi_fpflag_nt": "0"
+  },
+  "split": "train"
+ },
+ {
+  "id": "6276477",
+  "group": "planet",
+  "label": {
+   "kepid": "6276477",
+   "kepoi_name": "K00849.01",
+   "kepler_name": "Kepler-701 b",
+   "koi_disposition": "CONFIRMED",
+   "koi_period": "10.35533116",
+   "koi_time0bk": "170.93729",
+   "koi_duration": "3.1775",
+   "koi_depth": "750.6",
+   "koi_fpflag_ss": "0",
+   "koi_fpflag_co": "0",
+   "koi_fpflag_nt": "0"
+  },
+  "split": "train"
+ },
+ {
+  "id": "11460018",
+  "group": "planet",
+  "label": {
+   "kepid": "11460018",
+   "kepoi_name": "K00769.01",
+   "kepler_name": "Kepler-671 b",
+   "koi_disposition": "CONFIRMED",
+   "koi_period": "4.280963604",
+   "koi_time0bk": "171.89659",
+   "koi_duration": "2.875",
+   "koi_depth": "750.8",
+   "koi_fpflag_ss": "0",
+   "koi_fpflag_co": "0",
+   "koi_fpflag_nt": "0"
+  },
+  "split": "train"
+ },
+ {
+  "id": "8491277",
+  "group": "planet",
+  "label": {
+   "kepid": "8491277",
+   "kepoi_name": "K00234.01",
+   "kepler_name": "Kepler-498 b",
+   "koi_disposition": "CONFIRMED",
+   "koi_period": "9.61375316",
+   "koi_time0bk": "132.185679",
+   "koi_duration": "4.654",
+   "koi_depth": "797.9",
+   "koi_fpflag_ss": "0",
+   "koi_fpflag_co": "0",
+   "koi_fpflag_nt": "0"
+  },
+  "split": "train"
+ },
+ {
+  "id": "8934495",
+  "group": "planet",
+  "label": {
+   "kepid": "8934495",
+   "kepoi_name": "K00524.01",
+   "kepler_name": "Kepler-1721 b",
+   "koi_disposition": "CONFIRMED",
+   "koi_period": "4.592393816",
+   "koi_time0bk": "172.004723",
+   "koi_duration": "2.2748",
+   "koi_depth": "1027.7",
+   "koi_fpflag_ss": "0",
+   "koi_fpflag_co": "0",
+   "koi_fpflag_nt": "0"
+  },
+  "split": "train"
+ },
+ {
+  "id": "11046458",
+  "group": "planet",
+  "label": {
+   "kepid": "11046458",
+   "kepoi_name": "K00214.01",
+   "kepler_name": "Kepler-424 b",
+   "koi_disposition": "CONFIRMED",
+   "koi_period": "3.311864148",
+   "koi_time0bk": "131.7427761",
+   "koi_duration": "1.4049",
+   "koi_depth": "5976.5",
+   "koi_fpflag_ss": "0",
+   "koi_fpflag_co": "0",
+   "koi_fpflag_nt": "0"
+  },
+  "split": "train"
+ },
+ {
+  "id": "11187436",
+  "group": "planet",
+  "label": {
+   "kepid": "11187436",
+   "kepoi_name": "K01804.01",
+   "kepler_name": "Kepler-957 b",
+   "koi_disposition": "CONFIRMED",
+   "koi_period": "5.90741476",
+   "koi_time0bk": "133.93511",
+   "koi_duration": "1.016",
+   "koi_depth": "5569",
+   "koi_fpflag_ss": "0",
+   "koi_fpflag_co": "0",
+   "koi_fpflag_nt": "0"
+  },
+  "split": "train"
+ },
+ {
+  "id": "4165473",
+  "group": "planet",
+  "label": {
+   "kepid": "4165473",
+   "kepoi_name": "K00550.01",
+   "kepler_name": "Kepler-597 b",
+   "koi_disposition": "CONFIRMED",
+   "koi_period": "13.02363236",
+   "koi_time0bk": "178.52482",
+   "koi_duration": "3.9734",
+   "koi_depth": "607",
+   "koi_fpflag_ss": "0",
+   "koi_fpflag_co": "0",
+   "koi_fpflag_nt": "0"
+  },
+  "split": "train"
+ },
+ {
+  "id": "6784235",
+  "group": "planet",
+  "label": {
+   "kepid": "6784235",
+   "kepoi_name": "K00863.01",
+   "kepler_name": "Kepler-708 b",
+   "koi_disposition": "CONFIRMED",
+   "koi_period": "3.167893418",
+   "koi_time0bk": "172.147959",
+   "koi_duration": "2.1814",
+   "koi_depth": "781.2",
+   "koi_fpflag_ss": "0",
+   "koi_fpflag_co": "0",
+   "koi_fpflag_nt": "0"
+  },
+  "split": "train"
+ },
+ {
+  "id": "10990886",
+  "group": "planet",
+  "label": {
+   "kepid": "10990886",
+   "kepoi_name": "K00478.01",
+   "kepler_name": "Kepler-568 b",
+   "koi_disposition": "CONFIRMED",
+   "koi_period": "11.023474798",
+   "koi_time0bk": "171.114662",
+   "koi_duration": "1.4814",
+   "koi_depth": "1795.5",
+   "koi_fpflag_ss": "0",
+   "koi_fpflag_co": "0",
+   "koi_fpflag_nt": "0"
+  },
+  "split": "train"
+ },
+ {
+  "id": "6838050",
+  "group": "planet",
+  "label": {
+   "kepid": "6838050",
+   "kepoi_name": "K00512.01",
+   "kepler_name": "Kepler-583 b",
+   "koi_disposition": "CONFIRMED",
+   "koi_period": "6.51003001",
+   "koi_time0bk": "172.91588",
+   "koi_duration": "3.3095",
+   "koi_depth": "602.8",
+   "koi_fpflag_ss": "0",
+   "koi_fpflag_co": "0",
+   "koi_fpflag_nt": "0"
+  },
+  "split": "train"
+ },
+ {
+  "id": "8142942",
+  "group": "planet",
+  "label": {
+   "kepid": "8142942",
+   "kepoi_name": "K01985.01",
+   "kepler_name": "Kepler-1782 b",
+   "koi_disposition": "CONFIRMED",
+   "koi_period": "5.756245244",
+   "koi_time0bk": "133.903421",
+   "koi_duration": "1.071",
+   "koi_depth": "623.6",
+   "koi_fpflag_ss": "0",
+   "koi_fpflag_co": "0",
+   "koi_fpflag_nt": "0"
+  },
+  "split": "train"
+ },
+ {
+  "id": "11960862",
+  "group": "planet",
+  "label": {
+   "kepid": "11960862",
+   "kepoi_name": "K00782.01",
+   "kepler_name": "Kepler-677 b",
+   "koi_disposition": "CONFIRMED",
+   "koi_period": "6.575315881",
+   "koi_time0bk": "173.634044",
+   "koi_duration": "4.3084",
+   "koi_depth": "2793.3",
+   "koi_fpflag_ss": "0",
+   "koi_fpflag_co": "0",
+   "koi_fpflag_nt": "0"
+  },
+  "split": "train"
+ },
+ {
+  "id": "2721030",
+  "group": "planet",
+  "label": {
+   "kepid": "2721030",
+   "kepoi_name": "K01094.01",
+   "kepler_name": "Kepler-766 b",
+   "koi_disposition": "CONFIRMED",
+   "koi_period": "6.10027621",
+   "koi_time0bk": "135.58656",
+   "koi_duration": "4.7476",
+   "koi_depth": "766.6",
+   "koi_fpflag_ss": "0",
+   "koi_fpflag_co": "0",
+   "koi_fpflag_nt": "0"
+  },
+  "split": "train"
+ },
+ {
+  "id": "3546060",
+  "group": "planet",
+  "label": {
+   "kepid": "3546060",
+   "kepoi_name": "K02126.01",
+   "kepler_name": "Kepler-1110 b",
+   "koi_disposition": "CONFIRMED",
+   "koi_period": "9.69310837",
+   "koi_time0bk": "134.53003",
+   "koi_duration": "2.734",
+   "koi_depth": "1130.7",
+   "koi_fpflag_ss": "0",
+   "koi_fpflag_co": "0",
+   "koi_fpflag_nt": "0"
+  },
+  "split": "train"
+ },
+ {
+  "id": "7663691",
+  "group": "planet",
+  "label": {
+   "kepid": "7663691",
+   "kepoi_name": "K00891.01",
+   "kepler_name": "Kepler-715 b",
+   "koi_disposition": "CONFIRMED",
+   "koi_period": "10.00653012",
+   "koi_time0bk": "176.96898",
+   "koi_duration": "5.344",
+   "koi_depth": "936.1",
+   "koi_fpflag_ss": "0",
+   "koi_fpflag_co": "0",
+   "koi_fpflag_nt": "0"
+  },
+  "split": "train"
+ },
+ {
+  "id": "7685981",
+  "group": "planet",
+  "label": {
+   "kepid": "7685981",
+   "kepoi_name": "K00893.01",
+   "kepler_name": "Kepler-717 b",
+   "koi_disposition": "CONFIRMED",
+   "koi_period": "4.40841331",
+   "koi_time0bk": "172.18582",
+   "koi_duration": "5.012",
+   "koi_depth": "549.4",
+   "koi_fpflag_ss": "0",
+   "koi_fpflag_co": "0",
+   "koi_fpflag_nt": "0"
+  },
+  "split": "train"
+ },
+ {
+  "id": "4078311",
+  "group": "planet",
+  "label": {
+   "kepid": "4078311",
+   "kepoi_name": "K04166.01",
+   "kepler_name": "Kepler-1944 b",
+   "koi_disposition": "CONFIRMED",
+   "koi_period": "9.84262076",
+   "koi_time0bk": "134.02155",
+   "koi_duration": "1.6018",
+   "koi_depth": "626.4",
+   "koi_fpflag_ss": "0",
+   "koi_fpflag_co": "0",
+   "koi_fpflag_nt": "0"
+  },
+  "split": "train"
+ },
+ {
+  "id": "10187159",
+  "group": "planet",
+  "label": {
+   "kepid": "10187159",
+   "kepoi_name": "K01870.01",
+   "kepler_name": "Kepler-989 b",
+   "koi_disposition": "CONFIRMED",
+   "koi_period": "7.96431492",
+   "koi_time0bk": "136.81646",
+   "koi_duration": "1.5342",
+   "koi_depth": "746",
+   "koi_fpflag_ss": "0",
+   "koi_fpflag_co": "0",
+   "koi_fpflag_nt": "0"
+  },
+  "split": "train"
+ },
+ {
+  "id": "5857540",
+  "group": "planet",
+  "label": {
+   "kepid": "5857540",
+   "kepoi_name": "K02448.01",
+   "kepler_name": "Kepler-1242 b",
+   "koi_disposition": "CONFIRMED",
+   "koi_period": "13.62801048",
+   "koi_time0bk": "135.45073",
+   "koi_duration": "3.5374",
+   "koi_depth": "912.8",
+   "koi_fpflag_ss": "0",
+   "koi_fpflag_co": "0",
+   "koi_fpflag_nt": "0"
+  },
+  "split": "train"
+ },
+ {
+  "id": "5881688",
+  "group": "planet",
+  "label": {
+   "kepid": "5881688",
+   "kepoi_name": "K00843.01",
+   "kepler_name": "Kepler-696 b",
+   "koi_disposition": "CONFIRMED",
+   "koi_period": "4.190425659",
+   "koi_time0bk": "171.44122",
+   "koi_duration": "2.8589",
+   "koi_depth": "2877.4",
+   "koi_fpflag_ss": "0",
+   "koi_fpflag_co": "0",
+   "koi_fpflag_nt": "0"
+  },
+  "split": "train"
+ },
+ {
+  "id": "8544996",
+  "group": "planet",
+  "label": {
+   "kepid": "8544996",
+   "kepoi_name": "K00913.01",
+   "kepler_name": "Kepler-723 b",
+   "koi_disposition": "CONFIRMED",
+   "koi_period": "4.082274889",
+   "koi_time0bk": "169.6375652",
+   "koi_duration": "3.23015",
+   "koi_depth": "17859.2",
+   "koi_fpflag_ss": "0",
+   "koi_fpflag_co": "0",
+   "koi_fpflag_nt": "0"
+  },
+  "split": "train"
+ },
+ {
+  "id": "6422070",
+  "group": "planet",
+  "label": {
+   "kepid": "6422070",
+   "kepoi_name": "K00852.01",
+   "kepler_name": "Kepler-704 b",
+   "koi_disposition": "CONFIRMED",
+   "koi_period": "3.76181843",
+   "koi_time0bk": "171.90364",
+   "koi_duration": "3.5176",
+   "koi_depth": "510.6",
+   "koi_fpflag_ss": "0",
+   "koi_fpflag_co": "0",
+   "koi_fpflag_nt": "0"
+  },
+  "split": "train"
+ },
+ {
+  "id": "10388286",
+  "group": "planet",
+  "label": {
+   "kepid": "10388286",
+   "kepoi_name": "K00596.01",
+   "kepler_name": "Kepler-617 b",
+   "koi_disposition": "CONFIRMED",
+   "koi_period": "1.682695938",
+   "koi_time0bk": "170.453117",
+   "koi_duration": "1.3867",
+   "koi_depth": "703.8",
+   "koi_fpflag_ss": "0",
+   "koi_fpflag_co": "0",
+   "koi_fpflag_nt": "0"
+  },
+  "split": "train"
+ },
+ {
+  "id": "9818381",
+  "group": "planet",
+  "label": {
+   "kepid": "9818381",
+   "kepoi_name": "K00135.01",
+   "kepler_name": "Kepler-43 b",
+   "koi_disposition": "CONFIRMED",
+   "koi_period": "3.024092505",
+   "koi_time0bk": "132.4168573",
+   "koi_duration": "2.8021",
+   "koi_depth": "7765",
+   "koi_fpflag_ss": "0",
+   "koi_fpflag_co": "0",
+   "koi_fpflag_nt": "0"
+  },
+  "split": "train"
+ },
+ {
+  "id": "11403044",
+  "group": "planet",
+  "label": {
+   "kepid": "11403044",
+   "kepoi_name": "K00766.01",
+   "kepler_name": "Kepler-669 b",
+   "koi_disposition": "CONFIRMED",
+   "koi_period": "4.125543472",
+   "koi_time0bk": "169.752585",
+   "koi_duration": "3.1744",
+   "koi_depth": "1487.3",
+   "koi_fpflag_ss": "0",
+   "koi_fpflag_co": "0",
+   "koi_fpflag_nt": "0"
+  },
+  "split": "train"
+ },
+ {
+  "id": "10004519",
+  "group": "planet",
+  "label": {
+   "kepid": "10004519",
+   "kepoi_name": "K01572.01",
+   "kepler_name": "Kepler-894 b",
+   "koi_disposition": "CONFIRMED",
+   "koi_period": "9.80321143",
+   "koi_time0bk": "363.98686",
+   "koi_duration": "4.4617",
+   "koi_depth": "813.4",
+   "koi_fpflag_ss": "0",
+   "koi_fpflag_co": "0",
+   "koi_fpflag_nt": "0"
+  },
+  "split": "train"
+ },
+ {
+  "id": "9479273",
+  "group": "planet",
+  "label": {
+   "kepid": "9479273",
+   "kepoi_name": "K00940.01",
+   "kepler_name": "Kepler-734 b",
+   "koi_disposition": "CONFIRMED",
+   "koi_period": "6.104849417",
+   "koi_time0bk": "169.573477",
+   "koi_duration": "4.6912",
+   "koi_depth": "2090.3",
+   "koi_fpflag_ss": "0",
+   "koi_fpflag_co": "0",
+   "koi_fpflag_nt": "0"
+  },
+  "split": "train"
+ },
+ {
+  "id": "6851425",
+  "group": "planet",
+  "label": {
+   "kepid": "6851425",
+   "kepoi_name": "K00163.01",
+   "kepler_name": "Kepler-477 b",
+   "koi_disposition": "CONFIRMED",
+   "koi_period": "11.1199028",
+   "koi_time0bk": "139.753524",
+   "koi_duration": "3.3759",
+   "koi_depth": "636.3",
+   "koi_fpflag_ss": "0",
+   "koi_fpflag_co": "0",
+   "koi_fpflag_nt": "0"
+  },
+  "split": "train"
+ },
+ {
+  "id": "9607164",
+  "group": "planet",
+  "label": {
+   "kepid": "9607164",
+   "kepoi_name": "K00587.01",
+   "kepler_name": "Kepler-614 b",
+   "koi_disposition": "CONFIRMED",
+   "koi_period": "14.03490255",
+   "koi_time0bk": "171.60491",
+   "koi_duration": "3.638",
+   "koi_depth": "851.8",
+   "koi_fpflag_ss": "0",
+   "koi_fpflag_co": "0",
+   "koi_fpflag_nt": "0"
+  },
+  "split": "train"
+ },
+ {
+  "id": "4473226",
+  "group": "planet",
+  "label": {
+   "kepid": "4473226",
+   "kepoi_name": "K02229.01",
+   "kepler_name": "Kepler-1682 b",
+   "koi_disposition": "CONFIRMED",
+   "koi_period": "14.83340944",
+   "koi_time0bk": "135.44213",
+   "koi_duration": "3.927",
+   "koi_depth": "783",
+   "koi_fpflag_ss": "0",
+   "koi_fpflag_co": "0",
+   "koi_fpflag_nt": "0"
+  },
+  "split": "validation"
+ },
+ {
+  "id": "11821363",
+  "group": "planet",
+  "label": {
+   "kepid": "11821363",
+   "kepoi_name": "K01494.01",
+   "kepler_name": "Kepler-1754 b",
+   "koi_disposition": "CONFIRMED",
+   "koi_period": "8.19596647",
+   "koi_time0bk": "136.68736",
+   "koi_duration": "2.824",
+   "koi_depth": "792.8",
+   "koi_fpflag_ss": "0",
+   "koi_fpflag_co": "0",
+   "koi_fpflag_nt": "0"
+  },
+  "split": "validation"
+ },
+ {
+  "id": "9279354",
+  "group": "planet",
+  "label": {
+   "kepid": "9279354",
+   "kepoi_name": "K02060.01",
+   "kepler_name": "Kepler-1788 b",
+   "koi_disposition": "CONFIRMED",
+   "koi_period": "2.800111267",
+   "koi_time0bk": "132.04865",
+   "koi_duration": "1.0237",
+   "koi_depth": "706.7",
+   "koi_fpflag_ss": "0",
+   "koi_fpflag_co": "0",
+   "koi_fpflag_nt": "0"
+  },
+  "split": "validation"
+ },
+ {
+  "id": "6291033",
+  "group": "planet",
+  "label": {
+   "kepid": "6291033",
+   "kepoi_name": "K00452.01",
+   "kepler_name": "Kepler-557 b",
+   "koi_disposition": "CONFIRMED",
+   "koi_period": "3.705991661",
+   "koi_time0bk": "169.94286",
+   "koi_duration": "5.1658",
+   "koi_depth": "501.4",
+   "koi_fpflag_ss": "0",
+   "koi_fpflag_co": "0",
+   "koi_fpflag_nt": "0"
+  },
+  "split": "validation"
+ },
+ {
+  "id": "9150827",
+  "group": "planet",
+  "label": {
+   "kepid": "9150827",
+   "kepoi_name": "K01408.01",
+   "kepler_name": "Kepler-1749 b",
+   "koi_disposition": "CONFIRMED",
+   "koi_period": "14.53410833",
+   "koi_time0bk": "145.42643",
+   "koi_duration": "3.3094",
+   "koi_depth": "510.6",
+   "koi_fpflag_ss": "0",
+   "koi_fpflag_co": "0",
+   "koi_fpflag_nt": "0"
+  },
+  "split": "validation"
+ },
+ {
+  "id": "3859628",
+  "group": "planet",
+  "label": {
+   "kepid": "3859628",
+   "kepoi_name": "K01191.01",
+   "kepler_name": "Kepler-1740 b",
+   "koi_disposition": "CONFIRMED",
+   "koi_period": "8.17242644",
+   "koi_time0bk": "361.20157",
+   "koi_duration": "3.902",
+   "koi_depth": "864.3",
+   "koi_fpflag_ss": "0",
+   "koi_fpflag_co": "0",
+   "koi_fpflag_nt": "0"
+  },
+  "split": "validation"
+ },
+ {
+  "id": "6392727",
+  "group": "planet",
+  "label": {
+   "kepid": "6392727",
+   "kepoi_name": "K00851.01",
+   "kepler_name": "Kepler-703 b",
+   "koi_disposition": "CONFIRMED",
+   "koi_period": "4.583520948",
+   "koi_time0bk": "169.973972",
+   "koi_duration": "2.7055",
+   "koi_depth": "3812.1",
+   "koi_fpflag_ss": "0",
+   "koi_fpflag_co": "0",
+   "koi_fpflag_nt": "0"
+  },
+  "split": "validation"
+ },
+ {
+  "id": "10842192",
+  "group": "planet",
+  "label": {
+   "kepid": "10842192",
+   "kepoi_name": "K02736.01",
+   "kepler_name": "Kepler-1329 b",
+   "koi_disposition": "CONFIRMED",
+   "koi_period": "9.33648141",
+   "koi_time0bk": "140.67893",
+   "koi_duration": "2.5449",
+   "koi_depth": "885.4",
+   "koi_fpflag_ss": "0",
+   "koi_fpflag_co": "0",
+   "koi_fpflag_nt": "0"
+  },
+  "split": "validation"
+ },
+ {
+  "id": "9264949",
+  "group": "planet",
+  "label": {
+   "kepid": "9264949",
+   "kepoi_name": "K01405.01",
+   "kepler_name": "Kepler-835 b",
+   "koi_disposition": "CONFIRMED",
+   "koi_period": "11.41911886",
+   "koi_time0bk": "186.30498",
+   "koi_duration": "5.135",
+   "koi_depth": "509.2",
+   "koi_fpflag_ss": "0",
+   "koi_fpflag_co": "0",
+   "koi_fpflag_nt": "0"
+  },
+  "split": "validation"
+ },
+ {
+  "id": "8349582",
+  "group": "planet",
+  "label": {
+   "kepid": "8349582",
+   "kepoi_name": "K00122.01",
+   "kepler_name": "Kepler-95 b",
+   "koi_disposition": "CONFIRMED",
+   "koi_period": "11.523067458",
+   "koi_time0bk": "131.969055",
+   "koi_duration": "3.8757",
+   "koi_depth": "507.3",
+   "koi_fpflag_ss": "0",
+   "koi_fpflag_co": "0",
+   "koi_fpflag_nt": "0"
+  },
+  "split": "validation"
+ },
+ {
+  "id": "5375194",
+  "group": "planet",
+  "label": {
+   "kepid": "5375194",
+   "kepoi_name": "K01825.01",
+   "kepler_name": "Kepler-964 b",
+   "koi_disposition": "CONFIRMED",
+   "koi_period": "13.52252364",
+   "koi_time0bk": "142.17932",
+   "koi_duration": "3.987",
+   "koi_depth": "690.6",
+   "koi_fpflag_ss": "0",
+   "koi_fpflag_co": "0",
+   "koi_fpflag_nt": "0"
+  },
+  "split": "validation"
+ },
+ {
+  "id": "11138155",
+  "group": "planet",
+  "label": {
+   "kepid": "11138155",
+   "kepoi_name": "K00760.01",
+   "kepler_name": "Kepler-1976 b",
+   "koi_disposition": "CONFIRMED",
+   "koi_period": "4.959319244",
+   "koi_time0bk": "172.2585292",
+   "koi_duration": "2.22739",
+   "koi_depth": "9802",
+   "koi_fpflag_ss": "0",
+   "koi_fpflag_co": "0",
+   "koi_fpflag_nt": "0"
+  },
+  "split": "validation"
+ },
+ {
+  "id": "6356207",
+  "group": "planet",
+  "label": {
+   "kepid": "6356207",
+   "kepoi_name": "K02021.01",
+   "kepler_name": "Kepler-1059 b",
+   "koi_disposition": "CONFIRMED",
+   "koi_period": "3.76417012",
+   "koi_time0bk": "132.35462",
+   "koi_duration": "2.0111",
+   "koi_depth": "558.4",
+   "koi_fpflag_ss": "0",
+   "koi_fpflag_co": "0",
+   "koi_fpflag_nt": "0"
+  },
+  "split": "validation"
+ },
+ {
+  "id": "5272878",
+  "group": "planet",
+  "label": {
+   "kepid": "5272878",
+   "kepoi_name": "K00826.01",
+   "kepler_name": "Kepler-694 b",
+   "koi_disposition": "CONFIRMED",
+   "koi_period": "6.365839713",
+   "koi_time0bk": "171.13575",
+   "koi_duration": "2.9721",
+   "koi_depth": "780.7",
+   "koi_fpflag_ss": "0",
+   "koi_fpflag_co": "0",
+   "koi_fpflag_nt": "0"
+  },
+  "split": "validation"
+ },
+ {
+  "id": "4913852",
+  "group": "planet",
+  "label": {
+   "kepid": "4913852",
+   "kepoi_name": "K00818.01",
+   "kepler_name": "Kepler-691 b",
+   "koi_disposition": "CONFIRMED",
+   "koi_period": "8.11437482",
+   "koi_time0bk": "176.33968",
+   "koi_duration": "2.2736",
+   "koi_depth": "1558",
+   "koi_fpflag_ss": "0",
+   "koi_fpflag_co": "0",
+   "koi_fpflag_nt": "0"
+  },
+  "split": "validation"
+ },
+ {
+  "id": "9726659",
+  "group": "planet",
+  "label": {
+   "kepid": "9726659",
+   "kepoi_name": "K01491.01",
+   "kepler_name": "Kepler-862 b",
+   "koi_disposition": "CONFIRMED",
+   "koi_period": "3.148661555",
+   "koi_time0bk": "356.93612",
+   "koi_duration": "2.1978",
+   "koi_depth": "550.5",
+   "koi_fpflag_ss": "0",
+   "koi_fpflag_co": "0",
+   "koi_fpflag_nt": "0"
+  },
+  "split": "test"
+ },
+ {
+  "id": "8009350",
+  "group": "planet",
+  "label": {
+   "kepid": "8009350",
+   "kepoi_name": "K01569.01",
+   "kepler_name": "Kepler-892 b",
+   "koi_disposition": "CONFIRMED",
+   "koi_period": "13.75207851",
+   "koi_time0bk": "143.03241",
+   "koi_duration": "2.8831",
+   "koi_depth": "1215.6",
+   "koi_fpflag_ss": "0",
+   "koi_fpflag_co": "0",
+   "koi_fpflag_nt": "0"
+  },
+  "split": "test"
+ },
+ {
+  "id": "9139084",
+  "group": "planet",
+  "label": {
+   "kepid": "9139084",
+   "kepoi_name": "K00323.01",
+   "kepler_name": "Kepler-523 b",
+   "koi_disposition": "CONFIRMED",
+   "koi_period": "5.83599485",
+   "koi_time0bk": "169.87446",
+   "koi_duration": "2.062",
+   "koi_depth": "553.3",
+   "koi_fpflag_ss": "0",
+   "koi_fpflag_co": "0",
+   "koi_fpflag_nt": "0"
+  },
+  "split": "test"
+ },
+ {
+  "id": "5959753",
+  "group": "planet",
+  "label": {
+   "kepid": "5959753",
+   "kepoi_name": "K00226.01",
+   "kepler_name": "Kepler-496 b",
+   "koi_disposition": "CONFIRMED",
+   "koi_period": "8.30865307",
+   "koi_time0bk": "138.10788",
+   "koi_duration": "3.2747",
+   "koi_depth": "836.1",
+   "koi_fpflag_ss": "0",
+   "koi_fpflag_co": "0",
+   "koi_fpflag_nt": "0"
+  },
+  "split": "test"
+ },
+ {
+  "id": "8073806",
+  "group": "planet",
+  "label": {
+   "kepid": "8073806",
+   "kepoi_name": "K02411.01",
+   "kepler_name": "Kepler-1835 b",
+   "koi_disposition": "CONFIRMED",
+   "koi_period": "11.96407399",
+   "koi_time0bk": "133.15804",
+   "koi_duration": "4.526",
+   "koi_depth": "784.2",
+   "koi_fpflag_ss": "0",
+   "koi_fpflag_co": "0",
+   "koi_fpflag_nt": "0"
+  },
+  "split": "test"
+ },
+ {
+  "id": "8625925",
+  "group": "planet",
+  "label": {
+   "kepid": "8625925",
+   "kepoi_name": "K00580.01",
+   "kepler_name": "Kepler-609 b",
+   "koi_disposition": "CONFIRMED",
+   "koi_period": "6.521209629",
+   "koi_time0bk": "175.7111",
+   "koi_duration": "2.7975",
+   "koi_depth": "760.4",
+   "koi_fpflag_ss": "0",
+   "koi_fpflag_co": "0",
+   "koi_fpflag_nt": "0"
+  },
+  "split": "test"
+ },
+ {
+  "id": "9410930",
+  "group": "planet",
+  "label": {
+   "kepid": "9410930",
+   "kepoi_name": "K00196.01",
+   "kepler_name": "Kepler-41 b",
+   "koi_disposition": "CONFIRMED",
+   "koi_period": "1.855557556",
+   "koi_time0bk": "137.181028",
+   "koi_duration": "2.35672",
+   "koi_depth": "10570.1",
+   "koi_fpflag_ss": "1",
+   "koi_fpflag_co": "0",
+   "koi_fpflag_nt": "0"
+  },
+  "split": "test"
+ },
+ {
+  "id": "8956206",
+  "group": "planet",
+  "label": {
+   "kepid": "8956206",
+   "kepoi_name": "K02048.01",
+   "kepler_name": "Kepler-1071 b",
+   "koi_disposition": "CONFIRMED",
+   "koi_period": "6.17998508",
+   "koi_time0bk": "132.72278",
+   "koi_duration": "2.1094",
+   "koi_depth": "750.5",
+   "koi_fpflag_ss": "0",
+   "koi_fpflag_co": "0",
+   "koi_fpflag_nt": "0"
+  },
+  "split": "test"
+ },
+ {
+  "id": "10386984",
+  "group": "planet",
+  "label": {
+   "kepid": "10386984",
+   "kepoi_name": "K00739.01",
+   "kepler_name": "Kepler-658 b",
+   "koi_disposition": "CONFIRMED",
+   "koi_period": "1.287076693",
+   "koi_time0bk": "169.815491",
+   "koi_duration": "1.4942",
+   "koi_depth": "729.4",
+   "koi_fpflag_ss": "0",
+   "koi_fpflag_co": "0",
+   "koi_fpflag_nt": "0"
+  },
+  "split": "test"
+ },
+ {
+  "id": "10858832",
+  "group": "planet",
+  "label": {
+   "kepid": "10858832",
+   "kepoi_name": "K00432.01",
+   "kepler_name": "Kepler-552 b",
+   "koi_disposition": "CONFIRMED",
+   "koi_period": "5.263415218",
+   "koi_time0bk": "174.351207",
+   "koi_duration": "2.1446",
+   "koi_depth": "1030.7",
+   "koi_fpflag_ss": "0",
+   "koi_fpflag_co": "0",
+   "koi_fpflag_nt": "0"
+  },
+  "split": "test"
+ },
+ {
+  "id": "6862721",
+  "group": "planet",
+  "label": {
+   "kepid": "6862721",
+   "kepoi_name": "K01982.01",
+   "kepler_name": "Kepler-1781 b",
+   "koi_disposition": "CONFIRMED",
+   "koi_period": "4.88753111",
+   "koi_time0bk": "132.70783",
+   "koi_duration": "2.034",
+   "koi_depth": "679.6",
+   "koi_fpflag_ss": "0",
+   "koi_fpflag_co": "0",
+   "koi_fpflag_nt": "0"
+  },
+  "split": "test"
+ },
+ {
+  "id": "9825625",
+  "group": "planet",
+  "label": {
+   "kepid": "9825625",
+   "kepoi_name": "K00955.01",
+   "kepler_name": "Kepler-741 b",
+   "koi_disposition": "CONFIRMED",
+   "koi_period": "7.03902016",
+   "koi_time0bk": "175.73059",
+   "koi_duration": "3.8633",
+   "koi_depth": "529.8",
+   "koi_fpflag_ss": "0",
+   "koi_fpflag_co": "0",
+   "koi_fpflag_nt": "0"
+  },
+  "split": "test"
+ },
+ {
+  "id": "9844088",
+  "group": "planet",
+  "label": {
+   "kepid": "9844088",
+   "kepoi_name": "K00470.01",
+   "kepler_name": "Kepler-564 b",
+   "koi_disposition": "CONFIRMED",
+   "koi_period": "3.750832927",
+   "koi_time0bk": "171.151696",
+   "koi_duration": "1.9457",
+   "koi_depth": "2397.9",
+   "koi_fpflag_ss": "0",
+   "koi_fpflag_co": "0",
+   "koi_fpflag_nt": "0"
+  },
+  "split": "test"
+ },
+ {
+  "id": "11100383",
+  "group": "planet",
+  "label": {
+   "kepid": "11100383",
+   "kepoi_name": "K00346.01",
+   "kepler_name": "Kepler-532 b",
+   "koi_disposition": "CONFIRMED",
+   "koi_period": "12.92489803",
+   "koi_time0bk": "170.78679",
+   "koi_duration": "2.6811",
+   "koi_depth": "959",
+   "koi_fpflag_ss": "0",
+   "koi_fpflag_co": "0",
+   "koi_fpflag_nt": "0"
+  },
+  "split": "test"
+ },
+ {
+  "id": "10464050",
+  "group": "planet",
+  "label": {
+   "kepid": "10464050",
+   "kepoi_name": "K01851.01",
+   "kepler_name": "Kepler-981 b",
+   "koi_disposition": "CONFIRMED",
+   "koi_period": "4.469754641",
+   "koi_time0bk": "131.84402",
+   "koi_duration": "1.813",
+   "koi_depth": "553.9",
+   "koi_fpflag_ss": "0",
+   "koi_fpflag_co": "0",
+   "koi_fpflag_nt": "0"
+  },
+  "split": "test"
+ },
+ {
+  "id": "10332883",
+  "group": "planet",
+  "label": {
+   "kepid": "10332883",
+   "kepoi_name": "K01880.01",
+   "kepler_name": "Kepler-994 b",
+   "koi_disposition": "CONFIRMED",
+   "koi_period": "1.151166776",
+   "koi_time0bk": "133.231766",
+   "koi_duration": "1.0907",
+   "koi_depth": "578.4",
+   "koi_fpflag_ss": "0",
+   "koi_fpflag_co": "0",
+   "koi_fpflag_nt": "0"
+  },
+  "split": "test"
+ },
+ {
+  "id": "10904857",
+  "group": "planet",
+  "label": {
+   "kepid": "10904857",
+   "kepoi_name": "K00194.01",
+   "kepler_name": "Kepler-488 b",
+   "koi_disposition": "CONFIRMED",
+   "koi_period": "3.120828136",
+   "koi_time0bk": "139.466594",
+   "koi_duration": "2.1878",
+   "koi_depth": "16456",
+   "koi_fpflag_ss": "1",
+   "koi_fpflag_co": "0",
+   "koi_fpflag_nt": "0"
+  },
+  "split": "test"
+ },
+ {
+  "id": "9512687",
+  "group": "planet",
+  "label": {
+   "kepid": "9512687",
+   "kepoi_name": "K00942.01",
+   "kepler_name": "Kepler-735 b",
+   "koi_disposition": "CONFIRMED",
+   "koi_period": "11.51517167",
+   "koi_time0bk": "174.85855",
+   "koi_duration": "2.006",
+   "koi_depth": "1357.4",
+   "koi_fpflag_ss": "0",
+   "koi_fpflag_co": "0",
+   "koi_fpflag_nt": "0"
+  },
+  "split": "test"
+ },
+ {
+  "id": "3762468",
+  "group": "planet",
+  "label": {
+   "kepid": "3762468",
+   "kepoi_name": "K00208.01",
+   "kepler_name": "Kepler-493 b",
+   "koi_disposition": "CONFIRMED",
+   "koi_period": "3.003879547",
+   "koi_time0bk": "134.709874",
+   "koi_duration": "3.2848",
+   "koi_depth": "8538",
+   "koi_fpflag_ss": "0",
+   "koi_fpflag_co": "0",
+   "koi_fpflag_nt": "0"
+  },
+  "split": "test"
+ },
+ {
+  "id": "7938496",
+  "group": "planet",
+  "label": {
+   "kepid": "7938496",
+   "kepoi_name": "K00900.01",
+   "kepler_name": "Kepler-1730 b",
+   "koi_disposition": "CONFIRMED",
+   "koi_period": "13.81020318",
+   "koi_time0bk": "172.33533",
+   "koi_duration": "3.048",
+   "koi_depth": "1309.7",
+   "koi_fpflag_ss": "0",
+   "koi_fpflag_co": "0",
+   "koi_fpflag_nt": "0"
+  },
+  "split": "test"
+ },
+ {
+  "id": "12506770",
+  "group": "planet",
+  "label": {
+   "kepid": "12506770",
+   "kepoi_name": "K01577.01",
+   "kepler_name": "Kepler-895 b",
+   "koi_disposition": "CONFIRMED",
+   "koi_period": "2.806243488",
+   "koi_time0bk": "133.7314",
+   "koi_duration": "1.6271",
+   "koi_depth": "599.6",
+   "koi_fpflag_ss": "0",
+   "koi_fpflag_co": "0",
+   "koi_fpflag_nt": "0"
+  },
+  "split": "test"
+ },
+ {
+  "id": "8255887",
+  "group": "planet",
+  "label": {
+   "kepid": "8255887",
+   "kepoi_name": "K00908.01",
+   "kepler_name": "Kepler-720 b",
+   "koi_disposition": "CONFIRMED",
+   "koi_period": "4.708326451",
+   "koi_time0bk": "171.446507",
+   "koi_duration": "3.16114",
+   "koi_depth": "7912.7",
+   "koi_fpflag_ss": "0",
+   "koi_fpflag_co": "0",
+   "koi_fpflag_nt": "0"
+  },
+  "split": "test"
+ },
+ {
+  "id": "9834040",
+  "group": "planet",
+  "label": {
+   "kepid": "9834040",
+   "kepoi_name": "K01998.01",
+   "kepler_name": "Kepler-1044 b",
+   "koi_disposition": "CONFIRMED",
+   "koi_period": "6.77408984",
+   "koi_time0bk": "135.95524",
+   "koi_duration": "2.6215",
+   "koi_depth": "520.3",
+   "koi_fpflag_ss": "0",
+   "koi_fpflag_co": "0",
+   "koi_fpflag_nt": "0"
+  },
+  "split": "test"
+ },
+ {
+  "id": "7515679",
+  "group": "planet",
+  "label": {
+   "kepid": "7515679",
+   "kepoi_name": "K03728.01",
+   "kepler_name": "Kepler-1517 b",
+   "koi_disposition": "CONFIRMED",
+   "koi_period": "5.546083089",
+   "koi_time0bk": "133.50348",
+   "koi_duration": "2.717",
+   "koi_depth": "2211",
+   "koi_fpflag_ss": "1",
+   "koi_fpflag_co": "0",
+   "koi_fpflag_nt": "0"
+  },
+  "split": "test"
+ },
+ {
+  "id": "10353968",
+  "group": "planet",
+  "label": {
+   "kepid": "10353968",
+   "kepoi_name": "K00618.01",
+   "kepler_name": "Kepler-623 b",
+   "koi_disposition": "CONFIRMED",
+   "koi_period": "9.07098164",
+   "koi_time0bk": "178.3435",
+   "koi_duration": "2.6903",
+   "koi_depth": "1026.2",
+   "koi_fpflag_ss": "0",
+   "koi_fpflag_co": "0",
+   "koi_fpflag_nt": "0"
+  },
+  "split": "test"
+ },
+ {
+  "id": "10123064",
+  "group": "planet",
+  "label": {
+   "kepid": "10123064",
+   "kepoi_name": "K00472.01",
+   "kepler_name": "Kepler-565 b",
+   "koi_disposition": "CONFIRMED",
+   "koi_period": "4.243748097",
+   "koi_time0bk": "173.563074",
+   "koi_duration": "3.3603",
+   "koi_depth": "1409.7",
+   "koi_fpflag_ss": "0",
+   "koi_fpflag_co": "0",
+   "koi_fpflag_nt": "0"
+  },
+  "split": "test"
+ },
+ {
+  "id": "9597806",
+  "group": "planet",
+  "label": {
+   "kepid": "9597806",
+   "kepoi_name": "K01481.01",
+   "kepler_name": "Kepler-860 b",
+   "koi_disposition": "CONFIRMED",
+   "koi_period": "5.101375725",
+   "koi_time0bk": "357.48217",
+   "koi_duration": "2.595",
+   "koi_depth": "894.6",
+   "koi_fpflag_ss": "0",
+   "koi_fpflag_co": "0",
+   "koi_fpflag_nt": "0"
+  },
+  "split": "test"
+ },
+ {
+  "id": "7948784",
+  "group": "planet",
+  "label": {
+   "kepid": "7948784",
+   "kepoi_name": "K01968.01",
+   "kepler_name": "Kepler-1778 b",
+   "koi_disposition": "CONFIRMED",
+   "koi_period": "10.08744556",
+   "koi_time0bk": "135.13582",
+   "koi_duration": "2.9884",
+   "koi_depth": "568.1",
+   "koi_fpflag_ss": "0",
+   "koi_fpflag_co": "0",
+   "koi_fpflag_nt": "0"
+  },
+  "split": "test"
+ },
+ {
+  "id": "12644822",
+  "group": "planet",
+  "label": {
+   "kepid": "12644822",
+   "kepoi_name": "K00791.01",
+   "kepler_name": "Kepler-682 b",
+   "koi_disposition": "CONFIRMED",
+   "koi_period": "12.611904345",
+   "koi_time0bk": "180.892284",
+   "koi_duration": "5.1497",
+   "koi_depth": "6105.6",
+   "koi_fpflag_ss": "0",
+   "koi_fpflag_co": "0",
+   "koi_fpflag_nt": "0"
+  },
+  "split": "test"
+ },
+ {
+  "id": "11359879",
+  "group": "planet",
+  "label": {
+   "kepid": "11359879",
+   "kepoi_name": "K00128.01",
+   "kepler_name": "Kepler-15 b",
+   "koi_disposition": "CONFIRMED",
+   "koi_period": "4.942783419",
+   "koi_time0bk": "136.3294353",
+   "koi_duration": "3.25346",
+   "koi_depth": "11144.7",
+   "koi_fpflag_ss": "0",
+   "koi_fpflag_co": "0",
+   "koi_fpflag_nt": "0"
+  },
+  "split": "test"
+ },
+ {
+  "id": "11599264",
+  "group": "false",
+  "label": {
+   "kepid": "11599264",
+   "kepoi_name": "K01417.01",
+   "kepler_name": "",
+   "koi_disposition": "FALSE POSITIVE",
+   "koi_period": "8.428090255",
+   "koi_time0bk": "358.303469",
+   "koi_duration": "1.881",
+   "koi_depth": "11355.5",
+   "koi_fpflag_ss": "1",
+   "koi_fpflag_co": "0",
+   "koi_fpflag_nt": "0"
+  },
+  "split": "train"
+ },
+ {
+  "id": "9664215",
+  "group": "false",
+  "label": {
+   "kepid": "9664215",
+   "kepoi_name": "K06072.01",
+   "kepler_name": "",
+   "koi_disposition": "FALSE POSITIVE",
+   "koi_period": "3.319523463",
+   "koi_time0bk": "131.923046",
+   "koi_duration": "3.3465",
+   "koi_depth": "38832",
+   "koi_fpflag_ss": "1",
+   "koi_fpflag_co": "0",
+   "koi_fpflag_nt": "0"
+  },
+  "split": "train"
+ },
+ {
+  "id": "11457191",
+  "group": "false",
+  "label": {
+   "kepid": "11457191",
+   "kepoi_name": "K07447.01",
+   "kepler_name": "",
+   "koi_disposition": "FALSE POSITIVE",
+   "koi_period": "1.149198426",
+   "koi_time0bk": "131.817374",
+   "koi_duration": "4.1603",
+   "koi_depth": "37721",
+   "koi_fpflag_ss": "1",
+   "koi_fpflag_co": "0",
+   "koi_fpflag_nt": "0"
+  },
+  "split": "train"
+ },
+ {
+  "id": "6889235",
+  "group": "false",
+  "label": {
+   "kepid": "6889235",
+   "kepoi_name": "K00074.01",
+   "kepler_name": "",
+   "koi_disposition": "FALSE POSITIVE",
+   "koi_period": "5.188671659",
+   "koi_time0bk": "125.879388",
+   "koi_duration": "5.0534",
+   "koi_depth": "548.9",
+   "koi_fpflag_ss": "0",
+   "koi_fpflag_co": "0",
+   "koi_fpflag_nt": "1"
+  },
+  "split": "train"
+ },
+ {
+  "id": "4275328",
+  "group": "false",
+  "label": {
+   "kepid": "4275328",
+   "kepoi_name": "K05995.01",
+   "kepler_name": "",
+   "koi_disposition": "FALSE POSITIVE",
+   "koi_period": "6.150529292",
+   "koi_time0bk": "132.522141",
+   "koi_duration": "4.4562",
+   "koi_depth": "2417.1",
+   "koi_fpflag_ss": "1",
+   "koi_fpflag_co": "1",
+   "koi_fpflag_nt": "0"
+  },
+  "split": "train"
+ },
+ {
+  "id": "4547480",
+  "group": "false",
+  "label": {
+   "kepid": "4547480",
+   "kepoi_name": "K06116.01",
+   "kepler_name": "",
+   "koi_disposition": "FALSE POSITIVE",
+   "koi_period": "4.426942241",
+   "koi_time0bk": "133.564383",
+   "koi_duration": "1.6116",
+   "koi_depth": "2896.6",
+   "koi_fpflag_ss": "1",
+   "koi_fpflag_co": "0",
+   "koi_fpflag_nt": "0"
+  },
+  "split": "train"
+ },
+ {
+  "id": "12504988",
+  "group": "false",
+  "label": {
+   "kepid": "12504988",
+   "kepoi_name": "K00181.01",
+   "kepler_name": "",
+   "koi_disposition": "FALSE POSITIVE",
+   "koi_period": "5.093938816",
+   "koi_time0bk": "139.7178386",
+   "koi_duration": "3.93144",
+   "koi_depth": "25026.7",
+   "koi_fpflag_ss": "1",
+   "koi_fpflag_co": "0",
+   "koi_fpflag_nt": "0"
+  },
+  "split": "train"
+ },
+ {
+  "id": "6677267",
+  "group": "false",
+  "label": {
+   "kepid": "6677267",
+   "kepoi_name": "K03622.01",
+   "kepler_name": "",
+   "koi_disposition": "FALSE POSITIVE",
+   "koi_period": "3.125821128",
+   "koi_time0bk": "134.479684",
+   "koi_duration": "2.2163",
+   "koi_depth": "5025.4",
+   "koi_fpflag_ss": "1",
+   "koi_fpflag_co": "1",
+   "koi_fpflag_nt": "0"
+  },
+  "split": "train"
+ },
+ {
+  "id": "7385509",
+  "group": "false",
+  "label": {
+   "kepid": "7385509",
+   "kepoi_name": "K00675.01",
+   "kepler_name": "",
+   "koi_disposition": "FALSE POSITIVE",
+   "koi_period": "1.655467295",
+   "koi_time0bk": "169.54872",
+   "koi_duration": "3.2424",
+   "koi_depth": "1059.4",
+   "koi_fpflag_ss": "0",
+   "koi_fpflag_co": "1",
+   "koi_fpflag_nt": "0"
+  },
+  "split": "train"
+ },
+ {
+  "id": "7943535",
+  "group": "false",
+  "label": {
+   "kepid": "7943535",
+   "kepoi_name": "K06935.01",
+   "kepler_name": "",
+   "koi_disposition": "FALSE POSITIVE",
+   "koi_period": "4.719336335",
+   "koi_time0bk": "133.514832",
+   "koi_duration": "2.83787",
+   "koi_depth": "12367.1",
+   "koi_fpflag_ss": "1",
+   "koi_fpflag_co": "0",
+   "koi_fpflag_nt": "0"
+  },
+  "split": "train"
+ },
+ {
+  "id": "3862246",
+  "group": "false",
+  "label": {
+   "kepid": "3862246",
+   "kepoi_name": "K00230.01",
+   "kepler_name": "",
+   "koi_disposition": "FALSE POSITIVE",
+   "koi_period": "4.702495974",
+   "koi_time0bk": "136.308468",
+   "koi_duration": "2.3421",
+   "koi_depth": "4787.3",
+   "koi_fpflag_ss": "1",
+   "koi_fpflag_co": "0",
+   "koi_fpflag_nt": "0"
+  },
+  "split": "train"
+ },
+ {
+  "id": "9300285",
+  "group": "false",
+  "label": {
+   "kepid": "9300285",
+   "kepoi_name": "K00705.01",
+   "kepler_name": "",
+   "koi_disposition": "FALSE POSITIVE",
+   "koi_period": "1.012672041",
+   "koi_time0bk": "170.189232",
+   "koi_duration": "3.0512",
+   "koi_depth": "1197.6",
+   "koi_fpflag_ss": "0",
+   "koi_fpflag_co": "1",
+   "koi_fpflag_nt": "0"
+  },
+  "split": "train"
+ },
+ {
+  "id": "9532421",
+  "group": "false",
+  "label": {
+   "kepid": "9532421",
+   "kepoi_name": "K03710.01",
+   "kepler_name": "",
+   "koi_disposition": "FALSE POSITIVE",
+   "koi_period": "4.309067482",
+   "koi_time0bk": "134.71445",
+   "koi_duration": "2.21",
+   "koi_depth": "23647",
+   "koi_fpflag_ss": "1",
+   "koi_fpflag_co": "0",
+   "koi_fpflag_nt": "0"
+  },
+  "split": "train"
+ },
+ {
+  "id": "10735519",
+  "group": "false",
+  "label": {
+   "kepid": "10735519",
+   "kepoi_name": "K06082.01",
+   "kepler_name": "",
+   "koi_disposition": "FALSE POSITIVE",
+   "koi_period": "1.814128042",
+   "koi_time0bk": "131.938871",
+   "koi_duration": "3.0646",
+   "koi_depth": "2063.6",
+   "koi_fpflag_ss": "1",
+   "koi_fpflag_co": "0",
+   "koi_fpflag_nt": "0"
+  },
+  "split": "train"
+ },
+ {
+  "id": "3861611",
+  "group": "false",
+  "label": {
+   "kepid": "3861611",
+   "kepoi_name": "K02932.01",
+   "kepler_name": "",
+   "koi_disposition": "FALSE POSITIVE",
+   "koi_period": "3.84933401",
+   "koi_time0bk": "134.43526",
+   "koi_duration": "2.299",
+   "koi_depth": "503.9",
+   "koi_fpflag_ss": "0",
+   "koi_fpflag_co": "1",
+   "koi_fpflag_nt": "0"
+  },
+  "split": "train"
+ },
+ {
+  "id": "6150977",
+  "group": "false",
+  "label": {
+   "kepid": "6150977",
+   "kepoi_name": "K06022.01",
+   "kepler_name": "",
+   "koi_disposition": "FALSE POSITIVE",
+   "koi_period": "2.765621941",
+   "koi_time0bk": "133.680095",
+   "koi_duration": "2.3191",
+   "koi_depth": "8342.2",
+   "koi_fpflag_ss": "1",
+   "koi_fpflag_co": "1",
+   "koi_fpflag_nt": "0"
+  },
+  "split": "train"
+ },
+ {
+  "id": "12405950",
+  "group": "false",
+  "label": {
+   "kepid": "12405950",
+   "kepoi_name": "K03778.01",
+   "kepler_name": "",
+   "koi_disposition": "FALSE POSITIVE",
+   "koi_period": "3.539631353",
+   "koi_time0bk": "132.774997",
+   "koi_duration": "1.5372",
+   "koi_depth": "1229.7",
+   "koi_fpflag_ss": "1",
+   "koi_fpflag_co": "0",
+   "koi_fpflag_nt": "0"
+  },
+  "split": "train"
+ },
+ {
+  "id": "6292162",
+  "group": "false",
+  "label": {
+   "kepid": "6292162",
+   "kepoi_name": "K01125.01",
+   "kepler_name": "",
+   "koi_disposition": "FALSE POSITIVE",
+   "koi_period": "7.814839231",
+   "koi_time0bk": "357.519981",
+   "koi_duration": "3.0122",
+   "koi_depth": "2010.3",
+   "koi_fpflag_ss": "1",
+   "koi_fpflag_co": "0",
+   "koi_fpflag_nt": "0"
+  },
+  "split": "train"
+ },
+ {
+  "id": "6387450",
+  "group": "false",
+  "label": {
+   "kepid": "6387450",
+   "kepoi_name": "K01228.01",
+   "kepler_name": "",
+   "koi_disposition": "FALSE POSITIVE",
+   "koi_period": "3.661326482",
+   "koi_time0bk": "135.26995",
+   "koi_duration": "2.5714",
+   "koi_depth": "17846",
+   "koi_fpflag_ss": "1",
+   "koi_fpflag_co": "0",
+   "koi_fpflag_nt": "0"
+  },
+  "split": "train"
+ },
+ {
+  "id": "8703884",
+  "group": "false",
+  "label": {
+   "kepid": "8703884",
+   "kepoi_name": "K01262.01",
+   "kepler_name": "",
+   "koi_disposition": "FALSE POSITIVE",
+   "koi_period": "14.17098745",
+   "koi_time0bk": "359.82956",
+   "koi_duration": "3.4804",
+   "koi_depth": "3070.8",
+   "koi_fpflag_ss": "0",
+   "koi_fpflag_co": "1",
+   "koi_fpflag_nt": "0"
+  },
+  "split": "train"
+ },
+ {
+  "id": "5389540",
+  "group": "false",
+  "label": {
+   "kepid": "5389540",
+   "kepoi_name": "K01836.01",
+   "kepler_name": "",
+   "koi_disposition": "FALSE POSITIVE",
+   "koi_period": "10.26231992",
+   "koi_time0bk": "133.20719",
+   "koi_duration": "3.568",
+   "koi_depth": "813.9",
+   "koi_fpflag_ss": "0",
+   "koi_fpflag_co": "1",
+   "koi_fpflag_nt": "0"
+  },
+  "split": "train"
+ },
+ {
+  "id": "6066403",
+  "group": "false",
+  "label": {
+   "kepid": "6066403",
+   "kepoi_name": "K01045.01",
+   "kepler_name": "",
+   "koi_disposition": "FALSE POSITIVE",
+   "koi_period": "1.303861044",
+   "koi_time0bk": "134.212059",
+   "koi_duration": "4.0541",
+   "koi_depth": "598.2",
+   "koi_fpflag_ss": "0",
+   "koi_fpflag_co": "1",
+   "koi_fpflag_nt": "0"
+  },
+  "split": "train"
+ },
+ {
+  "id": "5557821",
+  "group": "false",
+  "label": {
+   "kepid": "5557821",
+   "kepoi_name": "K01571.01",
+   "kepler_name": "",
+   "koi_disposition": "FALSE POSITIVE",
+   "koi_period": "2.92878704",
+   "koi_time0bk": "356.28699",
+   "koi_duration": "4.634",
+   "koi_depth": "549.4",
+   "koi_fpflag_ss": "0",
+   "koi_fpflag_co": "1",
+   "koi_fpflag_nt": "0"
+  },
+  "split": "train"
+ },
+ {
+  "id": "4544623",
+  "group": "false",
+  "label": {
+   "kepid": "4544623",
+   "kepoi_name": "K06423.01",
+   "kepler_name": "",
+   "koi_disposition": "FALSE POSITIVE",
+   "koi_period": "2.189097",
+   "koi_time0bk": "132.0841",
+   "koi_duration": "5.768",
+   "koi_depth": "3001",
+   "koi_fpflag_ss": "1",
+   "koi_fpflag_co": "1",
+   "koi_fpflag_nt": "0"
+  },
+  "split": "train"
+ },
+ {
+  "id": "7212066",
+  "group": "false",
+  "label": {
+   "kepid": "7212066",
+   "kepoi_name": "K03610.01",
+   "kepler_name": "",
+   "koi_disposition": "FALSE POSITIVE",
+   "koi_period": "3.840485025",
+   "koi_time0bk": "134.446386",
+   "koi_duration": "2.8592",
+   "koi_depth": "31353",
+   "koi_fpflag_ss": "1",
+   "koi_fpflag_co": "0",
+   "koi_fpflag_nt": "0"
+  },
+  "split": "train"
+ },
+ {
+  "id": "6629332",
+  "group": "false",
+  "label": {
+   "kepid": "6629332",
+   "kepoi_name": "K01227.01",
+   "kepler_name": "",
+   "koi_disposition": "FALSE POSITIVE",
+   "koi_period": "2.155278342",
+   "koi_time0bk": "133.576109",
+   "koi_duration": "2.1064",
+   "koi_depth": "20739",
+   "koi_fpflag_ss": "1",
+   "koi_fpflag_co": "0",
+   "koi_fpflag_nt": "0"
+  },
+  "split": "train"
+ },
+ {
+  "id": "5286786",
+  "group": "false",
+  "label": {
+   "kepid": "5286786",
+   "kepoi_name": "K06554.01",
+   "kepler_name": "",
+   "koi_disposition": "FALSE POSITIVE",
+   "koi_period": "9.948701373",
+   "koi_time0bk": "138.55412",
+   "koi_duration": "3.2922",
+   "koi_depth": "2749.5",
+   "koi_fpflag_ss": "1",
+   "koi_fpflag_co": "0",
+   "koi_fpflag_nt": "0"
+  },
+  "split": "train"
+ },
+ {
+  "id": "11858979",
+  "group": "false",
+  "label": {
+   "kepid": "11858979",
+   "kepoi_name": "K04062.01",
+   "kepler_name": "",
+   "koi_disposition": "FALSE POSITIVE",
+   "koi_period": "3.05933906",
+   "koi_time0bk": "131.7541",
+   "koi_duration": "1.7332",
+   "koi_depth": "1169.2",
+   "koi_fpflag_ss": "1",
+   "koi_fpflag_co": "0",
+   "koi_fpflag_nt": "0"
+  },
+  "split": "train"
+ },
+ {
+  "id": "9366989",
+  "group": "false",
+  "label": {
+   "kepid": "9366989",
+   "kepoi_name": "K01785.01",
+   "kepler_name": "",
+   "koi_disposition": "FALSE POSITIVE",
+   "koi_period": "1.219034472",
+   "koi_time0bk": "132.100235",
+   "koi_duration": "2.151",
+   "koi_depth": "6923.8",
+   "koi_fpflag_ss": "1",
+   "koi_fpflag_co": "1",
+   "koi_fpflag_nt": "0"
+  },
+  "split": "train"
+ },
+ {
+  "id": "9777556",
+  "group": "false",
+  "label": {
+   "kepid": "9777556",
+   "kepoi_name": "K04814.01",
+   "kepler_name": "",
+   "koi_disposition": "FALSE POSITIVE",
+   "koi_period": "1.33254897",
+   "koi_time0bk": "132.0549",
+   "koi_duration": "3.083",
+   "koi_depth": "591.7",
+   "koi_fpflag_ss": "0",
+   "koi_fpflag_co": "0",
+   "koi_fpflag_nt": "0"
+  },
+  "split": "train"
+ },
+ {
+  "id": "11200767",
+  "group": "false",
+  "label": {
+   "kepid": "11200767",
+   "kepoi_name": "K03667.01",
+   "kepler_name": "",
+   "koi_disposition": "FALSE POSITIVE",
+   "koi_period": "2.489549075",
+   "koi_time0bk": "132.045037",
+   "koi_duration": "2.4345",
+   "koi_depth": "2829.7",
+   "koi_fpflag_ss": "1",
+   "koi_fpflag_co": "1",
+   "koi_fpflag_nt": "0"
+  },
+  "split": "train"
+ },
+ {
+  "id": "3335816",
+  "group": "false",
+  "label": {
+   "kepid": "3335816",
+   "kepoi_name": "K06323.01",
+   "kepler_name": "",
+   "koi_disposition": "FALSE POSITIVE",
+   "koi_period": "3.711013336",
+   "koi_time0bk": "132.4882537",
+   "koi_duration": "3.31024",
+   "koi_depth": "24989.1",
+   "koi_fpflag_ss": "1",
+   "koi_fpflag_co": "0",
+   "koi_fpflag_nt": "0"
+  },
+  "split": "train"
+ },
+ {
+  "id": "10666230",
+  "group": "false",
+  "label": {
+   "kepid": "10666230",
+   "kepoi_name": "K01295.01",
+   "kepler_name": "",
+   "koi_disposition": "FALSE POSITIVE",
+   "koi_period": "1.577800747",
+   "koi_time0bk": "133.307724",
+   "koi_duration": "2.1626",
+   "koi_depth": "697.7",
+   "koi_fpflag_ss": "1",
+   "koi_fpflag_co": "0",
+   "koi_fpflag_nt": "0"
+  },
+  "split": "train"
+ },
+ {
+  "id": "7830321",
+  "group": "false",
+  "label": {
+   "kepid": "7830321",
+   "kepoi_name": "K06044.01",
+   "kepler_name": "",
+   "koi_disposition": "FALSE POSITIVE",
+   "koi_period": "2.027383251",
+   "koi_time0bk": "131.686117",
+   "koi_duration": "1.5528",
+   "koi_depth": "3856.2",
+   "koi_fpflag_ss": "1",
+   "koi_fpflag_co": "0",
+   "koi_fpflag_nt": "0"
+  },
+  "split": "train"
+ },
+ {
+  "id": "2711123",
+  "group": "false",
+  "label": {
+   "kepid": "2711123",
+   "kepoi_name": "K04953.01",
+   "kepler_name": "",
+   "koi_disposition": "FALSE POSITIVE",
+   "koi_period": "2.858879267",
+   "koi_time0bk": "134.17606",
+   "koi_duration": "2.3753",
+   "koi_depth": "644.5",
+   "koi_fpflag_ss": "1",
+   "koi_fpflag_co": "1",
+   "koi_fpflag_nt": "0"
+  },
+  "split": "train"
+ },
+ {
+  "id": "6862603",
+  "group": "false",
+  "label": {
+   "kepid": "6862603",
+   "kepoi_name": "K00866.01",
+   "kepler_name": "",
+   "koi_disposition": "FALSE POSITIVE",
+   "koi_period": "2.861159894",
+   "koi_time0bk": "171.648106",
+   "koi_duration": "1.8832",
+   "koi_depth": "1014.3",
+   "koi_fpflag_ss": "1",
+   "koi_fpflag_co": "1",
+   "koi_fpflag_nt": "0"
+  },
+  "split": "train"
+ },
+ {
+  "id": "5769943",
+  "group": "false",
+  "label": {
+   "kepid": "5769943",
+   "kepoi_name": "K03810.01",
+   "kepler_name": "",
+   "koi_disposition": "FALSE POSITIVE",
+   "koi_period": "1.013774136",
+   "koi_time0bk": "131.95888",
+   "koi_duration": "1.2774",
+   "koi_depth": "33878",
+   "koi_fpflag_ss": "1",
+   "koi_fpflag_co": "0",
+   "koi_fpflag_nt": "0"
+  },
+  "split": "train"
+ },
+ {
+  "id": "7270230",
+  "group": "false",
+  "label": {
+   "kepid": "7270230",
+   "kepoi_name": "K00876.01",
+   "kepler_name": "",
+   "koi_disposition": "FALSE POSITIVE",
+   "koi_period": "6.998099523",
+   "koi_time0bk": "171.898913",
+   "koi_duration": "2.0488",
+   "koi_depth": "20285",
+   "koi_fpflag_ss": "1",
+   "koi_fpflag_co": "0",
+   "koi_fpflag_nt": "0"
+  },
+  "split": "train"
+ },
+ {
+  "id": "11124509",
+  "group": "false",
+  "label": {
+   "kepid": "11124509",
+   "kepoi_name": "K07409.01",
+   "kepler_name": "",
+   "koi_disposition": "FALSE POSITIVE",
+   "koi_period": "4.446459958",
+   "koi_time0bk": "135.730111",
+   "koi_duration": "2.558",
+   "koi_depth": "5663.8",
+   "koi_fpflag_ss": "1",
+   "koi_fpflag_co": "0",
+   "koi_fpflag_nt": "0"
+  },
+  "split": "train"
+ },
+ {
+  "id": "8106610",
+  "group": "false",
+  "label": {
+   "kepid": "8106610",
+   "kepoi_name": "K00570.01",
+   "kepler_name": "",
+   "koi_disposition": "FALSE POSITIVE",
+   "koi_period": "12.39894005",
+   "koi_time0bk": "172.78184",
+   "koi_duration": "4.262",
+   "koi_depth": "702.9",
+   "koi_fpflag_ss": "1",
+   "koi_fpflag_co": "1",
+   "koi_fpflag_nt": "0"
+  },
+  "split": "train"
+ },
+ {
+  "id": "10593759",
+  "group": "false",
+  "label": {
+   "kepid": "10593759",
+   "kepoi_name": "K00025.01",
+   "kepler_name": "",
+   "koi_disposition": "FALSE POSITIVE",
+   "koi_period": "3.132604547",
+   "koi_time0bk": "136.010454",
+   "koi_duration": "3.6337",
+   "koi_depth": "9969.2",
+   "koi_fpflag_ss": "1",
+   "koi_fpflag_co": "0",
+   "koi_fpflag_nt": "0"
+  },
+  "split": "train"
+ },
+ {
+  "id": "5263802",
+  "group": "false",
+  "label": {
+   "kepid": "5263802",
+   "kepoi_name": "K05145.01",
+   "kepler_name": "",
+   "koi_disposition": "FALSE POSITIVE",
+   "koi_period": "3.350209754",
+   "koi_time0bk": "131.838052",
+   "koi_duration": "4.43333",
+   "koi_depth": "28325.4",
+   "koi_fpflag_ss": "1",
+   "koi_fpflag_co": "0",
+   "koi_fpflag_nt": "0"
+  },
+  "split": "train"
+ },
+ {
+  "id": "5122112",
+  "group": "false",
+  "label": {
+   "kepid": "5122112",
+   "kepoi_name": "K00552.01",
+   "kepler_name": "",
+   "koi_disposition": "FALSE POSITIVE",
+   "koi_period": "3.055171082",
+   "koi_time0bk": "171.099046",
+   "koi_duration": "1.6798",
+   "koi_depth": "8665.3",
+   "koi_fpflag_ss": "1",
+   "koi_fpflag_co": "0",
+   "koi_fpflag_nt": "0"
+  },
+  "split": "train"
+ },
+ {
+  "id": "2569488",
+  "group": "false",
+  "label": {
+   "kepid": "2569488",
+   "kepoi_name": "K04944.01",
+   "kepler_name": "",
+   "koi_disposition": "FALSE POSITIVE",
+   "koi_period": "1.52327807",
+   "koi_time0bk": "132.3306",
+   "koi_duration": "3.813",
+   "koi_depth": "924.2",
+   "koi_fpflag_ss": "0",
+   "koi_fpflag_co": "1",
+   "koi_fpflag_nt": "0"
+  },
+  "split": "train"
+ },
+ {
+  "id": "8330548",
+  "group": "false",
+  "label": {
+   "kepid": "8330548",
+   "kepoi_name": "K01132.01",
+   "kepler_name": "",
+   "koi_disposition": "FALSE POSITIVE",
+   "koi_period": "1.914158508",
+   "koi_time0bk": "134.644919",
+   "koi_duration": "3.2917",
+   "koi_depth": "7829.2",
+   "koi_fpflag_ss": "0",
+   "koi_fpflag_co": "1",
+   "koi_fpflag_nt": "0"
+  },
+  "split": "train"
+ },
+ {
+  "id": "9288786",
+  "group": "false",
+  "label": {
+   "kepid": "9288786",
+   "kepoi_name": "K01390.01",
+   "kepler_name": "",
+   "koi_disposition": "FALSE POSITIVE",
+   "koi_period": "1.744101106",
+   "koi_time0bk": "134.50867",
+   "koi_duration": "1.5497",
+   "koi_depth": "9681.4",
+   "koi_fpflag_ss": "1",
+   "koi_fpflag_co": "0",
+   "koi_fpflag_nt": "0"
+  },
+  "split": "train"
+ },
+ {
+  "id": "7543649",
+  "group": "false",
+  "label": {
+   "kepid": "7543649",
+   "kepoi_name": "K01469.01",
+   "kepler_name": "",
+   "koi_disposition": "FALSE POSITIVE",
+   "koi_period": "3.582076914",
+   "koi_time0bk": "355.515064",
+   "koi_duration": "4.4228",
+   "koi_depth": "1534.4",
+   "koi_fpflag_ss": "1",
+   "koi_fpflag_co": "1",
+   "koi_fpflag_nt": "0"
+  },
+  "split": "train"
+ },
+ {
+  "id": "6599919",
+  "group": "false",
+  "label": {
+   "kepid": "6599919",
+   "kepoi_name": "K00858.01",
+   "kepler_name": "",
+   "koi_disposition": "FALSE POSITIVE",
+   "koi_period": "13.61014819",
+   "koi_time0bk": "173.987319",
+   "koi_duration": "2.594",
+   "koi_depth": "5732.9",
+   "koi_fpflag_ss": "1",
+   "koi_fpflag_co": "0",
+   "koi_fpflag_nt": "0"
+  },
+  "split": "train"
+ },
+ {
+  "id": "4679687",
+  "group": "false",
+  "label": {
+   "kepid": "4679687",
+   "kepoi_name": "K04049.01",
+   "kepler_name": "",
+   "koi_disposition": "FALSE POSITIVE",
+   "koi_period": "1.027904857",
+   "koi_time0bk": "132.444316",
+   "koi_duration": "1.6381",
+   "koi_depth": "2381.2",
+   "koi_fpflag_ss": "1",
+   "koi_fpflag_co": "1",
+   "koi_fpflag_nt": "0"
+  },
+  "split": "train"
+ },
+ {
+  "id": "4743513",
+  "group": "false",
+  "label": {
+   "kepid": "4743513",
+   "kepoi_name": "K00024.01",
+   "kepler_name": "",
+   "koi_disposition": "FALSE POSITIVE",
+   "koi_period": "2.086075752",
+   "koi_time0bk": "170.965627",
+   "koi_duration": "2.2647",
+   "koi_depth": "3657.8",
+   "koi_fpflag_ss": "1",
+   "koi_fpflag_co": "1",
+   "koi_fpflag_nt": "0"
+  },
+  "split": "train"
+ },
+ {
+  "id": "4936990",
+  "group": "false",
+  "label": {
+   "kepid": "4936990",
+   "kepoi_name": "K03290.01",
+   "kepler_name": "",
+   "koi_disposition": "FALSE POSITIVE",
+   "koi_period": "10.31453308",
+   "koi_time0bk": "132.53723",
+   "koi_duration": "3.6641",
+   "koi_depth": "2004.1",
+   "koi_fpflag_ss": "1",
+   "koi_fpflag_co": "1",
+   "koi_fpflag_nt": "0"
+  },
+  "split": "train"
+ },
+ {
+  "id": "6675056",
+  "group": "false",
+  "label": {
+   "kepid": "6675056",
+   "kepoi_name": "K00859.01",
+   "kepler_name": "",
+   "koi_disposition": "FALSE POSITIVE",
+   "koi_period": "10.44331991",
+   "koi_time0bk": "175.4046",
+   "koi_duration": "2.743",
+   "koi_depth": "1159.8",
+   "koi_fpflag_ss": "1",
+   "koi_fpflag_co": "1",
+   "koi_fpflag_nt": "0"
+  },
+  "split": "train"
+ },
+ {
+  "id": "5376067",
+  "group": "false",
+  "label": {
+   "kepid": "5376067",
+   "kepoi_name": "K00833.01",
+   "kepler_name": "",
+   "koi_disposition": "FALSE POSITIVE",
+   "koi_period": "3.951405455",
+   "koi_time0bk": "173.276125",
+   "koi_duration": "2.1862",
+   "koi_depth": "2453.9",
+   "koi_fpflag_ss": "1",
+   "koi_fpflag_co": "0",
+   "koi_fpflag_nt": "0"
+  },
+  "split": "train"
+ },
+ {
+  "id": "12365000",
+  "group": "false",
+  "label": {
+   "kepid": "12365000",
+   "kepoi_name": "K07527.01",
+   "kepler_name": "",
+   "koi_disposition": "FALSE POSITIVE",
+   "koi_period": "1.262742487",
+   "koi_time0bk": "132.19792",
+   "koi_duration": "1.7433",
+   "koi_depth": "15911",
+   "koi_fpflag_ss": "0",
+   "koi_fpflag_co": "0",
+   "koi_fpflag_nt": "1"
+  },
+  "split": "train"
+ },
+ {
+  "id": "6756669",
+  "group": "false",
+  "label": {
+   "kepid": "6756669",
+   "kepoi_name": "K00862.01",
+   "kepler_name": "",
+   "koi_disposition": "FALSE POSITIVE",
+   "koi_period": "5.851520671",
+   "koi_time0bk": "173.8228336",
+   "koi_duration": "3.11058",
+   "koi_depth": "33003.6",
+   "koi_fpflag_ss": "1",
+   "koi_fpflag_co": "0",
+   "koi_fpflag_nt": "0"
+  },
+  "split": "train"
+ },
+ {
+  "id": "3852258",
+  "group": "false",
+  "label": {
+   "kepid": "3852258",
+   "kepoi_name": "K05989.01",
+   "kepler_name": "",
+   "koi_disposition": "FALSE POSITIVE",
+   "koi_period": "5.7584367",
+   "koi_time0bk": "135.11279",
+   "koi_duration": "2.587",
+   "koi_depth": "736.6",
+   "koi_fpflag_ss": "1",
+   "koi_fpflag_co": "1",
+   "koi_fpflag_nt": "0"
+  },
+  "split": "validation"
+ },
+ {
+  "id": "5475641",
+  "group": "false",
+  "label": {
+   "kepid": "5475641",
+   "kepoi_name": "K02895.01",
+   "kepler_name": "",
+   "koi_disposition": "FALSE POSITIVE",
+   "koi_period": "1.069842837",
+   "koi_time0bk": "132.4449",
+   "koi_duration": "5.275",
+   "koi_depth": "540.3",
+   "koi_fpflag_ss": "0",
+   "koi_fpflag_co": "1",
+   "koi_fpflag_nt": "0"
+  },
+  "split": "validation"
+ },
+ {
+  "id": "9592579",
+  "group": "false",
+  "label": {
+   "kepid": "9592579",
+   "kepoi_name": "K00243.01",
+   "kepler_name": "",
+   "koi_disposition": "FALSE POSITIVE",
+   "koi_period": "2.637574744",
+   "koi_time0bk": "134.212775",
+   "koi_duration": "5.4573",
+   "koi_depth": "5423.5",
+   "koi_fpflag_ss": "1",
+   "koi_fpflag_co": "1",
+   "koi_fpflag_nt": "0"
+  },
+  "split": "validation"
+ },
+ {
+  "id": "7376490",
+  "group": "false",
+  "label": {
+   "kepid": "7376490",
+   "kepoi_name": "K03586.01",
+   "kepler_name": "",
+   "koi_disposition": "FALSE POSITIVE",
+   "koi_period": "5.877122413",
+   "koi_time0bk": "136.420718",
+   "koi_duration": "3.7369",
+   "koi_depth": "15647.1",
+   "koi_fpflag_ss": "1",
+   "koi_fpflag_co": "1",
+   "koi_fpflag_nt": "0"
+  },
+  "split": "validation"
+ },
+ {
+  "id": "6531491",
+  "group": "false",
+  "label": {
+   "kepid": "6531491",
+   "kepoi_name": "K01237.01",
+   "kepler_name": "",
+   "koi_disposition": "FALSE POSITIVE",
+   "koi_period": "14.32407216",
+   "koi_time0bk": "364.39537",
+   "koi_duration": "4.6577",
+   "koi_depth": "2053.9",
+   "koi_fpflag_ss": "1",
+   "koi_fpflag_co": "1",
+   "koi_fpflag_nt": "0"
+  },
+  "split": "validation"
+ },
+ {
+  "id": "11298815",
+  "group": "false",
+  "label": {
+   "kepid": "11298815",
+   "kepoi_name": "K02015.01",
+   "kepler_name": "",
+   "koi_disposition": "FALSE POSITIVE",
+   "koi_period": "5.73865933",
+   "koi_time0bk": "136.91835",
+   "koi_duration": "4.051",
+   "koi_depth": "688.6",
+   "koi_fpflag_ss": "0",
+   "koi_fpflag_co": "1",
+   "koi_fpflag_nt": "0"
+  },
+  "split": "validation"
+ },
+ {
+  "id": "10068383",
+  "group": "false",
+  "label": {
+   "kepid": "10068383",
+   "kepoi_name": "K00725.01",
+   "kepler_name": "",
+   "koi_disposition": "FALSE POSITIVE",
+   "koi_period": "7.30497811",
+   "koi_time0bk": "169.64592",
+   "koi_duration": "4.5414",
+   "koi_depth": "10930",
+   "koi_fpflag_ss": "1",
+   "koi_fpflag_co": "0",
+   "koi_fpflag_nt": "0"
+  },
+  "split": "validation"
+ },
+ {
+  "id": "5036537",
+  "group": "false",
+  "label": {
+   "kepid": "5036537",
+   "kepoi_name": "K03718.01",
+   "kepler_name": "",
+   "koi_disposition": "FALSE POSITIVE",
+   "koi_period": "1.06100873",
+   "koi_time0bk": "132.521276",
+   "koi_duration": "2.6715",
+   "koi_depth": "6367.1",
+   "koi_fpflag_ss": "1",
+   "koi_fpflag_co": "1",
+   "koi_fpflag_nt": "0"
+  },
+  "split": "validation"
+ },
+ {
+  "id": "6128141",
+  "group": "false",
+  "label": {
+   "kepid": "6128141",
+   "kepoi_name": "K06665.01",
+   "kepler_name": "",
+   "koi_disposition": "FALSE POSITIVE",
+   "koi_period": "1.872620976",
+   "koi_time0bk": "132.727701",
+   "koi_duration": "1.7626",
+   "koi_depth": "1530.6",
+   "koi_fpflag_ss": "1",
+   "koi_fpflag_co": "0",
+   "koi_fpflag_nt": "0"
+  },
+  "split": "validation"
+ },
+ {
+  "id": "2438061",
+  "group": "false",
+  "label": {
+   "kepid": "2438061",
+   "kepoi_name": "K06270.01",
+   "kepler_name": "",
+   "koi_disposition": "FALSE POSITIVE",
+   "koi_period": "2.442941283",
+   "koi_time0bk": "132.011468",
+   "koi_duration": "4.1847",
+   "koi_depth": "37338",
+   "koi_fpflag_ss": "1",
+   "koi_fpflag_co": "0",
+   "koi_fpflag_nt": "0"
+  },
+  "split": "validation"
+ },
+ {
+  "id": "2452450",
+  "group": "false",
+  "label": {
+   "kepid": "2452450",
+   "kepoi_name": "K00380.01",
+   "kepler_name": "",
+   "koi_disposition": "FALSE POSITIVE",
+   "koi_period": "8.0970583",
+   "koi_time0bk": "170.81044",
+   "koi_duration": "5.699",
+   "koi_depth": "680.7",
+   "koi_fpflag_ss": "1",
+   "koi_fpflag_co": "1",
+   "koi_fpflag_nt": "0"
+  },
+  "split": "validation"
+ },
+ {
+  "id": "9097892",
+  "group": "false",
+  "label": {
+   "kepid": "9097892",
+   "kepoi_name": "K03809.01",
+   "kepler_name": "",
+   "koi_disposition": "FALSE POSITIVE",
+   "koi_period": "1.674690886",
+   "koi_time0bk": "132.172107",
+   "koi_duration": "2.0179",
+   "koi_depth": "527.4",
+   "koi_fpflag_ss": "1",
+   "koi_fpflag_co": "1",
+   "koi_fpflag_nt": "0"
+  },
+  "split": "validation"
+ },
+ {
+  "id": "7700561",
+  "group": "false",
+  "label": {
+   "kepid": "7700561",
+   "kepoi_name": "K05414.01",
+   "kepler_name": "",
+   "koi_disposition": "FALSE POSITIVE",
+   "koi_period": "1.507099289",
+   "koi_time0bk": "132.09341",
+   "koi_duration": "4.8361",
+   "koi_depth": "1282",
+   "koi_fpflag_ss": "1",
+   "koi_fpflag_co": "1",
+   "koi_fpflag_nt": "0"
+  },
+  "split": "validation"
+ },
+ {
+  "id": "9008220",
+  "group": "false",
+  "label": {
+   "kepid": "9008220",
+   "kepoi_name": "K00466.01",
+   "kepler_name": "",
+   "koi_disposition": "FALSE POSITIVE",
+   "koi_period": "9.391039263",
+   "koi_time0bk": "170.539799",
+   "koi_duration": "2.8386",
+   "koi_depth": "2895.6",
+   "koi_fpflag_ss": "1",
+   "koi_fpflag_co": "0",
+   "koi_fpflag_nt": "0"
+  },
+  "split": "validation"
+ },
+ {
+  "id": "10874926",
+  "group": "false",
+  "label": {
+   "kepid": "10874926",
+   "kepoi_name": "K01293.01",
+   "kepler_name": "",
+   "koi_disposition": "FALSE POSITIVE",
+   "koi_period": "11.703109303",
+   "koi_time0bk": "133.721698",
+   "koi_duration": "2.0467",
+   "koi_depth": "4201",
+   "koi_fpflag_ss": "1",
+   "koi_fpflag_co": "0",
+   "koi_fpflag_nt": "0"
+  },
+  "split": "validation"
+ },
+ {
+  "id": "9071386",
+  "group": "false",
+  "label": {
+   "kepid": "9071386",
+   "kepoi_name": "K00023.01",
+   "kepler_name": "",
+   "koi_disposition": "FALSE POSITIVE",
+   "koi_period": "4.693305543",
+   "koi_time0bk": "136.8627229",
+   "koi_duration": "5.17249",
+   "koi_depth": "14522.9",
+   "koi_fpflag_ss": "1",
+   "koi_fpflag_co": "0",
+   "koi_fpflag_nt": "0"
+  },
+  "split": "test"
+ },
+ {
+  "id": "6613006",
+  "group": "false",
+  "label": {
+   "kepid": "6613006",
+   "kepoi_name": "K01223.01",
+   "kepler_name": "",
+   "koi_disposition": "FALSE POSITIVE",
+   "koi_period": "7.388833611",
+   "koi_time0bk": "133.9344039",
+   "koi_duration": "5.62857",
+   "koi_depth": "13063.5",
+   "koi_fpflag_ss": "1",
+   "koi_fpflag_co": "0",
+   "koi_fpflag_nt": "0"
+  },
+  "split": "test"
+ },
+ {
+  "id": "7983756",
+  "group": "false",
+  "label": {
+   "kepid": "7983756",
+   "kepoi_name": "K03846.01",
+   "kepler_name": "",
+   "koi_disposition": "FALSE POSITIVE",
+   "koi_period": "5.24078259",
+   "koi_time0bk": "136.54913",
+   "koi_duration": "5.238",
+   "koi_depth": "592.6",
+   "koi_fpflag_ss": "1",
+   "koi_fpflag_co": "1",
+   "koi_fpflag_nt": "0"
+  },
+  "split": "test"
+ },
+ {
+  "id": "8766222",
+  "group": "false",
+  "label": {
+   "kepid": "8766222",
+   "kepoi_name": "K01260.01",
+   "kepler_name": "",
+   "koi_disposition": "FALSE POSITIVE",
+   "koi_period": "5.2972293",
+   "koi_time0bk": "177.95111",
+   "koi_duration": "3.799",
+   "koi_depth": "1210.5",
+   "koi_fpflag_ss": "1",
+   "koi_fpflag_co": "1",
+   "koi_fpflag_nt": "0"
+  },
+  "split": "test"
+ },
+ {
+  "id": "9405541",
+  "group": "false",
+  "label": {
+   "kepid": "9405541",
+   "kepoi_name": "K03788.01",
+   "kepler_name": "",
+   "koi_disposition": "FALSE POSITIVE",
+   "koi_period": "5.55260695",
+   "koi_time0bk": "132.08428",
+   "koi_duration": "4.1178",
+   "koi_depth": "727.6",
+   "koi_fpflag_ss": "1",
+   "koi_fpflag_co": "0",
+   "koi_fpflag_nt": "0"
+  },
+  "split": "test"
+ },
+ {
+  "id": "6634112",
+  "group": "false",
+  "label": {
+   "kepid": "6634112",
+   "kepoi_name": "K05308.01",
+   "kepler_name": "",
+   "koi_disposition": "FALSE POSITIVE",
+   "koi_period": "9.942228056",
+   "koi_time0bk": "133.8474942",
+   "koi_duration": "2.45451",
+   "koi_depth": "31067.9",
+   "koi_fpflag_ss": "1",
+   "koi_fpflag_co": "0",
+   "koi_fpflag_nt": "0"
+  },
+  "split": "test"
+ },
+ {
+  "id": "8823426",
+  "group": "false",
+  "label": {
+   "kepid": "8823426",
+   "kepoi_name": "K01259.01",
+   "kepler_name": "",
+   "koi_disposition": "FALSE POSITIVE",
+   "koi_period": "1.506507172",
+   "koi_time0bk": "178.18515",
+   "koi_duration": "4.5346",
+   "koi_depth": "880.9",
+   "koi_fpflag_ss": "1",
+   "koi_fpflag_co": "1",
+   "koi_fpflag_nt": "0"
+  },
+  "split": "test"
+ },
+ {
+  "id": "5254230",
+  "group": "false",
+  "label": {
+   "kepid": "5254230",
+   "kepoi_name": "K05999.01",
+   "kepler_name": "",
+   "koi_disposition": "FALSE POSITIVE",
+   "koi_period": "7.035518449",
+   "koi_time0bk": "137.950087",
+   "koi_duration": "3.5286",
+   "koi_depth": "2139",
+   "koi_fpflag_ss": "1",
+   "koi_fpflag_co": "1",
+   "koi_fpflag_nt": "0"
+  },
+  "split": "test"
+ },
+ {
+  "id": "8029848",
+  "group": "false",
+  "label": {
+   "kepid": "8029848",
+   "kepoi_name": "K05463.01",
+   "kepler_name": "",
+   "koi_disposition": "FALSE POSITIVE",
+   "koi_period": "1.20608769",
+   "koi_time0bk": "132.0861",
+   "koi_duration": "2.2272",
+   "koi_depth": "1660.6",
+   "koi_fpflag_ss": "1",
+   "koi_fpflag_co": "0",
+   "koi_fpflag_nt": "0"
+  },
+  "split": "test"
+ },
+ {
+  "id": "9899280",
+  "group": "false",
+  "label": {
+   "kepid": "9899280",
+   "kepoi_name": "K01559.01",
+   "kepler_name": "",
+   "koi_disposition": "FALSE POSITIVE",
+   "koi_period": "1.332560589",
+   "koi_time0bk": "133.38311",
+   "koi_duration": "4.2427",
+   "koi_depth": "566.6",
+   "koi_fpflag_ss": "1",
+   "koi_fpflag_co": "1",
+   "koi_fpflag_nt": "0"
+  },
+  "split": "test"
+ },
+ {
+  "id": "4174507",
+  "group": "false",
+  "label": {
+   "kepid": "4174507",
+   "kepoi_name": "K06393.01",
+   "kepler_name": "",
+   "koi_disposition": "FALSE POSITIVE",
+   "koi_period": "1.945914237",
+   "koi_time0bk": "133.042081",
+   "koi_duration": "2.8712",
+   "koi_depth": "9880.5",
+   "koi_fpflag_ss": "1",
+   "koi_fpflag_co": "0",
+   "koi_fpflag_nt": "0"
+  },
+  "split": "test"
+ },
+ {
+  "id": "9776186",
+  "group": "false",
+  "label": {
+   "kepid": "9776186",
+   "kepoi_name": "K04543.01",
+   "kepler_name": "",
+   "koi_disposition": "FALSE POSITIVE",
+   "koi_period": "1.48922187",
+   "koi_time0bk": "132.3722",
+   "koi_duration": "1.882",
+   "koi_depth": "613.6",
+   "koi_fpflag_ss": "0",
+   "koi_fpflag_co": "1",
+   "koi_fpflag_nt": "0"
+  },
+  "split": "test"
+ },
+ {
+  "id": "9940565",
+  "group": "false",
+  "label": {
+   "kepid": "9940565",
+   "kepoi_name": "K01548.01",
+   "kepler_name": "",
+   "koi_disposition": "FALSE POSITIVE",
+   "koi_period": "2.139325409",
+   "koi_time0bk": "135.062261",
+   "koi_duration": "2.8056",
+   "koi_depth": "6897.8",
+   "koi_fpflag_ss": "1",
+   "koi_fpflag_co": "0",
+   "koi_fpflag_nt": "0"
+  },
+  "split": "test"
+ },
+ {
+  "id": "5653152",
+  "group": "false",
+  "label": {
+   "kepid": "5653152",
+   "kepoi_name": "K05189.01",
+   "kepler_name": "",
+   "koi_disposition": "FALSE POSITIVE",
+   "koi_period": "3.58957045",
+   "koi_time0bk": "132.99426",
+   "koi_duration": "3.418",
+   "koi_depth": "1221.2",
+   "koi_fpflag_ss": "1",
+   "koi_fpflag_co": "1",
+   "koi_fpflag_nt": "0"
+  },
+  "split": "test"
+ },
+ {
+  "id": "8845574",
+  "group": "false",
+  "label": {
+   "kepid": "8845574",
+   "kepoi_name": "K01734.01",
+   "kepler_name": "",
+   "koi_disposition": "FALSE POSITIVE",
+   "koi_period": "1.878156188",
+   "koi_time0bk": "136.2716",
+   "koi_duration": "2.058",
+   "koi_depth": "787.5",
+   "koi_fpflag_ss": "1",
+   "koi_fpflag_co": "1",
+   "koi_fpflag_nt": "0"
+  },
+  "split": "test"
+ },
+ {
+  "id": "5608566",
+  "group": "false",
+  "label": {
+   "kepid": "5608566",
+   "kepoi_name": "K00609.01",
+   "kepler_name": "",
+   "koi_disposition": "FALSE POSITIVE",
+   "koi_period": "4.396999852",
+   "koi_time0bk": "172.023406",
+   "koi_duration": "1.875",
+   "koi_depth": "4576.8",
+   "koi_fpflag_ss": "1",
+   "koi_fpflag_co": "0",
+   "koi_fpflag_nt": "0"
+  },
+  "split": "test"
+ },
+ {
+  "id": "9612825",
+  "group": "false",
+  "label": {
+   "kepid": "9612825",
+   "kepoi_name": "K02685.01",
+   "kepler_name": "",
+   "koi_disposition": "FALSE POSITIVE",
+   "koi_period": "2.846517614",
+   "koi_time0bk": "133.24348",
+   "koi_duration": "4.228",
+   "koi_depth": "2154.4",
+   "koi_fpflag_ss": "1",
+   "koi_fpflag_co": "1",
+   "koi_fpflag_nt": "0"
+  },
+  "split": "test"
+ },
+ {
+  "id": "5110423",
+  "group": "false",
+  "label": {
+   "kepid": "5110423",
+   "kepoi_name": "K01777.01",
+   "kepler_name": "",
+   "koi_disposition": "FALSE POSITIVE",
+   "koi_period": "2.685223546",
+   "koi_time0bk": "133.731821",
+   "koi_duration": "4.0632",
+   "koi_depth": "5494.6",
+   "koi_fpflag_ss": "1",
+   "koi_fpflag_co": "0",
+   "koi_fpflag_nt": "0"
+  },
+  "split": "test"
+ },
+ {
+  "id": "11125936",
+  "group": "false",
+  "label": {
+   "kepid": "11125936",
+   "kepoi_name": "K01419.01",
+   "kepler_name": "",
+   "koi_disposition": "FALSE POSITIVE",
+   "koi_period": "1.336109338",
+   "koi_time0bk": "178.258786",
+   "koi_duration": "1.7419",
+   "koi_depth": "2204.3",
+   "koi_fpflag_ss": "1",
+   "koi_fpflag_co": "1",
+   "koi_fpflag_nt": "0"
+  },
+  "split": "test"
+ },
+ {
+  "id": "10068030",
+  "group": "false",
+  "label": {
+   "kepid": "10068030",
+   "kepoi_name": "K00529.01",
+   "kepler_name": "",
+   "koi_disposition": "FALSE POSITIVE",
+   "koi_period": "2.023123903",
+   "koi_time0bk": "170.513161",
+   "koi_duration": "1.1829",
+   "koi_depth": "1288.9",
+   "koi_fpflag_ss": "1",
+   "koi_fpflag_co": "0",
+   "koi_fpflag_nt": "0"
+  },
+  "split": "test"
+ },
+ {
+  "id": "11760959",
+  "group": "false",
+  "label": {
+   "kepid": "11760959",
+   "kepoi_name": "K01484.01",
+   "kepler_name": "",
+   "koi_disposition": "FALSE POSITIVE",
+   "koi_period": "3.47021401",
+   "koi_time0bk": "356.09943",
+   "koi_duration": "2.289",
+   "koi_depth": "1105.2",
+   "koi_fpflag_ss": "0",
+   "koi_fpflag_co": "1",
+   "koi_fpflag_nt": "0"
+  },
+  "split": "test"
+ },
+ {
+  "id": "9962595",
+  "group": "false",
+  "label": {
+   "kepid": "9962595",
+   "kepoi_name": "K05745.01",
+   "kepler_name": "",
+   "koi_disposition": "FALSE POSITIVE",
+   "koi_period": "11.374442708",
+   "koi_time0bk": "142.4558524",
+   "koi_duration": "2.30694",
+   "koi_depth": "27904.9",
+   "koi_fpflag_ss": "1",
+   "koi_fpflag_co": "0",
+   "koi_fpflag_nt": "0"
+  },
+  "split": "test"
+ },
+ {
+  "id": "11955499",
+  "group": "false",
+  "label": {
+   "kepid": "11955499",
+   "kepoi_name": "K01512.01",
+   "kepler_name": "",
+   "koi_disposition": "FALSE POSITIVE",
+   "koi_period": "9.04189129",
+   "koi_time0bk": "137.86611",
+   "koi_duration": "2.789",
+   "koi_depth": "783.4",
+   "koi_fpflag_ss": "1",
+   "koi_fpflag_co": "1",
+   "koi_fpflag_nt": "0"
+  },
+  "split": "test"
+ },
+ {
+  "id": "8177798",
+  "group": "false",
+  "label": {
+   "kepid": "8177798",
+   "kepoi_name": "K03624.01",
+   "kepler_name": "",
+   "koi_disposition": "FALSE POSITIVE",
+   "koi_period": "1.450205839",
+   "koi_time0bk": "131.985523",
+   "koi_duration": "3.6373",
+   "koi_depth": "25883.7",
+   "koi_fpflag_ss": "1",
+   "koi_fpflag_co": "0",
+   "koi_fpflag_nt": "0"
+  },
+  "split": "test"
+ },
+ {
+  "id": "3247404",
+  "group": "false",
+  "label": {
+   "kepid": "3247404",
+   "kepoi_name": "K04035.01",
+   "kepler_name": "",
+   "koi_disposition": "FALSE POSITIVE",
+   "koi_period": "8.8109721",
+   "koi_time0bk": "136.4718",
+   "koi_duration": "4.822",
+   "koi_depth": "24048",
+   "koi_fpflag_ss": "1",
+   "koi_fpflag_co": "1",
+   "koi_fpflag_nt": "0"
+  },
+  "split": "test"
+ },
+ {
+  "id": "5547480",
+  "group": "false",
+  "label": {
+   "kepid": "5547480",
+   "kepoi_name": "K00224.01",
+   "kepler_name": "",
+   "koi_disposition": "FALSE POSITIVE",
+   "koi_period": "3.979867514",
+   "koi_time0bk": "132.071233",
+   "koi_duration": "2.3607",
+   "koi_depth": "907.6",
+   "koi_fpflag_ss": "1",
+   "koi_fpflag_co": "1",
+   "koi_fpflag_nt": "0"
+  },
+  "split": "test"
+ },
+ {
+  "id": "5818068",
+  "group": "false",
+  "label": {
+   "kepid": "5818068",
+   "kepoi_name": "K03332.01",
+   "kepler_name": "",
+   "koi_disposition": "FALSE POSITIVE",
+   "koi_period": "14.12678065",
+   "koi_time0bk": "137.90377",
+   "koi_duration": "5.9303",
+   "koi_depth": "7647.4",
+   "koi_fpflag_ss": "1",
+   "koi_fpflag_co": "1",
+   "koi_fpflag_nt": "0"
+  },
+  "split": "test"
+ },
+ {
+  "id": "11867071",
+  "group": "false",
+  "label": {
+   "kepid": "11867071",
+   "kepoi_name": "K06247.01",
+   "kepler_name": "",
+   "koi_disposition": "FALSE POSITIVE",
+   "koi_period": "3.963787093",
+   "koi_time0bk": "135.029951",
+   "koi_duration": "3.10316",
+   "koi_depth": "25015.2",
+   "koi_fpflag_ss": "1",
+   "koi_fpflag_co": "0",
+   "koi_fpflag_nt": "0"
+  },
+  "split": "test"
+ },
+ {
+  "id": "8176653",
+  "group": "false",
+  "label": {
+   "kepid": "8176653",
+   "kepoi_name": "K01016.01",
+   "kepler_name": "",
+   "koi_disposition": "FALSE POSITIVE",
+   "koi_period": "2.866680334",
+   "koi_time0bk": "134.066374",
+   "koi_duration": "1.1264",
+   "koi_depth": "712.4",
+   "koi_fpflag_ss": "0",
+   "koi_fpflag_co": "1",
+   "koi_fpflag_nt": "0"
+  },
+  "split": "test"
+ },
+ {
+  "id": "8374494",
+  "group": "false",
+  "label": {
+   "kepid": "8374494",
+   "kepoi_name": "K01133.01",
+   "kepler_name": "",
+   "koi_disposition": "FALSE POSITIVE",
+   "koi_period": "5.251916208",
+   "koi_time0bk": "357.321883",
+   "koi_duration": "4.9095",
+   "koi_depth": "10624.3",
+   "koi_fpflag_ss": "1",
+   "koi_fpflag_co": "1",
+   "koi_fpflag_nt": "0"
+  },
+  "split": "test"
+ }
+]

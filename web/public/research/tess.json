@@ -1,0 +1,674 @@
+[
+ {
+  "id": "TIC441420236",
+  "group": "tess",
+  "split": "external",
+  "label": {
+   "name": "AU Mic b",
+   "period": 8.463446
+  },
+  "info": {
+   "BJDREFI": 2457000,
+   "BJDREFF": 0.0,
+   "TIMEUNIT": "d",
+   "TIMESYS": "TDB",
+   "TIMEDEL": 0.001388888888888889,
+   "tic": 441420236,
+   "sector": 1,
+   "version": "spoc-5.0.10-20200904",
+   "read": 20076,
+   "usable": 17687,
+   "rejected": 2389,
+   "span": 27.100874766856577,
+   "gaps": 313,
+   "raw_sha256": "fe601f0f82b7d89c4d303e3c3acaa43efb61e38976b47482efce577e0029c9c3",
+   "url": "https://mast.stsci.edu/api/v0.1/Download/file/?uri=mast:TESS/product/tess2018206045859-s0001-0000000441420236-0120-s_lc.fits",
+   "collected": "2026-12-20T09:52:49.054232+00:00"
+  },
+  "sha256": "dec71fc832035b9db7c6521c56b243b1c2f1630d921698c13171de6b44ae844c"
+ },
+ {
+  "id": "TIC410214986",
+  "group": "tess",
+  "split": "external",
+  "label": {
+   "name": "DS Tuc A b",
+   "period": 8.138268
+  },
+  "info": {
+   "BJDREFI": 2457000,
+   "BJDREFF": 0.0,
+   "TIMEUNIT": "d",
+   "TIMESYS": "TDB",
+   "TIMEDEL": 0.001388888888888889,
+   "tic": 410214986,
+   "sector": 1,
+   "version": "spoc-5.0.10-20200904",
+   "read": 20076,
+   "usable": 18268,
+   "rejected": 1808,
+   "span": 27.880419946692427,
+   "gaps": 295,
+   "raw_sha256": "11307cadfffe5af8840f96f279dd035d15e1f667b4f43a2c309ce6868739e655",
+   "url": "https://mast.stsci.edu/api/v0.1/Download/file/?uri=mast:TESS/product/tess2018206045859-s0001-0000000410214986-0120-s_lc.fits",
+   "collected": "2026-12-20T09:52:49.530616+00:00"
+  },
+  "sha256": "2967d115e3bdbcafdf2320e9e26d101ed9858bbabc997832aa1785bf135739a8"
+ },
+ {
+  "id": "TIC260708537",
+  "group": "tess",
+  "split": "external",
+  "label": {
+   "name": "GJ 238 b",
+   "period": 1.7446999
+  },
+  "info": {
+   "BJDREFI": 2457000,
+   "BJDREFF": 0.0,
+   "TIMEUNIT": "d",
+   "TIMESYS": "TDB",
+   "TIMEDEL": 0.001388888888888889,
+   "tic": 260708537,
+   "sector": 1,
+   "version": "spoc-5.0.10-20200904",
+   "read": 20076,
+   "usable": 18278,
+   "rejected": 1798,
+   "span": 27.880667215688163,
+   "gaps": 287,
+   "raw_sha256": "2aa540c26ce470bd0a3458ca046e897f6122fe15a8e6740231c0b1b38730a18f",
+   "url": "https://mast.stsci.edu/api/v0.1/Download/file/?uri=mast:TESS/product/tess2018206045859-s0001-0000000260708537-0120-s_lc.fits",
+   "collected": "2026-12-20T09:52:48.264133+00:00"
+  },
+  "sha256": "d0bc1e4e9890d6c58486004b7f4f436a3bf9a92c9d9322ff7ba276ddfbcb1688"
+ },
+ {
+  "id": "TIC289793076",
+  "group": "tess",
+  "split": "external",
+  "label": {
+   "name": "HATS-13 b",
+   "period": 3.0440499
+  },
+  "info": {
+   "BJDREFI": 2457000,
+   "BJDREFF": 0.0,
+   "TIMEUNIT": "d",
+   "TIMESYS": "TDB",
+   "TIMEDEL": 0.001388888888888889,
+   "tic": 289793076,
+   "sector": 1,
+   "version": "spoc-5.0.10-20200904",
+   "read": 20076,
+   "usable": 18181,
+   "rejected": 1895,
+   "span": 27.744215099818575,
+   "gaps": 286,
+   "raw_sha256": "11c1812f758db00603ec82ff4eb34708258ea3643f55ed912e3ade39a2bcec36",
+   "url": "https://mast.stsci.edu/api/v0.1/Download/file/?uri=mast:TESS/product/tess2018206045859-s0001-0000000289793076-0120-s_lc.fits",
+   "collected": "2026-12-20T09:52:10.151814+00:00"
+  },
+  "sha256": "d557ce59e183e6b24431b9cc1c3ef2c4582b95776abb55f618e08f5e7a6d630a"
+ },
+ {
+  "id": "TIC29344935",
+  "group": "tess",
+  "split": "external",
+  "label": {
+   "name": "HATS-14 b",
+   "period": 2.7667641
+  },
+  "info": {
+   "BJDREFI": 2457000,
+   "BJDREFF": 0.0,
+   "TIMEUNIT": "d",
+   "TIMESYS": "TDB",
+   "TIMEDEL": 0.001388888888888889,
+   "tic": 29344935,
+   "sector": 1,
+   "version": "spoc-5.0.10-20200904",
+   "read": 20076,
+   "usable": 18169,
+   "rejected": 1907,
+   "span": 27.72879164695337,
+   "gaps": 287,
+   "raw_sha256": "582183e2a61cb10d07aa1655ee5cf674b54c047ea553fa862960926e5bd44fea",
+   "url": "https://mast.stsci.edu/api/v0.1/Download/file/?uri=mast:TESS/product/tess2018206045859-s0001-0000000029344935-0120-s_lc.fits",
+   "collected": "2026-12-20T09:52:49.877366+00:00"
+  },
+  "sha256": "cc98d278b9f359b62f200cc99ef2945c23da79fcccb87c158d1769a1e8517335"
+ },
+ {
+  "id": "TIC336732616",
+  "group": "tess",
+  "split": "external",
+  "label": {
+   "name": "HATS-3 b",
+   "period": 3.547851
+  },
+  "info": {
+   "BJDREFI": 2457000,
+   "BJDREFF": 0.0,
+   "TIMEUNIT": "d",
+   "TIMESYS": "TDB",
+   "TIMEDEL": 0.001388888888888889,
+   "tic": 336732616,
+   "sector": 1,
+   "version": "spoc-5.0.10-20200904",
+   "read": 20076,
+   "usable": 18182,
+   "rejected": 1894,
+   "span": 27.742664142731428,
+   "gaps": 284,
+   "raw_sha256": "6b78bcbf84f01fcbe0f2efa2aadb936c27a958133125a419dc26e84d0ab8f192",
+   "url": "https://mast.stsci.edu/api/v0.1/Download/file/?uri=mast:TESS/product/tess2018206045859-s0001-0000000336732616-0120-s_lc.fits",
+   "collected": "2026-12-20T09:52:51.171785+00:00"
+  },
+  "sha256": "5fce5dbefd8abb9328ffcdebbefa4b458eb25d3aefd7e14b9358d70d2cdfa96f"
+ },
+ {
+  "id": "TIC281459670",
+  "group": "tess",
+  "split": "external",
+  "label": {
+   "name": "HATS-30 b",
+   "period": 3.1743516
+  },
+  "info": {
+   "BJDREFI": 2457000,
+   "BJDREFF": 0.0,
+   "TIMEUNIT": "d",
+   "TIMESYS": "TDB",
+   "TIMEDEL": 0.001388888888888889,
+   "tic": 281459670,
+   "sector": 1,
+   "version": "spoc-5.0.10-20200904",
+   "read": 20076,
+   "usable": 18271,
+   "rejected": 1805,
+   "span": 27.880887470857715,
+   "gaps": 290,
+   "raw_sha256": "3d64154219ff34b5a7b74bba953b5f9dc495a8745d664ccc6a39ede756279858",
+   "url": "https://mast.stsci.edu/api/v0.1/Download/file/?uri=mast:TESS/product/tess2018206045859-s0001-0000000281459670-0120-s_lc.fits",
+   "collected": "2026-12-20T09:52:51.117898+00:00"
+  },
+  "sha256": "63b8094f39df3fe2928e01af83188594b8afd830640468106ad456cf613651e9"
+ },
+ {
+  "id": "TIC355703913",
+  "group": "tess",
+  "split": "external",
+  "label": {
+   "name": "HATS-34 b",
+   "period": 2.1061619
+  },
+  "info": {
+   "BJDREFI": 2457000,
+   "BJDREFF": 0.0,
+   "TIMEUNIT": "d",
+   "TIMESYS": "TDB",
+   "TIMEDEL": 0.001388888888888889,
+   "tic": 355703913,
+   "sector": 1,
+   "version": "spoc-5.0.10-20200904",
+   "read": 20076,
+   "usable": 18274,
+   "rejected": 1802,
+   "span": 27.88072663564003,
+   "gaps": 290,
+   "raw_sha256": "ec3b6156fa06bc6450c0f4c9cf04735a7b7cf767c7f69c697fc35d1d928c4528",
+   "url": "https://mast.stsci.edu/api/v0.1/Download/file/?uri=mast:TESS/product/tess2018206045859-s0001-0000000355703913-0120-s_lc.fits",
+   "collected": "2026-12-20T09:52:51.544093+00:00"
+  },
+  "sha256": "faf76511f91c41c05a53ba70bacbf393a016f8f04044437436387f104c532994"
+ },
+ {
+  "id": "TIC281541555",
+  "group": "tess",
+  "split": "external",
+  "label": {
+   "name": "HATS-46 b",
+   "period": 4.7423749
+  },
+  "info": {
+   "BJDREFI": 2457000,
+   "BJDREFF": 0.0,
+   "TIMEUNIT": "d",
+   "TIMESYS": "TDB",
+   "TIMEDEL": 0.001388888888888889,
+   "tic": 281541555,
+   "sector": 1,
+   "version": "spoc-5.0.10-20200904",
+   "read": 20076,
+   "usable": 18277,
+   "rejected": 1799,
+   "span": 27.881038989590024,
+   "gaps": 287,
+   "raw_sha256": "6284589f206f6fa67d5423b0b609bdf9ef565381d82a18f2b5970b2145f7f81b",
+   "url": "https://mast.stsci.edu/api/v0.1/Download/file/?uri=mast:TESS/product/tess2018206045859-s0001-0000000281541555-0120-s_lc.fits",
+   "collected": "2026-12-20T09:52:53.699993+00:00"
+  },
+  "sha256": "dc6c3fcaac29b015df080b1649c41daff75c62fe7ea3945a758cdad46efec1d4"
+ },
+ {
+  "id": "TIC234523599",
+  "group": "tess",
+  "split": "external",
+  "label": {
+   "name": "HATS-71 b",
+   "period": 3.7955202
+  },
+  "info": {
+   "BJDREFI": 2457000,
+   "BJDREFF": 0.0,
+   "TIMEUNIT": "d",
+   "TIMESYS": "TDB",
+   "TIMEDEL": 0.001388888888888889,
+   "tic": 234523599,
+   "sector": 1,
+   "version": "spoc-5.0.10-20200904",
+   "read": 20076,
+   "usable": 18276,
+   "rejected": 1800,
+   "span": 27.880936182055166,
+   "gaps": 288,
+   "raw_sha256": "ad60fcbf491735d9cf168541b3d554d1cde2c9e8368b819ded0207de773e92b9",
+   "url": "https://mast.stsci.edu/api/v0.1/Download/file/?uri=mast:TESS/product/tess2018206045859-s0001-0000000234523599-0120-s_lc.fits",
+   "collected": "2026-12-20T09:52:53.244253+00:00"
+  },
+  "sha256": "b96636dfadb739386b3b5399f2d3d0e33673348e0095f7a4ebbb56f78035eca7"
+ },
+ {
+  "id": "TIC290131778",
+  "group": "tess",
+  "split": "external",
+  "label": {
+   "name": "HD 202772 A b",
+   "period": 3.3088775
+  },
+  "info": {
+   "BJDREFI": 2457000,
+   "BJDREFF": 0.0,
+   "TIMEUNIT": "d",
+   "TIMESYS": "TDB",
+   "TIMEDEL": 0.001388888888888889,
+   "tic": 290131778,
+   "sector": 1,
+   "version": "spoc-5.0.10-20200904",
+   "read": 20076,
+   "usable": 18179,
+   "rejected": 1897,
+   "span": 27.74431789128812,
+   "gaps": 287,
+   "raw_sha256": "9d8d33edcfc7a69d35e2324b1ff2305ceb7541791be8c1fb861ff5614e4dd648",
+   "url": "https://mast.stsci.edu/api/v0.1/Download/file/?uri=mast:TESS/product/tess2018206045859-s0001-0000000290131778-0120-s_lc.fits",
+   "collected": "2026-12-20T09:52:53.408727+00:00"
+  },
+  "sha256": "d605a02a77a8f983e894c34bba1837d3a51f30e04a89fc5e1591769bca2a8e88"
+ },
+ {
+  "id": "TIC403224672",
+  "group": "tess",
+  "split": "external",
+  "label": {
+   "name": "HD 213885 b",
+   "period": 1.008035
+  },
+  "info": {
+   "BJDREFI": 2457000,
+   "BJDREFF": 0.0,
+   "TIMEUNIT": "d",
+   "TIMESYS": "TDB",
+   "TIMEDEL": 0.001388888888888889,
+   "tic": 403224672,
+   "sector": 1,
+   "version": "spoc-5.0.10-20200904",
+   "read": 20076,
+   "usable": 18270,
+   "rejected": 1806,
+   "span": 27.880420992102017,
+   "gaps": 294,
+   "raw_sha256": "40f5cd324a3096abe47bedb0a066b29e51c9e1645851cddeb23ed58ae04f53fd",
+   "url": "https://mast.stsci.edu/api/v0.1/Download/file/?uri=mast:TESS/product/tess2018206045859-s0001-0000000403224672-0120-s_lc.fits",
+   "collected": "2026-12-20T09:52:54.358934+00:00"
+  },
+  "sha256": "5e7508492ba19383bc12fa8f7a155f6ab4ee74d98897c6a9c6f486d8eb5ec24b"
+ },
+ {
+  "id": "TIC279741379",
+  "group": "tess",
+  "split": "external",
+  "label": {
+   "name": "HD 21749 c",
+   "period": 7.789787
+  },
+  "info": {
+   "BJDREFI": 2457000,
+   "BJDREFF": 0.0,
+   "TIMEUNIT": "d",
+   "TIMESYS": "TDB",
+   "TIMEDEL": 0.001388888888888889,
+   "tic": 279741379,
+   "sector": 1,
+   "version": "spoc-5.0.10-20200904",
+   "read": 20076,
+   "usable": 18277,
+   "rejected": 1799,
+   "span": 27.880992728702267,
+   "gaps": 288,
+   "raw_sha256": "5ee950aa2c6babcd4cc617ce488b9789f12d6c69d8427121e68795c4deeb8454",
+   "url": "https://mast.stsci.edu/api/v0.1/Download/file/?uri=mast:TESS/product/tess2018206045859-s0001-0000000279741379-0120-s_lc.fits",
+   "collected": "2026-12-20T09:52:55.562459+00:00"
+  },
+  "sha256": "b2553c8f82779931627dd05eaf25c106fa11ec33392c5f5ac5035de79c8fcdb9"
+ },
+ {
+  "id": "TIC266980320",
+  "group": "tess",
+  "split": "external",
+  "label": {
+   "name": "HD 219666 b",
+   "period": 6.034468
+  },
+  "info": {
+   "BJDREFI": 2457000,
+   "BJDREFF": 0.0,
+   "TIMEUNIT": "d",
+   "TIMESYS": "TDB",
+   "TIMEDEL": 0.001388888888888889,
+   "tic": 266980320,
+   "sector": 1,
+   "version": "spoc-5.0.10-20200904",
+   "read": 20076,
+   "usable": 18273,
+   "rejected": 1803,
+   "span": 27.880714858367583,
+   "gaps": 291,
+   "raw_sha256": "2dd23d6ff1b40bd7b5f24f1eab7d882046885739689af06f2c5a0824a750d165",
+   "url": "https://mast.stsci.edu/api/v0.1/Download/file/?uri=mast:TESS/product/tess2018206045859-s0001-0000000266980320-0120-s_lc.fits",
+   "collected": "2026-12-20T09:52:55.637673+00:00"
+  },
+  "sha256": "e749e17b35bb3c74f093be9b5c9c9dde0cf49071640a39264f75530acbebb77e"
+ },
+ {
+  "id": "TIC267263253",
+  "group": "tess",
+  "split": "external",
+  "label": {
+   "name": "HD 2685 b",
+   "period": 4.12688
+  },
+  "info": {
+   "BJDREFI": 2457000,
+   "BJDREFF": 0.0,
+   "TIMEUNIT": "d",
+   "TIMESYS": "TDB",
+   "TIMEDEL": 0.001388888888888889,
+   "tic": 267263253,
+   "sector": 1,
+   "version": "spoc-5.0.10-20200904",
+   "read": 20076,
+   "usable": 18271,
+   "rejected": 1805,
+   "span": 27.88028100547149,
+   "gaps": 293,
+   "raw_sha256": "9e108b6e92d43c13b5b3a792dc50ad7a05c49c10974e9e4a8ee6c430827425f9",
+   "url": "https://mast.stsci.edu/api/v0.1/Download/file/?uri=mast:TESS/product/tess2018206045859-s0001-0000000267263253-0120-s_lc.fits",
+   "collected": "2026-12-20T09:52:55.937687+00:00"
+  },
+  "sha256": "4684eeb6676cafa99df63428059dccb3907e5fd1234cd3c0722e3b34f5ca6cb3"
+ },
+ {
+  "id": "TIC234994474",
+  "group": "tess",
+  "split": "external",
+  "label": {
+   "name": "L 168-9 b",
+   "period": 1.40152604
+  },
+  "info": {
+   "BJDREFI": 2457000,
+   "BJDREFF": 0.0,
+   "TIMEUNIT": "d",
+   "TIMESYS": "TDB",
+   "TIMEDEL": 0.001388888888888889,
+   "tic": 234994474,
+   "sector": 1,
+   "version": "spoc-5.0.10-20200904",
+   "read": 20076,
+   "usable": 18276,
+   "rejected": 1800,
+   "span": 27.88063029567479,
+   "gaps": 287,
+   "raw_sha256": "ddf7595e991b0b836bb49f86914df8c0b29d0d57fd90bf8f375fb8a95f9de733",
+   "url": "https://mast.stsci.edu/api/v0.1/Download/file/?uri=mast:TESS/product/tess2018206045859-s0001-0000000234994474-0120-s_lc.fits",
+   "collected": "2026-12-20T09:52:57.617180+00:00"
+  },
+  "sha256": "4a8dd2819f9e44f24ce79046a3eff61cc13e628ed8350961942f0fbd25b902fc"
+ },
+ {
+  "id": "TIC260004324",
+  "group": "tess",
+  "split": "external",
+  "label": {
+   "name": "LHS 1815 b",
+   "period": 3.814334
+  },
+  "info": {
+   "BJDREFI": 2457000,
+   "BJDREFF": 0.0,
+   "TIMEUNIT": "d",
+   "TIMESYS": "TDB",
+   "TIMEDEL": 0.001388888888888889,
+   "tic": 260004324,
+   "sector": 1,
+   "version": "spoc-5.0.10-20200904",
+   "read": 20076,
+   "usable": 18278,
+   "rejected": 1798,
+   "span": 27.880908002795195,
+   "gaps": 287,
+   "raw_sha256": "3319bc87a7fc7408607664f2c0dafbd6a551756ebf96f31088ea72e93cbb95d9",
+   "url": "https://mast.stsci.edu/api/v0.1/Download/file/?uri=mast:TESS/product/tess2018206045859-s0001-0000000260004324-0120-s_lc.fits",
+   "collected": "2026-12-20T09:52:57.615180+00:00"
+  },
+  "sha256": "aeb54454dd6fa6557094deaa464f87fe2b8fa8cb7d83493efaebfd5b7f9af39d"
+ },
+ {
+  "id": "TIC317060587",
+  "group": "tess",
+  "split": "external",
+  "label": {
+   "name": "TOI-1052 b",
+   "period": 9.139703
+  },
+  "info": {
+   "BJDREFI": 2457000,
+   "BJDREFF": 0.0,
+   "TIMEUNIT": "d",
+   "TIMESYS": "TDB",
+   "TIMEDEL": 0.001388888888888889,
+   "tic": 317060587,
+   "sector": 1,
+   "version": "spoc-5.0.10-20200904",
+   "read": 20076,
+   "usable": 18276,
+   "rejected": 1800,
+   "span": 27.880047785534998,
+   "gaps": 288,
+   "raw_sha256": "6326a8224d284de2f9ad85c01507ab969bb2f2294755a05bcc5563da7609ecc7",
+   "url": "https://mast.stsci.edu/api/v0.1/Download/file/?uri=mast:TESS/product/tess2018206045859-s0001-0000000317060587-0120-s_lc.fits",
+   "collected": "2026-12-20T09:52:58.648266+00:00"
+  },
+  "sha256": "c31fb7a0652a633e3cfe0b798b2fcf1b96f1d3dcff6b52fbc3a066751ac2f282"
+ },
+ {
+  "id": "TIC299799658",
+  "group": "tess",
+  "split": "external",
+  "label": {
+   "name": "TOI-1062 b",
+   "period": 4.11296
+  },
+  "info": {
+   "BJDREFI": 2457000,
+   "BJDREFF": 0.0,
+   "TIMEUNIT": "d",
+   "TIMESYS": "TDB",
+   "TIMEDEL": 0.001388888888888889,
+   "tic": 299799658,
+   "sector": 1,
+   "version": "spoc-5.0.10-20200904",
+   "read": 20076,
+   "usable": 18275,
+   "rejected": 1801,
+   "span": 27.88031855884242,
+   "gaps": 290,
+   "raw_sha256": "54e99261723e63934bf93e5eaf331b6cd1d521246fb8277c616a4bf6690ae0d7",
+   "url": "https://mast.stsci.edu/api/v0.1/Download/file/?uri=mast:TESS/product/tess2018206045859-s0001-0000000299799658-0120-s_lc.fits",
+   "collected": "2026-12-20T09:52:59.463673+00:00"
+  },
+  "sha256": "4d9fc65f547473440339f191ac9ae4b667d36425e1952d2aa05e97c6240b4674"
+ },
+ {
+  "id": "TIC231702397",
+  "group": "tess",
+  "split": "external",
+  "label": {
+   "name": "TOI-122 b",
+   "period": 5.07803
+  },
+  "info": {
+   "BJDREFI": 2457000,
+   "BJDREFF": 0.0,
+   "TIMEUNIT": "d",
+   "TIMESYS": "TDB",
+   "TIMEDEL": 0.001388888888888889,
+   "tic": 231702397,
+   "sector": 1,
+   "version": "spoc-5.0.10-20200904",
+   "read": 20076,
+   "usable": 18276,
+   "rejected": 1800,
+   "span": 27.88031215122669,
+   "gaps": 288,
+   "raw_sha256": "a4a132233fedced7fb23e4578d044ac784927f7c174eeebdbe6d15a26755b5f1",
+   "url": "https://mast.stsci.edu/api/v0.1/Download/file/?uri=mast:TESS/product/tess2018206045859-s0001-0000000231702397-0120-s_lc.fits",
+   "collected": "2026-12-20T09:52:59.463673+00:00"
+  },
+  "sha256": "449e43371b2ad9a44508f328f1b5593e11c3eafb194a04855fca23afa6c74941"
+ },
+ {
+  "id": "TIC52368076",
+  "group": "tess",
+  "split": "external",
+  "label": {
+   "name": "TOI-125 b",
+   "period": 4.65382
+  },
+  "info": {
+   "BJDREFI": 2457000,
+   "BJDREFF": 0.0,
+   "TIMEUNIT": "d",
+   "TIMESYS": "TDB",
+   "TIMEDEL": 0.001388888888888889,
+   "tic": 52368076,
+   "sector": 1,
+   "version": "spoc-5.0.10-20200904",
+   "read": 20076,
+   "usable": 18276,
+   "rejected": 1800,
+   "span": 27.880790836594542,
+   "gaps": 288,
+   "raw_sha256": "0ce129b74e6e87cf5029dc83f0062466200d6a7cce6dc0d5f39588102e9b57c4",
+   "url": "https://mast.stsci.edu/api/v0.1/Download/file/?uri=mast:TESS/product/tess2018206045859-s0001-0000000052368076-0120-s_lc.fits",
+   "collected": "2026-12-20T09:53:01.521338+00:00"
+  },
+  "sha256": "3f631de2599bea8e8fe75fc27cefadcd23cd7c1e7dbbc82f5894732370c68e05"
+ },
+ {
+  "id": "TIC89020549",
+  "group": "tess",
+  "split": "external",
+  "label": {
+   "name": "TOI-132 b",
+   "period": 2.1097019
+  },
+  "info": {
+   "BJDREFI": 2457000,
+   "BJDREFF": 0.0,
+   "TIMEUNIT": "d",
+   "TIMESYS": "TDB",
+   "TIMEDEL": 0.001388888888888889,
+   "tic": 89020549,
+   "sector": 1,
+   "version": "spoc-5.0.10-20200904",
+   "read": 20076,
+   "usable": 18273,
+   "rejected": 1803,
+   "span": 27.88078593038722,
+   "gaps": 291,
+   "raw_sha256": "8341d2e2eb76f2d1cb4f4e991023e801d887576c837b08b07114246c8abd2b9f",
+   "url": "https://mast.stsci.edu/api/v0.1/Download/file/?uri=mast:TESS/product/tess2018206045859-s0001-0000000089020549-0120-s_lc.fits",
+   "collected": "2026-12-20T09:53:01.537926+00:00"
+  },
+  "sha256": "acb28a2aba7b31c8086c595033f86e06680e01107093c601a10f73d13c4fe7e8"
+ },
+ {
+  "id": "TIC150428135",
+  "group": "tess",
+  "split": "external",
+  "label": {
+   "name": "TOI-700 b",
+   "period": 9.97722
+  },
+  "info": {
+   "BJDREFI": 2457000,
+   "BJDREFF": 0.0,
+   "TIMEUNIT": "d",
+   "TIMESYS": "TDB",
+   "TIMEDEL": 0.001388888888888889,
+   "tic": 150428135,
+   "sector": 1,
+   "version": "spoc-5.0.10-20200904",
+   "read": 20076,
+   "usable": 18279,
+   "rejected": 1797,
+   "span": 27.880479470108412,
+   "gaps": 286,
+   "raw_sha256": "4b2aa5d5584b4cc3f4e56eb6d39476ceb3d9176921d5074915f6dd70e189487e",
+   "url": "https://mast.stsci.edu/api/v0.1/Download/file/?uri=mast:TESS/product/tess2018206045859-s0001-0000000150428135-0120-s_lc.fits",
+   "collected": "2026-12-20T09:53:01.342550+00:00"
+  },
+  "sha256": "4236d96a52d05d9a08b1f5487ac9aeb364376f6d4b6831fb693a49ba90a08310"
+ },
+ {
+  "id": "TIC261136679",
+  "group": "tess",
+  "split": "external",
+  "label": {
+   "name": "pi Men c",
+   "period": 6.267823
+  },
+  "info": {
+   "BJDREFI": 2457000,
+   "BJDREFF": 0.0,
+   "TIMEUNIT": "d",
+   "TIMESYS": "TDB",
+   "TIMEDEL": 0.001388888888888889,
+   "tic": 261136679,
+   "sector": 1,
+   "version": "spoc-5.0.10-20200904",
+   "read": 20076,
+   "usable": 18264,
+   "rejected": 1812,
+   "span": 27.880105402155323,
+   "gaps": 297,
+   "raw_sha256": "1eecffff3afa7e8c4ad763b6907e62447bacf339968292d86be45acd9bf1d609",
+   "url": "https://mast.stsci.edu/api/v0.1/Download/file/?uri=mast:TESS/product/tess2018206045859-s0001-0000000261136679-0120-s_lc.fits",
+   "collected": "2026-12-20T09:53:03.209527+00:00"
+  },
+  "sha256": "49e3a8340668039254103fd9899f9012420d54eba284e5b23661ae41ff4eed23"
+ }
+]

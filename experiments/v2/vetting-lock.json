@@ -1,0 +1,29 @@
+{
+ "cut": 0.23375188204248026,
+ "features": [
+  "tce_duration",
+  "tce_depth",
+  "tce_impact",
+  "tce_model_snr",
+  "tce_max_sngle_ev",
+  "tce_max_mult_ev",
+  "tce_bin_oedp_stat",
+  "tce_robstat",
+  "tce_mesmad",
+  "tce_chisqgof",
+  "tce_chisqgofdof",
+  "wst_depth",
+  "wst_depth_err",
+  "tce_dikco_msky",
+  "tce_dikco_msky_err",
+  "tce_ror",
+  "tce_sradius",
+  "tce_num_transits"
+ ],
+ "classes": [
+  "planet",
+  "eclipse",
+  "nontransit",
+  "other"
+ ]
+}

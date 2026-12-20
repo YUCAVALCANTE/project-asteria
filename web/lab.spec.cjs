@@ -1,0 +1,473 @@
+const { test, expect } = require("@playwright/test");
+test.use({
+  channel: process.env.CI ? undefined : "msedge",
+  reducedMotion: "reduce",
+});
+for (const width of [1366, 390]) {
+  test("Observatório " + width, async ({ page }) => {
+    await page.setViewportSize({ width, height: 850 });
+    await page.goto("http://127.0.0.1:8765");
+    await expect(page.locator(".chart canvas")).toBeVisible({ timeout: 15000 });
+    await expect(page.getByLabel("Reproduzir")).toBeVisible();
+    expect(
+      await page.evaluate(() => document.documentElement.scrollWidth),
+    ).toBe(width);
+    await page.screenshot({
+      path: "test-results/lab-" + width + ".png",
+      fullPage: true,
+    });
+    await page.getByText("Explorar observações").click();
+    await expect(page.getByText(/Sem injeção/)).toBeVisible();
+    await page.getByText("Analisar sinal").click();
+    await expect(page.getByText("Sinal em análise")).toBeVisible();
+    await expect(page.getByText(/Período catalogado/i)).toBeVisible();
+    const download = page.waitForEvent("download");
+    await page.getByText("Exportar JSON").click();
+    const exported = await download;
+    expect(exported.suggestedFilename()).toContain(
+      "asteria-10874614-observado",
+    );
+    await exported.saveAs("test-results/obs-" + width + ".json");
+    await page.getByText("Simular um planeta").click();
+    await page.getByText("Iniciar busca cega").click();
+    await page.getByText("Revelar resposta").click();
+    await expect(page.getByText(/passagens amostradas/)).toBeVisible();
+    await page.getByRole("slider", { name: /Inclinação/ }).press("Home");
+    await expect(page.getByText("Órbita sem trânsito")).toBeVisible();
+    await page.getByText("Voltar aos dados reais").click();
+    await expect(page.getByText(/Sem injeção/)).toBeVisible();
+  });
+}
+test("Trocar estrela", async ({ page }) => {
+  await page.goto("http://127.0.0.1:8765");
+  await page.getByLabel("Alvo").selectOption("11904151");
+  await expect(page.getByText(/3396 exposições/)).toBeVisible();
+  await page.getByText("Analisar sinal").click();
+  await expect(page.getByText(/harmônico/)).toBeVisible();
+  await page.getByLabel("Alvo").selectOption("5780885");
+  await expect(page.getByText(/3637 exposições/)).toBeVisible();
+  await expect(page.getByText("Sinal em análise")).toHaveCount(0);
+});
+test("Catálogo real e abertura da curva", async ({ page }) => {
+  await page.goto("http://127.0.0.1:8765");
+  await page
+    .locator("nav")
+    .getByRole("button", { name: "Catálogo", exact: true })
+    .click();
+  const input = page.getByLabel("Pesquisar no catálogo");
+  await input.fill("KIC 8191672");
+  await expect(page.locator(".entry")).toHaveCount(1);
+  await expect(page.locator(".planet h3")).toHaveText("Kepler-5 b");
+  await page.getByText("Abrir curva de Kepler-5").click();
+  await expect(page.getByText(/3734 exposições/)).toBeVisible();
+  await input.fill("TIC 27916356");
+  await expect(page.locator(".planet h3")).toHaveText("Kepler-6 b");
+  await input.fill("inexistente-987654");
+  await page.getByText("Limpar filtros").click();
+  await page.getByLabel("Próxima página").click();
+  await expect(page.locator(".pager span")).toContainText("8–14");
+  await input.fill("TRAPPIST-1 e");
+  await expect(page.locator(".planet h3")).toHaveText("TRAPPIST-1 e");
+  await expect(page.getByText(/Sem curva local/)).toBeVisible();
+});
+for (const width of [1366, 390]) {
+  test("Curvas reais e métricas " + width, async ({ page }) => {
+    await page.setViewportSize({ width, height: 900 });
+    await page.goto("http://127.0.0.1:8765");
+    await page.getByRole("button", { name: "Pesquisa", exact: true }).click();
+    const panel = page.locator("#pesquisa");
+    await expect(panel.getByText(/BTJD/)).toBeVisible();
+    await expect(panel.locator("canvas")).toBeVisible({ timeout: 15000 });
+    await page.getByLabel("Vista do sinal").selectOption("2");
+    await panel.locator("summary").click();
+    await expect(panel.getByText("11/11")).toBeVisible();
+    await panel.screenshot({ path: "test-results/research-" + width + ".png" });
+    expect(
+      await page.evaluate(() => document.documentElement.scrollWidth),
+    ).toBe(width);
+    await page.getByLabel("Missão e grupo").selectOption("false");
+    await expect(panel.getByText(/BKJD/)).toBeVisible();
+    await expect(panel.locator("canvas")).toBeVisible();
+    const dl = page.waitForEvent("download");
+    await panel.getByText("Baixar análise").click();
+    expect((await dl).suggestedFilename()).toContain("observado");
+    await page.getByLabel("Missão e grupo").selectOption("control");
+    await expect(panel.getByText(/Controle sem registro/)).toBeVisible();
+    await page.getByLabel("Pesquisar no catálogo").fill("AU Mic b");
+    await page.getByText("Abrir na pesquisa").click();
+    await expect(
+      panel.getByText("AU Mic b", { exact: true }).first(),
+    ).toBeVisible();
+  });
+}
+for (const width of [1366, 390]) {
+  test("Validação da IA " + width, async ({ page }) => {
+    await page.setViewportSize({ width, height: 920 });
+    await page.goto("http://127.0.0.1:8765/#pesquisa");
+    await page.getByText(/Ver validação da IA/).click();
+    const v = page.locator("#validacao");
+    await expect(v.getByText("758", { exact: true })).toBeVisible();
+    await v.screenshot({ path: "test-results/validacao-" + width + ".png" });
+    for (const [label, total] of [
+      ["Kepler", "48"],
+      ["TESS", "50"],
+      ["Injeções", "20"],
+    ]) {
+      await v.getByRole("button", { name: label, exact: true }).click();
+      await expect(v.locator(".studyintro strong")).toHaveText(total);
+      await expect(v.getByText("Pico errado", { exact: true })).toBeVisible();
+      await v.getByRole("combobox").selectOption("match");
+      await expect(v.getByText("Precisão", { exact: true })).toBeVisible();
+      expect(
+        await page.evaluate(() => document.documentElement.scrollWidth),
+      ).toBe(width);
+    }
+    await v.getByRole("button", { name: "Ruído" }).click();
+    await expect(v.getByText("18 de 110")).toBeVisible();
+    const dl = page.waitForEvent("download");
+    await v.getByText("Dados do teste").click();
+    expect((await dl).suggestedFilename()).toBe("stage3.json");
+  });
+}
+test("Link direto para o painel v2", async ({ page }) => {
+  await page.goto("http://127.0.0.1:8765/#validacao");
+  await expect(
+    page.getByRole("heading", { name: "Validação da IA" }),
+  ).toBeInViewport();
+});
+test.describe("Ajuda", () => {
+  test.use({ hasTouch: true });
+  test("conceitos com mouse, teclado e toque", async ({ page }) => {
+    await page.goto("http://127.0.0.1:8765/#validacao");
+    const e = page.locator("#validacao [data-concept=eclipse]"),
+      tip = page.getByRole("tooltip");
+    await e.hover();
+    await expect(tip).toContainText(/estrela/i);
+    await page.keyboard.press("Escape");
+    await expect(tip).toBeHidden();
+    await e.focus();
+    await page.keyboard.press("Tab");
+    await expect(tip).toBeVisible();
+    await page.setViewportSize({ width: 390, height: 800 });
+    for (const key of ["period", "radius", "distance", "discovery"]) {
+      const term = page.locator("#catalogo dt [data-concept=" + key + "]");
+      await term.tap();
+      await expect(tip).toBeInViewport();
+      await page.keyboard.press("Escape");
+    }
+    await page.getByRole("button", { name: "Glossário", exact: true }).tap();
+    await page.getByLabel("Buscar explicação").fill("periodo orbital");
+    await expect(page.locator(".dictionary article").first()).toBeVisible();
+    await page.getByLabel("Fechar glossário").tap();
+  });
+});
+
+for (const width of [1366, 390]) {
+  test("Universo " + width, async ({ page }) => {
+    await page.setViewportSize({ width, height: 910 });
+    await page.goto("http://127.0.0.1:8765/#universo");
+    const u = page.locator("#universo");
+    await expect(u.locator("h2")).toBeInViewport({ timeout: 15000 });
+    const map = u.locator(".sky>svg");
+    await expect(map.locator("circle[data-star]")).toHaveCount(
+      await page.getByLabel("Sistema estelar").locator("option").count(),
+    );
+    await u.screenshot({ path: "test-results/sky" + width + ".png" });
+    const radii = await u
+      .locator(".disc div")
+      .evaluateAll((els) => els.map((el) => el.getBoundingClientRect().width));
+    expect(radii[0] / radii[1]).toBeCloseTo(0.92, 2);
+    const dot = map.locator("circle[data-star]").last(),
+      before = await dot.getAttribute("cx");
+    await map.press("ArrowLeft");
+    await expect(dot).not.toHaveAttribute("cx", before);
+    await u.getByLabel("Aproximar").click();
+    await u.getByLabel("Restaurar mapa").click();
+    await u.getByLabel("Sistema estelar").selectOption({ index: 0 });
+    await page.getByLabel("Pesquisar no catálogo").fill("TRAPPIST-1 e");
+    await page.getByText("Ver órbita no universo").click();
+    await expect(u.locator(".tracks ellipse")).toHaveCount(7);
+    await expect(u.getByLabel("Planeta do sistema")).toHaveValue(
+      "TRAPPIST-1 e",
+    );
+    await u.getByText("Animar", { exact: true }).click();
+    await expect(u.locator("output")).not.toHaveText("+ 0 dias");
+    await u.getByText("Pausar", { exact: true }).click();
+    await u.screenshot({ path: "test-results/tracks" + width + ".png" });
+    await u.getByText("Isolar planeta").click();
+    await expect(u.locator(".tracks ellipse")).toHaveCount(1);
+    expect(
+      await page.evaluate(() => document.documentElement.scrollWidth),
+    ).toBe(width);
+  });
+}
+test("Geometria e movimento orbital", () => {
+  const { xyz, position } = require("./src/sky.ts");
+  const { systems } = require("./public/universe.json");
+  for (const s of systems) {
+    if (Math.abs(Math.hypot(...xyz(s)) - 1000 / s.plx) > 1e-8)
+      throw Error(s.name);
+    for (const p of s.planets) {
+      const e = p.e ?? 0;
+      for (const [phase, r] of [
+        [0, 1 - e],
+        [0.5, 1 + e],
+        [1, 1 - e],
+      ]) {
+        if (
+          Math.abs(Math.hypot(...position(p, p.period * phase)) / p.axis - r) >
+          1e-7
+        )
+          throw Error(p.name);
+      }
+    }
+  }
+});
+for (const width of [1366, 390]) {
+  test("Central " + width, async ({ page }) => {
+    await page.setViewportSize({ width, height: 920 });
+    await page.goto("http://127.0.0.1:8765/#descobertas");
+    const q = page.locator("#descobertas");
+    await expect(
+      q.getByRole("heading", { name: "Central de descobertas" }),
+    ).toBeInViewport({ timeout: 15000 });
+    await expect(q.locator(".counts strong").first()).toHaveText("240");
+    await q.screenshot({ path: "test-results/queue" + width + ".png" });
+    expect(
+      await page.evaluate(() => document.documentElement.scrollWidth),
+    ).toBe(width);
+    await q.getByLabel("Próximos sinais").click();
+    await expect(q.locator(".qpager")).toContainText("7–12");
+    await q
+      .getByLabel("Missão", { exact: true })
+      .selectOption({ label: "TESS" });
+    await expect(q.locator(".qpager")).toContainText("de 24");
+    await q.getByLabel("Buscar sinal").fill("TIC 289793076");
+    await expect(q.locator("button.qrow")).toHaveCount(1);
+    await q.getByText("Examinar curva").click();
+    await expect(page.getByLabel("Estrela de pesquisa")).toHaveValue(
+      "TIC289793076",
+    );
+    await q.getByLabel("Nota de revisão").fill("Conferir época");
+    await q
+      .getByLabel("Decisão de revisão")
+      .selectOption({ label: "Em revisão" });
+    await q.getByText("Salvar revisão").click();
+    await expect(q.getByRole("status")).toContainText("Revisão salva");
+    await page.reload();
+    await q.locator(".counts button").filter({ hasText: "Em revisão" }).click();
+    await expect(q.locator("button.qrow")).toHaveCount(1);
+    await q.getByText(/Histórico deste sinal/).click();
+    await expect(q.getByText(/Conferir época/)).toBeVisible();
+    await q
+      .getByLabel("Decisão de revisão")
+      .selectOption({ label: "Arquivado" });
+    await q.getByText("Salvar revisão").click();
+    await expect(q.getByText(/Nenhum sinal corresponde/)).toBeVisible();
+    const dl = page.waitForEvent("download");
+    await q.getByText("Exportar fila e histórico").click();
+    const result = JSON.parse(
+      require("fs").readFileSync(await (await dl).path(), "utf8"),
+    );
+    expect(result.history.map((e) => e.status)).toEqual([
+      "Em revisão",
+      "Arquivado",
+    ]);
+    expect(result.records).toHaveLength(
+      240 + require("./public/research/watch/index.json").records.length,
+    );
+  });
+}
+test("Triagem ignora rótulos e rejeita curvas divergentes", () => {
+  const { triage } = require("./src/triage.ts");
+  const rows = [
+    ...require("./public/research/kepler.json"),
+    ...require("./public/research/tess.json"),
+  ].filter((r) => r.info);
+  const data = {
+    rows,
+    peaks: require("./public/research/detections.json"),
+    report: require("./public/research/scores.json"),
+  };
+  const order = (d) => triage(d).map((i) => [i.key, i.category, i.priority]);
+  const baseline = order(data);
+  expect(baseline).toHaveLength(240);
+  expect(
+    order({
+      ...data,
+      rows: rows.map((r) => ({ ...r, label: {}, group: "", split: "" })),
+    }),
+  ).toEqual(baseline);
+  expect(order({ ...data, rows: [{ ...rows[0], sha256: "invalid" }] })).toEqual(
+    [],
+  );
+});
+
+for (const width of [1366, 390]) {
+  test("Monitoramento " + width, async ({ page }) => {
+    await page.setViewportSize({ width, height: 920 });
+    await page.goto("http://127.0.0.1:8765/#monitoramento");
+    const m = page.locator("#monitoramento"),
+      q = page.locator("#descobertas"),
+      research = page.locator("#pesquisa");
+    await expect(m.locator("h2")).toBeInViewport({ timeout: 15000 });
+    const index = require("./public/research/watch/index.json");
+    const first = index.reports[0];
+    await m.getByLabel("Relatório de coleta").selectOption(first.finished);
+    await expect(m.locator(".watchstats strong").first()).toHaveText(
+      String(first.events.length),
+    );
+    await m.getByText("Classe alterada", { exact: false }).click();
+    await expect(m.locator(".watchline")).toHaveCount(2);
+    await m.screenshot({ path: "test-results/monitor" + width + ".png" });
+    expect(
+      await page.evaluate(() => document.documentElement.scrollWidth),
+    ).toBe(width);
+    const id = await m.getByLabel("Observação monitorada").inputValue();
+    await m.getByText("Revisar sinal").click();
+    await expect(q.locator("button.qrow")).toHaveCount(1);
+    await q.getByText("Examinar curva").click();
+    await expect(research.getByLabel("Estrela de pesquisa")).toHaveValue(id);
+    await expect(research.locator("canvas")).toBeVisible({ timeout: 15000 });
+    await expect(research.getByText("BTJD", { exact: true })).toBeVisible();
+    await m.getByText("Ver anterior").click();
+    await expect(q.locator("button.qrow")).toHaveCount(1);
+    const dl = page.waitForEvent("download");
+    await m.getByText("Baixar relatório").click();
+    const doc = JSON.parse(
+      require("fs").readFileSync(await (await dl).path(), "utf8"),
+    );
+    expect(doc.products.length).toBe(first.events.length);
+  });
+}
+for (const width of [1366, 390]) {
+  test("Dossiê " + width, async ({ page }) => {
+    await page.setViewportSize({ width, height: 900 });
+    await page.goto("http://127.0.0.1:8765/#investigacao");
+    const d = page.locator("#investigacao"),
+      pick = d.getByLabel("Dossiê do sinal");
+    await expect(d.locator("h2")).toBeInViewport({ timeout: 15000 });
+    await expect(pick.locator("option")).toHaveCount(
+      require("./public/research/watch/index.json").records.filter(
+        (i) => i.comparison.status === "Período diferente",
+      ).length,
+    );
+    await pick.selectOption("TIC290131778-S95-0292");
+    await expect(d.getByText(/Pico 3 ·/)).toBeVisible();
+    await expect(d.locator(".fold circle").first()).toBeVisible();
+    await d.screenshot({ path: "test-results/dossier" + width + ".png" });
+    expect(
+      await page.evaluate(() => document.documentElement.scrollWidth),
+    ).toBe(width);
+    const dl = page.waitForEvent("download");
+    await d.getByText("Baixar dossiê").click();
+    const doc = JSON.parse(
+      require("fs").readFileSync(await (await dl).path(), "utf8"),
+    );
+    expect(doc.checks.others[0].matches.map((m) => m.factor)).toEqual([
+      3, 2, 1,
+    ]);
+    expect(doc.checks.primary.usable).toBe(6);
+    await d.getByText("Abrir dossiê do setor 1", { exact: false }).click();
+    await expect(pick).toHaveValue("TIC290131778");
+    await d.getByText("Voltar à fila").click();
+    await expect(page.locator(".qrow[aria-pressed=true]")).toContainText(
+      "290131778",
+    );
+    await page.getByText("Abrir dossiê", { exact: true }).click();
+    await expect(d.locator("h2")).toBeInViewport();
+    await pick.selectOption("5705819");
+    await expect(d.getByText(/Há apenas uma curva/)).toBeVisible();
+    await expect(d.getByText(/BKJD/).first()).toBeAttached();
+  });
+}
+for (const width of [1366, 390]) {
+  test("Setores independentes " + width, async ({ page }) => {
+    await page.setViewportSize({ width, height: 920 });
+    await page.goto("http://127.0.0.1:8765/#multissetorial/317060587");
+    const s = page.locator("#multissetorial");
+    await expect(s.locator("h2")).toBeInViewport({ timeout: 15000 });
+    await expect(s.locator(".msresult")).toContainText("317060587");
+    await expect(s.locator(".mschoices button")).toHaveCount(5);
+    await expect(s.locator(".mslist").last().locator("summary")).toHaveCount(4);
+    await s.locator(".mslist").last().locator("summary").first().click();
+    await expect(
+      s.locator(".mslist details[open]").getByText("FITS original no MAST"),
+    ).toBeVisible();
+    await s.locator(".mschoices button").nth(1).click();
+    await expect(s.locator(".msresult")).toContainText("260708537");
+    await expect(s.locator(".controlplot circle")).toHaveCount(199);
+    await s.screenshot({ path: "test-results/sector" + width + ".png" });
+    expect(
+      await page.evaluate(() => document.documentElement.scrollWidth),
+    ).toBe(width);
+    await s.getByText("Dossiê do setor 95").click();
+    await expect(page.getByLabel("Dossiê do sinal")).toHaveValue(
+      "TIC260708537-S95-0292",
+    );
+    const d = page.locator("#investigacao");
+    const dl = page.waitForEvent("download");
+    await d.getByText("Baixar dossiê").click();
+    const doc = JSON.parse(
+      require("fs").readFileSync(await (await dl).path(), "utf8"),
+    );
+    expect(doc.multisector.test.usable).toBe(7);
+    await d.locator(".casefollow a").click();
+    await expect(s.locator("h2")).toBeInViewport();
+  });
+}
+test("Exportação aguarda o monitor", async ({ page }) => {
+  let release;
+  const block = new Promise((resolve) => {
+    release = resolve;
+  });
+  await page.route("**/research/watch/index.json", async (route) => {
+    await block;
+    await route.continue();
+  });
+  await page.goto("http://127.0.0.1:8765/#descobertas");
+  const q = page.locator("#descobertas");
+  await expect(q.getByText("Carregando fila completa…")).toBeDisabled({
+    timeout: 15000,
+  });
+  release();
+  await expect(q.getByText("Exportar fila e histórico")).toBeEnabled({
+    timeout: 15000,
+  });
+});
+for (const width of [1366, 390]) {
+  test("Expansão " + width, async ({ page }) => {
+    await page.setViewportSize({ width, height: 850 });
+    await page.goto("http://127.0.0.1:8765/#expansao");
+    const s = page.locator("#expansao");
+    await expect(s.locator("button.xcols")).toHaveCount(5, { timeout: 15000 });
+    await expect(s.locator("h2")).toBeInViewport();
+    await s.screenshot({ path: "test-results/expansion" + width + ".png" });
+    await s.getByText("Avançar", { exact: true }).click();
+    await s.getByText("Só 5 de 5").click();
+    const id = await s.locator("button.xcols strong").nth(1).innerText();
+    await s.getByLabel("Buscar estrela por KIC").fill("KIC " + id);
+    await expect(s.locator(".xcriteria")).toContainText(id);
+    await s.getByText("Pontos", { exact: true }).click();
+    await expect(
+      page.getByText("Prioridade de revisão", { exact: true }).first(),
+    ).toBeVisible();
+    await page.keyboard.press("Escape");
+    const download = page.waitForEvent("download");
+    await s.getByText("Baixar ranking").click();
+    expect(
+      JSON.parse(
+        require("fs").readFileSync(await (await download).path(), "utf8"),
+      ).items.length,
+    ).toBeGreaterThan(1000);
+    await s.locator("select").selectOption("389918400");
+    await expect(s.locator(".xfollow")).toContainText("Cobertura insuficiente");
+    expect(
+      await page.evaluate(() => document.documentElement.scrollWidth),
+    ).toBe(width);
+    await s.getByText(/Dossiê original/).click();
+    await expect(page.getByLabel("Dossiê do sinal")).toHaveValue(
+      /TIC389918400-/,
+    );
+  });
+}

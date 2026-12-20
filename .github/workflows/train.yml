@@ -1,0 +1,33 @@
+name: Treino observado Kepler
+on:
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  run:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
+        with:
+          persist-credentials: false
+      - run: pipx install uv==0.14.0
+      - run: uv sync --frozen --python 3.13 --extra ml
+      - run: .venv/bin/python -m asteria.observed_ml
+      - run: .venv/bin/python -m asteria.vetting
+      - run: .venv/bin/python -m asteria.impulses
+      - run: .venv/bin/python -m asteria.hybrid
+      - run: .venv/bin/python -m pytest -q tests/test_research.py tests/test_stage3.py
+      - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        with:
+          name: candidate
+          path: |
+            runs/kepler-v1/
+            web/public/research/scores.json
+            web/public/stage3.json
+            experiments/v2/*lock.json
+            cache/v2/*.joblib
+            cache/v2/*.pt
+          if-no-files-found: error
+
+

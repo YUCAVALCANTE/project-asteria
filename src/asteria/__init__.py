@@ -1,0 +1,1 @@
+"""Asteria • laboratório de fotometria."""

@@ -1,0 +1,1154 @@
+[
+  {
+    "radius": [
+      0.5,
+      1.0
+    ],
+    "period": [
+      1,
+      3
+    ],
+    "eligible": 3,
+    "recovered": 1,
+    "ci95": [
+      0.008403758659612647,
+      0.9057006759497537
+    ],
+    "attempts": [
+      {
+        "orbit": {
+          "radius": 0.9292989599556912,
+          "period": 2.5479120971119267,
+          "inclination": 90,
+          "epoch": 1.7768324373794548,
+          "mass_star": 1,
+          "radius_star": 1
+        },
+        "status": "Sinal perdido",
+        "observed": 32,
+        "rank": null,
+        "source": {
+          "target": "demo",
+          "mission": "Fict\u00edcia",
+          "origin": "Dia 0 simulado",
+          "seed": 1405681632,
+          "noise": 120,
+          "cadence": 0.020833333333333332,
+          "exposure": 0.020833333333333332,
+          "version": "asteria-0.1.0",
+          "model": "BLS-1",
+          "star": "Hip\u00f3tese solar \u2022 disco uniforme",
+          "digest": "fd56f489fd3e5bfa87c825b8c474e1799ee9b1d958d91fccfb35fd1e44c96288"
+        }
+      },
+      {
+        "orbit": {
+          "radius": 0.987811175818378,
+          "period": 1.188354695775299,
+          "inclination": 90,
+          "epoch": 0.9045039390012477,
+          "mass_star": 1,
+          "radius_star": 1
+        },
+        "status": "Recuperado",
+        "observed": 70,
+        "rank": 1,
+        "source": {
+          "target": "demo",
+          "mission": "Fict\u00edcia",
+          "origin": "Dia 0 simulado",
+          "seed": 942484272,
+          "noise": 120,
+          "cadence": 0.020833333333333332,
+          "exposure": 0.020833333333333332,
+          "version": "asteria-0.1.0",
+          "model": "BLS-1",
+          "star": "Hip\u00f3tese solar \u2022 disco uniforme",
+          "digest": "8805e11ba1a56dbab265963715dea30d6a78d7d85e0b6dfbf31bb73b5bb44758"
+        }
+      },
+      {
+        "orbit": {
+          "radius": 0.7251929689477836,
+          "period": 2.5721286105539076,
+          "inclination": 90,
+          "epoch": 0.9537402068654833,
+          "mass_star": 1,
+          "radius_star": 1
+        },
+        "status": "Sinal perdido",
+        "observed": 32,
+        "rank": null,
+        "source": {
+          "target": "demo",
+          "mission": "Fict\u00edcia",
+          "origin": "Dia 0 simulado",
+          "seed": 1102145673,
+          "noise": 120,
+          "cadence": 0.020833333333333332,
+          "exposure": 0.020833333333333332,
+          "version": "asteria-0.1.0",
+          "model": "BLS-1",
+          "star": "Hip\u00f3tese solar \u2022 disco uniforme",
+          "digest": "f751b3e204f308e6396a0dd9da032e1ce7e6c1fda61fc9dc76dc60070f6577c6"
+        }
+      }
+    ]
+  },
+  {
+    "radius": [
+      0.5,
+      1.0
+    ],
+    "period": [
+      3,
+      10
+    ],
+    "eligible": 3,
+    "recovered": 0,
+    "ci95": [
+      0.0,
+      0.7075982261787133
+    ],
+    "attempts": [
+      {
+        "orbit": {
+          "radius": 0.8219325600403322,
+          "period": 9.487354921940213,
+          "inclination": 90,
+          "epoch": 7.805831441248479,
+          "mass_star": 1,
+          "radius_star": 1
+        },
+        "status": "Sinal perdido",
+        "observed": 8,
+        "rank": null,
+        "source": {
+          "target": "demo",
+          "mission": "Fict\u00edcia",
+          "origin": "Dia 0 simulado",
+          "seed": 275121931,
+          "noise": 120,
+          "cadence": 0.020833333333333332,
+          "exposure": 0.020833333333333332,
+          "version": "asteria-0.1.0",
+          "model": "BLS-1",
+          "star": "Hip\u00f3tese solar \u2022 disco uniforme",
+          "digest": "a4252badeebe0a7c4b6dd9c0ea5569f39ac92812705eda078ddc2cc9d790bcb8"
+        }
+      },
+      {
+        "orbit": {
+          "radius": 0.7772923935079175,
+          "period": 6.103899391791318,
+          "inclination": 90,
+          "epoch": 0.3895341107200665,
+          "mass_star": 1,
+          "radius_star": 1
+        },
+        "status": "Sinal perdido",
+        "observed": 14,
+        "rank": null,
+        "source": {
+          "target": "demo",
+          "mission": "Fict\u00edcia",
+          "origin": "Dia 0 simulado",
+          "seed": 967354525,
+          "noise": 120,
+          "cadence": 0.020833333333333332,
+          "exposure": 0.020833333333333332,
+          "version": "asteria-0.1.0",
+          "model": "BLS-1",
+          "star": "Hip\u00f3tese solar \u2022 disco uniforme",
+          "digest": "6bb97eba0e6f60bfead267beab67de2918c15f7b1f1d4298f5ceb480ce0e75ce"
+        }
+      },
+      {
+        "orbit": {
+          "radius": 0.8158321995610325,
+          "period": 8.793418203948075,
+          "inclination": 90,
+          "epoch": 6.666182533856583,
+          "mass_star": 1,
+          "radius_star": 1
+        },
+        "status": "Sinal perdido",
+        "observed": 9,
+        "rank": null,
+        "source": {
+          "target": "demo",
+          "mission": "Fict\u00edcia",
+          "origin": "Dia 0 simulado",
+          "seed": 487991439,
+          "noise": 120,
+          "cadence": 0.020833333333333332,
+          "exposure": 0.020833333333333332,
+          "version": "asteria-0.1.0",
+          "model": "BLS-1",
+          "star": "Hip\u00f3tese solar \u2022 disco uniforme",
+          "digest": "70051b78c84d122ac068d9d3ccc72d575318573f807795d5fa5315d586c21e86"
+        }
+      }
+    ]
+  },
+  {
+    "radius": [
+      0.5,
+      1.0
+    ],
+    "period": [
+      10,
+      30
+    ],
+    "eligible": 3,
+    "recovered": 0,
+    "ci95": [
+      0.0,
+      0.7075982261787133
+    ],
+    "attempts": [
+      {
+        "orbit": {
+          "radius": 0.9465605606610988,
+          "period": 17.09051936259737,
+          "inclination": 90,
+          "epoch": 13.30297822826538,
+          "mass_star": 1,
+          "radius_star": 1
+        },
+        "status": "Sinal perdido",
+        "observed": 5,
+        "rank": null,
+        "source": {
+          "target": "demo",
+          "mission": "Fict\u00edcia",
+          "origin": "Dia 0 simulado",
+          "seed": 145857092,
+          "noise": 120,
+          "cadence": 0.020833333333333332,
+          "exposure": 0.020833333333333332,
+          "version": "asteria-0.1.0",
+          "model": "BLS-1",
+          "star": "Hip\u00f3tese solar \u2022 disco uniforme",
+          "digest": "42569106d92e8e8f045e731dd29d9ec06590caf35313d117c9e17f0560f3244a"
+        }
+      },
+      {
+        "orbit": {
+          "radius": 0.7333605018635171,
+          "period": 13.892774157039351,
+          "inclination": 90,
+          "epoch": 0.6085558253098164,
+          "mass_star": 1,
+          "radius_star": 1
+        },
+        "status": "Sinal perdido",
+        "observed": 5,
+        "rank": null,
+        "source": {
+          "target": "demo",
+          "mission": "Fict\u00edcia",
+          "origin": "Dia 0 simulado",
+          "seed": 2084558134,
+          "noise": 120,
+          "cadence": 0.020833333333333332,
+          "exposure": 0.020833333333333332,
+          "version": "asteria-0.1.0",
+          "model": "BLS-1",
+          "star": "Hip\u00f3tese solar \u2022 disco uniforme",
+          "digest": "621d3409e8cdca0c802c53c5bac396a10654794673a2e6afd6cf2950802ff18a"
+        }
+      },
+      {
+        "orbit": {
+          "radius": 0.8723810779539085,
+          "period": 13.085789841350957,
+          "inclination": 90,
+          "epoch": 12.660629028095768,
+          "mass_star": 1,
+          "radius_star": 1
+        },
+        "status": "Sinal perdido",
+        "observed": 6,
+        "rank": null,
+        "source": {
+          "target": "demo",
+          "mission": "Fict\u00edcia",
+          "origin": "Dia 0 simulado",
+          "seed": 1596387605,
+          "noise": 120,
+          "cadence": 0.020833333333333332,
+          "exposure": 0.020833333333333332,
+          "version": "asteria-0.1.0",
+          "model": "BLS-1",
+          "star": "Hip\u00f3tese solar \u2022 disco uniforme",
+          "digest": "ea5b41a4bedba121a7f8dbce6b72c93d8e8c0993d8297985a4501b0674f09e57"
+        }
+      }
+    ]
+  },
+  {
+    "radius": [
+      1,
+      2
+    ],
+    "period": [
+      1,
+      3
+    ],
+    "eligible": 3,
+    "recovered": 3,
+    "ci95": [
+      0.2924017738212867,
+      1.0
+    ],
+    "attempts": [
+      {
+        "orbit": {
+          "radius": 1.3704597060348689,
+          "period": 1.6516507162763039,
+          "inclination": 90,
+          "epoch": 0.7755421920253891,
+          "mass_star": 1,
+          "radius_star": 1
+        },
+        "status": "Recuperado",
+        "observed": 51,
+        "rank": 1,
+        "source": {
+          "target": "demo",
+          "mission": "Fict\u00edcia",
+          "origin": "Dia 0 simulado",
+          "seed": 1466836457,
+          "noise": 120,
+          "cadence": 0.020833333333333332,
+          "exposure": 0.020833333333333332,
+          "version": "asteria-0.1.0",
+          "model": "BLS-1",
+          "star": "Hip\u00f3tese solar \u2022 disco uniforme",
+          "digest": "f0134ff3b2f0a11d62b001ffb308ed47d35dafb197aa5900861df1f076341e4d"
+        }
+      },
+      {
+        "orbit": {
+          "radius": 1.4757049262259336,
+          "period": 1.3789427181685714,
+          "inclination": 90,
+          "epoch": 0.3128949945580873,
+          "mass_star": 1,
+          "radius_star": 1
+        },
+        "status": "Recuperado",
+        "observed": 62,
+        "rank": 1,
+        "source": {
+          "target": "demo",
+          "mission": "Fict\u00edcia",
+          "origin": "Dia 0 simulado",
+          "seed": 994157307,
+          "noise": 120,
+          "cadence": 0.020833333333333332,
+          "exposure": 0.020833333333333332,
+          "version": "asteria-0.1.0",
+          "model": "BLS-1",
+          "star": "Hip\u00f3tese solar \u2022 disco uniforme",
+          "digest": "379cea882639a6171031c29d70ac39b9932ececda5abd4b4dce06b3eb243b501"
+        }
+      },
+      {
+        "orbit": {
+          "radius": 1.4371519188723307,
+          "period": 2.3396279893650207,
+          "inclination": 90,
+          "epoch": 1.9481572136308907,
+          "mass_star": 1,
+          "radius_star": 1
+        },
+        "status": "Recuperado",
+        "observed": 37,
+        "rank": 1,
+        "source": {
+          "target": "demo",
+          "mission": "Fict\u00edcia",
+          "origin": "Dia 0 simulado",
+          "seed": 279004308,
+          "noise": 120,
+          "cadence": 0.020833333333333332,
+          "exposure": 0.020833333333333332,
+          "version": "asteria-0.1.0",
+          "model": "BLS-1",
+          "star": "Hip\u00f3tese solar \u2022 disco uniforme",
+          "digest": "bf3d6a3a2e32b090b3d83d1afca34b986580297a94c176dd371d6ef48aaa83b4"
+        }
+      }
+    ]
+  },
+  {
+    "radius": [
+      1,
+      2
+    ],
+    "period": [
+      3,
+      10
+    ],
+    "eligible": 3,
+    "recovered": 3,
+    "ci95": [
+      0.2924017738212867,
+      1.0
+    ],
+    "attempts": [
+      {
+        "orbit": {
+          "radius": 1.832259801395201,
+          "period": 7.901855714015744,
+          "inclination": 90,
+          "epoch": 6.359131836722312,
+          "mass_star": 1,
+          "radius_star": 1
+        },
+        "status": "Recuperado",
+        "observed": 11,
+        "rank": 1,
+        "source": {
+          "target": "demo",
+          "mission": "Fict\u00edcia",
+          "origin": "Dia 0 simulado",
+          "seed": 208792607,
+          "noise": 120,
+          "cadence": 0.020833333333333332,
+          "exposure": 0.020833333333333332,
+          "version": "asteria-0.1.0",
+          "model": "BLS-1",
+          "star": "Hip\u00f3tese solar \u2022 disco uniforme",
+          "digest": "60969621d0d762e39a36f83d83508a43a37412a3435aa6f5e854365dcdc7c7d2"
+        }
+      },
+      {
+        "orbit": {
+          "radius": 1.288328103930244,
+          "period": 5.712348653211221,
+          "inclination": 90,
+          "epoch": 3.8986522729541644,
+          "mass_star": 1,
+          "radius_star": 1
+        },
+        "status": "Recuperado",
+        "observed": 15,
+        "rank": 1,
+        "source": {
+          "target": "demo",
+          "mission": "Fict\u00edcia",
+          "origin": "Dia 0 simulado",
+          "seed": 670802254,
+          "noise": 120,
+          "cadence": 0.020833333333333332,
+          "exposure": 0.020833333333333332,
+          "version": "asteria-0.1.0",
+          "model": "BLS-1",
+          "star": "Hip\u00f3tese solar \u2022 disco uniforme",
+          "digest": "8c26176f9f56d990ff273cb7569c251c77e9d23dbc5bbc7839ad0744aea0bb19"
+        }
+      },
+      {
+        "orbit": {
+          "radius": 1.0073622697510056,
+          "period": 3.978267385265169,
+          "inclination": 90,
+          "epoch": 3.130595585686853,
+          "mass_star": 1,
+          "radius_star": 1
+        },
+        "status": "Recuperado",
+        "observed": 20,
+        "rank": 1,
+        "source": {
+          "target": "demo",
+          "mission": "Fict\u00edcia",
+          "origin": "Dia 0 simulado",
+          "seed": 1788288546,
+          "noise": 120,
+          "cadence": 0.020833333333333332,
+          "exposure": 0.020833333333333332,
+          "version": "asteria-0.1.0",
+          "model": "BLS-1",
+          "star": "Hip\u00f3tese solar \u2022 disco uniforme",
+          "digest": "d460c9a3b1f04527a35192191d54ca6b76d8fdc3e5e740ed74f7cc4c7ea7ea56"
+        }
+      }
+    ]
+  },
+  {
+    "radius": [
+      1,
+      2
+    ],
+    "period": [
+      10,
+      30
+    ],
+    "eligible": 3,
+    "recovered": 2,
+    "ci95": [
+      0.09429932405024613,
+      0.9915962413403874
+    ],
+    "attempts": [
+      {
+        "orbit": {
+          "radius": 1.7051653786263352,
+          "period": 23.297017131840644,
+          "inclination": 90,
+          "epoch": 18.188657611044132,
+          "mass_star": 1,
+          "radius_star": 1
+        },
+        "status": "Recuperado",
+        "observed": 3,
+        "rank": 1,
+        "source": {
+          "target": "demo",
+          "mission": "Fict\u00edcia",
+          "origin": "Dia 0 simulado",
+          "seed": 429299595,
+          "noise": 120,
+          "cadence": 0.020833333333333332,
+          "exposure": 0.020833333333333332,
+          "version": "asteria-0.1.0",
+          "model": "BLS-1",
+          "star": "Hip\u00f3tese solar \u2022 disco uniforme",
+          "digest": "238c50c4a57c3d45dcb01ca4054d764487ac22abffec8bdcf6280ba4c6c58318"
+        }
+      },
+      {
+        "orbit": {
+          "radius": 1.1397969981276574,
+          "period": 19.1783155107668,
+          "inclination": 90,
+          "epoch": 2.1964938857442218,
+          "mass_star": 1,
+          "radius_star": 1
+        },
+        "status": "Recuperado",
+        "observed": 5,
+        "rank": 1,
+        "source": {
+          "target": "demo",
+          "mission": "Fict\u00edcia",
+          "origin": "Dia 0 simulado",
+          "seed": 1085781156,
+          "noise": 120,
+          "cadence": 0.020833333333333332,
+          "exposure": 0.020833333333333332,
+          "version": "asteria-0.1.0",
+          "model": "BLS-1",
+          "star": "Hip\u00f3tese solar \u2022 disco uniforme",
+          "digest": "358ae0e00d0dd3defcafcb20ed1ff7bfb7cde712b2391971200353b7fc99341c"
+        }
+      },
+      {
+        "orbit": {
+          "radius": 1.4710962061431325,
+          "period": 23.368059235809433,
+          "inclination": 90,
+          "epoch": 13.208470818470708,
+          "mass_star": 1,
+          "radius_star": 1
+        },
+        "status": "Sinal perdido",
+        "observed": 4,
+        "rank": null,
+        "source": {
+          "target": "demo",
+          "mission": "Fict\u00edcia",
+          "origin": "Dia 0 simulado",
+          "seed": 1221362418,
+          "noise": 120,
+          "cadence": 0.020833333333333332,
+          "exposure": 0.020833333333333332,
+          "version": "asteria-0.1.0",
+          "model": "BLS-1",
+          "star": "Hip\u00f3tese solar \u2022 disco uniforme",
+          "digest": "c911679063d68840407229513d016d7ba32281d9d3f9c4f5e9124753e4870e34"
+        }
+      }
+    ]
+  },
+  {
+    "radius": [
+      2,
+      4
+    ],
+    "period": [
+      1,
+      3
+    ],
+    "eligible": 3,
+    "recovered": 3,
+    "ci95": [
+      0.2924017738212867,
+      1.0
+    ],
+    "attempts": [
+      {
+        "orbit": {
+          "radius": 3.1071588013159914,
+          "period": 2.529997714832051,
+          "inclination": 90,
+          "epoch": 1.4147928388036157,
+          "mass_star": 1,
+          "radius_star": 1
+        },
+        "status": "Recuperado",
+        "observed": 34,
+        "rank": 1,
+        "source": {
+          "target": "demo",
+          "mission": "Fict\u00edcia",
+          "origin": "Dia 0 simulado",
+          "seed": 1233945443,
+          "noise": 120,
+          "cadence": 0.020833333333333332,
+          "exposure": 0.020833333333333332,
+          "version": "asteria-0.1.0",
+          "model": "BLS-1",
+          "star": "Hip\u00f3tese solar \u2022 disco uniforme",
+          "digest": "41f5b8919538f838ce4c25f071257ca9cbe69de8f830b157b9b18b7cd0ba10f0"
+        }
+      },
+      {
+        "orbit": {
+          "radius": 2.061635669135879,
+          "period": 1.6079001961252244,
+          "inclination": 90,
+          "epoch": 0.7021979757980114,
+          "mass_star": 1,
+          "radius_star": 1
+        },
+        "status": "Recuperado",
+        "observed": 54,
+        "rank": 1,
+        "source": {
+          "target": "demo",
+          "mission": "Fict\u00edcia",
+          "origin": "Dia 0 simulado",
+          "seed": 1363047213,
+          "noise": 120,
+          "cadence": 0.020833333333333332,
+          "exposure": 0.020833333333333332,
+          "version": "asteria-0.1.0",
+          "model": "BLS-1",
+          "star": "Hip\u00f3tese solar \u2022 disco uniforme",
+          "digest": "be4d23d20de79f285fb7c94a2673004fcac6384a3ff88411d7a85c7c83eaaefc"
+        }
+      },
+      {
+        "orbit": {
+          "radius": 3.7068061465363322,
+          "period": 1.4291693456390584,
+          "inclination": 90,
+          "epoch": 0.33433914193330677,
+          "mass_star": 1,
+          "radius_star": 1
+        },
+        "status": "Recuperado",
+        "observed": 58,
+        "rank": 1,
+        "source": {
+          "target": "demo",
+          "mission": "Fict\u00edcia",
+          "origin": "Dia 0 simulado",
+          "seed": 593883019,
+          "noise": 120,
+          "cadence": 0.020833333333333332,
+          "exposure": 0.020833333333333332,
+          "version": "asteria-0.1.0",
+          "model": "BLS-1",
+          "star": "Hip\u00f3tese solar \u2022 disco uniforme",
+          "digest": "8cb622f99889ab1a14ddebf0f6424f84bcd8a3805cab4419f1d7d3dad8650e6f"
+        }
+      }
+    ]
+  },
+  {
+    "radius": [
+      2,
+      4
+    ],
+    "period": [
+      3,
+      10
+    ],
+    "eligible": 3,
+    "recovered": 3,
+    "ci95": [
+      0.2924017738212867,
+      1.0
+    ],
+    "attempts": [
+      {
+        "orbit": {
+          "radius": 2.5627677840439933,
+          "period": 3.408119191823462,
+          "inclination": 90,
+          "epoch": 1.000602520444203,
+          "mass_star": 1,
+          "radius_star": 1
+        },
+        "status": "Recuperado",
+        "observed": 26,
+        "rank": 1,
+        "source": {
+          "target": "demo",
+          "mission": "Fict\u00edcia",
+          "origin": "Dia 0 simulado",
+          "seed": 877308582,
+          "noise": 120,
+          "cadence": 0.020833333333333332,
+          "exposure": 0.020833333333333332,
+          "version": "asteria-0.1.0",
+          "model": "BLS-1",
+          "star": "Hip\u00f3tese solar \u2022 disco uniforme",
+          "digest": "9b033f58e3e5d760369e09c05d9b94cee823f1f2cbf1657bad5ed152cc5c2523"
+        }
+      },
+      {
+        "orbit": {
+          "radius": 3.567796418212827,
+          "period": 7.633415603088265,
+          "inclination": 90,
+          "epoch": 5.070981344077885,
+          "mass_star": 1,
+          "radius_star": 1
+        },
+        "status": "Recuperado",
+        "observed": 11,
+        "rank": 1,
+        "source": {
+          "target": "demo",
+          "mission": "Fict\u00edcia",
+          "origin": "Dia 0 simulado",
+          "seed": 271185814,
+          "noise": 120,
+          "cadence": 0.020833333333333332,
+          "exposure": 0.020833333333333332,
+          "version": "asteria-0.1.0",
+          "model": "BLS-1",
+          "star": "Hip\u00f3tese solar \u2022 disco uniforme",
+          "digest": "ceff079b3c94238accd7a7ca77e9c5f54b77b33f8cfda5cac90c74c6bdbba58f"
+        }
+      },
+      {
+        "orbit": {
+          "radius": 3.6280407693320695,
+          "period": 5.844708030080493,
+          "inclination": 90,
+          "epoch": 0.9759079657905442,
+          "mass_star": 1,
+          "radius_star": 1
+        },
+        "status": "Recuperado",
+        "observed": 15,
+        "rank": 1,
+        "source": {
+          "target": "demo",
+          "mission": "Fict\u00edcia",
+          "origin": "Dia 0 simulado",
+          "seed": 1196217438,
+          "noise": 120,
+          "cadence": 0.020833333333333332,
+          "exposure": 0.020833333333333332,
+          "version": "asteria-0.1.0",
+          "model": "BLS-1",
+          "star": "Hip\u00f3tese solar \u2022 disco uniforme",
+          "digest": "4b90e077f9b1d32afb06601ce87339ae4e5ed66ac91c8fa28fa80930ea7b48fc"
+        }
+      }
+    ]
+  },
+  {
+    "radius": [
+      2,
+      4
+    ],
+    "period": [
+      10,
+      30
+    ],
+    "eligible": 3,
+    "recovered": 3,
+    "ci95": [
+      0.2924017738212867,
+      1.0
+    ],
+    "attempts": [
+      {
+        "orbit": {
+          "radius": 3.4447187011929006,
+          "period": 10.45424146267721,
+          "inclination": 90,
+          "epoch": 4.828576091160563,
+          "mass_star": 1,
+          "radius_star": 1
+        },
+        "status": "Recuperado",
+        "observed": 9,
+        "rank": 1,
+        "source": {
+          "target": "demo",
+          "mission": "Fict\u00edcia",
+          "origin": "Dia 0 simulado",
+          "seed": 227939461,
+          "noise": 120,
+          "cadence": 0.020833333333333332,
+          "exposure": 0.020833333333333332,
+          "version": "asteria-0.1.0",
+          "model": "BLS-1",
+          "star": "Hip\u00f3tese solar \u2022 disco uniforme",
+          "digest": "3378a18544b23163181fa89018e9d93562a816e5b82a976bfb70d4b5b030a890"
+        }
+      },
+      {
+        "orbit": {
+          "radius": 3.002089550206727,
+          "period": 13.225435580672036,
+          "inclination": 90,
+          "epoch": 2.0143939025897115,
+          "mass_star": 1,
+          "radius_star": 1
+        },
+        "status": "Recuperado",
+        "observed": 6,
+        "rank": 1,
+        "source": {
+          "target": "demo",
+          "mission": "Fict\u00edcia",
+          "origin": "Dia 0 simulado",
+          "seed": 193376308,
+          "noise": 120,
+          "cadence": 0.020833333333333332,
+          "exposure": 0.020833333333333332,
+          "version": "asteria-0.1.0",
+          "model": "BLS-1",
+          "star": "Hip\u00f3tese solar \u2022 disco uniforme",
+          "digest": "f905fa9dbbe33f7f26adfa9c41ccac5c031ca74b9ca24d3ba1786bbb641c4986"
+        }
+      },
+      {
+        "orbit": {
+          "radius": 2.762042452192965,
+          "period": 23.92640750155472,
+          "inclination": 90,
+          "epoch": 7.214101111597189,
+          "mass_star": 1,
+          "radius_star": 1
+        },
+        "status": "Recuperado",
+        "observed": 4,
+        "rank": 1,
+        "source": {
+          "target": "demo",
+          "mission": "Fict\u00edcia",
+          "origin": "Dia 0 simulado",
+          "seed": 1064348453,
+          "noise": 120,
+          "cadence": 0.020833333333333332,
+          "exposure": 0.020833333333333332,
+          "version": "asteria-0.1.0",
+          "model": "BLS-1",
+          "star": "Hip\u00f3tese solar \u2022 disco uniforme",
+          "digest": "98912a8f163979f12f9f71012da81784c16911b014788ec4c074a7e8483c7492"
+        }
+      }
+    ]
+  },
+  {
+    "radius": [
+      4,
+      8
+    ],
+    "period": [
+      1,
+      3
+    ],
+    "eligible": 3,
+    "recovered": 3,
+    "ci95": [
+      0.2924017738212867,
+      1.0
+    ],
+    "attempts": [
+      {
+        "orbit": {
+          "radius": 5.447250442213562,
+          "period": 2.260565186237777,
+          "inclination": 90,
+          "epoch": 0.19813835618252798,
+          "mass_star": 1,
+          "radius_star": 1
+        },
+        "status": "Recuperado",
+        "observed": 38,
+        "rank": 1,
+        "source": {
+          "target": "demo",
+          "mission": "Fict\u00edcia",
+          "origin": "Dia 0 simulado",
+          "seed": 958113306,
+          "noise": 120,
+          "cadence": 0.020833333333333332,
+          "exposure": 0.020833333333333332,
+          "version": "asteria-0.1.0",
+          "model": "BLS-1",
+          "star": "Hip\u00f3tese solar \u2022 disco uniforme",
+          "digest": "213fce297b565dd60ba3f51f278c963132ea5643170b42edf8487b4ae22b79ba"
+        }
+      },
+      {
+        "orbit": {
+          "radius": 7.634322762830428,
+          "period": 1.2360118042410306,
+          "inclination": 90,
+          "epoch": 0.8648462769017448,
+          "mass_star": 1,
+          "radius_star": 1
+        },
+        "status": "Recuperado",
+        "observed": 69,
+        "rank": 1,
+        "source": {
+          "target": "demo",
+          "mission": "Fict\u00edcia",
+          "origin": "Dia 0 simulado",
+          "seed": 727876280,
+          "noise": 120,
+          "cadence": 0.020833333333333332,
+          "exposure": 0.020833333333333332,
+          "version": "asteria-0.1.0",
+          "model": "BLS-1",
+          "star": "Hip\u00f3tese solar \u2022 disco uniforme",
+          "digest": "a69ef8041b23688ce430f9da5afcdb90729047314bc8ba582ceb950c6fa716ff"
+        }
+      },
+      {
+        "orbit": {
+          "radius": 7.876705509390895,
+          "period": 1.5317399229190392,
+          "inclination": 90,
+          "epoch": 1.1928438496136984,
+          "mass_star": 1,
+          "radius_star": 1
+        },
+        "status": "Recuperado",
+        "observed": 55,
+        "rank": 1,
+        "source": {
+          "target": "demo",
+          "mission": "Fict\u00edcia",
+          "origin": "Dia 0 simulado",
+          "seed": 2065659505,
+          "noise": 120,
+          "cadence": 0.020833333333333332,
+          "exposure": 0.020833333333333332,
+          "version": "asteria-0.1.0",
+          "model": "BLS-1",
+          "star": "Hip\u00f3tese solar \u2022 disco uniforme",
+          "digest": "9893f6bc3c275062fc0a7c313635eda7f7113d174c560c5abd9973d35ea26eb3"
+        }
+      }
+    ]
+  },
+  {
+    "radius": [
+      4,
+      8
+    ],
+    "period": [
+      3,
+      10
+    ],
+    "eligible": 3,
+    "recovered": 3,
+    "ci95": [
+      0.2924017738212867,
+      1.0
+    ],
+    "attempts": [
+      {
+        "orbit": {
+          "radius": 5.088966247380636,
+          "period": 8.01823132411297,
+          "inclination": 90,
+          "epoch": 0.7728850321005758,
+          "mass_star": 1,
+          "radius_star": 1
+        },
+        "status": "Recuperado",
+        "observed": 11,
+        "rank": 1,
+        "source": {
+          "target": "demo",
+          "mission": "Fict\u00edcia",
+          "origin": "Dia 0 simulado",
+          "seed": 1694378690,
+          "noise": 120,
+          "cadence": 0.020833333333333332,
+          "exposure": 0.020833333333333332,
+          "version": "asteria-0.1.0",
+          "model": "BLS-1",
+          "star": "Hip\u00f3tese solar \u2022 disco uniforme",
+          "digest": "5e8e651a0659bb28021039efa9f608d6ddbde0860268c6f55e05b86e6fcbc89e"
+        }
+      },
+      {
+        "orbit": {
+          "radius": 5.823105159334444,
+          "period": 9.318216775806892,
+          "inclination": 90,
+          "epoch": 1.885665700643645,
+          "mass_star": 1,
+          "radius_star": 1
+        },
+        "status": "Recuperado",
+        "observed": 10,
+        "rank": 1,
+        "source": {
+          "target": "demo",
+          "mission": "Fict\u00edcia",
+          "origin": "Dia 0 simulado",
+          "seed": 964996477,
+          "noise": 120,
+          "cadence": 0.020833333333333332,
+          "exposure": 0.020833333333333332,
+          "version": "asteria-0.1.0",
+          "model": "BLS-1",
+          "star": "Hip\u00f3tese solar \u2022 disco uniforme",
+          "digest": "f933128816f3b58884b912ee419a5eb39293bc3acf0d72dc6c94b2e47c34076c"
+        }
+      },
+      {
+        "orbit": {
+          "radius": 4.707091131756927,
+          "period": 5.141696369054568,
+          "inclination": 90,
+          "epoch": 4.404450554198045,
+          "mass_star": 1,
+          "radius_star": 1
+        },
+        "status": "Recuperado",
+        "observed": 17,
+        "rank": 1,
+        "source": {
+          "target": "demo",
+          "mission": "Fict\u00edcia",
+          "origin": "Dia 0 simulado",
+          "seed": 1736585730,
+          "noise": 120,
+          "cadence": 0.020833333333333332,
+          "exposure": 0.020833333333333332,
+          "version": "asteria-0.1.0",
+          "model": "BLS-1",
+          "star": "Hip\u00f3tese solar \u2022 disco uniforme",
+          "digest": "0ae59f306e9490fe50370a71c01a01a2b4fb43b14c791c9257277f59e7ae6084"
+        }
+      }
+    ]
+  },
+  {
+    "radius": [
+      4,
+      8
+    ],
+    "period": [
+      10,
+      30
+    ],
+    "eligible": 3,
+    "recovered": 3,
+    "ci95": [
+      0.2924017738212867,
+      1.0
+    ],
+    "attempts": [
+      {
+        "orbit": {
+          "radius": 6.877851823803747,
+          "period": 25.170390596704202,
+          "inclination": 90,
+          "epoch": 10.875950585256605,
+          "mass_star": 1,
+          "radius_star": 1
+        },
+        "status": "Recuperado",
+        "observed": 4,
+        "rank": 1,
+        "source": {
+          "target": "demo",
+          "mission": "Fict\u00edcia",
+          "origin": "Dia 0 simulado",
+          "seed": 1243864552,
+          "noise": 120,
+          "cadence": 0.020833333333333332,
+          "exposure": 0.020833333333333332,
+          "version": "asteria-0.1.0",
+          "model": "BLS-1",
+          "star": "Hip\u00f3tese solar \u2022 disco uniforme",
+          "digest": "2e63ffc17289865342bda8fa8b905dcf2a380cdae1cc16f1de3b6657eb266746"
+        }
+      },
+      {
+        "orbit": {
+          "radius": 6.5993864062192795,
+          "period": 22.546176814048863,
+          "inclination": 90,
+          "epoch": 1.9038965953622637,
+          "mass_star": 1,
+          "radius_star": 1
+        },
+        "status": "Recuperado",
+        "observed": 4,
+        "rank": 1,
+        "source": {
+          "target": "demo",
+          "mission": "Fict\u00edcia",
+          "origin": "Dia 0 simulado",
+          "seed": 301129327,
+          "noise": 120,
+          "cadence": 0.020833333333333332,
+          "exposure": 0.020833333333333332,
+          "version": "asteria-0.1.0",
+          "model": "BLS-1",
+          "star": "Hip\u00f3tese solar \u2022 disco uniforme",
+          "digest": "47fbccc68b834d476690c67a25f9724a0b1ddd9b967842fbc0ef82c93f8bc402"
+        }
+      },
+      {
+        "orbit": {
+          "radius": 4.16645669544757,
+          "period": 18.31614804341219,
+          "inclination": 90,
+          "epoch": 9.048008977369081,
+          "mass_star": 1,
+          "radius_star": 1
+        },
+        "status": "Recuperado",
+        "observed": 5,
+        "rank": 1,
+        "source": {
+          "target": "demo",
+          "mission": "Fict\u00edcia",
+          "origin": "Dia 0 simulado",
+          "seed": 1254340837,
+          "noise": 120,
+          "cadence": 0.020833333333333332,
+          "exposure": 0.020833333333333332,
+          "version": "asteria-0.1.0",
+          "model": "BLS-1",
+          "star": "Hip\u00f3tese solar \u2022 disco uniforme",
+          "digest": "ee939d6d1132e767f14a63c16c1ec35e6586485aac114df30010cf9d3b1a5fd5"
+        }
+      }
+    ]
+  }
+]

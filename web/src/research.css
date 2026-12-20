@@ -1,0 +1,100 @@
+.research {
+  padding: 34px 0 16px;
+  border-top: 1px solid;
+  scroll-margin-top: 14px;
+}
+.research h2 {
+  font-size: clamp(31px, 3.6vw, 52px);
+  letter-spacing: -0.055em;
+  line-height: 1.05;
+  margin: 12px 0;
+}
+.research p {
+  font-size: 14px;
+  color: #41444b;
+}
+.research h3 {
+  margin: 6px 0;
+  font-size: 26px;
+  letter-spacing: -1.2px;
+}
+.pick {
+  margin: 22px 0;
+  justify-content: flex-start !important;
+  flex-wrap: wrap;
+}
+.analysis {
+  display: grid;
+  grid-template-columns: minmax(0, 1.7fr) minmax(300px, 1fr);
+  border-block: 1px solid;
+}
+.trace {
+  padding: 16px 24px 10px 0;
+  min-width: 0;
+}
+.trace canvas {
+  width: 100%;
+  height: 244px;
+  cursor: default;
+  touch-action: auto;
+}
+.trace .row,
+.research .links {
+  flex-wrap: wrap;
+}
+.score {
+  background: #e9e5fa;
+  padding: 28px;
+  border-left: 1px solid;
+}
+.score h3 {
+  font-size: 34px;
+  margin: 18px 0;
+}
+.score .row {
+  padding: 12px 0;
+  border-block-start: 1px solid #aea9bf;
+}
+.research a {
+  color: #154096;
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  font-size: 14px;
+}
+.links {
+  padding-top: 16px;
+}
+.metrics summary {
+  font-weight: 600;
+}
+@media (max-width: 820px) {
+  .analysis {
+    grid-template-columns: minmax(0, 1fr);
+  }
+  .score {
+    border: 0;
+    border-top: 1px solid;
+    padding: 18px;
+  }
+  .trace {
+    padding: 12px 0;
+  }
+  .metrics th,
+  .metrics td {
+    padding: 7px 2px;
+    font-size: 11px;
+  }
+  .pick select {
+    width: 100%;
+  }
+}
+@media (max-width: 600px) {
+  header .wrap nav {
+    gap: 6px;
+    flex-wrap: wrap;
+  }
+  header .wrap nav button {
+    font-size: 11px;
+  }
+}

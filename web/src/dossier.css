@@ -1,0 +1,193 @@
+.casebook {
+  padding: 34px 0 4px;
+  border-top: 1px solid;
+  scroll-margin-top: 12px;
+}
+.casebook h3 {
+  font: 600 clamp(24px, 2.3vw, 36px)/1.1 Inter;
+  letter-spacing: -0.05em;
+  margin: 12px 0;
+}
+.casebook h4 {
+  font: 600 20px/1.18 Inter;
+  letter-spacing: -0.65px;
+  margin: 21px 0 10px;
+}
+.casefilters,
+.caseactions,
+.casehead,
+.casehead > div {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 10px;
+}
+.caseactions a,
+.casebook a,
+.watchdetail a {
+  color: #0046ad;
+  font: 14px Inter;
+}
+.caseactions a {
+  padding: 12px 17px;
+  background: #161923;
+  color: white;
+  border-radius: 30px;
+  text-decoration: none;
+}
+.caseactions a:hover {
+  background: #0048b1;
+}
+.casefilters {
+  padding: 10px 0 18px;
+}
+.casefilters select {
+  min-width: 0;
+  max-width: 100%;
+}
+.casehead {
+  justify-content: space-between;
+  border-top: 1px solid;
+  padding: 14px 0;
+}
+.casesplit,
+.casepair,
+.casecheck {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  border-block: 1px solid;
+}
+.casesplit > div,
+.casecheck > div,
+.casepair > div {
+  min-width: 0;
+  padding: 20px 24px;
+}
+.casebook p {
+  line-height: 1.55;
+  margin: 10px 0;
+}
+.casesplit > div:first-child {
+  background: #e6edfa;
+}
+.casesplit .fold {
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  background: linear-gradient(140deg, #f9f4da, #ddf0da 73%, #b2e7dc);
+}
+.fold svg {
+  width: 100%;
+  overflow: visible;
+  font: 13px "IBM Plex Mono";
+  fill: #192737;
+}
+.casepair {
+  border-bottom: none;
+  margin-top: 22px;
+}
+.casepair > div:first-child {
+  background: #f9e8da;
+}
+.casepair h4 {
+  margin-top: 0;
+}
+.casecheck {
+  border-color: #aaafac;
+}
+.casecheck > div + div,
+.casepair > div + div {
+  border-left: 1px solid var(--edge);
+}
+.caseTable {
+  overflow: auto;
+  max-height: 220px;
+}
+.caseTable > div {
+  display: grid;
+  text-align: right;
+  grid-template-columns: 1.3fr 1fr 1.2fr;
+  gap: 4px;
+  font: 12px "IBM Plex Mono";
+  padding: 7px 0;
+  border-bottom: 1px solid #b0b4b2;
+}
+.caseTable > div span:first-child {
+  text-align: left;
+}
+@media (max-width: 800px) {
+  .casesplit,
+  .casepair,
+  .casecheck {
+    grid-template-columns: minmax(0, 1fr);
+  }
+  .casecheck > div + div,
+  .casepair > div + div {
+    border: 0;
+  }
+  .casefilters select {
+    width: 100%;
+  }
+  .casesplit > div,
+  .casecheck > div,
+  .casepair > div {
+    padding: 16px;
+  }
+  .fold svg {
+    font-size: 16px;
+  }
+  .casebook .casehead button {
+    font-size: 12px;
+    padding: 0 12px;
+  }
+  .casehead h3 {
+    margin: 5px 0;
+  }
+}
+@media print {
+  body.caseprint
+    :is(
+      header,
+      footer,
+      main > *:not(#descobertas),
+      #descobertas > *:not(.casebook),
+      .casefilters,
+      .casehead > div,
+      .casebook details
+    ),
+  body.caseprint::after {
+    display: none !important;
+  }
+  body.caseprint .wrap {
+    width: 100%;
+  }
+  #descobertas,
+  .casebook {
+    border: none;
+    padding: 0;
+  }
+  .casebook .casesplit,
+  .casebook .casecheck,
+  .casebook .casepair {
+    grid-template-columns: 1fr 1fr;
+    break-inside: avoid;
+  }
+  .casebook p,
+  .casebook a {
+    font-size: 10pt;
+  }
+  .casebook .casesplit > div,
+  .casebook .casepair > div,
+  .casebook .casecheck > div {
+    padding: 10px;
+  }
+  .casebook h2 {
+    font-size: 26px;
+  }
+  .casebook h3 {
+    font-size: 21px;
+  }
+  .casebook h4 {
+    font-size: 16px;
+  }
+}

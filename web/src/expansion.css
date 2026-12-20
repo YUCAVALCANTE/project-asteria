@@ -1,0 +1,128 @@
+.xsummary,
+.xgrid {
+  display: grid;
+  border-block: 1px solid;
+  margin: 22px 0;
+}
+.xsummary {
+  grid-template-columns: repeat(3, 1fr);
+}
+.xsummary div {
+  padding: 20px;
+  border-top: 5px solid #0075bb;
+  font-size: 14px;
+}
+.xsummary div:nth-child(2) {
+  border-color: #ef4c38;
+}
+.xsummary div:last-child {
+  border-color: #f7bf18;
+}
+.xsummary strong {
+  display: block;
+  font-size: clamp(32px, 4vw, 66px);
+  letter-spacing: -0.06em;
+}
+.xgrid {
+  grid-template-columns: 1fr 1fr;
+}
+.xgrid > div {
+  min-width: 0;
+  padding: 24px;
+}
+.xcriteria {
+  background: #e9ecdb;
+}
+.xcriteria ul {
+  list-style: none;
+  padding: 0;
+}
+.xcriteria li {
+  display: flex;
+  justify-content: space-between;
+  gap: 12px;
+  padding: 10px 0;
+  border-top: 1px solid var(--edge);
+  font-size: 14px;
+}
+.xcriteria li[data-ok="true"] strong {
+  color: #004fad;
+}
+.xfilters {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  flex-wrap: wrap;
+  margin: 18px 0;
+  font-size: 14px;
+}
+.xfilters input,
+.xfollow select {
+  font: inherit;
+  padding: 10px;
+  background: transparent;
+  border: 1px solid;
+  border-radius: 3px;
+  max-width: 100%;
+  min-width: 0;
+}
+.xgrid .xcols {
+  display: grid;
+  grid-template-columns: 15% 35% 27% 23%;
+  align-items: center;
+  width: 100%;
+  padding: 16px 6px;
+  border: 0;
+  border-radius: 0;
+  border-bottom: 1px solid var(--edge);
+  font-size: 14px;
+  text-align: left;
+  gap: 0;
+  font-variant-numeric: tabular-nums;
+}
+.xgrid button.xcols[aria-pressed="true"],
+.xfilters button[aria-pressed="true"] {
+  background: #181b2b;
+  color: white;
+  box-shadow: inset 4px 0 #ffd13d;
+}
+.xgrid .xcols > * {
+  justify-self: start;
+}
+.xgrid .xcols > *:last-child {
+  justify-self: end;
+}
+.xfollow {
+  border-top: 1px solid;
+  margin: 36px 0;
+  padding: 24px 0;
+}
+#expansao h3 {
+  font-size: clamp(23px, 2.5vw, 36px);
+  letter-spacing: -0.045em;
+  margin: 18px 0 10px;
+}
+@media (max-width: 880px) {
+  .xgrid {
+    grid-template-columns: 1fr;
+  }
+  .xgrid > div {
+    padding: 14px 8px;
+  }
+  .xsummary div {
+    padding: 9px 4px;
+    font-size: 12px;
+  }
+  .xgrid .xcols {
+    font-size: 13px;
+  }
+  .xgrid .xfilters {
+    gap: 6px;
+  }
+  .xfollow select {
+    font-size: 14px;
+  }
+  .xsummary strong {
+    font-size: clamp(20px, 7vw, 32px);
+  }
+}
