@@ -20,9 +20,9 @@ jobs:
       - run: pipx install uv==0.14.0
       - run: uv sync --frozen --python 3.13 --extra ml
       - run: .venv/bin/python -m asteria.catalog
-      - run: .venv/bin/python -m asteria.universe
-      - run: .venv/bin/python -m asteria.monitor
+      - run: .venv/bin/python -m asteria.monitor --keep-offline
       - run: .venv/bin/python -m asteria.expansion
+      - run: .venv/bin/python -m asteria.universe
       - run: .venv/bin/python -m pytest -q
       - uses: actions/setup-node@49933ea5288caeca8642d1e84afbd3f7d6820020
         with:

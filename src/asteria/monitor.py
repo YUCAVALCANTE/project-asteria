@@ -170,18 +170,31 @@ def compare(records, cuts):
         prior.append(item)
 
 
+BULK = "https://archive.stsci.edu/tess/bulk_downloads/bulk_downloads_ffi-tp-lc-dv.html"
+
+
 def available():
-    sectors = sorted(
-        {
-            int(v)
-            for v in re.findall(
-                r'href="tesscurl_sector_([0-9]{1,3})_lc.sh"', get(INDEX).text
-            )
-        }
-    )
-    if len(sectors) < 3:
-        raise ValueError("Índice de setores indisponível")
-    return sectors
+    for source in [INDEX, BULK]:
+        try:
+            html = get(source).text
+        except OSError as exc:
+            print(source, type(exc).__name__, str(exc)[:250], flush=True)
+            if source == BULK:
+                raise
+            continue
+        sectors = sorted(
+            {
+                int(v)
+                for v in re.findall(
+                    r'href="(?:/missions/tess/download_scripts/sector/)?tesscurl_sector_([0-9]{1,3})_lc.sh"',
+                    html,
+                )
+            }
+        )
+        if len(sectors) >= 3:
+            print("Índice MAST", source, "setor", sectors[-1], flush=True)
+            return sectors
+    raise ValueError("Índice de setores indisponível")
 
 
 def plan(sectors, done):
@@ -339,5 +352,23 @@ def daily():
 
 
 if __name__ == "__main__":
-    if run()["failures"]:
-        raise SystemExit(1)
+    import argparse
+
+    parser = argparse.ArgumentParser()
+    parser.add_argument("--keep-offline", action="store_true")
+    args = parser.parse_args()
+    report = run()
+    if report["failures"]:
+        if (
+            args.keep_offline
+            and report["latest"] is None
+            and len(report["failures"]) == 1
+            and report["failures"][0].startswith("MAST · ")
+            and "ValueError" not in report["failures"][0]
+            and read(OUT / "index.json")["records"]
+        ):
+            print(
+                "::warning::MAST indisponível. Mantivemos as curvas TESS anteriores e registramos a falha."
+            )
+        else:
+            raise SystemExit(1)

@@ -71,3 +71,21 @@ def test_replay_and_offline(monkeypatch, tmp_path):
     result = m.read(out / "index.json")
     assert len(result["reports"]) == len(snapshot["reports"]) + 2
     assert result["records"] == snapshot["records"]
+
+
+def test_bulk_fallback(monkeypatch):
+    from types import SimpleNamespace
+
+    def request(url):
+        if url == m.INDEX:
+            raise OSError("offline")
+        assert url == m.BULK
+        return SimpleNamespace(
+            text="".join(
+                f'<a href="/missions/tess/download_scripts/sector/tesscurl_sector_{i}_lc.sh">'
+                for i in (107, 108, 109, 1751)
+            )
+        )
+
+    monkeypatch.setattr(m, "get", request)
+    assert m.available() == [107, 108, 109]
