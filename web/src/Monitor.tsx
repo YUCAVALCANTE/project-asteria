@@ -163,6 +163,7 @@ export function Monitor({
       </small>
       <div className="row">
         <h2>Monitoramento</h2>
+        <a href="#rotina">Redes e Gaia ↓</a>
         {r && (
           <button onClick={download}>
             <Download />

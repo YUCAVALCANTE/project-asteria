@@ -1,0 +1,75 @@
+.routine select {
+  display: block;
+  margin: 12px 0 22px;
+  max-width: 100%;
+  font-size: 14px;
+}
+.routegrid,
+.monthlyrow {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  border-block: 1px solid var(--edge);
+}
+.routegrid article,
+.monthlyrow > div {
+  padding: 22px;
+  overflow-wrap: anywhere;
+}
+.routegrid article + article,
+.monthlyrow > div + div {
+  border-left: 1px solid var(--edge);
+}
+.routegrid article:nth-child(2) {
+  background: #eae8de;
+}
+.routegrid h3 {
+  font-size: clamp(22px, 2.3vw, 34px);
+  letter-spacing: -0.05em;
+  margin: 16px 0;
+}
+.routevalue {
+  font-size: 22px;
+  letter-spacing: -0.03em;
+  color: #004e93;
+}
+.routebar,
+.monthlyrow {
+  font-size: 14px;
+  margin: 18px 0;
+  line-height: 1.7;
+}
+.routebar > div {
+  position: relative;
+  height: 12px;
+  background: #d4d2c8;
+  margin: 6px 0;
+}
+.routebar span {
+  display: block;
+  height: 100%;
+  background: linear-gradient(90deg, #28204c, #0078b8, #09ada9);
+}
+.routebar mark {
+  position: absolute;
+  top: -4px;
+  width: 2px;
+  height: 20px;
+  background: #bb2418;
+}
+.routine .routegrid small {
+  letter-spacing: 0.05em;
+}
+@media (max-width: 800px) {
+  .routegrid,
+  .monthlyrow {
+    grid-template-columns: 1fr;
+  }
+  .routegrid article + article,
+  .monthlyrow > div + div {
+    border-left: 0;
+    border-top: 1px solid var(--edge);
+  }
+  .routine select {
+    width: 100%;
+  }
+}

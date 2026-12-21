@@ -218,6 +218,9 @@ def publish(state):
                     if not (dest / "curves" / name).exists():
                         shutil.copyfile(OUT / "curves" / name, dest / "curves" / name)
             write(dest / "follow.json", followup)
+        for name in ("pipeline.json", "orbits.json"):
+            if (OUT / name).exists():
+                write(dest / name, read(OUT / name))
         write(dest / "dossiers.json", read(OUT / "dossiers.json"))
         write(dest / "index.json", state)
 
@@ -363,7 +366,12 @@ def daily():
                 or (datetime.now(UTC) - datetime.fromisoformat(last)).total_seconds()
                 >= 86400
             ):
-                run()
+                report = run()
+                if not report["failures"]:
+                    from .pipeline import run as analyze_all
+
+                    analyze_all()
+                    publish(read(path))
         except Exception:
             logging.getLogger(__name__).exception(
                 "Monitoramento interrompido. Nova tentativa em uma hora."
@@ -377,6 +385,11 @@ if __name__ == "__main__":
     parser = argparse.ArgumentParser()
     parser.add_argument("--backfill", action="store_true")
     parser.add_argument("--keep-offline", action="store_true")
+    parser.add_argument(
+        "--monthly",
+        action="store_true",
+        help="Repetir o treino se ainda não executado no mês UTC",
+    )
     args = parser.parse_args()
     report = run(backfill=args.backfill)
     if report["failures"]:
@@ -393,3 +406,7 @@ if __name__ == "__main__":
             )
         else:
             raise SystemExit(1)
+    from .pipeline import run as analyze_all
+
+    analyze_all(retrain=args.monthly)
+    publish(read(OUT / "index.json"))

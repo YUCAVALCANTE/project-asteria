@@ -587,11 +587,11 @@ for (const width of [1366, 390]) {
     const file = "**/research/gaia-check.json";
     await page.route(file, (r) => r.fulfill({ body: "{}" }));
     await section.locator("button").click();
-    await expect(section).toContainText("9 de 10", { timeout: 15000 });
+    await expect(section).toContainText("11 de 12", { timeout: 15000 });
     await expect(section).toContainText("Divergente");
     await page.unroute(file);
     await section.locator("button").click();
-    await expect(section).toContainText("10 de 10", { timeout: 15000 });
+    await expect(section).toContainText("12 de 12", { timeout: 15000 });
     expect(
       await page.evaluate(() => document.documentElement.scrollWidth),
     ).toBe(width);
@@ -643,6 +643,29 @@ for (const width of [1366, 390]) {
     expect(
       await page.evaluate(() => document.documentElement.scrollWidth),
     ).toBe(width);
+  });
+  test("Rotina científica " + width, async ({ page }) => {
+    await page.setViewportSize({ width, height: 890 });
+    await page.goto("http://127.0.0.1:8765/#rotina");
+    const s = page.locator("#rotina");
+    await expect(s.locator("h2")).toBeInViewport({ timeout: 15000 });
+    const data = require("./public/research/watch/pipeline.json");
+    await expect(s.locator("option")).toHaveCount(data.records.length);
+    const row = data.records.find((v) => v.archive && v.scores);
+    await s.locator("select").selectOption(row.id);
+    await expect(s.locator(".routebar")).toHaveCount(2);
+    await expect(s.locator(".routegrid a")).toHaveAttribute("href", row.url);
+    await s.screenshot({ path: "test-results/rotina" + width + ".png" });
+    await s.getByText("Histórico mensal das redes").click();
+    await expect(s.locator(".monthlyrow")).toHaveCount(data.history.length);
+    await s.getByText("Revisão mensal dos cinco alvos Kepler").click();
+    await expect(s.locator("details").first()).toContainText("KIC7869590");
+    expect(
+      await page.evaluate(() => document.documentElement.scrollWidth),
+    ).toBe(width);
+    await s.getByText("Método e código").click();
+    await expect(page.locator("pre code")).toContainText("def monthly");
+    await expect(page.locator(".bookgrid article")).toContainText("16.1");
   });
   test("Análise de falsos positivos " + width, async ({ page }) => {
     await page.setViewportSize({ width, height: 880 });

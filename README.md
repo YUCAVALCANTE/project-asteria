@@ -1,5 +1,9 @@
 # Project Asteria
 
+[Etapa 16.1 · Rotina científica](https://yucavalcante.com/project-asteria/#rotina) · [Método e código](https://yucavalcante.com/project-asteria/?codigo=16.1)
+
+Na segunda-feira, o fluxo semanal analisa as curvas do monitor TESS e as curvas auxiliares do acompanhamento histórico. Aplica as redes experimentais separadamente, consulta o Gaia para novos produtos e repete consultas pendentes. Na primeira execução mensal do fluxo, revisita as cinco posições Kepler e repete o treino em dados fixos revisados. O painel registra as métricas por mês. Nenhum modelo é promovido automaticamente.
+
 [Etapa 16 · Redes neurais](https://yucavalcante.com/project-asteria/#redes) · [Código e protocolo](https://yucavalcante.com/project-asteria/?codigo=16) · [Treino no GitHub Actions](https://github.com/YUCAVALCANTE/project-asteria/actions/runs/50710681568)
 
 As duas redes experimentais não substituem o monitor. A comparação usa dados reais do Kepler e um teste externo no TESS. O relatório separa a busca completa da classificação de sinais já associados.
@@ -10,7 +14,7 @@ O monitor ampliado conta alvos distintos por TIC, curvas por par TIC e setor e m
 
 **Versão 1.0.0** · [Guia de leitura](https://yucavalcante.com/project-asteria/#guia) · [Método e código](https://yucavalcante.com/project-asteria/?codigo=1) · [Triagem Kepler](https://yucavalcante.com/project-asteria/#ia) · [Gaia DR3](https://yucavalcante.com/project-asteria/#gaia) · [Conferir arquivos](https://yucavalcante.com/project-asteria/#versao)
 
-O GitHub verifica fontes diariamente. Às segundas, às 10h41 UTC, o fluxo semanal coleta dados, executa a triagem, testa e publica as mudanças aprovadas. A amostra de cinco alvos, o cruzamento com o Gaia DR3 e a avaliação da IA ficam fixos para comparação. Consulte o [histórico](CHANGELOG.md) e o [guia de reprodução](RUNBOOK.md).
+O GitHub verifica fontes diariamente. Às segundas, às 10h41 UTC, o fluxo semanal coleta dados, executa a triagem, testa e publica as mudanças aprovadas. Os relatórios originais do Gaia DR3 e da avaliação da IA ficam fixos para comparação com as novas execuções. Consulte o [histórico](CHANGELOG.md) e o [guia de reprodução](RUNBOOK.md).
 
 [Abrir o laboratório](https://yucavalcante.com/project-asteria/) · [Ranking de sinais](https://yucavalcante.com/project-asteria/#expansao) · [Open source](https://yucavalcante.com/#project-asteria)
 

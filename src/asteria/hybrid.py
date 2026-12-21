@@ -29,23 +29,21 @@ def load(rows, associated):
             for row in rows
         }
     for row in rows:
-        g, local, x = cache[row["key"]]
-        # Coarsen the sparse global view with coverage-weighted binning.
-        pairs = g[:, :2000].reshape(2, 200, 10).sum(-1)
-        global_view = np.stack([pairs[0] / pairs[1].clip(1), pairs[1] / 10])
-        x = np.sign(x) * np.log1p(abs(x) * [1e6, 24, 1, 1, 1, 1, 1])
         inputs.append(
-            (
-                global_view.clip(-4, 4),
-                local.clip(-4, 4),
-                x,
-                row["group"] in ("planet", "injected"),
-            )
+            (*features(*cache[row["key"]]), row["group"] in ("planet", "injected"))
         )
     return tuple(
         torch.tensor(np.array(v), dtype=torch.float32)
         for v in zip(*inputs, strict=True)
     )
+
+
+def features(g, local, x):
+    # Shared by the reference experiments and blind TESS inference.
+    pairs = g[:, :2000].reshape(2, 200, 10).sum(-1)
+    global_view = np.stack([pairs[0] / pairs[1].clip(1), pairs[1] / 10])
+    x = np.sign(x) * np.log1p(abs(x) * [1e6, 24, 1, 1, 1, 1, 1])
+    return global_view.clip(-4, 4), local.clip(-4, 4), x
 
 
 def arm():

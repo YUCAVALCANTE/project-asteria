@@ -175,6 +175,15 @@ const steps = [
     "deep.py hybrid.py vetting.py Deep.tsx deep.yml",
   ],
   [
+    "Automatizar a análise",
+    "Por onde passa cada observação?",
+    "A rotina semanal aplica os modelos de referência e, em paralelo, duas redes experimentais. Elas repetem a busca após agrupar até 15 exposições consecutivas, sem atravessar lacunas. O Gaia entra separadamente, depois das previsões.",
+    "Na primeira execução mensal do fluxo semanal, as redes treinam de novo com rótulos revisados. Os resultados entram no histórico. Pesos novos nunca substituem os publicados automaticamente. O conjunto de teste é fixo e não serve como evidência independente de novas descobertas.",
+    "Inferência semanal · reprodução mensal",
+    "rotina",
+    "pipeline.py orbit_sync.py gaia_check.py monitor.py stage3_features.py hybrid.py deep.py Pipeline.tsx monitor.yml",
+  ],
+  [
     "Atualizar o site",
     "O que roda sozinho?",
     "A verificação diária procura mudanças no catálogo e no piloto. Toda segunda-feira às 10h41 UTC, o GitHub coleta os dados, recalcula os painéis dinâmicos e executa os testes. A publicação inclui os arquivos de código da versão compilada.",
@@ -193,14 +202,17 @@ const folder = (f: string) =>
         ? ".github/workflows/"
         : "web/src/";
 const repo = "https://github.com/YUCAVALCANTE/project-asteria";
-const pad = (i: number) => String(i + 1).padStart(2, "0");
+const sectionNumber = (i: number) =>
+  i === 16 ? "16.1" : String(i > 16 ? i : i + 1);
+const pad = (i: number) => sectionNumber(i).padStart(2, "0");
 export default function Book() {
   const [id, pick] = useState(() =>
     Math.max(
       0,
       steps.findIndex(
         (_, i) =>
-          String(i + 1) === new URLSearchParams(location.search).get("codigo"),
+          sectionNumber(i) ===
+          new URLSearchParams(location.search).get("codigo"),
       ),
     ),
   );
@@ -221,7 +233,7 @@ export default function Book() {
   function choose(i: number) {
     pick(i);
     open(steps[i][6].split(" ")[0]);
-    history.replaceState(null, "", "?codigo=" + (i + 1));
+    history.replaceState(null, "", "?codigo=" + sectionNumber(i));
     window.scrollTo(0, 0);
   }
   return (

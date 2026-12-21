@@ -12,6 +12,8 @@ const files = [
     "gaia-check",
     "deep",
     "watch/index",
+    "watch/pipeline",
+    "watch/orbits",
     "watch/dossiers",
     "watch/follow",
   ].map((name) => "research/" + name + ".json"),

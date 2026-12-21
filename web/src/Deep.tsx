@@ -64,6 +64,7 @@ export function Deep() {
       </small>
       <div className="row">
         <h2>O que as redes recuperam?</h2>
+        <a href="#rotina">Análises automáticas ↓</a>
         <a href="./?codigo=16">Método e código ↗</a>
       </div>
       {data && group ? (
