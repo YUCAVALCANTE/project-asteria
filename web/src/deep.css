@@ -1,0 +1,132 @@
+.deep {
+  margin: 60px 0;
+  border-top: 1px solid;
+  padding: 40px 0 20px;
+}
+.deep .row {
+  flex-wrap: wrap;
+  gap: 10px;
+}
+.deep h2 {
+  font-size: clamp(32px, 4.7vw, 64px);
+  letter-spacing: -0.06em;
+  margin: 22px 0;
+}
+.deep p {
+  line-height: 1.6;
+  max-width: 78ch;
+  font-size: 16px;
+  margin: 18px 0;
+}
+.deep a {
+  text-decoration: underline;
+  text-underline-offset: 3px;
+  font-size: 14px;
+}
+.deepcontrols {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 8px;
+}
+.deepcontrols button {
+  padding: 12px 20px;
+  border-radius: 30px;
+  border: 1px solid;
+}
+.deepcontrols button[aria-pressed="true"] {
+  background: #161823;
+  color: white;
+}
+.deepcontrols select {
+  margin-left: auto;
+  max-width: 100%;
+}
+.deepgrid > div {
+  display: grid;
+  grid-template-columns: 1.25fr 1.5fr repeat(4, 1fr);
+  gap: 12px;
+  align-items: center;
+  padding: 18px 12px;
+  border-block-start: 1px solid var(--edge);
+  font-variant-numeric: tabular-nums;
+}
+.deepgrid.associated > div {
+  grid-template-columns: 1.25fr 1.5fr repeat(3, 1fr);
+}
+.acceptcount {
+  font-size: 13px;
+  color: #42434a;
+}
+.deephead {
+  font-size: 13px;
+}
+.deepmodel > span:first-child {
+  font-weight: 600;
+}
+.deepmodel small {
+  display: none;
+}
+.deepbar > span {
+  display: block;
+  background: #dedbd3;
+  margin-top: 7px;
+  height: 10px;
+}
+.deepbar > span > span {
+  display: block;
+  height: 100%;
+  background: #303443;
+}
+.deepmodel:nth-last-child(-n + 2) {
+  background: #ebe9df;
+}
+.deepmodel:nth-last-child(-n + 2) .deepbar > span > span {
+  background: #0067b5;
+}
+.deep aside {
+  border-left: 4px solid #d63b20;
+  padding: 24px;
+  background:
+    radial-gradient(circle at 100% 0, #ffcd5485, transparent 24%),
+    radial-gradient(circle at 90% 15%, #fe71734a, transparent 20%), #edeae3;
+}
+.deep aside p {
+  margin-bottom: 0;
+}
+.deep details {
+  margin: 20px 0;
+}
+.deep summary {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+}
+@media (max-width: 920px) {
+  .deepgrid > .deephead {
+    display: none;
+  }
+  .deepgrid > .deepmodel,
+  .deepgrid.associated > .deepmodel {
+    grid-template-columns: 1fr 1fr;
+  }
+  .deepmodel small {
+    display: block;
+    font-size: 10px;
+    letter-spacing: 0;
+    margin: 0 0 4px;
+  }
+  .deepmodel {
+    font-size: 14px;
+  }
+  .deepcontrols select {
+    margin: 4px 0;
+    width: 100%;
+  }
+  .deep aside {
+    padding: 16px;
+  }
+  .deep h2 {
+    line-height: 1.08;
+  }
+}

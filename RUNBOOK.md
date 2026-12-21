@@ -127,10 +127,16 @@ Para refazer a triagem use `python -m asteria.screen` no ambiente ativado. Para 
 
 O painel #versao compara os bytes servidos com integrity.json da própria compilação. Verifique a revisão do Git ao comparar publicações. A lista não cobre todos os FITS ou o pacote de simulação. Um monitor local em execução pode alterar os dados após a compilação.
 
-Se a validação falhar, a implantação fica bloqueada. Consulte a etapa que falhou em Actions e repita a execução em caso de falha transitória. Se uma publicação apresentar regressão, reverta a alteração em um novo commit revisado, preservando o histórico. Aguarde a validação e confira a revisão e os nove arquivos em #versao. Evite substituir arquivos avulsos no site.
+Se a validação falhar, a implantação fica bloqueada. Consulte a etapa que falhou em Actions e repita a execução em caso de falha transitória. Se uma publicação apresentar regressão, reverta a alteração em um novo commit revisado, preservando o histórico. Aguarde a validação e confira a revisão e os arquivos listados em #versao. Evite substituir arquivos avulsos no site.
 
 ## Ampliar a cobertura do monitor
 
 Em uma cópia separada com os dados da versão 1.0.0 e o código da etapa 15, execute `python -m asteria.monitor --backfill` com o extra ml instalado e rede disponível. Esse modo consulta as listas dos setores já concluídos que ainda não têm cobertura 15.1. Usa os índices locais cache/sectorN.txt quando presentes. Em caso de falha parcial, repita o comando. Repetir o processamento preserva os pares já indexados. A execução gera outro relatório com horário próprio.
 
 Confira em web/public/research/watch/index.json os campos coverage, reports, records e excluded. O hash em coverage corresponde aos bytes da lista de produtos, enquanto raw_sha256 identifica o FITS e sha256 identifica a curva reduzida. Um arquivo da missão atualizado pode mudar o resultado de uma nova coleta. Rode os testes e recompile a interface para atualizar a lista de integridade. A rotina semanal usa o novo limite nos setores seguintes sem repetir a ampliação histórica.
+
+## Reproduzir o experimento 16.1
+
+No ambiente com o extra ml, execute `python -m asteria.deep` na raiz. A ação “Treinar redes da etapa 16” também pode ser iniciada manualmente. A saída em runs/deep16 contém seis arquivos NPZ, lock.json e deep.json. A ação disponibiliza um artefato e não altera a publicação. A verificação semanal mantém o experimento fixo, sem treinar com detecções não revisadas.
+
+O modelo publicado para inspeção é o conjunto de pesos de experiments/deep16. O relatório está em web/public/research/deep.json e integra a conferência dos dez arquivos do site. Execute `python -m pytest tests/test_deep.py -q` com o extra ml para conferir hashes, separação das estrelas, métricas e pontuações dos testes. Diferenças numéricas pequenas entre processadores são possíveis. O teste de reprodução usa tolerância absoluta de 0,000001 para as pontuações.

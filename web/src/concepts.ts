@@ -1,5 +1,30 @@
 // The short definition and the worked example are shared by help popovers and the glossary.
 export const concepts = {
+  sensitivity16: [
+    "Sensibilidade",
+    "De todos os trânsitos que sabemos que existem nesta amostra, qual fração o modelo encontrou?",
+    "Se havia dez e o modelo recuperou dois, a sensibilidade foi de 20%.",
+  ],
+  false16: [
+    "Falsos positivos",
+    "São sinais aceitos pelo modelo em estrelas do grupo negativo, que contém fenômenos confundidos com trânsitos.",
+    "Uma estrela passando à frente de outra pode produzir uma queda de brilho parecida com a de um planeta.",
+  ],
+  wrong16: [
+    "Pico errado",
+    "A estrela tem um trânsito conhecido, mas o modelo aceitou outra repetição de brilho.",
+    "Mesmo que a estrela tenha um planeta, precisamos acertar quando o trânsito aparece e a frequência com que se repete.",
+  ],
+  residual: [
+    "CNN residual",
+    "Essa rede aprende a modificar a representação do sinal aos poucos. Um atalho soma a informação anterior à transformação aprendida.",
+    "A rede compara a curva de um ciclo inteiro com uma visão ampliada da queda de luz.",
+  ],
+  multiscale: [
+    "CNN multiescala",
+    "Essa rede procura padrões usando janelas de três tamanhos ao mesmo tempo.",
+    "Uma janela estreita pode destacar uma borda rápida e uma janela larga pode captar a forma de toda a queda de luz.",
+  ],
   tessField: [
     "Setor do TESS",
     "Durante uma parte da missão, o telescópio observa uma região do céu e mede repetidamente a luz das estrelas. Cada período de observação recebe um número.",

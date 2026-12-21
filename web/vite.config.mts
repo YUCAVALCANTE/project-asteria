@@ -10,6 +10,7 @@ const files = [
     "screen",
     "investigation",
     "gaia-check",
+    "deep",
     "watch/index",
     "watch/dossiers",
     "watch/follow",

@@ -587,11 +587,11 @@ for (const width of [1366, 390]) {
     const file = "**/research/gaia-check.json";
     await page.route(file, (r) => r.fulfill({ body: "{}" }));
     await section.locator("button").click();
-    await expect(section).toContainText("8 de 9", { timeout: 15000 });
+    await expect(section).toContainText("9 de 10", { timeout: 15000 });
     await expect(section).toContainText("Divergente");
     await page.unroute(file);
     await section.locator("button").click();
-    await expect(section).toContainText("9 de 9", { timeout: 15000 });
+    await expect(section).toContainText("10 de 10", { timeout: 15000 });
     expect(
       await page.evaluate(() => document.documentElement.scrollWidth),
     ).toBe(width);
@@ -623,6 +623,26 @@ for (const width of [1366, 390]) {
     await s.screenshot({ path: "test-results/cov" + width + ".png" });
     await s.getByText("Revisar esta curva").click();
     await expect(page.locator("button.qrow")).toHaveCount(1);
+  });
+  test("Redes neurais " + width, async ({ page }) => {
+    await page.setViewportSize({ width, height: 880 });
+    await page.goto("http://127.0.0.1:8765/#redes");
+    const s = page.locator("#redes");
+    await expect(s.locator("h2")).toBeInViewport({ timeout: 15000 });
+    await expect(s.locator(".deepmodel")).toHaveCount(5);
+    const res = s.locator("[data-model=residual]");
+    await expect(res).toContainText("1 de 28");
+    await s.screenshot({ path: "test-results/deep" + width + ".png" });
+    await s.getByRole("button", { name: "TESS", exact: true }).click();
+    await expect(res).toContainText("0 de 25");
+    await s.locator("select").selectOption("match");
+    await expect(res).toContainText("0 de 16");
+    await expect(s.locator("[data-model=multiscale]")).toContainText("2 de 16");
+    await s.locator("summary").click();
+    await expect(s.locator("details")).toContainText("168 eventos");
+    expect(
+      await page.evaluate(() => document.documentElement.scrollWidth),
+    ).toBe(width);
   });
   test("Análise de falsos positivos " + width, async ({ page }) => {
     await page.setViewportSize({ width, height: 880 });

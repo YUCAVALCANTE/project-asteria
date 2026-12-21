@@ -1,5 +1,9 @@
 # Project Asteria
 
+[Etapa 16 · Redes neurais](https://yucavalcante.com/project-asteria/#redes) · [Código e protocolo](https://yucavalcante.com/project-asteria/?codigo=16) · [Treino no GitHub Actions](https://github.com/YUCAVALCANTE/project-asteria/actions/runs/50710681568)
+
+As duas redes experimentais não substituem o monitor. A comparação usa dados reais do Kepler e um teste externo no TESS. O relatório separa a busca completa da classificação de sinais já associados.
+
 [Etapa 15 · Cobertura TESS](https://yucavalcante.com/project-asteria/#cobertura) · [Código da coleta](https://yucavalcante.com/project-asteria/?codigo=15)
 
 O monitor ampliado conta alvos distintos por TIC, curvas por par TIC e setor e medições que passaram pelos controles de qualidade. Os totais do painel não incluem o lote inicial nem os arquivos auxiliares de comparação.

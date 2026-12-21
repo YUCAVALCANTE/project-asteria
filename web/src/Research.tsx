@@ -366,6 +366,9 @@ export const Research = memo(function Research() {
           <a className="studyjump" href="#descobertas">
             Fila de sinais ↓
           </a>
+          <a className="studyjump" href="#redes">
+            Comparar redes ↓
+          </a>
           <a className="studyjump" href="#validacao">
             Ver validação da IA · v2.0 ↓
           </a>

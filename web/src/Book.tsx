@@ -10,8 +10,10 @@ import wf3 from "../../.github/workflows/pages.yml?raw";
 import wf4 from "../../.github/workflows/process.yml?raw";
 import wf5 from "../../.github/workflows/publish.yml?raw";
 import wf6 from "../../.github/workflows/refresh.yml?raw";
+import wf8 from "../../.github/workflows/deep.yml?raw";
 import wf7 from "../../.github/workflows/train.yml?raw";
 const sources: Record<string, string> = {
+  "../../.github/workflows/deep.yml": wf8,
   "./vite.config.mts": buildConfig,
   ...import.meta.glob<string>(["../../src/asteria/*.py", "./*.tsx", "./*.ts"], {
     query: "?raw",
@@ -162,6 +164,15 @@ const steps = [
     "Ampliação inicial e novos setores na rotina semanal",
     "cobertura",
     "monitor.py tess.py expansion.py Coverage.tsx monitor.yml",
+  ],
+  [
+    "Treinar duas redes",
+    "Aumentar a profundidade ajuda a reconhecer trânsitos?",
+    "Treinamos uma CNN residual e outra multiescala com dados reais, duas visões da curva e sete medidas do sinal. Repetimos com três sementes, 180 atualizações por execução e escolhemos a menor perda na validação. Cada rede usa a média das três execuções.",
+    "O teste completo considera o pico mais forte. A classificação de eventos associados restringe a análise aos sinais que coincidem com a referência entre os cinco primeiros. A comparação não substitui os modelos do monitor.",
+    "Protocolo 16.1 · treino no GitHub Actions",
+    "redes",
+    "deep.py hybrid.py vetting.py Deep.tsx deep.yml",
   ],
   [
     "Atualizar o site",
