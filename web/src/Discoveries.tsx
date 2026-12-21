@@ -1,3 +1,4 @@
+import { CrossCheck } from "./CrossCheck";
 import { Screening } from "./Screening";
 import { Review as KeplerReview } from "./Review";
 import { Expansion } from "./Expansion";
@@ -269,6 +270,9 @@ export const Discoveries = memo(function Discoveries({
         <a className="studyjump" href="#investigacao">
           Dossiês ↓
         </a>
+        <a className="studyjump" href="#gaia">
+          Comparação com Gaia ↓
+        </a>
         <a className="studyjump" href="#ia">
           Análise da IA ↓
         </a>
@@ -444,6 +448,7 @@ export const Discoveries = memo(function Discoveries({
       <Expansion />
       <KeplerReview />
       <Screening />
+      <CrossCheck />
     </>
   );
 });

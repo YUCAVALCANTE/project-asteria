@@ -1,0 +1,243 @@
+{
+ "protocol": "12.1",
+ "at": "2026-12-21T01:15:41.647141+00:00",
+ "sources": [
+  {
+   "sql": "SELECT source_id,ra,dec,phot_g_mean_mag,phot_variable_flag FROM gaiadr3.gaia_source WHERE 1=CONTAINS(POINT('ICRS',ra,dec),CIRCLE('ICRS',288.17904,47.76871,0.001))",
+   "url": "https://gea.esac.esa.int/tap-server/tap/sync?REQUEST=doQuery&LANG=ADQL&FORMAT=csv&QUERY=SELECT+source_id%2Cra%2Cdec%2Cphot_g_mean_mag%2Cphot_variable_flag+FROM+gaiadr3.gaia_source+WHERE+1%3DCONTAINS%28POINT%28%27ICRS%27%2Cra%2Cdec%29%2CCIRCLE%28%27ICRS%27%2C288.17904%2C47.76871%2C0.001%29%29",
+   "sha256": "927210afdda191616c94e5512dff5c840ce8b0aad2ae1ee4e15c39c74840c62e",
+   "rows": [
+    {
+     "source_id": "2130883461964842112",
+     "ra": "288.17903650151834",
+     "dec": "47.76872700434864",
+     "phot_g_mean_mag": "10.065289",
+     "phot_variable_flag": "NOT_AVAILABLE"
+    }
+   ]
+  },
+  {
+   "sql": "SELECT source_id,ra,dec,phot_g_mean_mag,phot_variable_flag FROM gaiadr3.gaia_source WHERE 1=CONTAINS(POINT('ICRS',ra,dec),CIRCLE('ICRS',291.373361,42.76752,0.001))",
+   "url": "https://gea.esac.esa.int/tap-server/tap/sync?REQUEST=doQuery&LANG=ADQL&FORMAT=csv&QUERY=SELECT+source_id%2Cra%2Cdec%2Cphot_g_mean_mag%2Cphot_variable_flag+FROM+gaiadr3.gaia_source+WHERE+1%3DCONTAINS%28POINT%28%27ICRS%27%2Cra%2Cdec%29%2CCIRCLE%28%27ICRS%27%2C291.373361%2C42.76752%2C0.001%29%29",
+   "sha256": "99080bd5fce430d9913e3e4490205a5f7dd3151feb89a562a06d4aa1c73f4919",
+   "rows": [
+    {
+     "source_id": "2125982393182800384",
+     "ra": "291.3732308106698",
+     "dec": "42.767579086815",
+     "phot_g_mean_mag": "15.977799",
+     "phot_variable_flag": "NOT_AVAILABLE"
+    },
+    {
+     "source_id": "2125982393182800512",
+     "ra": "291.3742339286955",
+     "dec": "42.76737849603109",
+     "phot_g_mean_mag": "18.521032",
+     "phot_variable_flag": "NOT_AVAILABLE"
+    }
+   ]
+  },
+  {
+   "sql": "SELECT source_id,ra,dec,phot_g_mean_mag,phot_variable_flag FROM gaiadr3.gaia_source WHERE 1=CONTAINS(POINT('ICRS',ra,dec),CIRCLE('ICRS',291.18356,42.53355,0.001))",
+   "url": "https://gea.esac.esa.int/tap-server/tap/sync?REQUEST=doQuery&LANG=ADQL&FORMAT=csv&QUERY=SELECT+source_id%2Cra%2Cdec%2Cphot_g_mean_mag%2Cphot_variable_flag+FROM+gaiadr3.gaia_source+WHERE+1%3DCONTAINS%28POINT%28%27ICRS%27%2Cra%2Cdec%29%2CCIRCLE%28%27ICRS%27%2C291.18356%2C42.53355%2C0.001%29%29",
+   "sha256": "ef1ece7e3bdf28aff03e96094945d3c4ba2fad43eaf6073b52fc21a5795ea1f9",
+   "rows": [
+    {
+     "source_id": "2101962840120025600",
+     "ra": "291.1844850535068",
+     "dec": "42.53289516186416",
+     "phot_g_mean_mag": "19.283606",
+     "phot_variable_flag": "NOT_AVAILABLE"
+    },
+    {
+     "source_id": "2101962835817933056",
+     "ra": "291.18352755112073",
+     "dec": "42.533480130876704",
+     "phot_g_mean_mag": "12.152264",
+     "phot_variable_flag": "NOT_AVAILABLE"
+    }
+   ]
+  },
+  {
+   "sql": "SELECT source_id,ra,dec,phot_g_mean_mag,phot_variable_flag FROM gaiadr3.gaia_source WHERE 1=CONTAINS(POINT('ICRS',ra,dec),CIRCLE('ICRS',281.7762,43.67623,0.001))",
+   "url": "https://gea.esac.esa.int/tap-server/tap/sync?REQUEST=doQuery&LANG=ADQL&FORMAT=csv&QUERY=SELECT+source_id%2Cra%2Cdec%2Cphot_g_mean_mag%2Cphot_variable_flag+FROM+gaiadr3.gaia_source+WHERE+1%3DCONTAINS%28POINT%28%27ICRS%27%2Cra%2Cdec%29%2CCIRCLE%28%27ICRS%27%2C281.7762%2C43.67623%2C0.001%29%29",
+   "sha256": "5d0ede7eee035fe56bc5337786b37b98a0ae424a0a5eeba1012f22cba9307e43",
+   "rows": [
+    {
+     "source_id": "2105255190248353792",
+     "ra": "281.7762003750739",
+     "dec": "43.67627247120305",
+     "phot_g_mean_mag": "10.980172",
+     "phot_variable_flag": "VARIABLE"
+    }
+   ]
+  },
+  {
+   "sql": "SELECT source_id,ra,dec,phot_g_mean_mag,phot_variable_flag FROM gaiadr3.gaia_source WHERE 1=CONTAINS(POINT('ICRS',ra,dec),CIRCLE('ICRS',298.394952,44.135739,0.001))",
+   "url": "https://gea.esac.esa.int/tap-server/tap/sync?REQUEST=doQuery&LANG=ADQL&FORMAT=csv&QUERY=SELECT+source_id%2Cra%2Cdec%2Cphot_g_mean_mag%2Cphot_variable_flag+FROM+gaiadr3.gaia_source+WHERE+1%3DCONTAINS%28POINT%28%27ICRS%27%2Cra%2Cdec%29%2CCIRCLE%28%27ICRS%27%2C298.394952%2C44.135739%2C0.001%29%29",
+   "sha256": "c001e237b21096e5dc55f525d24968670736769037971240442e2386f6696bf1",
+   "rows": [
+    {
+     "source_id": "2079053072251389568",
+     "ra": "298.39495370967614",
+     "dec": "44.135699724978494",
+     "phot_g_mean_mag": "7.3252316",
+     "phot_variable_flag": "NOT_AVAILABLE"
+    },
+    {
+     "source_id": "2079053072252571648",
+     "ra": "298.39528844089256",
+     "dec": "44.1347878652751",
+     "phot_g_mean_mag": "19.391045",
+     "phot_variable_flag": "NOT_AVAILABLE"
+    },
+    {
+     "source_id": "2079053072251721472",
+     "ra": "298.3946637986873",
+     "dec": "44.1366650847023",
+     "phot_g_mean_mag": "19.425259",
+     "phot_variable_flag": "NOT_AVAILABLE"
+    },
+    {
+     "source_id": "2079053072242859648",
+     "ra": "298.3962911892549",
+     "dec": "44.13547049073464",
+     "phot_g_mean_mag": "19.152653",
+     "phot_variable_flag": "NOT_AVAILABLE"
+    }
+   ]
+  },
+  {
+   "sql": "SELECT source_id,nss_solution_type,period,period_error FROM gaiadr3.nss_two_body_orbit WHERE source_id IN (2130883461964842112,2125982393182800384,2101962835817933056,2105255190248353792,2079053072251389568)",
+   "url": "https://gea.esac.esa.int/tap-server/tap/sync?REQUEST=doQuery&LANG=ADQL&FORMAT=csv&QUERY=SELECT+source_id%2Cnss_solution_type%2Cperiod%2Cperiod_error+FROM+gaiadr3.nss_two_body_orbit+WHERE+source_id+IN+%282130883461964842112%2C2125982393182800384%2C2101962835817933056%2C2105255190248353792%2C2079053072251389568%29",
+   "sha256": "0f5f1c03843b9b8af03dd22dcc75c5bb0146188d733439cb55d4c663d4e6cf16",
+   "rows": [
+    {
+     "source_id": "2105255190248353792",
+     "nss_solution_type": "SB1",
+     "period": "18.859904322722223",
+     "period_error": "0.003319671"
+    }
+   ]
+  }
+ ],
+ "targets": [
+  {
+   "kic": "10526648",
+   "period": 357.79,
+   "ra": 288.17904,
+   "dec": 47.76871,
+   "product": "https://archive.stsci.edu/missions/kepler/lightcurves/0105/010526648/kplr010526648-2009166043257_llc.fits",
+   "neighbors": [
+    {
+     "id": "2130883461964842112",
+     "arcsec": 0.0618
+    }
+   ],
+   "match": {
+    "id": "2130883461964842112",
+    "arcsec": 0.0618
+   },
+   "orbits": []
+  },
+  {
+   "kic": "7199010",
+   "period": 0.566785,
+   "ra": 291.373361,
+   "dec": 42.76752,
+   "product": "https://archive.stsci.edu/missions/kepler/lightcurves/0071/007199010/kplr007199010-2010078095331_llc.fits",
+   "neighbors": [
+    {
+     "id": "2125982393182800384",
+     "arcsec": 0.40451
+    },
+    {
+     "id": "2125982393182800512",
+     "arcsec": 2.36256
+    }
+   ],
+   "match": {
+    "id": "2125982393182800384",
+    "arcsec": 0.40451
+   },
+   "orbits": []
+  },
+  {
+   "kic": "7031714",
+   "period": 0.81416,
+   "ra": 291.18356,
+   "dec": 42.53355,
+   "product": "https://archive.stsci.edu/missions/kepler/lightcurves/0070/007031714/kplr007031714-2009131105131_llc.fits",
+   "neighbors": [
+    {
+     "id": "2101962835817933056",
+     "arcsec": 0.26585
+    },
+    {
+     "id": "2101962840120025600",
+     "arcsec": 3.40285
+    }
+   ],
+   "match": {
+    "id": "2101962835817933056",
+    "arcsec": 0.26585
+   },
+   "orbits": []
+  },
+  {
+   "kic": "7869590",
+   "period": 18.85,
+   "ra": 281.7762,
+   "dec": 43.67623,
+   "product": "https://archive.stsci.edu/missions/kepler/lightcurves/0078/007869590/kplr007869590-2009131105131_llc.fits",
+   "neighbors": [
+    {
+     "id": "2105255190248353792",
+     "arcsec": 0.1529
+    }
+   ],
+   "match": {
+    "id": "2105255190248353792",
+    "arcsec": 0.1529
+   },
+   "orbits": [
+    {
+     "type": "SB1",
+     "days": 18.859904322722223,
+     "error": 0.003319671,
+     "difference": 0.0005254282611257821
+    }
+   ]
+  },
+  {
+   "kic": "8254901",
+   "period": 129.982,
+   "ra": 298.394952,
+   "dec": 44.135739,
+   "product": "https://archive.stsci.edu/missions/kepler/lightcurves/0082/008254901/kplr008254901-2009131105131_llc.fits",
+   "neighbors": [
+    {
+     "id": "2079053072251389568",
+     "arcsec": 0.14146
+    },
+    {
+     "id": "2079053072251721472",
+     "arcsec": 3.41605
+    },
+    {
+     "id": "2079053072252571648",
+     "arcsec": 3.5327
+    },
+    {
+     "id": "2079053072242859648",
+     "arcsec": 3.59255
+    }
+   ],
+   "match": {
+    "id": "2079053072251389568",
+    "arcsec": 0.14146
+   },
+   "orbits": []
+  }
+ ]
+}

@@ -1,5 +1,15 @@
 // The short definition and the worked example are shared by help popovers and the glossary.
 export const concepts = {
+  sbone: [
+    "SB1 · Binária espectroscópica",
+    "As linhas na luz de uma estrela se deslocam quando ela se aproxima e se afasta de nós. O Gaia detectou um conjunto de linhas, compatível com uma estrela em órbita.",
+    "É como ouvir só uma das vozes de uma dupla. A outra pode ser fraca demais para aparecer separadamente.",
+  ],
+  arcsecond: [
+    "Segundo de arco",
+    "É uma medida de ângulo no céu. Um grau contém 3.600 segundos de arco.",
+    "Dois pontos próximos na imagem ainda podem estar muito distantes um do outro no espaço.",
+  ],
   aiScore: [
     "Pontuação do modelo",
     "Cada uma das 300 árvores compara as medidas com exemplos de treino. A média das respostas distribui 100 pontos entre quatro grupos. O maior valor indica a classe escolhida.",

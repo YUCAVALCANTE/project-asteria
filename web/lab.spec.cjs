@@ -512,7 +512,11 @@ for (const width of [1366, 390]) {
     expect(
       require("fs").readFileSync(await (await download).path(), "utf8"),
     ).toBe(await src.textContent());
-    for (let i = 0; i < 12; i++) {
+    for (
+      let i = 0;
+      i < (await page.locator(".bookgrid select option").count());
+      i++
+    ) {
       if (width === 390)
         await page.locator(".bookgrid select").selectOption(String(i));
       else await page.locator(".bookgrid aside button").nth(i).click();
@@ -540,6 +544,16 @@ for (const width of [1366, 390]) {
         await page.evaluate(() => document.documentElement.scrollWidth),
       ).toBe(width);
     }
+  });
+  test("Gaia " + width, async ({ page }) => {
+    await page.setViewportSize({ width, height: 880 });
+    await page.goto("http://127.0.0.1:8765/#gaia");
+    await expect(page.locator(".orbitrow")).toHaveCount(5);
+    await expect(page.locator(".orbitpair")).toContainText("18,8599");
+    await expect(page.locator("#gaia h2")).toBeInViewport();
+    expect(
+      await page.evaluate(() => document.documentElement.scrollWidth),
+    ).toBe(width);
   });
   test("Análise de falsos positivos " + width, async ({ page }) => {
     await page.setViewportSize({ width, height: 880 });

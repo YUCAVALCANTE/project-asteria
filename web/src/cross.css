@@ -1,0 +1,40 @@
+.orbitpair {
+  padding: clamp(16px, 4vw, 52px);
+  background:
+    radial-gradient(circle at 96% -12%, #ffd535a8, transparent 24%),
+    radial-gradient(circle at 87% 0, #ff736788, transparent 22%),
+    radial-gradient(circle at 78% -5%, #22c5da77, transparent 26%), #eceae2;
+  margin: 28px 0;
+  color: #141822;
+}
+.orbitpair > div,
+.orbitrow {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 12px;
+  padding: 18px 0;
+  border-top: 1px solid #8888;
+  font-size: 14px;
+}
+.orbitpair > div {
+  margin-top: 20px;
+}
+.orbitpair div span {
+  display: block;
+  font-size: clamp(26px, 4vw, 60px);
+  letter-spacing: -0.055em;
+  font-weight: 600;
+}
+.orbitrow {
+  grid-template-columns: repeat(4, 1fr);
+  font-variant-numeric: tabular-nums;
+}
+@media (max-width: 720px) {
+  .orbitpair > div {
+    grid-template-columns: 1fr;
+  }
+  .orbitrow {
+    grid-template-columns: 1fr 1fr;
+    font-size: 12px;
+  }
+}

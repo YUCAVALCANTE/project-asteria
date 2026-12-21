@@ -126,6 +126,15 @@ const steps = [
     "screen.py vetting.py Screening.tsx",
   ],
   [
+    "Conferir com o Gaia",
+    "Existe uma medição independente?",
+    "Usamos a posição do primeiro arquivo Kepler de cada alvo e procuramos fontes Gaia em 3,6 segundos de arco. Só aceitamos uma única fonte dentro de 1 segundo de arco. Comparamos todos os períodos orbitais disponíveis com o período Kepler.",
+    "Sem correção de movimento próprio, a associação pode falhar. Nenhum resultado retorna ao treino da IA.",
+    "Amostra fixa · Gaia DR3",
+    "gaia",
+    "gaia_check.py CrossCheck.tsx",
+  ],
+  [
     "Atualizar o site",
     "O que roda sozinho?",
     "A verificação diária procura mudanças no catálogo e no piloto. Toda segunda-feira às 10h41 UTC, o GitHub coleta os dados, recalcula os painéis dinâmicos e executa os testes. A publicação inclui os arquivos de código da versão compilada.",
@@ -194,7 +203,7 @@ export default function Book() {
               aria-pressed={id === i}
               onClick={() => choose(i)}
             >
-              <span>{i === 11 ? "↻" : pad(i)}</span>
+              <span>{i === steps.length - 1 ? "↻" : pad(i)}</span>
               {label}
             </button>
           ))}
@@ -206,13 +215,15 @@ export default function Book() {
         >
           {steps.map(([label], i) => (
             <option key={label} value={i}>
-              {i === 11 ? "↻" : pad(i)} · {label}
+              {i === steps.length - 1 ? "↻" : pad(i)} · {label}
             </option>
           ))}
         </select>
         <article>
           <small>
-            {id === 11 ? "Automação" : "Etapa " + pad(id) + " / " + title}
+            {id === steps.length - 1
+              ? "Automação"
+              : "Etapa " + pad(id) + " / " + title}
           </small>
           <h2>{question}</h2>
           <p>{how}</p>

@@ -94,3 +94,7 @@ O módulo screen.py reconstitui o estimador ExtraTrees do estudo de validação 
 A maior pontuação entre quatro grupos indica semelhança com exemplos rotulados. A distribuição do ranking pode diferir da amostra de referência. A classe sem trânsito não distingue ruído instrumental e variabilidade da estrela. As pontuações não são probabilidades calibradas e não alteram o ranking. A aplicação semanal exige o mesmo retrato do ranking e verificações de integridade.
 
 A página Método e código usa os arquivos reais do projeto importados como texto durante a compilação. O teste de interface compara cada arquivo exibido com sua fonte, em duas larguras. Trabalhos fixos e atualizações agendadas têm indicações próprias.
+
+## 12.1 — Comparação independente com Gaia DR3
+
+Amostra fixa da investigação Kepler, sem realimentar a triagem. Conferir o hash FITS, buscar em 3,6″ e exigir uma única fonte até 1″ sem propagar movimento próprio. Registrar todas as soluções, diferença absoluta dividida pelo período Kepler e respostas tabulares. SB1 motiva revisão, sem decisão automática. Reproduzir com python -m asteria.gaia_check.
