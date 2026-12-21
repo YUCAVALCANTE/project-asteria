@@ -130,6 +130,19 @@ def metrics(y, s, cut):
     }
 
 
+def estimator():
+    return make_pipeline(
+        SimpleImputer(strategy="median"),
+        ExtraTreesClassifier(
+            n_estimators=300,
+            min_samples_leaf=3,
+            random_state=731,
+            n_jobs=2,
+            class_weight="balanced",
+        ),
+    )
+
+
 def run():
     WORK.mkdir(parents=True, exist_ok=True)
     path = OUT / "events.json"
@@ -140,16 +153,7 @@ def run():
     y = np.array([CLASSES.index(r["label"]) for r in rows])
     parts = np.array([r["split"] for r in rows])
     tr, va, te = [parts == p for p in ("train", "validation", "test")]
-    clf = make_pipeline(
-        SimpleImputer(strategy="median"),
-        ExtraTreesClassifier(
-            n_estimators=300,
-            min_samples_leaf=3,
-            random_state=731,
-            n_jobs=2,
-            class_weight="balanced",
-        ),
-    )
+    clf = estimator()
     clf.fit(x[tr], y[tr])
     cut = cutoff(y[va] == 0, clf.predict_proba(x[va])[:, 0])
     joblib.dump(clf, WORK / "vetting.joblib")

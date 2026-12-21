@@ -1,0 +1,174 @@
+.book {
+  padding: 24px 0 72px;
+}
+.book a {
+  color: #004cac;
+  display: inline-flex;
+  gap: 6px;
+  align-items: center;
+  font-size: 14px;
+}
+.book .booktop,
+.booklinks,
+.bookfiles,
+.sourcebar {
+  display: flex;
+  gap: 12px;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  align-items: center;
+}
+.booktop {
+  border-bottom: 1px solid;
+  padding-bottom: 20px;
+}
+.booktop a:first-child {
+  font-weight: 900;
+  font-size: 24px;
+  color: inherit;
+  text-decoration: none;
+  letter-spacing: -1px;
+}
+.book h1 {
+  font-size: clamp(36px, 6vw, 80px);
+  margin: 36px 0 10px;
+  letter-spacing: -0.065em;
+}
+.book p {
+  font-size: 16px;
+  line-height: 1.6;
+  max-width: 76ch;
+}
+.bookgrid {
+  display: grid;
+  grid-template-columns: 280px minmax(0, 1fr);
+  margin-top: 36px;
+  border-top: 1px solid;
+}
+.bookgrid aside {
+  padding: 22px 24px 22px 0;
+}
+.bookgrid aside button {
+  border-radius: 0;
+  border: 0;
+  border-bottom: 1px solid #19192b40;
+  width: 100%;
+  justify-content: flex-start;
+  gap: 12px;
+  text-align: left;
+  padding: 13px 10px;
+  font-size: 14px;
+  height: auto;
+}
+.bookgrid button span {
+  font: 13px "IBM Plex Mono";
+  opacity: 0.78;
+}
+.bookgrid button[aria-pressed="true"] {
+  color: white;
+  background: #19192b;
+  box-shadow: inset 4px 0 #ffbc29;
+}
+.bookgrid select {
+  display: none;
+}
+.book article {
+  padding: 36px 0 20px 34px;
+  border-left: 1px solid #19192b40;
+  min-width: 0;
+}
+.book h2 {
+  font-size: clamp(26px, 3vw, 42px);
+  letter-spacing: -0.05em;
+  line-height: 1.08;
+  max-width: 30ch;
+  margin: 16px 0;
+}
+.booklinks {
+  background: #e9ecdb;
+  padding: 16px;
+}
+.book h3 {
+  margin-top: 32px;
+}
+.bookfiles {
+  justify-content: flex-start;
+  gap: 6px;
+  margin-bottom: 16px;
+}
+.bookfiles button {
+  font: 13px "IBM Plex Mono";
+  padding: 8px 12px;
+  height: auto;
+}
+.sourcebar {
+  background: #292940;
+  padding: 14px;
+  color: white;
+  font: 13px "IBM Plex Mono";
+}
+.sourcebar span {
+  margin-right: auto;
+  overflow-wrap: anywhere;
+}
+.sourcebar a,
+.sourcebar button {
+  color: #fff;
+  background: none;
+  height: auto;
+  border: 0;
+  padding: 4px;
+  font-size: 14px;
+  text-decoration: none;
+}
+.book pre {
+  background: #161727;
+  color: #e6fafa;
+  overflow: auto;
+  max-height: 58vh;
+  font: 14px/1.65 "IBM Plex Mono";
+  padding: 20px;
+  margin: 0;
+  tab-size: 4;
+}
+.book [role="status"]:not(:empty) {
+  background: #c9f0e9;
+  padding: 8px 14px;
+}
+@media (max-width: 850px) {
+  .bookgrid {
+    display: block;
+  }
+  .bookgrid aside {
+    display: none;
+  }
+  .bookgrid select {
+    display: block;
+    width: 100%;
+    font: 600 15px Inter;
+    padding: 12px;
+    background: #19192b;
+    color: white;
+    border: 0;
+  }
+  .book article {
+    padding: 24px 0;
+    border: 0;
+  }
+  .book pre {
+    font-size: 12px;
+  }
+  .sourcebar span {
+    width: 100%;
+  }
+}
+.booklinks strong {
+  white-space: normal;
+  min-width: 0;
+  overflow-wrap: anywhere;
+  line-height: 1.6;
+  font-size: 14px;
+}
+.bookgrid aside {
+  margin-left: 0;
+}

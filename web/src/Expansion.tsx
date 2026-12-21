@@ -109,6 +109,9 @@ function Criteria({ item: i }: { item: Signal }) {
       >
         Consultar eventos na NASA ↗
       </a>
+      <p>
+        <a href={"#ia/" + i.kic}>Consultar IA para este sinal ↓</a>
+      </p>
       {["10526648", "7199010", "7031714", "7869590", "8254901"].includes(
         i.kic,
       ) && (

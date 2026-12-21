@@ -695,3 +695,29 @@ a.primary {
     width: 40px;
   }
 }
+.sourceLink {
+  color: #004cac;
+  font-weight: 600;
+  text-decoration: none;
+  white-space: nowrap;
+}
+@media (min-width: 601px) and (max-width: 860px) {
+  .mono.local {
+    display: flex;
+  }
+  .mono.local > button {
+    display: none;
+  }
+  header > div.wrap {
+    flex-wrap: wrap;
+    height: auto;
+    gap: 12px;
+    padding-top: 16px;
+  }
+  header nav {
+    order: 3;
+    flex-basis: 100%;
+    justify-content: space-between;
+    height: 44px;
+  }
+}

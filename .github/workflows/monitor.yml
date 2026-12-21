@@ -22,6 +22,7 @@ jobs:
       - run: .venv/bin/python -m asteria.catalog
       - run: .venv/bin/python -m asteria.monitor --keep-offline
       - run: .venv/bin/python -m asteria.expansion
+      - run: .venv/bin/python -m asteria.screen
       - run: .venv/bin/python -m asteria.universe
       - run: .venv/bin/python -m pytest -q
       - uses: actions/setup-node@49933ea5288caeca8642d1e84afbd3f7d6820020
@@ -42,6 +43,7 @@ jobs:
             web/public/catalog.json
             web/public/universe.json
             web/public/research/expansion.json
+            web/public/research/screen.json
             web/public/research/watch/
           if-no-files-found: error
   record:
@@ -59,7 +61,7 @@ jobs:
           path: web/public
       - id: save
         run: |
-          git add -- web/public/catalog.json web/public/universe.json web/public/research/expansion.json web/public/research/watch/*.json web/public/research/watch/curves/*.npz
+          git add -- web/public/catalog.json web/public/universe.json web/public/research/expansion.json web/public/research/screen.json web/public/research/watch/*.json web/public/research/watch/curves/*.npz
           git -c user.name="github-actions[bot]" -c user.email="41898282+github-actions[bot]@users.noreply.github.com" commit -m "Atualiza observações validadas de Kepler, TESS e Gaia"
           git push origin HEAD:main
           echo "revision=$(git rev-parse HEAD)" >> "$GITHUB_OUTPUT"

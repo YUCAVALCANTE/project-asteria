@@ -499,3 +499,63 @@ for (const width of [390, 1366]) {
     );
   });
 }
+for (const width of [1366, 390]) {
+  test("Método e código " + width, async ({ page }) => {
+    test.setTimeout(80000);
+    await page.setViewportSize({ width, height: 880 });
+    await page.goto("http://127.0.0.1:8765/?codigo=11");
+    const src = page.locator("pre code");
+    await expect(src).toContainText("def restore(", { timeout: 15000 });
+    await page.screenshot({ path: "test-results/book" + width + ".png" });
+    const download = page.waitForEvent("download");
+    await page.getByText("Baixar", { exact: true }).click();
+    expect(
+      require("fs").readFileSync(await (await download).path(), "utf8"),
+    ).toBe(await src.textContent());
+    for (let i = 0; i < 12; i++) {
+      if (width === 390)
+        await page.locator(".bookgrid select").selectOption(String(i));
+      else await page.locator(".bookgrid aside button").nth(i).click();
+      const files = page.locator(".bookfiles button");
+      for (const file of await files.all()) {
+        await file.click();
+        const name = await file.innerText();
+        const folder = name.endsWith(".py")
+          ? "../src/asteria/"
+          : name.endsWith(".yml")
+            ? "../.github/workflows/"
+            : "src/";
+        const raw = require("fs")
+          .readFileSync(folder + name, "utf8")
+          .replaceAll("\r\n", "\n");
+        await expect
+          .poll(
+            async () =>
+              (await src.textContent()).replaceAll("\r\n", "\n") === raw,
+            { message: name },
+          )
+          .toBe(true);
+      }
+      expect(
+        await page.evaluate(() => document.documentElement.scrollWidth),
+      ).toBe(width);
+    }
+  });
+  test("Análise de falsos positivos " + width, async ({ page }) => {
+    await page.setViewportSize({ width, height: 880 });
+    await page.goto("http://127.0.0.1:8765/#ia/7199010");
+    const s = page.locator("#ia");
+    await expect(s.locator(".scgrid")).toContainText("KIC 7199010", {
+      timeout: 15000,
+    });
+    await expect(s.locator("h2")).toBeInViewport();
+    await expect(s.locator(".scbar")).toHaveCount(4);
+    await s.screenshot({ path: "test-results/ai" + width + ".png" });
+    await s.locator("input").fill("10526648");
+    await s.locator("input").press("Enter");
+    await expect(s.locator(".scgrid")).toContainText("KIC 10526648");
+    expect(
+      await page.evaluate(() => document.documentElement.scrollWidth),
+    ).toBe(width);
+  });
+}

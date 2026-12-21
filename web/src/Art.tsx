@@ -60,7 +60,14 @@ export function Masthead() {
         </nav>
         <div className="mono local">
           <span>
-            <b /> Sistema local
+            <a
+              className="sourceLink"
+              href="./?codigo=1"
+              target="_blank"
+              rel="noopener"
+            >
+              Código ↗
+            </a>
           </span>
           <Glossary />
         </div>
@@ -74,6 +81,9 @@ export function Masthead() {
             </button>
           </form>
         </div>
+        <a href="./?codigo=1" target="_blank" rel="noopener">
+          Método e código de todas as etapas ↗
+        </a>
         <h3>01 / Leia a curva</h3>
         <p>
           Cada ponto representa uma exposição real de longa cadência da missão

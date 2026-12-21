@@ -191,6 +191,7 @@ function App() {
       id = hash.slice(1).split("/")[0];
     if (
       ![
+        "ia",
         "expansao",
         "revisao",
         "multissetorial",
@@ -662,4 +663,7 @@ function App() {
     </>
   );
 }
-createRoot(document.getElementById("root")!).render(<App />);
+const root = createRoot(document.getElementById("root")!);
+if (new URLSearchParams(location.search).has("codigo")) {
+  import("./Book").then(({ default: Book }) => root.render(<Book />));
+} else root.render(<App />);

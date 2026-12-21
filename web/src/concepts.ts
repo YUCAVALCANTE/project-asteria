@@ -1,5 +1,10 @@
 // The short definition and the worked example are shared by help popovers and the glossary.
 export const concepts = {
+  aiScore: [
+    "Pontuação do modelo",
+    "Cada uma das 300 árvores compara as medidas com exemplos de treino. A média das respostas distribui 100 pontos entre quatro grupos. O maior valor indica a classe escolhida.",
+    "Se um grupo recebe 40 pontos e os demais recebem 30, 20 e 10, ele fica em primeiro. Isso não significa que haja 40% de chance de um planeta.",
+  ],
   blindQuarter: [
     "Busca cega por trimestre",
     "O programa recebe só a curva de luz daquele trecho e procura um intervalo regular entre quedas. Só depois comparamos o resultado com o período registrado pelo Kepler.",

@@ -104,3 +104,7 @@ A verificação diária de alterações no catálogo e no piloto continua em `re
 Execute `python -m asteria.investigation` para repetir a etapa 10 com os cinco alvos registrados em `web/public/research/investigation.json`. A primeira execução em um ambiente novo consulta o MAST e o arquivo da NASA. A reprodução verifica os hashes originais, o período, a época e a duração antes de gravar o relatório. Recompile o site com `npm.cmd --prefix web run build`. Abra [a revisão](https://yucavalcante.com/project-asteria/#revisao/7199010).
 
 Se o diretório do MAST falhar, o monitor consulta a lista de produtos em lote do mesmo arquivo. A rotina semanal usa `--keep-offline` exclusivamente quando a falha é de conexão com o índice e já existem curvas anteriores. Nesse caso há um aviso no Actions e um registro de falha no monitor, sem remoção das curvas anteriores. Regressões no índice, arquivos inválidos e erros de análise continuam bloqueando a publicação.
+
+## Falsos positivos e código
+
+Acesse [Método e código](https://yucavalcante.com/project-asteria/?codigo=11). Para atualizar localmente, rode primeiro `python -m asteria.expansion`, depois `python -m asteria.screen` com o extra ml instalado e por último `npm.cmd --prefix web run build`. O fluxo semanal inclui essas etapas. Os módulos, a interface e as rotinas do GitHub aparecem no caderno ao recompilar a página.

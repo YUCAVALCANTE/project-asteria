@@ -1,0 +1,278 @@
+import { useState, useEffect } from "react";
+import { Copy, Download, ArrowUpRight } from "lucide-react";
+import "./book.css";
+
+import wf0 from "../../.github/workflows/audit.yml?raw";
+import wf1 from "../../.github/workflows/ci.yml?raw";
+import wf2 from "../../.github/workflows/monitor.yml?raw";
+import wf3 from "../../.github/workflows/pages.yml?raw";
+import wf4 from "../../.github/workflows/process.yml?raw";
+import wf5 from "../../.github/workflows/publish.yml?raw";
+import wf6 from "../../.github/workflows/refresh.yml?raw";
+import wf7 from "../../.github/workflows/train.yml?raw";
+const sources: Record<string, string> = {
+  ...import.meta.glob<string>(["../../src/asteria/*.py", "./*.tsx", "./*.ts"], {
+    query: "?raw",
+    import: "default",
+    eager: true,
+  }),
+  "../../.github/workflows/audit.yml": wf0,
+  "../../.github/workflows/ci.yml": wf1,
+  "../../.github/workflows/monitor.yml": wf2,
+  "../../.github/workflows/pages.yml": wf3,
+  "../../.github/workflows/process.yml": wf4,
+  "../../.github/workflows/publish.yml": wf5,
+  "../../.github/workflows/refresh.yml": wf6,
+  "../../.github/workflows/train.yml": wf7,
+};
+const steps = [
+  [
+    "Observar a luz",
+    "Como medir o brilho de uma estrela?",
+    "Baixamos as observações do Kepler, conferimos a identidade da estrela e descartamos medições com alertas de qualidade. Dividimos o brilho pelo valor típico da série. Um trânsito virtual só entra quando você ativa a simulação.",
+    "O laboratório abre seis estrelas. O fluxo corrigido reduz tendências sem preencher lacunas. A órbita é uma ilustração.",
+    "Amostras fixas · simulação sob demanda",
+    "observacoes",
+    "lab.py data.py physics.py catalog.py __main__.py main.tsx Art.tsx Manifesto.tsx Catalog.tsx",
+  ],
+  [
+    "Buscar repetições",
+    "A luz diminui em intervalos regulares?",
+    "O algoritmo BLS testa sequências de pequenas quedas com diferentes períodos e durações. Só depois da busca comparamos os picos com o catálogo. A floresta aleatória e a rede neural recebem medições derivadas da luz.",
+    "O lote inicial reúne 240 estrelas. Os cinco melhores picos são pistas e podem incluir eclipses ou falhas de medição.",
+    "Lote e treino de referência fixos",
+    "pesquisa",
+    "search.py batch.py tess.py research.py models.py observed_ml.py survey.py Research.tsx",
+  ],
+  [
+    "Testar os modelos",
+    "Como saber quando a IA erra?",
+    "Separamos estrelas antes de treinar. Uma parte ensina o modelo, outra ajuda a escolher os limites e a última mede o erro. As cópias com sinais artificiais permanecem separadas das observações reais.",
+    "A tabela de confusão mostra as trocas entre classes. Os testes com ruído, curvas e medições do Kepler são experiências distintas.",
+    "Avaliação fixa · nova versão exige nova validação",
+    "validacao",
+    "vetting.py stage3_data.py stage3_features.py hybrid.py impulses.py Validation.tsx",
+  ],
+  [
+    "Mapear sistemas",
+    "Onde ficam as estrelas observadas?",
+    "Ligamos os planetas do arquivo da NASA às estrelas do Gaia pelo identificador da fonte. A paralaxe, um pequeno deslocamento aparente, ajuda a estimar a distância.",
+    "O mapa mostra sistemas com dados disponíveis. Algumas órbitas são estimadas com a massa da estrela e o período.",
+    "Mapa recalculado semanalmente",
+    "universo",
+    "universe.py sky.ts Universe.tsx",
+  ],
+  [
+    "Organizar a fila",
+    "Quais sinais merecem uma segunda leitura?",
+    "Comparamos as saídas dos modelos e os alertas do detector. O navegador organiza os resultados e grava suas anotações neste dispositivo. A interface desta etapa foi escrita em TypeScript.",
+    "Cada linha é uma observação. Uma estrela pode aparecer em vários setores. A ordem não mede a probabilidade de um planeta.",
+    "Fila montada no navegador com os dados publicados",
+    "descobertas",
+    "triage.ts Discoveries.tsx observed_ml.py",
+  ],
+  [
+    "Monitorar o TESS",
+    "O que mudou desde a última coleta?",
+    "Lemos os índices do MAST e identificamos os setores novos. Conferimos as curvas, aplicamos os modelos já treinados e comparamos o período com observações anteriores da mesma estrela.",
+    "O histórico separa coletas, exclusões e falhas. Uma consulta sem novas curvas também fica registrada.",
+    "Site semanal · monitor local diário quando ativo",
+    "monitoramento",
+    "monitor.py tess.py Monitor.tsx monitor.yml",
+  ],
+  [
+    "Investigar um sinal",
+    "Como conferir uma queda individual?",
+    "Reunimos os picos, comparamos as passagens alternadas e medimos o brilho também meio ciclo depois. Cada janela precisa ter medições suficientes no centro e nos dois lados.",
+    "O dossiê reúne a curva, a origem e os alertas. As notas pessoais ficam no navegador.",
+    "Dossiês atualizados quando chegam novas curvas",
+    "investigacao",
+    "dossiers.py Dossier.tsx",
+  ],
+  [
+    "Comparar setores",
+    "O horário previsto funciona em outras observações?",
+    "Para cinco casos do TESS, ajustamos o intervalo em um conjunto de setores e guardamos os outros para conferir a previsão. Comparamos a queda com 199 sequências de horários alternativos.",
+    "Nenhum dos cinco atingiu todos os critérios. Repetir ajustes sobre os mesmos dados de teste prejudicaria a comparação.",
+    "Cinco casos fixos · protocolo 8.1",
+    "multissetorial",
+    "multisector.py MultiSector.tsx",
+  ],
+  [
+    "Ampliar a busca",
+    "Como passar de milhares de eventos a uma fila?",
+    "Pontuamos os eventos já detectados pelo Kepler. Escolhemos um por estrela e retiramos estrelas presentes nas três listas consultadas. Para novos alvos TESS, procuramos a previsão em setores adicionais.",
+    "Um ponto por condição atendida. Uma estrela ausente dessas listas ainda pode ter sido estudada por outras equipes.",
+    "Ranking e acompanhamento semanais",
+    "expansao",
+    "expansion.py Expansion.tsx",
+  ],
+  [
+    "Rever os trimestres",
+    "A busca reencontra o período sem receber a resposta?",
+    "Reabrimos 78 arquivos de cinco estrelas do primeiro ranking. Em cada trimestre, o detector procurou repetições entre meio dia e até 30 dias. Depois medimos a luz nos horários previstos pelo Kepler.",
+    "A cor de cada símbolo indica o resultado. Os dados também entraram no catálogo original, por isso a revisão não é uma confirmação independente.",
+    "Amostra fixa · protocolo 10.1",
+    "revisao/7199010",
+    "investigation.py search.py Review.tsx",
+  ],
+  [
+    "Examinar falsos positivos",
+    "Com quais sinais conhecidos cada evento se parece?",
+    "Reconstruímos as 300 árvores da etapa 3 com os mesmos exemplos de treino. Conferimos as pontuações do teste original antes de processar as 18 medidas de cada evento do ranking.",
+    "As quatro pontuações mostram semelhança com grupos do treino. A IA não identifica sozinha a origem física da queda.",
+    "Aplicação semanal · treino e teste de referência fixos",
+    "ia",
+    "screen.py vetting.py Screening.tsx",
+  ],
+  [
+    "Atualizar o site",
+    "O que roda sozinho?",
+    "A verificação diária procura mudanças no catálogo e no piloto. Toda segunda-feira às 10h41 UTC, o GitHub coleta os dados, recalcula os painéis dinâmicos e executa os testes. A publicação inclui os arquivos de código da versão compilada.",
+    "Se ambos os índices do TESS estiverem fora do ar, a rotina mantém as curvas anteriores e avisa no relatório. Uma falha de validação bloqueia a nova publicação.",
+    "Código sincronizado a cada publicação",
+    "monitoramento",
+    "monitor.yml refresh.yml pages.yml maintenance.py pages.py runtime.py ci.yml process.yml train.yml audit.yml publish.yml",
+  ],
+];
+const folder = (f: string) =>
+  f.endsWith(".py")
+    ? "src/asteria/"
+    : f.endsWith(".yml")
+      ? ".github/workflows/"
+      : "web/src/";
+const repo = "https://github.com/YUCAVALCANTE/project-asteria";
+const pad = (i: number) => String(i + 1).padStart(2, "0");
+export default function Book() {
+  const [id, pick] = useState(() =>
+    Math.max(
+      0,
+      steps.findIndex(
+        (_, i) =>
+          String(i + 1) === new URLSearchParams(location.search).get("codigo"),
+      ),
+    ),
+  );
+  const [title, question, how, what, when, link, list] = steps[id];
+  const files = list.split(" "),
+    [name, open] = useState(files[0]),
+    code =
+      sources[
+        (name.endsWith(".py") || name.endsWith(".yml")
+          ? "../../" + folder(name)
+          : "./") + name
+      ],
+    [msg, say] = useState("");
+  useEffect(() => {
+    document.title = "Asteria · Método e código";
+    say(code ? "" : "Arquivo indisponível nesta versão.");
+  }, [name, code]);
+  function choose(i: number) {
+    pick(i);
+    open(steps[i][6].split(" ")[0]);
+    history.replaceState(null, "", "?codigo=" + (i + 1));
+    window.scrollTo(0, 0);
+  }
+  return (
+    <main className="book wrap">
+      <div className="booktop">
+        <a href="./">
+          <i className="spectrum" /> ASTERIA
+        </a>
+        <a href={repo}>Repositório ↗</a>
+      </div>
+      <h1>Método e código</h1>
+      <p>
+        Da luz da estrela à análise da IA. Escolha uma etapa para conhecer o
+        método e consultar os arquivos desta versão.
+      </p>
+      <div className="bookgrid">
+        <aside aria-label="Etapas do projeto">
+          {steps.map(([label], i) => (
+            <button
+              key={label}
+              aria-pressed={id === i}
+              onClick={() => choose(i)}
+            >
+              <span>{i === 11 ? "↻" : pad(i)}</span>
+              {label}
+            </button>
+          ))}
+        </aside>
+        <select
+          aria-label="Etapa do projeto"
+          value={id}
+          onChange={(e) => choose(Number(e.target.value))}
+        >
+          {steps.map(([label], i) => (
+            <option key={label} value={i}>
+              {i === 11 ? "↻" : pad(i)} · {label}
+            </option>
+          ))}
+        </select>
+        <article>
+          <small>
+            {id === 11 ? "Automação" : "Etapa " + pad(id) + " / " + title}
+          </small>
+          <h2>{question}</h2>
+          <p>{how}</p>
+          <p>{what}</p>
+          <div className="booklinks">
+            <strong>{when}</strong>
+            <a href={"./#" + link}>Abrir no laboratório ↗</a>
+          </div>
+          <h3>Arquivos da etapa</h3>
+          <div className="bookfiles">
+            {files.map((f) => (
+              <button key={f} aria-pressed={f === name} onClick={() => open(f)}>
+                {f}
+              </button>
+            ))}
+          </div>
+          <div className="sourcebar">
+            <span>{folder(name) + name}</span>
+            <button
+              disabled={!code}
+              onClick={async () => {
+                try {
+                  await navigator.clipboard.writeText(code);
+                  say("Código copiado.");
+                } catch {
+                  say("Selecione o texto para copiar.");
+                }
+              }}
+            >
+              <Copy size={15} />
+              Copiar
+            </button>
+            {code && (
+              <a
+                href={
+                  "data:text/plain;charset=utf-8," + encodeURIComponent(code)
+                }
+                download={name}
+              >
+                <Download size={15} />
+                Baixar
+              </a>
+            )}
+          </div>
+          <div role="status">{msg}</div>
+          <pre key={name} tabIndex={0} aria-label={"Código de " + name}>
+            <code>{code || (!msg ? "Carregando…" : "")}</code>
+          </pre>
+          <p>
+            Os módulos Python trabalham juntos. Para reproduzir os estudos, use
+            o ambiente e os dados do projeto completo.
+          </p>
+          <div className="booklinks">
+            <a href={repo + "/blob/main/" + folder(name) + name}>
+              Arquivo no GitHub <ArrowUpRight size={15} />
+            </a>
+            <a href={repo + "/blob/main/RUNBOOK.md"}>Guia de execução ↗</a>
+          </div>
+        </article>
+      </div>
+    </main>
+  );
+}
