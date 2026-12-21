@@ -6,6 +6,7 @@ import { ArrowUpRight, Download } from "lucide-react";
 import "./research.css";
 
 type Info = {
+  tic?: number;
   sector?: number;
   usable: number;
   read: number;

@@ -1,5 +1,10 @@
 // The short definition and the worked example are shared by help popovers and the glossary.
 export const concepts = {
+  tessField: [
+    "Setor do TESS",
+    "Durante uma parte da missão, o telescópio observa uma região do céu e mede repetidamente a luz das estrelas. Cada período de observação recebe um número.",
+    "Uma estrela pode voltar ao campo de visão em outro setor. As duas curvas mostram épocas diferentes da mesma estrela.",
+  ],
   sbone: [
     "SB1 · Binária espectroscópica",
     "As linhas na luz de uma estrela se deslocam quando ela se aproxima e se afasta de nós. O Gaia detectou um conjunto de linhas, compatível com uma estrela em órbita.",

@@ -596,6 +596,34 @@ for (const width of [1366, 390]) {
       await page.evaluate(() => document.documentElement.scrollWidth),
     ).toBe(width);
   });
+  test("Cobertura TESS " + width, async ({ page }) => {
+    await page.setViewportSize({ width, height: 900 });
+    await page.goto("http://127.0.0.1:8765/#cobertura");
+    const s = page.locator("#cobertura"),
+      rows = require("./public/research/watch/index.json").records.map(
+        (i) => i.row.info,
+      );
+    await expect(s.locator("h2")).toBeInViewport({ timeout: 15000 });
+    await expect(s.locator(".covstats span").first()).toHaveText(
+      String(new Set(rows.map((r) => r.tic)).size),
+    );
+    await s.locator(".covplot button").first().click();
+    const n = Math.min(...rows.map((r) => r.sector));
+    await expect(s.locator("option")).toHaveCount(
+      rows.filter((r) => r.sector === n).length,
+    );
+    await s.locator("select").selectOption({ index: 1 });
+    await expect(s.locator(".covdetail a").first()).toHaveAttribute(
+      "href",
+      rows.filter((r) => r.sector === n)[1].url,
+    );
+    expect(
+      await page.evaluate(() => document.documentElement.scrollWidth),
+    ).toBe(width);
+    await s.screenshot({ path: "test-results/cov" + width + ".png" });
+    await s.getByText("Revisar esta curva").click();
+    await expect(page.locator("button.qrow")).toHaveCount(1);
+  });
   test("Análise de falsos positivos " + width, async ({ page }) => {
     await page.setViewportSize({ width, height: 880 });
     await page.goto("http://127.0.0.1:8765/#ia/7199010");

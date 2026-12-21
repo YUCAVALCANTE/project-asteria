@@ -1,0 +1,97 @@
+.covstats,
+.covdetail {
+  display: grid;
+  grid-template-columns: 1fr 1fr 1.25fr;
+  border-block: 1px solid var(--edge);
+  margin-top: 22px;
+}
+.covstats > div,
+.covdetail > div {
+  padding: 20px;
+  font-size: 14px;
+  min-width: 0;
+}
+.covstats > div + div,
+.covdetail > div + div {
+  border-left: 1px solid var(--edge);
+}
+.covstats span {
+  display: block;
+  font-size: clamp(32px, 4vw, 66px);
+  letter-spacing: -0.065em;
+  font-weight: 600;
+  line-height: 1.1;
+  margin-bottom: 7px;
+}
+#cobertura .covplot button {
+  display: grid;
+  grid-template-columns: 90px 1fr 90px;
+  gap: 12px;
+  align-items: center;
+  width: 100%;
+  min-height: 48px;
+  border: 0;
+  border-bottom: 1px solid var(--edge);
+  padding: 10px;
+  text-align: left;
+  background: transparent;
+  color: inherit;
+  font-size: 14px;
+}
+#cobertura .covplot button:is([aria-pressed="true"], :hover) {
+  background: #ebe7da;
+  font-weight: 600;
+}
+.covtrack {
+  display: block;
+  background: #dedbd2;
+  height: 18px;
+}
+.covtrack span {
+  display: block;
+  height: 100%;
+  background: linear-gradient(
+    105deg,
+    #221349,
+    #195ece 24%,
+    #48d7c8 47%,
+    #ffcf24 72%,
+    #ed391d
+  );
+  opacity: 0.6;
+}
+[aria-pressed="true"] .covtrack span {
+  opacity: 1;
+}
+.covdetail {
+  grid-template-columns: 1fr 1fr;
+}
+.covdetail select {
+  display: block;
+  width: 100%;
+  margin-top: 12px;
+}
+.covdetail button {
+  margin: 0 12px 12px 0;
+}
+@media (max-width: 675px) {
+  .covdetail,
+  .covstats {
+    grid-template-columns: 1fr;
+  }
+  .covstats > div,
+  .covdetail > div {
+    padding: 14px 0;
+  }
+  .covstats > div + div,
+  .covdetail > div + div {
+    border-left: 0;
+    border-top: 1px solid var(--edge);
+  }
+  #cobertura .covplot button {
+    grid-template-columns: 70px 1fr 70px;
+    font-size: 12px;
+    gap: 6px;
+    padding: 6px;
+  }
+}

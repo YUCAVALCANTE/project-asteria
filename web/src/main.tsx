@@ -226,6 +226,7 @@ function App() {
       id = hash.slice(1).split("/")[0];
     if (
       ![
+        "cobertura",
         "versao",
         "gaia",
         "ia",

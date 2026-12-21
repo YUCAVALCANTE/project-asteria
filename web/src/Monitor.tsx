@@ -15,6 +15,7 @@ type Change = {
 };
 type EventRow = Change & { id: string; period: number };
 type Report = {
+  backfill?: boolean;
   finished: string;
   latest: number | null;
   sectors: number[];
@@ -23,6 +24,7 @@ type Report = {
   excluded?: { tic: number; sector: number; reason: string }[];
 };
 export type Watch = {
+  coverage?: Record<string, { url: string }>;
   thresholds: Record<string, number>;
   version: string;
   reports: Report[];
@@ -218,9 +220,11 @@ export function Monitor({
               ))}
             </select>
             <span className="mono">
-              {r.latest
-                ? "Último setor no índice · " + r.latest
-                : "Índice indisponível"}
+              {r.backfill
+                ? "Ampliação de setores anteriores"
+                : r.latest
+                  ? "Último setor no índice · " + r.latest
+                  : "Índice indisponível"}
             </span>
           </div>
           {unresolved.length > 0 && (
@@ -330,7 +334,7 @@ export function Monitor({
             <summary>Cobertura e limites</summary>
             <p>
               Acompanhamos os 24 alvos TESS do setor 1 quando reaparecem e até
-              três outros TICs por setor, escolhidos de forma reproduzível antes
+              doze outros TICs por setor, escolhidos de forma reproduzível antes
               da análise. O ponto de partida inclui o setor 95 e os três setores
               recentes da coleta inicial. Usamos produtos SPOC de dois minutos.
               O histórico registra apenas o que entrou em cada execução. Uma

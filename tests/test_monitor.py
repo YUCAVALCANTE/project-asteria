@@ -89,3 +89,31 @@ def test_bulk_fallback(monkeypatch):
 
     monkeypatch.setattr(m, "get", request)
     assert m.available() == [107, 108, 109]
+
+
+def test_extended_cohort_is_nested():
+    listing = [f"tess123-s0109-{i:016}-0311-s_lc.fits" for i in range(1, 30)]
+    old = m.products(" ".join(listing), 109, {1})
+    new = m.products(" ".join(reversed(listing)), 109, {1}, m.SAMPLE_LIMIT)
+    assert old.items() <= new.items()
+    assert len(new) == 13 and 1 in new
+    assert set(m.products(" ".join(listing), 109, {1}, 0)) == {1}
+
+
+def test_coverage_accounting():
+    index = m.read(m.OUT / "index.json")
+    rows = [i["row"] for i in index["records"]]
+    pairs = {(r["info"]["sector"], r["info"]["tic"]) for r in rows}
+    rejected = {(r["sector"], r["tic"]) for r in index["excluded"]}
+    assert len(pairs) == len(rows) and not pairs & rejected
+    assert all(r["split"] == "external" for r in rows)
+    assert set(index["coverage"]) == set(map(str, index["done"]))
+    refs = {r["info"]["tic"] for r in m.read(m.ROOT / "tess.json") if "info" in r}
+    for n, entry in index["coverage"].items():
+        assert len(entry["sha256"]) == 64
+        assert len(set(entry["sample"])) == m.SAMPLE_LIMIT
+        assert not set(entry["sample"]) & refs
+        assert set(entry["sample"]) <= set(entry["selected"])
+        assert set(entry["selected"]) == {
+            tic for sector, tic in pairs | rejected if sector == int(n)
+        }

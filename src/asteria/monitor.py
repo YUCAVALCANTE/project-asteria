@@ -87,7 +87,7 @@ def classify(p, s, cuts):
     return CATEGORIES[kind]
 
 
-def products(text, sector, watch):
+def products(text, sector, watch, limit=3):
     pairs = re.findall(
         rf"(tess[0-9]+-s{sector:04d}-([0-9]{{16}})-[0-9]+-s_lc\.fits)", text
     )
@@ -96,7 +96,7 @@ def products(text, sector, watch):
         raise ValueError("Lista de produtos incompleta")
     sample = sorted(
         by_tic.keys() - watch, key=lambda t: hashlib.sha256(str(t).encode()).digest()
-    )[:3]
+    )[:limit]
     return {t: by_tic[t] for t in sorted(watch & by_tic.keys()) + sample}
 
 
@@ -222,7 +222,10 @@ def publish(state):
         write(dest / "index.json", state)
 
 
-def run():
+SAMPLE_LIMIT = 12
+
+
+def run(*, backfill=False):
     (OUT / "curves").mkdir(parents=True, exist_ok=True)
     file = OUT / "index.json"
     state = read(file) if file.exists() else {"done": [], "records": [], "reports": []}
@@ -252,29 +255,44 @@ def run():
         "sectors": [],
         "latest": None,
     }
-    try:
-        sectors = available()
-        if max(state["done"], default=0) > sectors[-1]:
-            raise ValueError("Índice de setores regrediu")
-        report["latest"] = sectors[-1]
-        report["sectors"] = sorted(
-            set(plan(sectors, state["done"] + state.get("pending", [])))
-            | set(state.get("pending", []))
-        )
-    except (OSError, ValueError) as exc:
-        report["failures"].append(f"MAST · {type(exc).__name__}")
+    coverage = state.setdefault("coverage", {})
+    report.update(protocol="15.1", limit=SAMPLE_LIMIT, backfill=backfill)
+    if backfill:
+        # Revisit only completed sectors. Do not claim a live index check.
+        report["sectors"] = sorted(n for n in state["done"] if str(n) not in coverage)
+    else:
+        try:
+            sectors = available()
+            if max(state["done"], default=0) > sectors[-1]:
+                raise ValueError("Índice de setores regrediu")
+            report["latest"] = sectors[-1]
+            report["sectors"] = sorted(
+                set(plan(sectors, state["done"] + state.get("pending", [])))
+                | set(state.get("pending", []))
+            )
+        except (OSError, ValueError) as exc:
+            report["failures"].append(f"MAST · {type(exc).__name__}")
     models = None
     for n in report["sectors"]:
         try:
             cached = Path(f"cache/sector{n}.txt")
-            if n in state.get("pending", []) and cached.exists():
-                listing = cached.read_text(encoding="utf8")
-            else:
-                listing = get(LIST.replace("_1_", f"_{n}_")).text
-            selected = products(listing, n, set(targets))
+            url = LIST.replace("_1_", f"_{n}_")
+            raw = (
+                cached.read_bytes()
+                if (backfill or n in state.get("pending", [])) and cached.exists()
+                else get(url).content
+            )
+            listing = raw.decode()
+            selected = products(listing, n, set(targets), SAMPLE_LIMIT)
+            sample = sorted(selected.keys() - targets.keys())
             tracked = {item["row"]["info"]["tic"] for item in state["records"]}
-            extra = products(listing, n, tracked)
-            selected.update({tic: extra[tic] for tic in tracked & extra.keys()})
+            selected.update(products(listing, n, tracked, 0))
+            selection = {
+                "url": url,
+                "sha256": hashlib.sha256(raw).hexdigest(),
+                "sample": sample,
+                "selected": sorted(selected),
+            }
         except (OSError, ValueError) as exc:
             report["failures"].append(f"Setor {n} · {type(exc).__name__}")
             continue
@@ -306,7 +324,9 @@ def run():
             except (OSError, ValueError, KeyError, IndexError, TypeError) as exc:
                 report["failures"].append(f"S{n} TIC {tic} · {type(exc).__name__}")
         if all((t, n) in indexed for t in selected):
-            state["done"].append(n)
+            coverage[str(n)] = selection
+            if n not in state["done"]:
+                state["done"].append(n)
     compare(reference + state["records"], cuts)
     state["pending"] = sorted(
         (set(report["sectors"]) | set(state.get("pending", []))) - set(state["done"])
@@ -355,9 +375,10 @@ if __name__ == "__main__":
     import argparse
 
     parser = argparse.ArgumentParser()
+    parser.add_argument("--backfill", action="store_true")
     parser.add_argument("--keep-offline", action="store_true")
     args = parser.parse_args()
-    report = run()
+    report = run(backfill=args.backfill)
     if report["failures"]:
         if (
             args.keep_offline

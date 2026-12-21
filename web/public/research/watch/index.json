@@ -3546,8 +3546,3154 @@
     "CNN": 0.4286501407623291
    },
    "comparison": {
+    "status": "Per\u00edodo diferente",
+    "category": "Baixo suporte",
+    "changed": false,
+    "previous": "Baixo suporte",
+    "previousId": "TIC705413449-S108-0310",
+    "previousSector": 108,
+    "previousPeriod": 1.0772088224289211
+   }
+  },
+  {
+   "row": {
+    "id": "TIC300866979-S95-0292",
+    "group": "watch",
+    "split": "external",
+    "label": {},
+    "info": {
+     "BJDREFI": 2457000,
+     "BJDREFF": 0.0,
+     "TIMEUNIT": "d",
+     "TIMESYS": "TDB",
+     "TIMEDEL": 0.0013888888888889,
+     "tic": 300866979,
+     "sector": 95,
+     "version": "spoc-5.0.123-20250818",
+     "read": 18167,
+     "usable": 14991,
+     "rejected": 3176,
+     "span": 23.705172578982456,
+     "gaps": 112,
+     "raw_sha256": "6f511915cf3d078ac71c9fbbc0ee9d272110ad3a34ee077ec976cb4bb6a1f550",
+     "url": "https://mast.stsci.edu/api/v0.1/Download/file/?uri=mast:TESS/product/tess2025206162959-s0095-0000000300866979-0292-s_lc.fits",
+     "collected": "2026-12-21T01:41:48.778298+00:00",
+     "product": "tess2025206162959-s0095-0000000300866979-0292-s_lc.fits"
+    },
+    "sha256": "75e094123c9562598c3f8a4336ceda2675b5f746ea1d4cb69e7c43c1b3e6eac3"
+   },
+   "peaks": [
+    {
+     "period": 1.5968960002682766,
+     "epoch": 3883.6202039166355,
+     "duration": 0.25,
+     "depth": 9.496038526893511e-05,
+     "power": 20.326009151341946,
+     "snr": 5.879946632917895,
+     "events": 14,
+     "alerts": [],
+     "odd_even": 1.0050573740816304e-05,
+     "secondary": 4.606434155451922e-06
+    },
+    {
+     "period": 1.030764714512264,
+     "epoch": 3884.1285372499688,
+     "duration": 0.08333333333333333,
+     "depth": 0.00013038046201935863,
+     "power": 20.15228693177472,
+     "snr": 6.093860294885975,
+     "events": 20,
+     "alerts": [],
+     "odd_even": 1.7626490652955518e-05,
+     "secondary": -3.8759382985364965e-06
+    },
+    {
+     "period": 1.0077257024608939,
+     "epoch": 3884.1327039166354,
+     "duration": 0.25,
+     "depth": 7.322645612906485e-05,
+     "power": 18.466167143855206,
+     "snr": 5.33812321316002,
+     "events": 22,
+     "alerts": [],
+     "odd_even": 5.812820318396028e-05,
+     "secondary": 9.846488333353776e-06
+    },
+    {
+     "period": 2.0285212529146626,
+     "epoch": 3884.1327039166354,
+     "duration": 0.25,
+     "depth": 0.00010160809293848847,
+     "power": 18.234647305282497,
+     "snr": 5.674208908199481,
+     "events": 11,
+     "alerts": [],
+     "odd_even": 1.7607017271714653e-05,
+     "secondary": 3.0092087014321756e-05
+    },
+    {
+     "period": 5.095318371301012,
+     "epoch": 3884.082703916635,
+     "duration": 0.16666666666666666,
+     "depth": 0.0001925795014949698,
+     "power": 17.970206227863805,
+     "snr": 5.897901739052316,
+     "events": 4,
+     "alerts": [],
+     "odd_even": 9.479230432263286e-05,
+     "secondary": -2.4668948123807155e-05
+    }
+   ],
+   "score": {
+    "BLS": 5.879946632917895,
+    "RF": 0.12134920634920633,
+    "CNN": 0.03652222827076912
+   },
+   "comparison": {
     "status": "Primeira observa\u00e7\u00e3o",
     "category": "Baixo suporte",
+    "changed": false
+   }
+  },
+  {
+   "row": {
+    "id": "TIC341193607-S95-0292",
+    "group": "watch",
+    "split": "external",
+    "label": {},
+    "info": {
+     "BJDREFI": 2457000,
+     "BJDREFF": 0.0,
+     "TIMEUNIT": "d",
+     "TIMESYS": "TDB",
+     "TIMEDEL": 0.0013888888888889,
+     "tic": 341193607,
+     "sector": 95,
+     "version": "spoc-5.0.123-20250818",
+     "read": 18167,
+     "usable": 14764,
+     "rejected": 3403,
+     "span": 23.70525519599687,
+     "gaps": 310,
+     "raw_sha256": "3ab1396310f1699900451b72813a6eb79441531543addf7c3fdf25b9ea807ca9",
+     "url": "https://mast.stsci.edu/api/v0.1/Download/file/?uri=mast:TESS/product/tess2025206162959-s0095-0000000341193607-0292-s_lc.fits",
+     "collected": "2026-12-21T01:41:49.349557+00:00",
+     "product": "tess2025206162959-s0095-0000000341193607-0292-s_lc.fits"
+    },
+    "sha256": "3f5ecb31370ba2d9299157d8a775a9ac75fab880712865075f03a6b56ff5546b"
+   },
+   "peaks": [
+    {
+     "period": 8.987774481894538,
+     "epoch": 3887.452697178933,
+     "duration": 0.25,
+     "depth": 0.0005438005657764985,
+     "power": 19373.58226585889,
+     "snr": 193.21102631798854,
+     "events": 3,
+     "alerts": [
+      "Diferen\u00e7a par/\u00edmpar"
+     ],
+     "odd_even": 0.0005624198509271983,
+     "secondary": 4.342575992355435e-06
+    },
+    {
+     "period": 5.046187701792103,
+     "epoch": 3886.3318638455994,
+     "duration": 0.25,
+     "depth": 0.00039060516158252056,
+     "power": 16026.343342778213,
+     "snr": 173.70584198587372,
+     "events": 5,
+     "alerts": [
+      "Diferen\u00e7a par/\u00edmpar"
+     ],
+     "odd_even": 4.303720970955105e-05,
+     "secondary": -0.0002810441362777194
+    },
+    {
+     "period": 4.990580041262486,
+     "epoch": 3886.465197178933,
+     "duration": 0.25,
+     "depth": 0.0003486710870781696,
+     "power": 12945.784818164359,
+     "snr": 156.05409177144801,
+     "events": 5,
+     "alerts": [],
+     "odd_even": 2.669905992735977e-06,
+     "secondary": -0.00026565329611516475
+    },
+    {
+     "period": 4.495884820103113,
+     "epoch": 3887.4443638455996,
+     "duration": 0.25,
+     "depth": 0.0003518981845152618,
+     "power": 12608.434849417587,
+     "snr": 154.22053708053787,
+     "events": 5,
+     "alerts": [
+      "Diferen\u00e7a par/\u00edmpar"
+     ],
+     "odd_even": 0.0005369807374098201,
+     "secondary": -5.672726920225024e-05
+    },
+    {
+     "period": 5.126326516451415,
+     "epoch": 3886.1818638455998,
+     "duration": 0.25,
+     "depth": 0.000337846839521714,
+     "power": 12155.517175893481,
+     "snr": 151.21557095692245,
+     "events": 5,
+     "alerts": [
+      "Diferen\u00e7a par/\u00edmpar"
+     ],
+     "odd_even": 9.609798903265077e-05,
+     "secondary": -0.000357756302759471
+    }
+   ],
+   "score": {
+    "BLS": 193.21102631798854,
+    "RF": 0.4771428571428571,
+    "CNN": 0.5160267949104309
+   },
+   "comparison": {
+    "status": "Primeira observa\u00e7\u00e3o",
+    "category": "Alerta de eclipse",
+    "changed": false
+   }
+  },
+  {
+   "row": {
+    "id": "TIC631412633-S95-0292",
+    "group": "watch",
+    "split": "external",
+    "label": {},
+    "info": {
+     "BJDREFI": 2457000,
+     "BJDREFF": 0.0,
+     "TIMEUNIT": "d",
+     "TIMESYS": "TDB",
+     "TIMEDEL": 0.0013888888888889,
+     "tic": 631412633,
+     "sector": 95,
+     "version": "spoc-5.0.123-20250818",
+     "read": 18167,
+     "usable": 14961,
+     "rejected": 3206,
+     "span": 23.66153425927223,
+     "gaps": 108,
+     "raw_sha256": "61dae2f29dc506c6bd3641be0a0362c96e9ac60a84ddc13a7c3088b58c165575",
+     "url": "https://mast.stsci.edu/api/v0.1/Download/file/?uri=mast:TESS/product/tess2025206162959-s0095-0000000631412633-0292-s_lc.fits",
+     "collected": "2026-12-21T01:41:49.954011+00:00",
+     "product": "tess2025206162959-s0095-0000000631412633-0292-s_lc.fits"
+    },
+    "sha256": "14ea5d1efd0e9b437b3f6b4e77cdf6437b6f364f56ad5ef8421f9cd0200ccf2f"
+   },
+   "peaks": [
+    {
+     "period": 2.8963147988781057,
+     "epoch": 3883.4184468244775,
+     "duration": 0.041666666666666664,
+     "depth": 0.12204365801140245,
+     "power": 10.400424541941186,
+     "snr": 4.525573463402249,
+     "events": 8,
+     "alerts": [],
+     "odd_even": 0.06603964333632162,
+     "secondary": 0.006735435825701908
+    },
+    {
+     "period": 1.7605512905811973,
+     "epoch": 3884.2684468244775,
+     "duration": 0.08333333333333333,
+     "depth": 0.0637710267432612,
+     "power": 8.904271980997429,
+     "snr": 4.116962890521931,
+     "events": 12,
+     "alerts": [],
+     "odd_even": 0.03535049481195929,
+     "secondary": -0.025581205251232086
+    },
+    {
+     "period": 4.178060953492671,
+     "epoch": 3883.7684468244775,
+     "duration": 0.041666666666666664,
+     "depth": 0.13201732181371023,
+     "power": 8.840206347121606,
+     "snr": 4.181245334384345,
+     "events": 6,
+     "alerts": [],
+     "odd_even": 0.01933480373734564,
+     "secondary": 0.02764054921280057
+    },
+    {
+     "period": 1.9115604551797742,
+     "epoch": 3884.564280157811,
+     "duration": 0.08333333333333333,
+     "depth": 0.06784237469298754,
+     "power": 7.757030285298882,
+     "snr": 3.8649631636951374,
+     "events": 10,
+     "alerts": [],
+     "odd_even": 0.003997932670523174,
+     "secondary": -0.010066305439768497
+    },
+    {
+     "period": 10.501651821036214,
+     "epoch": 3884.2851134911443,
+     "duration": 0.041666666666666664,
+     "depth": 0.20511904262453548,
+     "power": 7.663658713558992,
+     "snr": 3.9071475419432353,
+     "events": 2,
+     "alerts": [],
+     "odd_even": 0.20511904262453629,
+     "secondary": 0.011620398624229922
+    }
+   ],
+   "score": {
+    "BLS": 4.525573463402249,
+    "RF": 0.14169047619047617,
+    "CNN": 0.4380338191986084
+   },
+   "comparison": {
+    "status": "Primeira observa\u00e7\u00e3o",
+    "category": "Baixo suporte",
+    "changed": false
+   }
+  },
+  {
+   "row": {
+    "id": "TIC349832481-S95-0292",
+    "group": "watch",
+    "split": "external",
+    "label": {},
+    "info": {
+     "BJDREFI": 2457000,
+     "BJDREFF": 0.0,
+     "TIMEUNIT": "d",
+     "TIMESYS": "TDB",
+     "TIMEDEL": 0.0013888888888889,
+     "tic": 349832481,
+     "sector": 95,
+     "version": "spoc-5.0.123-20250818",
+     "read": 18167,
+     "usable": 14595,
+     "rejected": 3572,
+     "span": 23.409442096159637,
+     "gaps": 108,
+     "raw_sha256": "bb2a07064bfd5b453538d421ceee58fb4ddcb0abdd372ac152ff8164f07457df",
+     "url": "https://mast.stsci.edu/api/v0.1/Download/file/?uri=mast:TESS/product/tess2025206162959-s0095-0000000349832481-0292-s_lc.fits",
+     "collected": "2026-12-21T01:41:50.330625+00:00",
+     "product": "tess2025206162959-s0095-0000000349832481-0292-s_lc.fits"
+    },
+    "sha256": "1dbc3617a0d93ea5aaa3a5ec14ee1033ffe34d2e1fc8bcbda5a67799b33fe661"
+   },
+   "peaks": [
+    {
+     "period": 6.318870915876061,
+     "epoch": 3888.4213295069444,
+     "duration": 0.041666666666666664,
+     "depth": 0.0059472659528602735,
+     "power": 40.21763763055305,
+     "snr": 8.951074572412386,
+     "events": 2,
+     "alerts": [],
+     "odd_even": 0.005947265952860881,
+     "secondary": 0.0003049334440595741
+    },
+    {
+     "period": 6.435585455988892,
+     "epoch": 3888.4213295069444,
+     "duration": 0.041666666666666664,
+     "depth": 0.008617855335763274,
+     "power": 40.07370796390156,
+     "snr": 8.944224911845913,
+     "events": 1,
+     "alerts": [],
+     "odd_even": 0.008617855335762536,
+     "secondary": 0.0003711522927886124
+    },
+    {
+     "period": 6.932921305665037,
+     "epoch": 3888.425496173611,
+     "duration": 0.041666666666666664,
+     "depth": 0.005708944758123913,
+     "power": 38.916589501796295,
+     "snr": 8.804236189103426,
+     "events": 2,
+     "alerts": [],
+     "odd_even": 0.005708944758124335,
+     "secondary": 4.325259189186248e-05
+    },
+    {
+     "period": 10.720603178205483,
+     "epoch": 3888.425496173611,
+     "duration": 0.041666666666666664,
+     "depth": 0.005422972439571517,
+     "power": 35.32650636221356,
+     "snr": 8.388209674652526,
+     "events": 2,
+     "alerts": [
+      "Diferen\u00e7a par/\u00edmpar"
+     ],
+     "odd_even": 0.005277584910802102,
+     "secondary": 0.0004370836063738448
+    },
+    {
+     "period": 1.075253377941085,
+     "epoch": 3884.0838295069448,
+     "duration": 0.25,
+     "depth": 0.0006708970125505387,
+     "power": 30.394415988403306,
+     "snr": 6.834939013667319,
+     "events": 20,
+     "alerts": [],
+     "odd_even": 0.0003168321614275271,
+     "secondary": -0.00019511950255024502
+    }
+   ],
+   "score": {
+    "BLS": 8.951074572412386,
+    "RF": 0.15683333333333332,
+    "CNN": 0.5368686318397522
+   },
+   "comparison": {
+    "status": "Primeira observa\u00e7\u00e3o",
+    "category": "Poucas passagens",
+    "changed": false
+   }
+  },
+  {
+   "row": {
+    "id": "TIC403208717-S95-0292",
+    "group": "watch",
+    "split": "external",
+    "label": {},
+    "info": {
+     "BJDREFI": 2457000,
+     "BJDREFF": 0.0,
+     "TIMEUNIT": "d",
+     "TIMESYS": "TDB",
+     "TIMEDEL": 0.0013888888888889,
+     "tic": 403208717,
+     "sector": 95,
+     "version": "spoc-5.0.123-20250818",
+     "read": 18167,
+     "usable": 15375,
+     "rejected": 2792,
+     "span": 23.95552897249945,
+     "gaps": 115,
+     "raw_sha256": "a1d5d1a14d8bc3e54ec6d5dfee4ad5dbddd4fe66e57a8011a9ae9fe9f090888a",
+     "url": "https://mast.stsci.edu/api/v0.1/Download/file/?uri=mast:TESS/product/tess2025206162959-s0095-0000000403208717-0292-s_lc.fits",
+     "collected": "2026-12-21T01:41:50.758393+00:00",
+     "product": "tess2025206162959-s0095-0000000403208717-0292-s_lc.fits"
+    },
+    "sha256": "59227273fb214d0dd02d5afde0c0030e18f59f2b50bbb1026826df4bb897f7e0"
+   },
+   "peaks": [
+    {
+     "period": 11.636841398405807,
+     "epoch": 3888.374737600678,
+     "duration": 0.25,
+     "depth": 0.00022749627229719043,
+     "power": 30.909154087862465,
+     "snr": 7.79960292164795,
+     "events": 2,
+     "alerts": [],
+     "odd_even": 1.7114038245447105e-06,
+     "secondary": -4.2640075684552414e-05
+    },
+    {
+     "period": 10.762750819515375,
+     "epoch": 3883.245570934011,
+     "duration": 0.16666666666666666,
+     "depth": 0.00018823097765279399,
+     "power": 30.57961751069016,
+     "snr": 7.72991948270672,
+     "events": 3,
+     "alerts": [],
+     "odd_even": 7.688841843234151e-05,
+     "secondary": 2.40923104837254e-05
+    },
+    {
+     "period": 8.339156128582895,
+     "epoch": 3883.333070934011,
+     "duration": 0.25,
+     "depth": 0.000150986752845296,
+     "power": 29.806290068154667,
+     "snr": 7.585128833188135,
+     "events": 3,
+     "alerts": [
+      "Diferen\u00e7a par/\u00edmpar"
+     ],
+     "odd_even": 0.00015424022291732342,
+     "secondary": -3.941287078745859e-05
+    },
+    {
+     "period": 5.587295387171888,
+     "epoch": 3883.333070934011,
+     "duration": 0.08333333333333333,
+     "depth": 0.00021378424089822895,
+     "power": 26.626538512138556,
+     "snr": 7.240563880665704,
+     "events": 4,
+     "alerts": [],
+     "odd_even": 8.397477481136839e-05,
+     "secondary": -1.8614833181773704e-05
+    },
+    {
+     "period": 2.7822409114235853,
+     "epoch": 3883.2955709340113,
+     "duration": 0.25,
+     "depth": 8.345331091262094e-05,
+     "power": 24.405546571336227,
+     "snr": 6.652057780213522,
+     "events": 8,
+     "alerts": [],
+     "odd_even": 6.920044250735558e-05,
+     "secondary": -3.959636326178462e-05
+    }
+   ],
+   "score": {
+    "BLS": 7.79960292164795,
+    "RF": 0.20629761904761906,
+    "CNN": 0.4892745912075043
+   },
+   "comparison": {
+    "status": "Primeira observa\u00e7\u00e3o",
+    "category": "Poucas passagens",
+    "changed": false
+   }
+  },
+  {
+   "row": {
+    "id": "TIC40802388-S95-0292",
+    "group": "watch",
+    "split": "external",
+    "label": {},
+    "info": {
+     "BJDREFI": 2457000,
+     "BJDREFF": 0.0,
+     "TIMEUNIT": "d",
+     "TIMESYS": "TDB",
+     "TIMEDEL": 0.0013888888888889,
+     "tic": 40802388,
+     "sector": 95,
+     "version": "spoc-5.0.123-20250818",
+     "read": 18167,
+     "usable": 15133,
+     "rejected": 3034,
+     "span": 23.78747618902753,
+     "gaps": 112,
+     "raw_sha256": "13b0b2cde2de2c72007a711a812e090f0e6fd0eaed7b4f80c841b4f7a160d91f",
+     "url": "https://mast.stsci.edu/api/v0.1/Download/file/?uri=mast:TESS/product/tess2025206162959-s0095-0000000040802388-0292-s_lc.fits",
+     "collected": "2026-12-21T01:41:51.263528+00:00",
+     "product": "tess2025206162959-s0095-0000000040802388-0292-s_lc.fits"
+    },
+    "sha256": "74569c66c2c47476e3ec40b41ac8cac9d5b153ca40f93d7aa0c1c42b9338fd5f"
+   },
+   "peaks": [
+    {
+     "period": 1.736609223861011,
+     "epoch": 3884.4433128511923,
+     "duration": 0.25,
+     "depth": 0.00032559669629791575,
+     "power": 95.74620830150339,
+     "snr": 12.767845187011899,
+     "events": 13,
+     "alerts": [],
+     "odd_even": 1.7153944936065812e-05,
+     "secondary": -0.00016563253001633527
+    },
+    {
+     "period": 1.7098876577725113,
+     "epoch": 3884.576646184526,
+     "duration": 0.25,
+     "depth": 0.00031907173539366657,
+     "power": 95.37490545479966,
+     "snr": 12.701507203819505,
+     "events": 13,
+     "alerts": [],
+     "odd_even": 8.321446776959895e-05,
+     "secondary": -0.00012465697361174755
+    },
+    {
+     "period": 1.754723923579709,
+     "epoch": 3884.3516461845256,
+     "duration": 0.25,
+     "depth": 0.0003140000570562379,
+     "power": 85.3729519403735,
+     "snr": 12.099751561516033,
+     "events": 12,
+     "alerts": [],
+     "odd_even": 4.214674210212266e-05,
+     "secondary": -0.0001859896472049538
+    },
+    {
+     "period": 1.690051594247064,
+     "epoch": 3884.7683128511926,
+     "duration": 0.25,
+     "depth": 0.0002900631858812212,
+     "power": 76.98139900371069,
+     "snr": 11.435455148097459,
+     "events": 13,
+     "alerts": [],
+     "odd_even": 0.00010036885436959242,
+     "secondary": -0.00017139732829929422
+    },
+    {
+     "period": 3.416513635766958,
+     "epoch": 3886.2933128511927,
+     "duration": 0.25,
+     "depth": 0.0003371979932270644,
+     "power": 57.09278545286276,
+     "snr": 10.234534606961446,
+     "events": 7,
+     "alerts": [
+      "Poss\u00edvel eclipse secund\u00e1rio"
+     ],
+     "odd_even": 5.14248336256351e-05,
+     "secondary": 0.0002578426597728001
+    }
+   ],
+   "score": {
+    "BLS": 12.767845187011899,
+    "RF": 0.40779761904761896,
+    "CNN": 0.356584757566452
+   },
+   "comparison": {
+    "status": "Primeira observa\u00e7\u00e3o",
+    "category": "Baixo suporte",
+    "changed": false
+   }
+  },
+  {
+   "row": {
+    "id": "TIC300290733-S95-0292",
+    "group": "watch",
+    "split": "external",
+    "label": {},
+    "info": {
+     "BJDREFI": 2457000,
+     "BJDREFF": 0.0,
+     "TIMEUNIT": "d",
+     "TIMESYS": "TDB",
+     "TIMEDEL": 0.0013888888888889,
+     "tic": 300290733,
+     "sector": 95,
+     "version": "spoc-5.0.123-20250818",
+     "read": 18167,
+     "usable": 14952,
+     "rejected": 3215,
+     "span": 23.662145946254896,
+     "gaps": 115,
+     "raw_sha256": "46c3f5ed21d3f3dbc55f2b04ba8de4f7e4cf5919fc2cd23b2c912a867f1370bf",
+     "url": "https://mast.stsci.edu/api/v0.1/Download/file/?uri=mast:TESS/product/tess2025206162959-s0095-0000000300290733-0292-s_lc.fits",
+     "collected": "2026-12-21T01:41:51.698417+00:00",
+     "product": "tess2025206162959-s0095-0000000300290733-0292-s_lc.fits"
+    },
+    "sha256": "074b7bbffb1494f901b57439c37c09a4ca1e0c2576472d171ef5d22253d45367"
+   },
+   "peaks": [
+    {
+     "period": 9.304929895915896,
+     "epoch": 3890.097047531501,
+     "duration": 0.25,
+     "depth": 0.0017832438879261325,
+     "power": 825.304401699428,
+     "snr": 40.134891692748795,
+     "events": 2,
+     "alerts": [
+      "Diferen\u00e7a par/\u00edmpar"
+     ],
+     "odd_even": 0.0003950535850290038,
+     "secondary": 5.066378789886361e-05
+    },
+    {
+     "period": 9.122755063616339,
+     "epoch": 3890.2720475315014,
+     "duration": 0.25,
+     "depth": 0.0016489072667285618,
+     "power": 707.4823255403998,
+     "snr": 37.158555926311564,
+     "events": 2,
+     "alerts": [
+      "Diferen\u00e7a par/\u00edmpar"
+     ],
+     "odd_even": 0.000627011571407321,
+     "secondary": 4.168807879412206e-05
+    },
+    {
+     "period": 11.309763559076274,
+     "epoch": 3888.088714198168,
+     "duration": 0.25,
+     "depth": 0.001526645282936807,
+     "power": 578.1321959803555,
+     "snr": 33.609783015599724,
+     "events": 2,
+     "alerts": [
+      "Diferen\u00e7a par/\u00edmpar",
+      "Poss\u00edvel eclipse secund\u00e1rio"
+     ],
+     "odd_even": 0.0009281782676323624,
+     "secondary": 0.00046219063567787266
+    },
+    {
+     "period": 2.814827770558194,
+     "epoch": 3885.2470475315013,
+     "duration": 0.25,
+     "depth": 0.000744310132839185,
+     "power": 571.5443614962949,
+     "snr": 32.148508976691296,
+     "events": 8,
+     "alerts": [
+      "Diferen\u00e7a par/\u00edmpar"
+     ],
+     "odd_even": 0.00031484655063063194,
+     "secondary": -0.00018435332008426286
+    },
+    {
+     "period": 5.614003116071585,
+     "epoch": 3884.6470475315014,
+     "duration": 0.25,
+     "depth": 0.0011775476533694438,
+     "power": 571.4771304179936,
+     "snr": 33.154050514578124,
+     "events": 4,
+     "alerts": [
+      "Diferen\u00e7a par/\u00edmpar"
+     ],
+     "odd_even": 0.00022636477153836765,
+     "secondary": -0.00027227226571424623
+    }
+   ],
+   "score": {
+    "BLS": 40.134891692748795,
+    "RF": 0.6870833333333333,
+    "CNN": 0.5185535550117493
+   },
+   "comparison": {
+    "status": "Primeira observa\u00e7\u00e3o",
+    "category": "Poucas passagens",
+    "changed": false
+   }
+  },
+  {
+   "row": {
+    "id": "TIC167600488-S95-0292",
+    "group": "watch",
+    "split": "external",
+    "label": {},
+    "info": {
+     "BJDREFI": 2457000,
+     "BJDREFF": 0.0,
+     "TIMEUNIT": "d",
+     "TIMESYS": "TDB",
+     "TIMEDEL": 0.0013888888888889,
+     "tic": 167600488,
+     "sector": 95,
+     "version": "spoc-5.0.123-20250818",
+     "read": 18167,
+     "usable": 14697,
+     "rejected": 3470,
+     "span": 23.483198986514708,
+     "gaps": 108,
+     "raw_sha256": "09cb90e7cc45343ff2b4395f45d97f06929d3807c232f4474be5e94a3b2a9866",
+     "url": "https://mast.stsci.edu/api/v0.1/Download/file/?uri=mast:TESS/product/tess2025206162959-s0095-0000000167600488-0292-s_lc.fits",
+     "collected": "2026-12-21T01:41:52.168394+00:00",
+     "product": "tess2025206162959-s0095-0000000167600488-0292-s_lc.fits"
+    },
+    "sha256": "6419f280c01730dd7231964c2ddc07507f6d9cc74a640e486a02f8c66d9ea9a0"
+   },
+   "peaks": [
+    {
+     "period": 6.548691656370128,
+     "epoch": 3888.321589562823,
+     "duration": 0.25,
+     "depth": 0.00228835044150924,
+     "power": 36.592670994238276,
+     "snr": 8.497684244087626,
+     "events": 2,
+     "alerts": [],
+     "odd_even": 0.0022883504415089906,
+     "secondary": 0.00016035801032787678
+    },
+    {
+     "period": 7.420018440567484,
+     "epoch": 3886.58825622949,
+     "duration": 0.25,
+     "depth": 0.0013249597001513075,
+     "power": 29.336785152316637,
+     "snr": 7.536897744191008,
+     "events": 3,
+     "alerts": [],
+     "odd_even": 0.0010306243552561378,
+     "secondary": -0.0001622499443554304
+    },
+    {
+     "period": 6.312157644422279,
+     "epoch": 3888.8049228961568,
+     "duration": 0.25,
+     "depth": 0.0015161250965767684,
+     "power": 28.91712457372347,
+     "snr": 7.513161071482332,
+     "events": 2,
+     "alerts": [],
+     "odd_even": 0.001516125096576837,
+     "secondary": 0.00016111743710700566
+    },
+    {
+     "period": 8.342629670479841,
+     "epoch": 3884.7424228961568,
+     "duration": 0.25,
+     "depth": 0.0012172613827447986,
+     "power": 28.18132245078906,
+     "snr": 7.370180956548572,
+     "events": 3,
+     "alerts": [
+      "Diferen\u00e7a par/\u00edmpar"
+     ],
+     "odd_even": 0.0013566022031242797,
+     "secondary": 0.00027123316761423766
+    },
+    {
+     "period": 10.758230029613042,
+     "epoch": 3890.6715895628236,
+     "duration": 0.25,
+     "depth": 0.00149245517164173,
+     "power": 28.14003399584369,
+     "snr": 7.411137028817766,
+     "events": 2,
+     "alerts": [
+      "Diferen\u00e7a par/\u00edmpar"
+     ],
+     "odd_even": 0.001293395069217107,
+     "secondary": -0.00012465439142639312
+    }
+   ],
+   "score": {
+    "BLS": 8.497684244087626,
+    "RF": 0.16258333333333333,
+    "CNN": 0.5188957452774048
+   },
+   "comparison": {
+    "status": "Primeira observa\u00e7\u00e3o",
+    "category": "Poucas passagens",
+    "changed": false
+   }
+  },
+  {
+   "row": {
+    "id": "TIC419635604-S95-0292",
+    "group": "watch",
+    "split": "external",
+    "label": {},
+    "info": {
+     "BJDREFI": 2457000,
+     "BJDREFF": 0.0,
+     "TIMEUNIT": "d",
+     "TIMESYS": "TDB",
+     "TIMEDEL": 0.0013888888888889,
+     "tic": 419635604,
+     "sector": 95,
+     "version": "spoc-5.0.123-20250818",
+     "read": 18167,
+     "usable": 15367,
+     "rejected": 2800,
+     "span": 23.955089751692867,
+     "gaps": 120,
+     "raw_sha256": "13c9158f9f04809ca2ab7f935acb577a1d435952600eea3dc54e0020b785db13",
+     "url": "https://mast.stsci.edu/api/v0.1/Download/file/?uri=mast:TESS/product/tess2025206162959-s0095-0000000419635604-0292-s_lc.fits",
+     "collected": "2026-12-21T01:41:52.561357+00:00",
+     "product": "tess2025206162959-s0095-0000000419635604-0292-s_lc.fits"
+    },
+    "sha256": "07f2a237731555bd2910777f71281527b8af975d3d35c705064b693cb6e93d6b"
+   },
+   "peaks": [
+    {
+     "period": 1.6303777786019438,
+     "epoch": 3883.232703287763,
+     "duration": 0.25,
+     "depth": 0.0008090902937550029,
+     "power": 5317.42332638735,
+     "snr": 94.95886382401666,
+     "events": 14,
+     "alerts": [
+      "Diferen\u00e7a par/\u00edmpar"
+     ],
+     "odd_even": 0.0005516545640663617,
+     "secondary": -0.00025675735172558944
+    },
+    {
+     "period": 6.512853628327699,
+     "epoch": 3883.232703287763,
+     "duration": 0.25,
+     "depth": 0.0014360121494990945,
+     "power": 5087.789028497905,
+     "snr": 98.5162161078443,
+     "events": 4,
+     "alerts": [
+      "Diferen\u00e7a par/\u00edmpar",
+      "Poss\u00edvel eclipse secund\u00e1rio"
+     ],
+     "odd_even": 0.0013652385897123809,
+     "secondary": 0.0005166773296894078
+    },
+    {
+     "period": 3.2609289463114717,
+     "epoch": 3883.232703287763,
+     "duration": 0.25,
+     "depth": 0.0009931655161306147,
+     "power": 4897.785417720647,
+     "snr": 94.25892660473666,
+     "events": 8,
+     "alerts": [
+      "Diferen\u00e7a par/\u00edmpar",
+      "Poss\u00edvel eclipse secund\u00e1rio"
+     ],
+     "odd_even": 0.0009070587711961231,
+     "secondary": 0.0004710531074350044
+    },
+    {
+     "period": 4.892694252779128,
+     "epoch": 3883.232703287763,
+     "duration": 0.25,
+     "depth": 0.0012051371816301701,
+     "power": 4320.720996654222,
+     "snr": 90.33287486781512,
+     "events": 5,
+     "alerts": [
+      "Diferen\u00e7a par/\u00edmpar",
+      "Poss\u00edvel eclipse secund\u00e1rio"
+     ],
+     "odd_even": 0.0002144078324481935,
+     "secondary": 5.6476780710967844e-05
+    },
+    {
+     "period": 1.146905363088339,
+     "epoch": 3883.282703287763,
+     "duration": 0.25,
+     "depth": 0.0005911358840245205,
+     "power": 4094.4723042354162,
+     "snr": 79.95087655944636,
+     "events": 19,
+     "alerts": [],
+     "odd_even": 2.994505064268793e-05,
+     "secondary": -0.00034659590945818053
+    }
+   ],
+   "score": {
+    "BLS": 94.95886382401666,
+    "RF": 0.6135833333333334,
+    "CNN": 0.5136284232139587
+   },
+   "comparison": {
+    "status": "Primeira observa\u00e7\u00e3o",
+    "category": "Alerta de eclipse",
+    "changed": false
+   }
+  },
+  {
+   "row": {
+    "id": "TIC444949878-S107-0309",
+    "group": "watch",
+    "split": "external",
+    "label": {},
+    "info": {
+     "BJDREFI": 2457000,
+     "BJDREFF": 0.0,
+     "TIMEUNIT": "d",
+     "TIMESYS": "TDB",
+     "TIMEDEL": 0.0013888888888889,
+     "tic": 444949878,
+     "sector": 107,
+     "version": "spoc-5.0.126-20251212",
+     "read": 20656,
+     "usable": 15037,
+     "rejected": 5619,
+     "span": 26.250430100953054,
+     "gaps": 465,
+     "raw_sha256": "0910646f23b7c9ca85736ebe7eb67e80c3a5d03019a25bdd0c1c84696de042f9",
+     "url": "https://mast.stsci.edu/api/v0.1/Download/file/?uri=mast:TESS/product/tess2026221103959-s0107-0000000444949878-0309-s_lc.fits",
+     "collected": "2026-12-21T01:41:53.524169+00:00",
+     "product": "tess2026221103959-s0107-0000000444949878-0309-s_lc.fits"
+    },
+    "sha256": "bb67edf7fd6d00b8e1abf259332a3fc4b6ecb704a7f490eed69c954a66c590f5"
+   },
+   "peaks": [
+    {
+     "period": 12.918320080438258,
+     "epoch": 4272.269863745015,
+     "duration": 0.25,
+     "depth": 0.006502876538809443,
+     "power": 1766.559813132698,
+     "snr": 58.699359319355054,
+     "events": 2,
+     "alerts": [
+      "Diferen\u00e7a par/\u00edmpar"
+     ],
+     "odd_even": 0.003988764120233634,
+     "secondary": -4.307681263049368e-05
+    },
+    {
+     "period": 1.8722098695726317,
+     "epoch": 4264.644863745015,
+     "duration": 0.25,
+     "depth": 0.0026250751223917393,
+     "power": 1630.445361051031,
+     "snr": 52.94780847180527,
+     "events": 14,
+     "alerts": [
+      "Diferen\u00e7a par/\u00edmpar"
+     ],
+     "odd_even": 0.0005504303468790717,
+     "secondary": -0.0003746608076522495
+    },
+    {
+     "period": 6.855856055747801,
+     "epoch": 4264.644863745015,
+     "duration": 0.25,
+     "depth": 0.005121795685764013,
+     "power": 1530.474927515224,
+     "snr": 54.36059813798764,
+     "events": 3,
+     "alerts": [
+      "Diferen\u00e7a par/\u00edmpar"
+     ],
+     "odd_even": 0.0014895598861339732,
+     "secondary": -6.27164832720517e-05
+    },
+    {
+     "period": 8.086775097285189,
+     "epoch": 4269.015697078348,
+     "duration": 0.25,
+     "depth": 0.008396470338953464,
+     "power": 1506.635170514968,
+     "snr": 54.54441034268603,
+     "events": 1,
+     "alerts": [],
+     "odd_even": 0.00839647033895341,
+     "secondary": -0.00025662575330787085
+    },
+    {
+     "period": 7.559178971703029,
+     "epoch": 4270.086530411681,
+     "duration": 0.25,
+     "depth": 0.005843517462499711,
+     "power": 1413.55501672993,
+     "snr": 52.51404977714766,
+     "events": 2,
+     "alerts": [
+      "Poss\u00edvel eclipse secund\u00e1rio"
+     ],
+     "odd_even": 0.005843517462499892,
+     "secondary": 0.0006510695978074743
+    }
+   ],
+   "score": {
+    "BLS": 58.699359319355054,
+    "RF": 0.5294166666666666,
+    "CNN": 0.5177513957023621
+   },
+   "comparison": {
+    "status": "Primeira observa\u00e7\u00e3o",
+    "category": "Poucas passagens",
+    "changed": false
+   }
+  },
+  {
+   "row": {
+    "id": "TIC123320241-S107-0309",
+    "group": "watch",
+    "split": "external",
+    "label": {},
+    "info": {
+     "BJDREFI": 2457000,
+     "BJDREFF": 0.0,
+     "TIMEUNIT": "d",
+     "TIMESYS": "TDB",
+     "TIMEDEL": 0.0013888888888889,
+     "tic": 123320241,
+     "sector": 107,
+     "version": "spoc-5.0.126-20251212",
+     "read": 20656,
+     "usable": 14086,
+     "rejected": 6570,
+     "span": 25.635876282341087,
+     "gaps": 466,
+     "raw_sha256": "451ed6ae0a260d4a1f2a82b2534686321155bd63f3b08dff1d41e7dbb5e0dafe",
+     "url": "https://mast.stsci.edu/api/v0.1/Download/file/?uri=mast:TESS/product/tess2026221103959-s0107-0000000123320241-0309-s_lc.fits",
+     "collected": "2026-12-21T01:41:54.738993+00:00",
+     "product": "tess2026221103959-s0107-0000000123320241-0309-s_lc.fits"
+    },
+    "sha256": "46f086e944b7d0797fa7af04a3b6659ed71fd3561ab16487c44645fba3fe0eea"
+   },
+   "peaks": [
+    {
+     "period": 3.44973944926373,
+     "epoch": 4266.739595953613,
+     "duration": 0.25,
+     "depth": 0.00010930604852001749,
+     "power": 20.834565484813073,
+     "snr": 6.209765527580922,
+     "events": 7,
+     "alerts": [],
+     "odd_even": 4.484038875829377e-05,
+     "secondary": 1.393614631473028e-05
+    },
+    {
+     "period": 10.357929811046903,
+     "epoch": 4266.710429286946,
+     "duration": 0.25,
+     "depth": 0.00016966663696607614,
+     "power": 17.137809361629465,
+     "snr": 5.779517948926749,
+     "events": 2,
+     "alerts": [],
+     "odd_even": 0.00016966663696627027,
+     "secondary": 2.4904574921991163e-05
+    },
+    {
+     "period": 8.820946677794783,
+     "epoch": 4266.289595953613,
+     "duration": 0.08333333333333333,
+     "depth": 0.00023718780693672746,
+     "power": 15.954407246258345,
+     "snr": 5.614424513453682,
+     "events": 3,
+     "alerts": [],
+     "odd_even": 6.091286244946925e-05,
+     "secondary": 8.860208260408342e-07
+    },
+    {
+     "period": 9.883711337770057,
+     "epoch": 4266.710429286946,
+     "duration": 0.25,
+     "depth": 0.00016117681577325991,
+     "power": 15.464884021719215,
+     "snr": 5.4901924667064055,
+     "events": 2,
+     "alerts": [],
+     "odd_even": 0.0001611768157734339,
+     "secondary": -7.502791613323012e-06
+    },
+    {
+     "period": 12.068378683853103,
+     "epoch": 4266.710429286946,
+     "duration": 0.25,
+     "depth": 0.0002111108019219779,
+     "power": 13.326002015587155,
+     "snr": 5.129439314708792,
+     "events": 2,
+     "alerts": [],
+     "odd_even": 0.00021111080192204312,
+     "secondary": -4.424126883906254e-05
+    }
+   ],
+   "score": {
+    "BLS": 6.209765527580922,
+    "RF": 0.1310515873015873,
+    "CNN": 0.1518600434064865
+   },
+   "comparison": {
+    "status": "Primeira observa\u00e7\u00e3o",
+    "category": "Baixo suporte",
+    "changed": false
+   }
+  },
+  {
+   "row": {
+    "id": "TIC632069246-S107-0309",
+    "group": "watch",
+    "split": "external",
+    "label": {},
+    "info": {
+     "BJDREFI": 2457000,
+     "BJDREFF": 0.0,
+     "TIMEUNIT": "d",
+     "TIMESYS": "TDB",
+     "TIMEDEL": 0.0013888888888889,
+     "tic": 632069246,
+     "sector": 107,
+     "version": "spoc-5.0.126-20251212",
+     "read": 20656,
+     "usable": 13272,
+     "rejected": 7384,
+     "span": 25.129954732423357,
+     "gaps": 461,
+     "raw_sha256": "86fab2f87ce2ca8a00654b91cd473cbbe46ecff7c7d86824dc5862b7fab5351f",
+     "url": "https://mast.stsci.edu/api/v0.1/Download/file/?uri=mast:TESS/product/tess2026221103959-s0107-0000000632069246-0309-s_lc.fits",
+     "collected": "2026-12-21T01:41:57.270135+00:00",
+     "product": "tess2026221103959-s0107-0000000632069246-0309-s_lc.fits"
+    },
+    "sha256": "7629fb777b19fb08497712eb19eca650297e5e2e801544205c4c710322a367cf"
+   },
+   "peaks": [
+    {
+     "period": 5.03070723451702,
+     "epoch": 4270.674893503572,
+     "duration": 0.041666666666666664,
+     "depth": 0.1691366679123229,
+     "power": 11.645153011824014,
+     "snr": 4.804940283362965,
+     "events": 5,
+     "alerts": [],
+     "odd_even": 0.1165167812931115,
+     "secondary": -0.00020356047966796353
+    },
+    {
+     "period": 10.061414469034053,
+     "epoch": 4270.658226836906,
+     "duration": 0.08333333333333333,
+     "depth": 0.17062517204501867,
+     "power": 10.036069011872144,
+     "snr": 4.463640543178715,
+     "events": 3,
+     "alerts": [],
+     "odd_even": 0.02176271929324991,
+     "secondary": 0.06156230931337858
+    },
+    {
+     "period": 10.443617551136972,
+     "epoch": 4270.658226836906,
+     "duration": 0.08333333333333333,
+     "depth": 0.1500553608716296,
+     "power": 7.918344766830813,
+     "snr": 3.96453375662858,
+     "events": 2,
+     "alerts": [],
+     "odd_even": 0.04168683428403008,
+     "secondary": -0.02597777734360751
+    },
+    {
+     "period": 2.8745613992405543,
+     "epoch": 4267.80406017024,
+     "duration": 0.041666666666666664,
+     "depth": 0.1095560537718401,
+     "power": 7.90399509542461,
+     "snr": 3.947816331591945,
+     "events": 6,
+     "alerts": [],
+     "odd_even": 0.008825515333023004,
+     "secondary": -0.014818436958975112
+    },
+    {
+     "period": 1.9808080582241392,
+     "epoch": 4267.624893503573,
+     "duration": 0.041666666666666664,
+     "depth": 0.07104034544279997,
+     "power": 5.4652819788158515,
+     "snr": 3.267612713503798,
+     "events": 11,
+     "alerts": [],
+     "odd_even": 0.023006430088308827,
+     "secondary": -0.009074687127080705
+    }
+   ],
+   "score": {
+    "BLS": 4.804940283362965,
+    "RF": 0.45138492063492064,
+    "CNN": 0.5214618444442749
+   },
+   "comparison": {
+    "status": "Primeira observa\u00e7\u00e3o",
+    "category": "Resultado dividido",
+    "changed": false
+   }
+  },
+  {
+   "row": {
+    "id": "TIC317416547-S107-0309",
+    "group": "watch",
+    "split": "external",
+    "label": {},
+    "info": {
+     "BJDREFI": 2457000,
+     "BJDREFF": 0.0,
+     "TIMEUNIT": "d",
+     "TIMESYS": "TDB",
+     "TIMEDEL": 0.0013888888888889,
+     "tic": 317416547,
+     "sector": 107,
+     "version": "spoc-5.0.126-20251212",
+     "read": 20656,
+     "usable": 14589,
+     "rejected": 6067,
+     "span": 25.875387899546695,
+     "gaps": 468,
+     "raw_sha256": "d471c34fc03adc322b7aa86b3d0000698bfcb69f59064007561efa81bf271a6e",
+     "url": "https://mast.stsci.edu/api/v0.1/Download/file/?uri=mast:TESS/product/tess2026221103959-s0107-0000000317416547-0309-s_lc.fits",
+     "collected": "2026-12-21T01:41:58.886019+00:00",
+     "product": "tess2026221103959-s0107-0000000317416547-0309-s_lc.fits"
+    },
+    "sha256": "50d4a73c2c496217aa3afb0c0b53b54d10471475a527c4cebca56f7b8cca2ae0"
+   },
+   "peaks": [
+    {
+     "period": 12.937693949773347,
+     "epoch": 4264.936950253216,
+     "duration": 0.08333333333333333,
+     "depth": 0.09563352230575368,
+     "power": 19.364048481611068,
+     "snr": 6.21584723539938,
+     "events": 1,
+     "alerts": [],
+     "odd_even": 0.09798749272470475,
+     "secondary": 0.002250103227481648
+    },
+    {
+     "period": 9.985075824968282,
+     "epoch": 4264.936950253216,
+     "duration": 0.08333333333333333,
+     "depth": 0.04293696238083684,
+     "power": 13.761170577575706,
+     "snr": 5.224317960814004,
+     "events": 3,
+     "alerts": [],
+     "odd_even": 0.011289127844216873,
+     "secondary": -0.0022349774569425662
+    },
+    {
+     "period": 12.52666282580173,
+     "epoch": 4264.941116919883,
+     "duration": 0.08333333333333333,
+     "depth": 0.06186646195621135,
+     "power": 12.64984679669928,
+     "snr": 5.020612587384452,
+     "events": 2,
+     "alerts": [],
+     "odd_even": 0.06186646195621126,
+     "secondary": 0.005732991581699598
+    },
+    {
+     "period": 5.294197012694985,
+     "epoch": 4264.936950253216,
+     "duration": 0.08333333333333333,
+     "depth": 0.027508383953270137,
+     "power": 11.980464894043575,
+     "snr": 4.851633948605354,
+     "events": 5,
+     "alerts": [],
+     "odd_even": 0.010778390289330253,
+     "secondary": -0.0035477511003467743
+    },
+    {
+     "period": 1.1767390219363265,
+     "epoch": 4264.982783586549,
+     "duration": 0.08333333333333333,
+     "depth": 0.012764185331677525,
+     "power": 10.380777743975715,
+     "snr": 4.3918118752039765,
+     "events": 19,
+     "alerts": [],
+     "odd_even": 0.00928877887030477,
+     "secondary": 0.004102399901690923
+    }
+   ],
+   "score": {
+    "BLS": 6.21584723539938,
+    "RF": 0.15044047619047618,
+    "CNN": 0.530783474445343
+   },
+   "comparison": {
+    "status": "Primeira observa\u00e7\u00e3o",
+    "category": "Poucas passagens",
+    "changed": false
+   }
+  },
+  {
+   "row": {
+    "id": "TIC172196228-S107-0309",
+    "group": "watch",
+    "split": "external",
+    "label": {},
+    "info": {
+     "BJDREFI": 2457000,
+     "BJDREFF": 0.0,
+     "TIMEUNIT": "d",
+     "TIMESYS": "TDB",
+     "TIMEDEL": 0.0013888888888889,
+     "tic": 172196228,
+     "sector": 107,
+     "version": "spoc-5.0.126-20251212",
+     "read": 20656,
+     "usable": 13669,
+     "rejected": 6987,
+     "span": 25.34285839696622,
+     "gaps": 463,
+     "raw_sha256": "d4ca9ae7b5ed9cf2d4755b36d6006ad4c91a4dfd999c920298f7dd0f8d219aa3",
+     "url": "https://mast.stsci.edu/api/v0.1/Download/file/?uri=mast:TESS/product/tess2026221103959-s0107-0000000172196228-0309-s_lc.fits",
+     "collected": "2026-12-21T01:42:00.681576+00:00",
+     "product": "tess2026221103959-s0107-0000000172196228-0309-s_lc.fits"
+    },
+    "sha256": "7f0fec4ff7f50f1b7f3c214f35a2d03f39d9f3e9bb9ee1c52676cec140af0535"
+   },
+   "peaks": [
+    {
+     "period": 12.641799979780501,
+     "epoch": 4265.702132289137,
+     "duration": 0.25,
+     "depth": 0.011932873425841001,
+     "power": 1398.4942720270765,
+     "snr": 52.603902470285064,
+     "events": 1,
+     "alerts": [
+      "Poss\u00edvel eclipse secund\u00e1rio"
+     ],
+     "odd_even": 0.011932873425840707,
+     "secondary": 0.0018962348345729074
+    },
+    {
+     "period": 7.345756057091674,
+     "epoch": 4265.660465622471,
+     "duration": 0.16666666666666666,
+     "depth": 0.007251062502418234,
+     "power": 1335.0606402158187,
+     "snr": 50.95612543239148,
+     "events": 4,
+     "alerts": [
+      "Diferen\u00e7a par/\u00edmpar",
+      "Poss\u00edvel eclipse secund\u00e1rio"
+     ],
+     "odd_even": 0.001363337356979688,
+     "secondary": 0.0010392898607971546
+    },
+    {
+     "period": 7.203832722211154,
+     "epoch": 4265.7062989558035,
+     "duration": 0.25,
+     "depth": 0.005986504633969097,
+     "power": 1276.0249515497774,
+     "snr": 49.53198666424469,
+     "events": 3,
+     "alerts": [
+      "Diferen\u00e7a par/\u00edmpar",
+      "Poss\u00edvel eclipse secund\u00e1rio"
+     ],
+     "odd_even": 0.008228868372479492,
+     "secondary": 0.00172752943285448
+    },
+    {
+     "period": 4.995973933176784,
+     "epoch": 4265.702132289137,
+     "duration": 0.25,
+     "depth": 0.004485404959298415,
+     "power": 1173.5418776271256,
+     "snr": 46.88791098518692,
+     "events": 6,
+     "alerts": [
+      "Diferen\u00e7a par/\u00edmpar"
+     ],
+     "odd_even": 0.0014653878162965706,
+     "secondary": 8.757408693527147e-05
+    },
+    {
+     "period": 3.5939351593304765,
+     "epoch": 4265.739632289137,
+     "duration": 0.25,
+     "depth": 0.004737440042971033,
+     "power": 1154.5407670147458,
+     "snr": 46.69201608922345,
+     "events": 5,
+     "alerts": [
+      "Diferen\u00e7a par/\u00edmpar"
+     ],
+     "odd_even": 0.003881037208722238,
+     "secondary": -0.0001471972474931249
+    }
+   ],
+   "score": {
+    "BLS": 52.603902470285064,
+    "RF": 0.15758333333333333,
+    "CNN": 0.5196755528450012
+   },
+   "comparison": {
+    "status": "Primeira observa\u00e7\u00e3o",
+    "category": "Poucas passagens",
+    "changed": false
+   }
+  },
+  {
+   "row": {
+    "id": "TIC181164356-S107-0309",
+    "group": "watch",
+    "split": "external",
+    "label": {},
+    "info": {
+     "BJDREFI": 2457000,
+     "BJDREFF": 0.0,
+     "TIMEUNIT": "d",
+     "TIMESYS": "TDB",
+     "TIMEDEL": 0.0013888888888889,
+     "tic": 181164356,
+     "sector": 107,
+     "version": "spoc-5.0.126-20251212",
+     "read": 20656,
+     "usable": 14086,
+     "rejected": 6570,
+     "span": 25.635451784813085,
+     "gaps": 466,
+     "raw_sha256": "add43725fc41db7b28a114439fec332dada0f09930e5d9fac67730a3a1e33539",
+     "url": "https://mast.stsci.edu/api/v0.1/Download/file/?uri=mast:TESS/product/tess2026221103959-s0107-0000000181164356-0309-s_lc.fits",
+     "collected": "2026-12-21T01:42:02.103275+00:00",
+     "product": "tess2026221103959-s0107-0000000181164356-0309-s_lc.fits"
+    },
+    "sha256": "50d2d690556afa883a9859e07d66b0decb4fa698a8751893abdcf55542561d74"
+   },
+   "peaks": [
+    {
+     "period": 7.347375343609676,
+     "epoch": 4270.548824490271,
+     "duration": 0.16666666666666666,
+     "depth": 0.0011609555108502332,
+     "power": 1133.9663537180631,
+     "snr": 47.21316310548297,
+     "events": 2,
+     "alerts": [],
+     "odd_even": 0.00116095551085027,
+     "secondary": -6.122022133814298e-05
+    },
+    {
+     "period": 2.445110155332405,
+     "epoch": 4265.682157823604,
+     "duration": 0.16666666666666666,
+     "depth": 0.000492874160404095,
+     "power": 904.3322858737963,
+     "snr": 40.88489675613948,
+     "events": 10,
+     "alerts": [
+      "Diferen\u00e7a par/\u00edmpar",
+      "Poss\u00edvel eclipse secund\u00e1rio"
+     ],
+     "odd_even": 8.013667748729691e-05,
+     "secondary": 0.00012368321176270403
+    },
+    {
+     "period": 5.935849906758471,
+     "epoch": 4267.444657823604,
+     "duration": 0.25,
+     "depth": 0.0006919470087123315,
+     "power": 900.7200177030314,
+     "snr": 41.62257898918344,
+     "events": 3,
+     "alerts": [
+      "Diferen\u00e7a par/\u00edmpar"
+     ],
+     "odd_even": 0.0002225846568890688,
+     "secondary": -2.786363997309138e-07
+    },
+    {
+     "period": 8.914256529356368,
+     "epoch": 4267.415491156937,
+     "duration": 0.16666666666666666,
+     "depth": 0.0010033672217154795,
+     "power": 873.326589523062,
+     "snr": 41.42225505036591,
+     "events": 3,
+     "alerts": [
+      "Diferen\u00e7a par/\u00edmpar"
+     ],
+     "odd_even": 0.001071929181570841,
+     "secondary": 5.564408353275763e-05
+    },
+    {
+     "period": 6.954933930597884,
+     "epoch": 4271.32382449027,
+     "duration": 0.25,
+     "depth": 0.0008290872112557944,
+     "power": 870.8512600234418,
+     "snr": 41.19193355930352,
+     "events": 2,
+     "alerts": [],
+     "odd_even": 0.0008290872112556302,
+     "secondary": 4.45513675160214e-05
+    }
+   ],
+   "score": {
+    "BLS": 47.21316310548297,
+    "RF": 0.6003333333333333,
+    "CNN": 0.5193629860877991
+   },
+   "comparison": {
+    "status": "Primeira observa\u00e7\u00e3o",
+    "category": "Poucas passagens",
+    "changed": false
+   }
+  },
+  {
+   "row": {
+    "id": "TIC183582165-S107-0309",
+    "group": "watch",
+    "split": "external",
+    "label": {},
+    "info": {
+     "BJDREFI": 2457000,
+     "BJDREFF": 0.0,
+     "TIMEUNIT": "d",
+     "TIMESYS": "TDB",
+     "TIMEDEL": 0.0013888888888889,
+     "tic": 183582165,
+     "sector": 107,
+     "version": "spoc-5.0.126-20251212",
+     "read": 20656,
+     "usable": 14313,
+     "rejected": 6343,
+     "span": 25.995091926304667,
+     "gaps": 464,
+     "raw_sha256": "37582a8add7f84afdd0ca3e836fede40f6a80d7a915d72c7c25214e17ba7a883",
+     "url": "https://mast.stsci.edu/api/v0.1/Download/file/?uri=mast:TESS/product/tess2026221103959-s0107-0000000183582165-0309-s_lc.fits",
+     "collected": "2026-12-21T01:42:03.668263+00:00",
+     "product": "tess2026221103959-s0107-0000000183582165-0309-s_lc.fits"
+    },
+    "sha256": "491f0eadd285bb1c21a19ba2b6bee81e781eb76b0cb0dc23f90baef60804010a"
+   },
+   "peaks": [
+    {
+     "period": 3.012286589323746,
+     "epoch": 4265.135184291991,
+     "duration": 0.25,
+     "depth": 0.0002977549287551749,
+     "power": 350.8993239312388,
+     "snr": 25.257801938915605,
+     "events": 8,
+     "alerts": [
+      "Poss\u00edvel eclipse secund\u00e1rio"
+     ],
+     "odd_even": 4.3145393516241803e-05,
+     "secondary": 9.195130089267867e-05
+    },
+    {
+     "period": 12.952011547555458,
+     "epoch": 4267.243517625324,
+     "duration": 0.16666666666666666,
+     "depth": 0.0007426127949895077,
+     "power": 334.17195116906333,
+     "snr": 25.67168676690813,
+     "events": 2,
+     "alerts": [],
+     "odd_even": 6.182051267100697e-05,
+     "secondary": -0.00029813929702537934
+    },
+    {
+     "period": 1.5118919331911176,
+     "epoch": 4265.064350958658,
+     "duration": 0.16666666666666666,
+     "depth": 0.00025862342681905805,
+     "power": 331.54163740437656,
+     "snr": 24.239208013473547,
+     "events": 16,
+     "alerts": [
+      "Diferen\u00e7a par/\u00edmpar",
+      "Poss\u00edvel eclipse secund\u00e1rio"
+     ],
+     "odd_even": 0.00020158137697989797,
+     "secondary": 7.300015405065086e-05
+    },
+    {
+     "period": 7.6176093556936895,
+     "epoch": 4271.2476842919905,
+     "duration": 0.16666666666666666,
+     "depth": 0.0006589221849570219,
+     "power": 318.67112173692976,
+     "snr": 25.03179067355834,
+     "events": 2,
+     "alerts": [],
+     "odd_even": 0.0006589221849574445,
+     "secondary": -0.0001070265602838294
+    },
+    {
+     "period": 7.495768791545402,
+     "epoch": 4271.243517625324,
+     "duration": 0.16666666666666666,
+     "depth": 0.0006562784961091228,
+     "power": 316.1402229350103,
+     "snr": 24.932176518029564,
+     "events": 2,
+     "alerts": [],
+     "odd_even": 0.0006562784961089418,
+     "secondary": -4.352669868601389e-05
+    }
+   ],
+   "score": {
+    "BLS": 25.257801938915605,
+    "RF": 0.10891666666666666,
+    "CNN": 0.5170753002166748
+   },
+   "comparison": {
+    "status": "Primeira observa\u00e7\u00e3o",
+    "category": "Alerta de eclipse",
+    "changed": false
+   }
+  },
+  {
+   "row": {
+    "id": "TIC129887847-S107-0309",
+    "group": "watch",
+    "split": "external",
+    "label": {},
+    "info": {
+     "BJDREFI": 2457000,
+     "BJDREFF": 0.0,
+     "TIMEUNIT": "d",
+     "TIMESYS": "TDB",
+     "TIMEDEL": 0.0013888888888889,
+     "tic": 129887847,
+     "sector": 107,
+     "version": "spoc-5.0.126-20251212",
+     "read": 20656,
+     "usable": 14568,
+     "rejected": 6088,
+     "span": 25.91518134026046,
+     "gaps": 465,
+     "raw_sha256": "4b72c1af7c558ef23a2a7f648c95d88660ceb8e2c6750e1413a477d27b2dd5da",
+     "url": "https://mast.stsci.edu/api/v0.1/Download/file/?uri=mast:TESS/product/tess2026221103959-s0107-0000000129887847-0309-s_lc.fits",
+     "collected": "2026-12-21T01:42:05.463774+00:00",
+     "product": "tess2026221103959-s0107-0000000129887847-0309-s_lc.fits"
+    },
+    "sha256": "f92279bcc36a1a34dd71394149f3ad9a0e1b162e8e7b0294bd50da268a361435"
+   },
+   "peaks": [
+    {
+     "period": 8.04936474533692,
+     "epoch": 4270.700080953733,
+     "duration": 0.25,
+     "depth": 0.000442043306416944,
+     "power": 1616.7612841493715,
+     "snr": 56.15780187101075,
+     "events": 2,
+     "alerts": [],
+     "odd_even": 0.0004420433064171725,
+     "secondary": -5.986152022363633e-05
+    },
+    {
+     "period": 8.701844731252214,
+     "epoch": 4269.395914287067,
+     "duration": 0.25,
+     "depth": 0.00043327068144937157,
+     "power": 1556.190776789166,
+     "snr": 55.09447889901279,
+     "events": 2,
+     "alerts": [
+      "Poss\u00edvel eclipse secund\u00e1rio"
+     ],
+     "odd_even": 0.00043327068144949354,
+     "secondary": 5.848107172201633e-05
+    },
+    {
+     "period": 4.357208999807367,
+     "epoch": 4265.012580953733,
+     "duration": 0.25,
+     "depth": 0.0002221291400300785,
+     "power": 993.0146984580501,
+     "snr": 43.206203033433354,
+     "events": 5,
+     "alerts": [
+      "Diferen\u00e7a par/\u00edmpar"
+     ],
+     "odd_even": 0.0003365686856964256,
+     "secondary": -2.4589886018944185e-05
+    },
+    {
+     "period": 5.8012298208348145,
+     "epoch": 4269.395914287067,
+     "duration": 0.25,
+     "depth": 0.00024503927362560916,
+     "power": 908.9404443900884,
+     "snr": 41.66264288672353,
+     "events": 4,
+     "alerts": [],
+     "odd_even": 1.8126828065900824e-05,
+     "secondary": -5.512047429312439e-05
+    },
+    {
+     "period": 7.27124772370308,
+     "epoch": 4264.983414287067,
+     "duration": 0.25,
+     "depth": 0.00023638801432754487,
+     "power": 810.2316765848101,
+     "snr": 39.37461257287302,
+     "events": 4,
+     "alerts": [
+      "Diferen\u00e7a par/\u00edmpar"
+     ],
+     "odd_even": 8.633652009548687e-05,
+     "secondary": -8.708315110794729e-06
+    }
+   ],
+   "score": {
+    "BLS": 56.15780187101075,
+    "RF": 0.6604761904761903,
+    "CNN": 0.5214366912841797
+   },
+   "comparison": {
+    "status": "Primeira observa\u00e7\u00e3o",
+    "category": "Poucas passagens",
+    "changed": false
+   }
+  },
+  {
+   "row": {
+    "id": "TIC705413449-S108-0310",
+    "group": "watch",
+    "split": "external",
+    "label": {},
+    "info": {
+     "BJDREFI": 2457000,
+     "BJDREFF": 0.0,
+     "TIMEUNIT": "d",
+     "TIMESYS": "TDB",
+     "TIMEDEL": 0.001388888889,
+     "tic": 705413449,
+     "sector": 108,
+     "version": "spoc-6.1.1-20261030",
+     "read": 19702,
+     "usable": 13050,
+     "rejected": 6652,
+     "span": 24.448432422173937,
+     "gaps": 330,
+     "raw_sha256": "5b871be979a8f7f6bf80f54f72beb6af4ed99576d53f267494cdbaa49185237f",
+     "url": "https://mast.stsci.edu/api/v0.1/Download/file/?uri=mast:TESS/product/tess2026250081459-s0108-0000000705413449-0310-s_lc.fits",
+     "collected": "2026-12-21T01:42:07.129063+00:00",
+     "product": "tess2026250081459-s0108-0000000705413449-0310-s_lc.fits"
+    },
+    "sha256": "73ff29079751328929f4ac03e3b92a5b5f6eb6ea51142e3f2d996ba1d1914b96"
+   },
+   "peaks": [
+    {
+     "period": 1.0772088224289211,
+     "epoch": 4294.02755700594,
+     "duration": 0.25,
+     "depth": 0.024079043140321815,
+     "power": 12.494109053315958,
+     "snr": 4.337996020935001,
+     "events": 19,
+     "alerts": [],
+     "odd_even": 0.00400585641171658,
+     "secondary": 0.014127211240036242
+    },
+    {
+     "period": 9.736774580081715,
+     "epoch": 4295.119223672607,
+     "duration": 0.041666666666666664,
+     "depth": 0.12004462899658111,
+     "power": 9.08904766177803,
+     "snr": 4.248143439503192,
+     "events": 3,
+     "alerts": [],
+     "odd_even": 0.016187367522167317,
+     "secondary": 0.065356679213464
+    },
+    {
+     "period": 1.9456598794070254,
+     "epoch": 4295.135890339274,
+     "duration": 0.041666666666666664,
+     "depth": 0.06876562831344275,
+     "power": 8.8203460599136,
+     "snr": 4.154955689721811,
+     "events": 9,
+     "alerts": [],
+     "odd_even": 0.0024794382624488964,
+     "secondary": -0.009209117862354121
+    },
+    {
+     "period": 1.141283497461072,
+     "epoch": 4293.998390339274,
+     "duration": 0.16666666666666666,
+     "depth": 0.0253613991431069,
+     "power": 8.387058485566994,
+     "snr": 3.777281355871322,
+     "events": 18,
+     "alerts": [],
+     "odd_even": 0.011018038106615391,
+     "secondary": 0.0041422678472067265
+    },
+    {
+     "period": 9.431583333448653,
+     "epoch": 4293.923390339273,
+     "duration": 0.041666666666666664,
+     "depth": 0.12126332303654055,
+     "power": 7.913709527606462,
+     "snr": 3.9660834470865756,
+     "events": 3,
+     "alerts": [],
+     "odd_even": 0.00166147562484098,
+     "secondary": 0.06355146530695288
+    }
+   ],
+   "score": {
+    "BLS": 4.337996020935001,
+    "RF": 0.1487738095238095,
+    "CNN": 0.003952299244701862
+   },
+   "comparison": {
+    "status": "Primeira observa\u00e7\u00e3o",
+    "category": "Baixo suporte",
+    "changed": false
+   }
+  },
+  {
+   "row": {
+    "id": "TIC170729393-S108-0310",
+    "group": "watch",
+    "split": "external",
+    "label": {},
+    "info": {
+     "BJDREFI": 2457000,
+     "BJDREFF": 0.0,
+     "TIMEUNIT": "d",
+     "TIMESYS": "TDB",
+     "TIMEDEL": 0.001388888889,
+     "tic": 170729393,
+     "sector": 108,
+     "version": "spoc-6.1.1-20261030",
+     "read": 19702,
+     "usable": 13707,
+     "rejected": 5995,
+     "span": 27.35400551227758,
+     "gaps": 338,
+     "raw_sha256": "ef3a1f32c0766536cd0643c8a5a6b61ebbfa8b905131ecc40e8e6f980518ef0d",
+     "url": "https://mast.stsci.edu/api/v0.1/Download/file/?uri=mast:TESS/product/tess2026250081459-s0108-0000000170729393-0310-s_lc.fits",
+     "collected": "2026-12-21T01:42:08.390145+00:00",
+     "product": "tess2026250081459-s0108-0000000170729393-0310-s_lc.fits"
+    },
+    "sha256": "6b52537763a4b84642b0739eb893b306aebc001228f8d5f44a0bde9e8c5bf967"
+   },
+   "peaks": [
+    {
+     "period": 1.833148013388233,
+     "epoch": 4292.611579285354,
+     "duration": 0.25,
+     "depth": 0.00013741420883627204,
+     "power": 110.73950852147243,
+     "snr": 13.782826065318593,
+     "events": 12,
+     "alerts": [
+      "Diferen\u00e7a par/\u00edmpar"
+     ],
+     "odd_even": 0.00010163526288353708,
+     "secondary": -7.464434838522216e-05
+    },
+    {
+     "period": 11.062599385692035,
+     "epoch": 4301.728245952021,
+     "duration": 0.25,
+     "depth": 0.00031537284948718997,
+     "power": 108.04393029752575,
+     "snr": 14.504924286407988,
+     "events": 2,
+     "alerts": [
+      "Poss\u00edvel eclipse secund\u00e1rio"
+     ],
+     "odd_even": 0.00011190304918939908,
+     "secondary": 0.00010240968529451333
+    },
+    {
+     "period": 5.524317932425886,
+     "epoch": 4296.232412618688,
+     "duration": 0.25,
+     "depth": 0.0002444994787899907,
+     "power": 104.35684328310637,
+     "snr": 14.137685077694256,
+     "events": 4,
+     "alerts": [
+      "Diferen\u00e7a par/\u00edmpar"
+     ],
+     "odd_even": 0.0001832418156572091,
+     "secondary": -5.653261532279075e-05
+    },
+    {
+     "period": 3.677463192491887,
+     "epoch": 4294.386579285354,
+     "duration": 0.25,
+     "depth": 0.0001837025867812171,
+     "power": 101.68719701579663,
+     "snr": 13.729771195882556,
+     "events": 7,
+     "alerts": [
+      "Poss\u00edvel eclipse secund\u00e1rio"
+     ],
+     "odd_even": 6.916198688911024e-05,
+     "secondary": 7.535940515135398e-05
+    },
+    {
+     "period": 12.695114958562472,
+     "epoch": 4301.728245952021,
+     "duration": 0.25,
+     "depth": 0.0002988192244685705,
+     "power": 97.39915075146054,
+     "snr": 13.771100139971079,
+     "events": 2,
+     "alerts": [
+      "Diferen\u00e7a par/\u00edmpar"
+     ],
+     "odd_even": 0.00014373860901983893,
+     "secondary": -0.0001361294173223282
+    }
+   ],
+   "score": {
+    "BLS": 13.782826065318593,
+    "RF": 0.30541666666666667,
+    "CNN": 0.3555492162704468
+   },
+   "comparison": {
+    "status": "Primeira observa\u00e7\u00e3o",
+    "category": "Alerta de eclipse",
+    "changed": false
+   }
+  },
+  {
+   "row": {
+    "id": "TIC98726227-S108-0310",
+    "group": "watch",
+    "split": "external",
+    "label": {},
+    "info": {
+     "BJDREFI": 2457000,
+     "BJDREFF": 0.0,
+     "TIMEUNIT": "d",
+     "TIMESYS": "TDB",
+     "TIMEDEL": 0.001388888889,
+     "tic": 98726227,
+     "sector": 108,
+     "version": "spoc-6.1.1-20261030",
+     "read": 19702,
+     "usable": 12139,
+     "rejected": 7563,
+     "span": 27.35420050619541,
+     "gaps": 333,
+     "raw_sha256": "2028b63e9f93c8e2803ad22ddb6ec00da8431c403891d1ee3e82db83ab7dd681",
+     "url": "https://mast.stsci.edu/api/v0.1/Download/file/?uri=mast:TESS/product/tess2026250081459-s0108-0000000098726227-0310-s_lc.fits",
+     "collected": "2026-12-21T01:42:09.714012+00:00",
+     "product": "tess2026250081459-s0108-0000000098726227-0310-s_lc.fits"
+    },
+    "sha256": "ff205f0fde2b38cbf6852600bcae77958fbe82c21fd91d962f143a7ec0249d09"
+   },
+   "peaks": [
+    {
+     "period": 1.7958340589798558,
+     "epoch": 4291.209527235016,
+     "duration": 0.041666666666666664,
+     "depth": 0.0008321303794476674,
+     "power": 8.997696914286335,
+     "snr": 4.1832024280344715,
+     "events": 13,
+     "alerts": [],
+     "odd_even": 0.00046275456035438367,
+     "secondary": 0.00039554046219059114
+    },
+    {
+     "period": 1.1346612433706091,
+     "epoch": 4291.41786056835,
+     "duration": 0.16666666666666666,
+     "depth": 0.0003493263504258074,
+     "power": 8.294262955605197,
+     "snr": 3.7677411977387023,
+     "events": 17,
+     "alerts": [],
+     "odd_even": 0.00011859799717561792,
+     "secondary": 9.864978208473651e-05
+    },
+    {
+     "period": 2.711692739151971,
+     "epoch": 4292.901193901684,
+     "duration": 0.16666666666666666,
+     "depth": 0.0005221190129538628,
+     "power": 7.969674231998395,
+     "snr": 3.8665879248658896,
+     "events": 8,
+     "alerts": [],
+     "odd_even": 7.983528724553324e-05,
+     "secondary": -2.6564714688204205e-05
+    },
+    {
+     "period": 7.355751396623989,
+     "epoch": 4293.197027235016,
+     "duration": 0.041666666666666664,
+     "depth": 0.0018178798754486041,
+     "power": 7.938969433591947,
+     "snr": 3.974543355707747,
+     "events": 2,
+     "alerts": [],
+     "odd_even": 0.0018178798754487913,
+     "secondary": -0.00012835106483444214
+    },
+    {
+     "period": 12.174331240587671,
+     "epoch": 4300.5595272350165,
+     "duration": 0.041666666666666664,
+     "depth": 0.001812286625632372,
+     "power": 7.814319491618782,
+     "snr": 3.943314854290396,
+     "events": 2,
+     "alerts": [],
+     "odd_even": 0.0002965326251722633,
+     "secondary": 0.0
+    }
+   ],
+   "score": {
+    "BLS": 4.1832024280344715,
+    "RF": 0.2332738095238095,
+    "CNN": 0.25817838311195374
+   },
+   "comparison": {
+    "status": "Primeira observa\u00e7\u00e3o",
+    "category": "Baixo suporte",
+    "changed": false
+   }
+  },
+  {
+   "row": {
+    "id": "TIC35705915-S108-0310",
+    "group": "watch",
+    "split": "external",
+    "label": {},
+    "info": {
+     "BJDREFI": 2457000,
+     "BJDREFF": 0.0,
+     "TIMEUNIT": "d",
+     "TIMESYS": "TDB",
+     "TIMEDEL": 0.001388888889,
+     "tic": 35705915,
+     "sector": 108,
+     "version": "spoc-6.1.1-20261030",
+     "read": 19702,
+     "usable": 12715,
+     "rejected": 6987,
+     "span": 27.353808096222565,
+     "gaps": 334,
+     "raw_sha256": "537d52b16a50d51457beb6e9b7306cde2b6d8c0d964bac78648b61872d20614c",
+     "url": "https://mast.stsci.edu/api/v0.1/Download/file/?uri=mast:TESS/product/tess2026250081459-s0108-0000000035705915-0310-s_lc.fits",
+     "collected": "2026-12-21T01:42:11.001330+00:00",
+     "product": "tess2026250081459-s0108-0000000035705915-0310-s_lc.fits"
+    },
+    "sha256": "a3898fe27e9c510933fd821ec620eb40ab740d1cf52283e887b239459ffd7f16"
+   },
+   "peaks": [
+    {
+     "period": 6.346361131623155,
+     "epoch": 4294.956786554667,
+     "duration": 0.25,
+     "depth": 0.00027552602179058963,
+     "power": 113.14539025006552,
+     "snr": 14.721579001077288,
+     "events": 3,
+     "alerts": [],
+     "odd_even": 6.82618257246137e-05,
+     "secondary": 1.9354419452000116e-05
+    },
+    {
+     "period": 1.4225358291620278,
+     "epoch": 4291.385953221334,
+     "duration": 0.16666666666666666,
+     "depth": 0.00014083348582911797,
+     "power": 74.36959684398637,
+     "snr": 11.5291384157051,
+     "events": 13,
+     "alerts": [
+      "Diferen\u00e7a par/\u00edmpar",
+      "Poss\u00edvel eclipse secund\u00e1rio"
+     ],
+     "odd_even": 8.633758109344303e-05,
+     "secondary": 7.237087044187351e-05
+    },
+    {
+     "period": 1.2024064824741576,
+     "epoch": 4291.131786554667,
+     "duration": 0.25,
+     "depth": 9.455637482019892e-05,
+     "power": 68.52339079635986,
+     "snr": 10.356476532377227,
+     "events": 17,
+     "alerts": [],
+     "odd_even": 2.6394714465416413e-05,
+     "secondary": 1.1899599956510798e-06
+    },
+    {
+     "period": 9.53250050725971,
+     "epoch": 4294.931786554667,
+     "duration": 0.25,
+     "depth": 0.00022930975045951687,
+     "power": 68.00710698299864,
+     "snr": 11.446610992443203,
+     "events": 3,
+     "alerts": [
+      "Diferen\u00e7a par/\u00edmpar"
+     ],
+     "odd_even": 0.00020899408321017887,
+     "secondary": -2.3978019117576466e-05
+    },
+    {
+     "period": 1.1236841478598476,
+     "epoch": 4291.610953221334,
+     "duration": 0.25,
+     "depth": 9.294260593958222e-05,
+     "power": 64.48933974270528,
+     "snr": 10.083084210268233,
+     "events": 18,
+     "alerts": [],
+     "odd_even": 1.569106604848436e-05,
+     "secondary": -1.563186096431579e-05
+    }
+   ],
+   "score": {
+    "BLS": 14.721579001077288,
+    "RF": 0.2909166666666667,
+    "CNN": 0.5177294015884399
+   },
+   "comparison": {
+    "status": "Primeira observa\u00e7\u00e3o",
+    "category": "Sinal consistente",
+    "changed": false
+   }
+  },
+  {
+   "row": {
+    "id": "TIC34187770-S108-0310",
+    "group": "watch",
+    "split": "external",
+    "label": {},
+    "info": {
+     "BJDREFI": 2457000,
+     "BJDREFF": 0.0,
+     "TIMEUNIT": "d",
+     "TIMESYS": "TDB",
+     "TIMEDEL": 0.001388888889,
+     "tic": 34187770,
+     "sector": 108,
+     "version": "spoc-6.1.1-20261030",
+     "read": 19702,
+     "usable": 13752,
+     "rejected": 5950,
+     "span": 27.354774633093257,
+     "gaps": 335,
+     "raw_sha256": "ec06a9c96e5eb4e1b6c6150171c53cadf99e9d19c674c21545ff0c28280e5569",
+     "url": "https://mast.stsci.edu/api/v0.1/Download/file/?uri=mast:TESS/product/tess2026250081459-s0108-0000000034187770-0310-s_lc.fits",
+     "collected": "2026-12-21T01:42:12.520779+00:00",
+     "product": "tess2026250081459-s0108-0000000034187770-0310-s_lc.fits"
+    },
+    "sha256": "18a5bd88bbd8e4ebbef35a30d945bdb06f8bb60b92ffa51978eb582f488da2bc"
+   },
+   "peaks": [
+    {
+     "period": 9.699199869905645,
+     "epoch": 4295.200650698599,
+     "duration": 0.041666666666666664,
+     "depth": 0.13842477702576433,
+     "power": 12.258449052243215,
+     "snr": 4.933484997641537,
+     "events": 3,
+     "alerts": [],
+     "odd_even": 0.007409678146616416,
+     "secondary": -0.0166437688041714
+    },
+    {
+     "period": 6.775176379713503,
+     "epoch": 4291.342317365266,
+     "duration": 0.08333333333333333,
+     "depth": 0.0954779168009729,
+     "power": 11.258575100915174,
+     "snr": 4.7119228165484515,
+     "events": 3,
+     "alerts": [],
+     "odd_even": 0.046608616214543375,
+     "secondary": -0.0075581515419655965
+    },
+    {
+     "period": 1.3504883530820917,
+     "epoch": 4291.379817365266,
+     "duration": 0.041666666666666664,
+     "depth": 0.05910543501958412,
+     "power": 10.439856652054587,
+     "snr": 4.491445545193068,
+     "events": 15,
+     "alerts": [],
+     "odd_even": 0.004406696482318173,
+     "secondary": 0.012205032396387705
+    },
+    {
+     "period": 1.3698255753045419,
+     "epoch": 4291.2131506986,
+     "duration": 0.25,
+     "depth": 0.02369983284018403,
+     "power": 9.715704407901336,
+     "snr": 3.9528464527301947,
+     "events": 17,
+     "alerts": [],
+     "odd_even": 0.009095730705132699,
+     "secondary": 0.0016897530352375512
+    },
+    {
+     "period": 8.336693221514139,
+     "epoch": 4296.571484031932,
+     "duration": 0.08333333333333333,
+     "depth": 0.08152266812355115,
+     "power": 8.602511809950677,
+     "snr": 4.117380204005809,
+     "events": 3,
+     "alerts": [],
+     "odd_even": 0.06686806384153354,
+     "secondary": 0.004168439524135481
+    }
+   ],
+   "score": {
+    "BLS": 4.933484997641537,
+    "RF": 0.45138492063492064,
+    "CNN": 0.5308740139007568
+   },
+   "comparison": {
+    "status": "Primeira observa\u00e7\u00e3o",
+    "category": "Resultado dividido",
+    "changed": false
+   }
+  },
+  {
+   "row": {
+    "id": "TIC178774924-S108-0310",
+    "group": "watch",
+    "split": "external",
+    "label": {},
+    "info": {
+     "BJDREFI": 2457000,
+     "BJDREFF": 0.0,
+     "TIMEUNIT": "d",
+     "TIMESYS": "TDB",
+     "TIMEDEL": 0.001388888889,
+     "tic": 178774924,
+     "sector": 108,
+     "version": "spoc-6.1.1-20261030",
+     "read": 19702,
+     "usable": 12083,
+     "rejected": 7619,
+     "span": 27.35427222944236,
+     "gaps": 330,
+     "raw_sha256": "5cabe0a586cd0736b154f42df6300bf319d9c33de6428c8b3502573d9862d32d",
+     "url": "https://mast.stsci.edu/api/v0.1/Download/file/?uri=mast:TESS/product/tess2026250081459-s0108-0000000178774924-0310-s_lc.fits",
+     "collected": "2026-12-21T01:42:13.991096+00:00",
+     "product": "tess2026250081459-s0108-0000000178774924-0310-s_lc.fits"
+    },
+    "sha256": "f676700e0fd659d527c1daac24af80de0bccddf32168aa870a66930dece8f18f"
+   },
+   "peaks": [
+    {
+     "period": 8.312789281501962,
+     "epoch": 4298.849264593067,
+     "duration": 0.25,
+     "depth": 0.0006711873414016106,
+     "power": 308.8440879426972,
+     "snr": 24.475420079774477,
+     "events": 2,
+     "alerts": [
+      "Poss\u00edvel eclipse secund\u00e1rio"
+     ],
+     "odd_even": 0.0006711873414015912,
+     "secondary": 7.569436344767588e-05
+    },
+    {
+     "period": 7.539506557641315,
+     "epoch": 4291.3075979264,
+     "duration": 0.25,
+     "depth": 0.0006274240114491204,
+     "power": 283.9758029558483,
+     "snr": 23.45027826898619,
+     "events": 3,
+     "alerts": [],
+     "odd_even": 0.0003494416041267545,
+     "secondary": -0.00011027628953508284
+    },
+    {
+     "period": 10.208008295535349,
+     "epoch": 4298.861764593067,
+     "duration": 0.16666666666666666,
+     "depth": 0.0010678379123513974,
+     "power": 266.042006207702,
+     "snr": 22.948180823564837,
+     "events": 2,
+     "alerts": [],
+     "odd_even": 0.0003753421463943418,
+     "secondary": -8.673773701617371e-05
+    },
+    {
+     "period": 10.023895921467576,
+     "epoch": 4298.861764593067,
+     "duration": 0.16666666666666666,
+     "depth": 0.001075963305383002,
+     "power": 264.14339217061723,
+     "snr": 22.868768189466632,
+     "events": 1,
+     "alerts": [
+      "Poss\u00edvel eclipse secund\u00e1rio"
+     ],
+     "odd_even": 0.0010759633053830653,
+     "secondary": 0.00021340977854777954
+    },
+    {
+     "period": 1.6646920769118196,
+     "epoch": 4292.170097926401,
+     "duration": 0.25,
+     "depth": 0.0002779736741422301,
+     "power": 243.86052878534713,
+     "snr": 20.49293831904154,
+     "events": 10,
+     "alerts": [
+      "Diferen\u00e7a par/\u00edmpar",
+      "Poss\u00edvel eclipse secund\u00e1rio"
+     ],
+     "odd_even": 0.00025252152011889795,
+     "secondary": 7.554962434064283e-05
+    }
+   ],
+   "score": {
+    "BLS": 24.475420079774477,
+    "RF": 0.36673809523809525,
+    "CNN": 0.5216540694236755
+   },
+   "comparison": {
+    "status": "Primeira observa\u00e7\u00e3o",
+    "category": "Poucas passagens",
+    "changed": false
+   }
+  },
+  {
+   "row": {
+    "id": "TIC93167315-S108-0310",
+    "group": "watch",
+    "split": "external",
+    "label": {},
+    "info": {
+     "BJDREFI": 2457000,
+     "BJDREFF": 0.0,
+     "TIMEUNIT": "d",
+     "TIMESYS": "TDB",
+     "TIMEDEL": 0.001388888889,
+     "tic": 93167315,
+     "sector": 108,
+     "version": "spoc-6.1.1-20261030",
+     "read": 19702,
+     "usable": 13709,
+     "rejected": 5993,
+     "span": 27.354647717807893,
+     "gaps": 337,
+     "raw_sha256": "9d81a33690501b8ffc62fec85e1a182c8ed7aa446edde989903b2ae18d8cab97",
+     "url": "https://mast.stsci.edu/api/v0.1/Download/file/?uri=mast:TESS/product/tess2026250081459-s0108-0000000093167315-0310-s_lc.fits",
+     "collected": "2026-12-21T01:42:15.873207+00:00",
+     "product": "tess2026250081459-s0108-0000000093167315-0310-s_lc.fits"
+    },
+    "sha256": "c6246316a78369fd4c8d1ed988e4fa2bd2af799df4efce412a0650a2b5cc24a0"
+   },
+   "peaks": [
+    {
+     "period": 12.649548077599022,
+     "epoch": 4296.3265904737955,
+     "duration": 0.25,
+     "depth": 0.0009395192027316494,
+     "power": 690.7963076523014,
+     "snr": 36.724402876101685,
+     "events": 2,
+     "alerts": [
+      "Diferen\u00e7a par/\u00edmpar"
+     ],
+     "odd_even": 0.00025252806462594535,
+     "secondary": -8.309038195464247e-05
+    },
+    {
+     "period": 8.857563642497862,
+     "epoch": 4296.330757140462,
+     "duration": 0.25,
+     "depth": 0.0007277151706223087,
+     "power": 653.8435360374489,
+     "snr": 35.47594312231366,
+     "events": 3,
+     "alerts": [
+      "Diferen\u00e7a par/\u00edmpar",
+      "Poss\u00edvel eclipse secund\u00e1rio"
+     ],
+     "odd_even": 0.0005308391425243864,
+     "secondary": 0.00011011935720894872
+    },
+    {
+     "period": 1.1559573812741482,
+     "epoch": 4291.614090473796,
+     "duration": 0.25,
+     "depth": 0.0002999473015252951,
+     "power": 652.4132244021544,
+     "snr": 31.88757595400606,
+     "events": 18,
+     "alerts": [],
+     "odd_even": 4.8281433738472934e-05,
+     "secondary": -0.00016243802855675504
+    },
+    {
+     "period": 13.41530616045751,
+     "epoch": 4291.822423807129,
+     "duration": 0.25,
+     "depth": 0.0013473663203200166,
+     "power": 513.7804024093738,
+     "snr": 31.917220337196078,
+     "events": 1,
+     "alerts": [
+      "Poss\u00edvel eclipse secund\u00e1rio"
+     ],
+     "odd_even": 0.0013473663203199537,
+     "secondary": 0.0003493076561464914
+    },
+    {
+     "period": 13.661314505967267,
+     "epoch": 4291.5765904737955,
+     "duration": 0.25,
+     "depth": 0.0013473663203200142,
+     "power": 513.7804024093729,
+     "snr": 31.917220337196046,
+     "events": 1,
+     "alerts": [
+      "Poss\u00edvel eclipse secund\u00e1rio"
+     ],
+     "odd_even": 0.0013473663203199537,
+     "secondary": 0.00026353957321756383
+    }
+   ],
+   "score": {
+    "BLS": 36.724402876101685,
+    "RF": 0.5770595238095239,
+    "CNN": 0.5229718685150146
+   },
+   "comparison": {
+    "status": "Primeira observa\u00e7\u00e3o",
+    "category": "Poucas passagens",
+    "changed": false
+   }
+  },
+  {
+   "row": {
+    "id": "TIC98726227-S109-0311",
+    "group": "watch",
+    "split": "external",
+    "label": {},
+    "info": {
+     "BJDREFI": 2457000,
+     "BJDREFF": 0.0,
+     "TIMEUNIT": "d",
+     "TIMESYS": "TDB",
+     "TIMEDEL": 0.001388888889,
+     "tic": 98726227,
+     "sector": 109,
+     "version": "spoc-6.1.1-20261030",
+     "read": 19241,
+     "usable": 12040,
+     "rejected": 7201,
+     "span": 26.715703801582094,
+     "gaps": 391,
+     "raw_sha256": "d34a2055d5e4dd71cb1218e93d1806f8dab83ad1718ba58c91b99734ca2dd487",
+     "url": "https://mast.stsci.edu/api/v0.1/Download/file/?uri=mast:TESS/product/tess2026277215959-s0109-0000000098726227-0311-s_lc.fits",
+     "collected": "2026-12-21T01:42:17.493995+00:00",
+     "product": "tess2026277215959-s0109-0000000098726227-0311-s_lc.fits"
+    },
+    "sha256": "8ffff1f4ac0b926d87e2e678704e1d9f7eb79d9eda7a3b9d59672b5c23eec012"
+   },
+   "peaks": [
+    {
+     "period": 9.834944166242487,
+     "epoch": 4319.455383696807,
+     "duration": 0.25,
+     "depth": 0.001301575967516131,
+     "power": 31.883224609168767,
+     "snr": 7.818726656625786,
+     "events": 3,
+     "alerts": [],
+     "odd_even": 0.0008285174499143011,
+     "secondary": -1.8038219290250623e-05
+    },
+    {
+     "period": 13.347424225614786,
+     "epoch": 4325.7637170301405,
+     "duration": 0.16666666666666666,
+     "depth": 0.0018910126190334567,
+     "power": 29.888283175232775,
+     "snr": 7.660286813073336,
+     "events": 2,
+     "alerts": [],
+     "odd_even": 0.0002730997862459006,
+     "secondary": -0.0017026030480162824
+    },
+    {
+     "period": 7.024671500826861,
+     "epoch": 4318.738717030141,
+     "duration": 0.16666666666666666,
+     "depth": 0.0013525439850637325,
+     "power": 28.333509154337197,
+     "snr": 7.398697609070882,
+     "events": 4,
+     "alerts": [],
+     "odd_even": 0.00013820796047214756,
+     "secondary": 0.0004403034024699215
+    },
+    {
+     "period": 3.2963274403340277,
+     "epoch": 4319.40121703014,
+     "duration": 0.25,
+     "depth": 0.0007786981862629298,
+     "power": 24.032827259084403,
+     "snr": 6.624538178029093,
+     "events": 6,
+     "alerts": [],
+     "odd_even": 0.00036080638101310125,
+     "secondary": 0.00012130320783532156
+    },
+    {
+     "period": 6.322074480684999,
+     "epoch": 4319.455383696807,
+     "duration": 0.25,
+     "depth": 0.0009204642861823435,
+     "power": 23.919490942797715,
+     "snr": 6.698860830362378,
+     "events": 5,
+     "alerts": [],
+     "odd_even": 9.731001772383951e-05,
+     "secondary": -9.20468310521283e-05
+    }
+   ],
+   "score": {
+    "BLS": 7.818726656625786,
+    "RF": 0.7289880952380952,
+    "CNN": 0.4120974540710449
+   },
+   "comparison": {
+    "status": "Per\u00edodo diferente",
+    "category": "Baixo suporte",
+    "changed": false,
+    "previous": "Baixo suporte",
+    "previousId": "TIC98726227-S108-0310",
+    "previousSector": 108,
+    "previousPeriod": 1.7958340589798558
+   }
+  },
+  {
+   "row": {
+    "id": "TIC143476054-S109-0311",
+    "group": "watch",
+    "split": "external",
+    "label": {},
+    "info": {
+     "BJDREFI": 2457000,
+     "BJDREFF": 0.0,
+     "TIMEUNIT": "d",
+     "TIMESYS": "TDB",
+     "TIMEDEL": 0.001388888889,
+     "tic": 143476054,
+     "sector": 109,
+     "version": "spoc-6.1.1-20261030",
+     "read": 19241,
+     "usable": 16017,
+     "rejected": 3224,
+     "span": 26.71728347039152,
+     "gaps": 430,
+     "raw_sha256": "8f2bb087fabaa77fd134e11953efbb5ae340eef99cdff15d73976b5f0ecb511f",
+     "url": "https://mast.stsci.edu/api/v0.1/Download/file/?uri=mast:TESS/product/tess2026277215959-s0109-0000000143476054-0311-s_lc.fits",
+     "collected": "2026-12-21T01:42:18.709666+00:00",
+     "product": "tess2026277215959-s0109-0000000143476054-0311-s_lc.fits"
+    },
+    "sha256": "73314fbcf44fbe8927bc49ed928ebadcbfb7e41b44788dea6c4851f283813048"
+   },
+   "peaks": [
+    {
+     "period": 11.35772927336472,
+     "epoch": 4328.210919195034,
+     "duration": 0.25,
+     "depth": 0.0006190997544778014,
+     "power": 39.34401334065571,
+     "snr": 8.76739722243375,
+     "events": 2,
+     "alerts": [],
+     "odd_even": 0.0001628780166632593,
+     "secondary": -0.00013477090690816595
+    },
+    {
+     "period": 12.178818675961953,
+     "epoch": 4327.390085861701,
+     "duration": 0.25,
+     "depth": 0.0005268789779512733,
+     "power": 28.212531121228945,
+     "snr": 7.425120137286757,
+     "events": 2,
+     "alerts": [],
+     "odd_even": 1.5593287344128903e-05,
+     "secondary": -5.373648719153579e-05
+    },
+    {
+     "period": 12.016206198911162,
+     "epoch": 4327.552585861701,
+     "duration": 0.25,
+     "depth": 0.0004958304630381551,
+     "power": 25.021039147596287,
+     "snr": 6.992425903449095,
+     "events": 2,
+     "alerts": [],
+     "odd_even": 7.624578605092136e-05,
+     "secondary": 5.61797526433816e-05
+    },
+    {
+     "period": 2.2529891851967374,
+     "epoch": 4319.290085861701,
+     "duration": 0.25,
+     "depth": 0.00021971221093724158,
+     "power": 24.418604109756263,
+     "snr": 6.577881081415689,
+     "events": 11,
+     "alerts": [],
+     "odd_even": 0.00018942945026845237,
+     "secondary": -2.9600789129169414e-05
+    },
+    {
+     "period": 4.540980326928862,
+     "epoch": 4319.169252528368,
+     "duration": 0.25,
+     "depth": 0.00031670344586148965,
+     "power": 24.290346833659708,
+     "snr": 6.77706756916719,
+     "events": 5,
+     "alerts": [],
+     "odd_even": 0.0001287433190158005,
+     "secondary": 9.578018523292986e-05
+    }
+   ],
+   "score": {
+    "BLS": 8.76739722243375,
+    "RF": 0.8858333333333333,
+    "CNN": 0.5114789009094238
+   },
+   "comparison": {
+    "status": "Primeira observa\u00e7\u00e3o",
+    "category": "Poucas passagens",
+    "changed": false
+   }
+  },
+  {
+   "row": {
+    "id": "TIC34162266-S109-0311",
+    "group": "watch",
+    "split": "external",
+    "label": {},
+    "info": {
+     "BJDREFI": 2457000,
+     "BJDREFF": 0.0,
+     "TIMEUNIT": "d",
+     "TIMESYS": "TDB",
+     "TIMEDEL": 0.001388888889,
+     "tic": 34162266,
+     "sector": 109,
+     "version": "spoc-6.1.1-20261030",
+     "read": 19241,
+     "usable": 13093,
+     "rejected": 6148,
+     "span": 26.716481271064367,
+     "gaps": 423,
+     "raw_sha256": "6aa24e2b09b9119e1c8c49a4274aa04caec9e6207de386e4118642dd2ee95ff6",
+     "url": "https://mast.stsci.edu/api/v0.1/Download/file/?uri=mast:TESS/product/tess2026277215959-s0109-0000000034162266-0311-s_lc.fits",
+     "collected": "2026-12-21T01:42:20.417575+00:00",
+     "product": "tess2026277215959-s0109-0000000034162266-0311-s_lc.fits"
+    },
+    "sha256": "4d28fe550dc23dc6a3663f2b20a8a9e028d0496a8e85d91947e0cadd8097fba3"
+   },
+   "peaks": [
+    {
+     "period": 9.34857737205094,
+     "epoch": 4320.50028923858,
+     "duration": 0.25,
+     "depth": 0.0026078393407020397,
+     "power": 4185.4934526817515,
+     "snr": 90.22530646723172,
+     "events": 2,
+     "alerts": [
+      "Diferen\u00e7a par/\u00edmpar"
+     ],
+     "odd_even": 0.0006575198013248906,
+     "secondary": 2.1207166927661447e-05
+    },
+    {
+     "period": 9.897857026617178,
+     "epoch": 4319.404455905246,
+     "duration": 0.25,
+     "depth": 0.002115999439164603,
+     "power": 3909.011378783757,
+     "snr": 86.67640642275903,
+     "events": 3,
+     "alerts": [
+      "Diferen\u00e7a par/\u00edmpar"
+     ],
+     "odd_even": 0.002437655715743614,
+     "secondary": 1.1842240104531498e-05
+    },
+    {
+     "period": 6.5941180152260515,
+     "epoch": 4319.396122571913,
+     "duration": 0.25,
+     "depth": 0.0018408707258109616,
+     "power": 3903.149390176559,
+     "snr": 86.04784434607299,
+     "events": 4,
+     "alerts": [
+      "Diferen\u00e7a par/\u00edmpar",
+      "Poss\u00edvel eclipse secund\u00e1rio"
+     ],
+     "odd_even": 0.00014707713777351028,
+     "secondary": 0.00015987517471649504
+    },
+    {
+     "period": 3.288182310284833,
+     "epoch": 4319.41278923858,
+     "duration": 0.25,
+     "depth": 0.001257178059912902,
+     "power": 2902.747148102841,
+     "snr": 72.9978795591635,
+     "events": 7,
+     "alerts": [
+      "Diferen\u00e7a par/\u00edmpar",
+      "Poss\u00edvel eclipse secund\u00e1rio"
+     ],
+     "odd_even": 0.0014637026253374597,
+     "secondary": 0.0001242987843592669
+    },
+    {
+     "period": 8.732659863882105,
+     "epoch": 4321.733622571914,
+     "duration": 0.25,
+     "depth": 0.002142450301669059,
+     "power": 2812.8913286886004,
+     "snr": 73.97035111806187,
+     "events": 2,
+     "alerts": [
+      "Diferen\u00e7a par/\u00edmpar",
+      "Poss\u00edvel eclipse secund\u00e1rio"
+     ],
+     "odd_even": 0.00155710348048399,
+     "secondary": 0.0007275698372531947
+    }
+   ],
+   "score": {
+    "BLS": 90.22530646723172,
+    "RF": 0.7593452380952381,
+    "CNN": 0.5240944027900696
+   },
+   "comparison": {
+    "status": "Primeira observa\u00e7\u00e3o",
+    "category": "Poucas passagens",
+    "changed": false
+   }
+  },
+  {
+   "row": {
+    "id": "TIC34187770-S109-0311",
+    "group": "watch",
+    "split": "external",
+    "label": {},
+    "info": {
+     "BJDREFI": 2457000,
+     "BJDREFF": 0.0,
+     "TIMEUNIT": "d",
+     "TIMESYS": "TDB",
+     "TIMEDEL": 0.001388888889,
+     "tic": 34187770,
+     "sector": 109,
+     "version": "spoc-6.1.1-20261030",
+     "read": 19241,
+     "usable": 16877,
+     "rejected": 2364,
+     "span": 26.717139372524798,
+     "gaps": 432,
+     "raw_sha256": "c91e9070f1aa27ffdb73bc60419b634ac36136da311d4ff19b8131084ee88bfa",
+     "url": "https://mast.stsci.edu/api/v0.1/Download/file/?uri=mast:TESS/product/tess2026277215959-s0109-0000000034187770-0311-s_lc.fits",
+     "collected": "2026-12-21T01:42:21.997372+00:00",
+     "product": "tess2026277215959-s0109-0000000034187770-0311-s_lc.fits"
+    },
+    "sha256": "40eeb8ca5a1617635f4ebb0a316eb2f09d46f543d356fde5084fb89903e41ca4"
+   },
+   "peaks": [
+    {
+     "period": 12.909754019189032,
+     "epoch": 4319.65960216418,
+     "duration": 0.16666666666666666,
+     "depth": 0.09173027042688767,
+     "power": 11.555266056860972,
+     "snr": 4.780203092570365,
+     "events": 2,
+     "alerts": [],
+     "odd_even": 0.09169818522919282,
+     "secondary": 0.019652236760080544
+    },
+    {
+     "period": 7.023606160778748,
+     "epoch": 4319.676268830846,
+     "duration": 0.16666666666666666,
+     "depth": 0.06600182579148041,
+     "power": 11.019174294117501,
+     "snr": 4.645569962648723,
+     "events": 3,
+     "alerts": [
+      "Diferen\u00e7a par/\u00edmpar"
+     ],
+     "odd_even": 0.10530246471561622,
+     "secondary": 0.0074437942615779296
+    },
+    {
+     "period": 8.81390164866797,
+     "epoch": 4319.676268830846,
+     "duration": 0.16666666666666666,
+     "depth": 0.06728444375566506,
+     "power": 10.634323009473198,
+     "snr": 4.567171771020665,
+     "events": 3,
+     "alerts": [],
+     "odd_even": 0.014643882612490833,
+     "secondary": -0.0007146708092287124
+    },
+    {
+     "period": 10.54190456129215,
+     "epoch": 4319.6221021641795,
+     "duration": 0.25,
+     "depth": 0.052820311114526605,
+     "power": 10.612430781672575,
+     "snr": 4.534641466144324,
+     "events": 3,
+     "alerts": [],
+     "odd_even": 0.034440435188840435,
+     "secondary": -8.863944915527e-05
+    },
+    {
+     "period": 1.0621137460970151,
+     "epoch": 4319.459602164179,
+     "duration": 0.25,
+     "depth": 0.01695094821122687,
+     "power": 8.72932055922151,
+     "snr": 3.620806279780115,
+     "events": 25,
+     "alerts": [],
+     "odd_even": 0.0024385228201238007,
+     "secondary": -0.003408457171634627
+    }
+   ],
+   "score": {
+    "BLS": 4.780203092570365,
+    "RF": 0.1487738095238095,
+    "CNN": 0.4882937967777252
+   },
+   "comparison": {
+    "status": "Per\u00edodo diferente",
+    "category": "Poucas passagens",
+    "changed": true,
+    "previous": "Resultado dividido",
+    "previousId": "TIC34187770-S108-0310",
+    "previousSector": 108,
+    "previousPeriod": 9.699199869905645
+   }
+  },
+  {
+   "row": {
+    "id": "TIC10000664594-S109-0311",
+    "group": "watch",
+    "split": "external",
+    "label": {},
+    "info": {
+     "BJDREFI": 2457000,
+     "BJDREFF": 0.0,
+     "TIMEUNIT": "d",
+     "TIMESYS": "TDB",
+     "TIMEDEL": 0.001388888889,
+     "tic": 10000664594,
+     "sector": 109,
+     "version": "spoc-6.1.1-20261030",
+     "read": 19241,
+     "usable": 14978,
+     "rejected": 4263,
+     "span": 26.71709642208134,
+     "gaps": 429,
+     "raw_sha256": "7d35ee8a5e5800a90db21f6601049578725a22f4424a34f7435e04f0c2db51d9",
+     "url": "https://mast.stsci.edu/api/v0.1/Download/file/?uri=mast:TESS/product/tess2026277215959-s0109-0000010000664594-0311-s_lc.fits",
+     "collected": "2026-12-21T01:42:23.974752+00:00",
+     "product": "tess2026277215959-s0109-0000010000664594-0311-s_lc.fits"
+    },
+    "sha256": "108a9e23450a6a5e221c03d409f30b83c5fca87c92cb85d07a3cfeeb020ad369"
+   },
+   "peaks": [
+    {
+     "period": 3.367259100065383,
+     "epoch": 4318.839746779168,
+     "duration": 0.08333333333333333,
+     "depth": 0.0011413530630287841,
+     "power": 10.266237670312812,
+     "snr": 4.467065824184011,
+     "events": 7,
+     "alerts": [],
+     "odd_even": 0.0004100673677630562,
+     "secondary": -0.00012503614015435538
+    },
+    {
+     "period": 3.7139317354761103,
+     "epoch": 4320.735580112502,
+     "duration": 0.041666666666666664,
+     "depth": 0.0019029097943866055,
+     "power": 10.160621797056967,
+     "snr": 4.485268577245024,
+     "events": 5,
+     "alerts": [],
+     "odd_even": 0.0006614412498088251,
+     "secondary": 0.0003421802487774128
+    },
+    {
+     "period": 2.878367428689843,
+     "epoch": 4320.268913445835,
+     "duration": 0.041666666666666664,
+     "depth": 0.0016549306610463893,
+     "power": 9.921025975407185,
+     "snr": 4.425539340200562,
+     "events": 7,
+     "alerts": [],
+     "odd_even": 1.1557820548735442e-05,
+     "secondary": 2.636818235979277e-05
+    },
+    {
+     "period": 8.635829146531332,
+     "epoch": 4320.2647467791685,
+     "duration": 0.041666666666666664,
+     "depth": 0.0030439178879611145,
+     "power": 9.139949864528411,
+     "snr": 4.267963235574681,
+     "events": 2,
+     "alerts": [],
+     "odd_even": 0.00024984678045447684,
+     "secondary": -0.00039403291236883575
+    },
+    {
+     "period": 4.973514168159401,
+     "epoch": 4322.606413445836,
+     "duration": 0.16666666666666666,
+     "depth": 0.0010240379761809624,
+     "power": 8.825064212223058,
+     "snr": 4.137600280848788,
+     "events": 4,
+     "alerts": [],
+     "odd_even": 0.00015561601728997232,
+     "secondary": 0.0001148518096679707
+    }
+   ],
+   "score": {
+    "BLS": 4.467065824184011,
+    "RF": 0.6997777777777778,
+    "CNN": 0.2637401819229126
+   },
+   "comparison": {
+    "status": "Primeira observa\u00e7\u00e3o",
+    "category": "Baixo suporte",
+    "changed": false
+   }
+  },
+  {
+   "row": {
+    "id": "TIC144361392-S109-0311",
+    "group": "watch",
+    "split": "external",
+    "label": {},
+    "info": {
+     "BJDREFI": 2457000,
+     "BJDREFF": 0.0,
+     "TIMEUNIT": "d",
+     "TIMESYS": "TDB",
+     "TIMEDEL": 0.001388888889,
+     "tic": 144361392,
+     "sector": 109,
+     "version": "spoc-6.1.1-20261030",
+     "read": 19241,
+     "usable": 17493,
+     "rejected": 1748,
+     "span": 26.716789730689015,
+     "gaps": 433,
+     "raw_sha256": "4bd334e8f5b404a27c4cb24209f8c262bcb1ecbb3feba601ddeb6361a3c43c25",
+     "url": "https://mast.stsci.edu/api/v0.1/Download/file/?uri=mast:TESS/product/tess2026277215959-s0109-0000000144361392-0311-s_lc.fits",
+     "collected": "2026-12-21T01:42:25.520066+00:00",
+     "product": "tess2026277215959-s0109-0000000144361392-0311-s_lc.fits"
+    },
+    "sha256": "421c4a0d6ec88f6093ca6385bfe7ec5ce60a8dc283f879efc885735715857154"
+   },
+   "peaks": [
+    {
+     "period": 1.8118835888143399,
+     "epoch": 4320.21140453149,
+     "duration": 0.25,
+     "depth": 0.00023485798227951073,
+     "power": 2699.8374013625325,
+     "snr": 68.6103637234946,
+     "events": 14,
+     "alerts": [
+      "Diferen\u00e7a par/\u00edmpar"
+     ],
+     "odd_even": 3.1280500611186035e-05,
+     "secondary": -6.816958055488875e-05
+    },
+    {
+     "period": 1.8312890037100702,
+     "epoch": 4320.119737864824,
+     "duration": 0.25,
+     "depth": 0.00023008829411122226,
+     "power": 2489.283148720654,
+     "snr": 66.07110412301826,
+     "events": 14,
+     "alerts": [
+      "Diferen\u00e7a par/\u00edmpar"
+     ],
+     "odd_even": 4.4947818792162586e-05,
+     "secondary": -8.421250037371486e-05
+    },
+    {
+     "period": 1.8506137158548543,
+     "epoch": 4320.044737864824,
+     "duration": 0.25,
+     "depth": 0.00021300678048778195,
+     "power": 2082.2790739538377,
+     "snr": 60.53039614824489,
+     "events": 13,
+     "alerts": [
+      "Diferen\u00e7a par/\u00edmpar"
+     ],
+     "odd_even": 9.127832622479737e-05,
+     "secondary": -0.00010017482200708194
+    },
+    {
+     "period": 5.480367124243892,
+     "epoch": 4323.840571198157,
+     "duration": 0.25,
+     "depth": 0.00032490560327486464,
+     "power": 1635.5047612564583,
+     "snr": 56.02022541384698,
+     "events": 4,
+     "alerts": [
+      "Diferen\u00e7a par/\u00edmpar"
+     ],
+     "odd_even": 0.00021316913219349143,
+     "secondary": -7.244594281741179e-05
+    },
+    {
+     "period": 11.182959730308019,
+     "epoch": 4329.203071198157,
+     "duration": 0.25,
+     "depth": 0.0004463826477787224,
+     "power": 1573.4673417582133,
+     "snr": 55.51434869077756,
+     "events": 2,
+     "alerts": [
+      "Poss\u00edvel eclipse secund\u00e1rio"
+     ],
+     "odd_even": 4.2324410659433376e-05,
+     "secondary": 0.0001530498366608679
+    }
+   ],
+   "score": {
+    "BLS": 68.6103637234946,
+    "RF": 0.2282142857142857,
+    "CNN": 0.5104957222938538
+   },
+   "comparison": {
+    "status": "Primeira observa\u00e7\u00e3o",
+    "category": "Alerta de eclipse",
     "changed": false
    }
   }
@@ -3966,6 +7112,317 @@
    "latest": 109,
    "finished": "2026-12-20T20:40:50.095138+00:00",
    "events": []
+  },
+  {
+   "at": "2026-12-21T01:41:42.446109+00:00",
+   "excluded": [
+    {
+     "tic": 651133743,
+     "sector": 107,
+     "reason": "Mediana de brilho n\u00e3o positiva em trecho cont\u00ednuo",
+     "url": "https://mast.stsci.edu/api/v0.1/Download/file/?uri=mast:TESS/product/tess2026221103959-s0107-0000000651133743-0309-s_lc.fits",
+     "sha256": "16f16f564f07dffa51f3a6ef47153a8f625b7c1232c66c98b54b467f5e14cd3f"
+    },
+    {
+     "tic": 632191421,
+     "sector": 108,
+     "reason": "Mediana de brilho n\u00e3o positiva em trecho cont\u00ednuo",
+     "url": "https://mast.stsci.edu/api/v0.1/Download/file/?uri=mast:TESS/product/tess2026250081459-s0108-0000000632191421-0310-s_lc.fits",
+     "sha256": "90b58681dffca47994e930b33553be25a44b1a9fc5baca4249d4c963096be0dd"
+    },
+    {
+     "tic": 651486830,
+     "sector": 108,
+     "reason": "Mediana de brilho n\u00e3o positiva em trecho cont\u00ednuo",
+     "url": "https://mast.stsci.edu/api/v0.1/Download/file/?uri=mast:TESS/product/tess2026250081459-s0108-0000000651486830-0310-s_lc.fits",
+     "sha256": "5465ea60b4d71e9ade0fe41725d773304f3df0a5fb57e352da066a260d11422e"
+    },
+    {
+     "tic": 829125242,
+     "sector": 109,
+     "reason": "Mediana de brilho n\u00e3o positiva em trecho cont\u00ednuo",
+     "url": "https://mast.stsci.edu/api/v0.1/Download/file/?uri=mast:TESS/product/tess2026277215959-s0109-0000000829125242-0311-s_lc.fits",
+     "sha256": "3f92ec123c437823dcfcf6ea238f36726d193d055c791fb8b5ce59488c220123"
+    },
+    {
+     "tic": 671776877,
+     "sector": 109,
+     "reason": "Mediana de brilho n\u00e3o positiva em trecho cont\u00ednuo",
+     "url": "https://mast.stsci.edu/api/v0.1/Download/file/?uri=mast:TESS/product/tess2026277215959-s0109-0000000671776877-0311-s_lc.fits",
+     "sha256": "701ad071a7ed2e5be5728bdb2c168676f501aa981f70bcbced0834ddc7219749"
+    },
+    {
+     "tic": 649775196,
+     "sector": 109,
+     "reason": "Mediana de brilho n\u00e3o positiva em trecho cont\u00ednuo",
+     "url": "https://mast.stsci.edu/api/v0.1/Download/file/?uri=mast:TESS/product/tess2026277215959-s0109-0000000649775196-0311-s_lc.fits",
+     "sha256": "6b4073258493fe17bb3f6a3d6c83c2c46a2222f3c451d1e5573e77f641cd3b6c"
+    }
+   ],
+   "added": [
+    "TIC300866979-S95-0292",
+    "TIC341193607-S95-0292",
+    "TIC631412633-S95-0292",
+    "TIC349832481-S95-0292",
+    "TIC403208717-S95-0292",
+    "TIC40802388-S95-0292",
+    "TIC300290733-S95-0292",
+    "TIC167600488-S95-0292",
+    "TIC419635604-S95-0292",
+    "TIC444949878-S107-0309",
+    "TIC123320241-S107-0309",
+    "TIC632069246-S107-0309",
+    "TIC317416547-S107-0309",
+    "TIC172196228-S107-0309",
+    "TIC181164356-S107-0309",
+    "TIC183582165-S107-0309",
+    "TIC129887847-S107-0309",
+    "TIC705413449-S108-0310",
+    "TIC170729393-S108-0310",
+    "TIC98726227-S108-0310",
+    "TIC35705915-S108-0310",
+    "TIC34187770-S108-0310",
+    "TIC178774924-S108-0310",
+    "TIC93167315-S108-0310",
+    "TIC98726227-S109-0311",
+    "TIC143476054-S109-0311",
+    "TIC34162266-S109-0311",
+    "TIC34187770-S109-0311",
+    "TIC10000664594-S109-0311",
+    "TIC144361392-S109-0311"
+   ],
+   "failures": [],
+   "sectors": [
+    95,
+    107,
+    108,
+    109
+   ],
+   "latest": null,
+   "protocol": "15.1",
+   "limit": 12,
+   "backfill": true,
+   "finished": "2026-12-21T01:42:46.055805+00:00",
+   "events": [
+    {
+     "id": "TIC300866979-S95-0292",
+     "period": 1.5968960002682766,
+     "status": "Primeira observa\u00e7\u00e3o",
+     "category": "Baixo suporte",
+     "changed": false
+    },
+    {
+     "id": "TIC341193607-S95-0292",
+     "period": 8.987774481894538,
+     "status": "Primeira observa\u00e7\u00e3o",
+     "category": "Alerta de eclipse",
+     "changed": false
+    },
+    {
+     "id": "TIC631412633-S95-0292",
+     "period": 2.8963147988781057,
+     "status": "Primeira observa\u00e7\u00e3o",
+     "category": "Baixo suporte",
+     "changed": false
+    },
+    {
+     "id": "TIC349832481-S95-0292",
+     "period": 6.318870915876061,
+     "status": "Primeira observa\u00e7\u00e3o",
+     "category": "Poucas passagens",
+     "changed": false
+    },
+    {
+     "id": "TIC403208717-S95-0292",
+     "period": 11.636841398405807,
+     "status": "Primeira observa\u00e7\u00e3o",
+     "category": "Poucas passagens",
+     "changed": false
+    },
+    {
+     "id": "TIC40802388-S95-0292",
+     "period": 1.736609223861011,
+     "status": "Primeira observa\u00e7\u00e3o",
+     "category": "Baixo suporte",
+     "changed": false
+    },
+    {
+     "id": "TIC300290733-S95-0292",
+     "period": 9.304929895915896,
+     "status": "Primeira observa\u00e7\u00e3o",
+     "category": "Poucas passagens",
+     "changed": false
+    },
+    {
+     "id": "TIC167600488-S95-0292",
+     "period": 6.548691656370128,
+     "status": "Primeira observa\u00e7\u00e3o",
+     "category": "Poucas passagens",
+     "changed": false
+    },
+    {
+     "id": "TIC419635604-S95-0292",
+     "period": 1.6303777786019438,
+     "status": "Primeira observa\u00e7\u00e3o",
+     "category": "Alerta de eclipse",
+     "changed": false
+    },
+    {
+     "id": "TIC444949878-S107-0309",
+     "period": 12.918320080438258,
+     "status": "Primeira observa\u00e7\u00e3o",
+     "category": "Poucas passagens",
+     "changed": false
+    },
+    {
+     "id": "TIC123320241-S107-0309",
+     "period": 3.44973944926373,
+     "status": "Primeira observa\u00e7\u00e3o",
+     "category": "Baixo suporte",
+     "changed": false
+    },
+    {
+     "id": "TIC632069246-S107-0309",
+     "period": 5.03070723451702,
+     "status": "Primeira observa\u00e7\u00e3o",
+     "category": "Resultado dividido",
+     "changed": false
+    },
+    {
+     "id": "TIC317416547-S107-0309",
+     "period": 12.937693949773347,
+     "status": "Primeira observa\u00e7\u00e3o",
+     "category": "Poucas passagens",
+     "changed": false
+    },
+    {
+     "id": "TIC172196228-S107-0309",
+     "period": 12.641799979780501,
+     "status": "Primeira observa\u00e7\u00e3o",
+     "category": "Poucas passagens",
+     "changed": false
+    },
+    {
+     "id": "TIC181164356-S107-0309",
+     "period": 7.347375343609676,
+     "status": "Primeira observa\u00e7\u00e3o",
+     "category": "Poucas passagens",
+     "changed": false
+    },
+    {
+     "id": "TIC183582165-S107-0309",
+     "period": 3.012286589323746,
+     "status": "Primeira observa\u00e7\u00e3o",
+     "category": "Alerta de eclipse",
+     "changed": false
+    },
+    {
+     "id": "TIC129887847-S107-0309",
+     "period": 8.04936474533692,
+     "status": "Primeira observa\u00e7\u00e3o",
+     "category": "Poucas passagens",
+     "changed": false
+    },
+    {
+     "id": "TIC705413449-S108-0310",
+     "period": 1.0772088224289211,
+     "status": "Primeira observa\u00e7\u00e3o",
+     "category": "Baixo suporte",
+     "changed": false
+    },
+    {
+     "id": "TIC170729393-S108-0310",
+     "period": 1.833148013388233,
+     "status": "Primeira observa\u00e7\u00e3o",
+     "category": "Alerta de eclipse",
+     "changed": false
+    },
+    {
+     "id": "TIC98726227-S108-0310",
+     "period": 1.7958340589798558,
+     "status": "Primeira observa\u00e7\u00e3o",
+     "category": "Baixo suporte",
+     "changed": false
+    },
+    {
+     "id": "TIC35705915-S108-0310",
+     "period": 6.346361131623155,
+     "status": "Primeira observa\u00e7\u00e3o",
+     "category": "Sinal consistente",
+     "changed": false
+    },
+    {
+     "id": "TIC34187770-S108-0310",
+     "period": 9.699199869905645,
+     "status": "Primeira observa\u00e7\u00e3o",
+     "category": "Resultado dividido",
+     "changed": false
+    },
+    {
+     "id": "TIC178774924-S108-0310",
+     "period": 8.312789281501962,
+     "status": "Primeira observa\u00e7\u00e3o",
+     "category": "Poucas passagens",
+     "changed": false
+    },
+    {
+     "id": "TIC93167315-S108-0310",
+     "period": 12.649548077599022,
+     "status": "Primeira observa\u00e7\u00e3o",
+     "category": "Poucas passagens",
+     "changed": false
+    },
+    {
+     "id": "TIC98726227-S109-0311",
+     "period": 9.834944166242487,
+     "status": "Per\u00edodo diferente",
+     "category": "Baixo suporte",
+     "changed": false,
+     "previous": "Baixo suporte",
+     "previousId": "TIC98726227-S108-0310",
+     "previousSector": 108,
+     "previousPeriod": 1.7958340589798558
+    },
+    {
+     "id": "TIC143476054-S109-0311",
+     "period": 11.35772927336472,
+     "status": "Primeira observa\u00e7\u00e3o",
+     "category": "Poucas passagens",
+     "changed": false
+    },
+    {
+     "id": "TIC34162266-S109-0311",
+     "period": 9.34857737205094,
+     "status": "Primeira observa\u00e7\u00e3o",
+     "category": "Poucas passagens",
+     "changed": false
+    },
+    {
+     "id": "TIC34187770-S109-0311",
+     "period": 12.909754019189032,
+     "status": "Per\u00edodo diferente",
+     "category": "Poucas passagens",
+     "changed": true,
+     "previous": "Resultado dividido",
+     "previousId": "TIC34187770-S108-0310",
+     "previousSector": 108,
+     "previousPeriod": 9.699199869905645
+    },
+    {
+     "id": "TIC10000664594-S109-0311",
+     "period": 3.367259100065383,
+     "status": "Primeira observa\u00e7\u00e3o",
+     "category": "Baixo suporte",
+     "changed": false
+    },
+    {
+     "id": "TIC144361392-S109-0311",
+     "period": 1.8118835888143399,
+     "status": "Primeira observa\u00e7\u00e3o",
+     "category": "Alerta de eclipse",
+     "changed": false
+    }
+   ]
   }
  ],
  "version": "kepler-v1",
@@ -3996,6 +7453,201 @@
    "reason": "Mediana de brilho n\u00e3o positiva em trecho cont\u00ednuo",
    "url": "https://mast.stsci.edu/api/v0.1/Download/file/?uri=mast:TESS/product/tess2026277215959-s0109-0000000652012258-0311-s_lc.fits",
    "sha256": "133086f200d2f44a2a791504eb5d4297461bb9a0794b4a377080c8720355d526"
+  },
+  {
+   "tic": 651133743,
+   "sector": 107,
+   "reason": "Mediana de brilho n\u00e3o positiva em trecho cont\u00ednuo",
+   "url": "https://mast.stsci.edu/api/v0.1/Download/file/?uri=mast:TESS/product/tess2026221103959-s0107-0000000651133743-0309-s_lc.fits",
+   "sha256": "16f16f564f07dffa51f3a6ef47153a8f625b7c1232c66c98b54b467f5e14cd3f"
+  },
+  {
+   "tic": 632191421,
+   "sector": 108,
+   "reason": "Mediana de brilho n\u00e3o positiva em trecho cont\u00ednuo",
+   "url": "https://mast.stsci.edu/api/v0.1/Download/file/?uri=mast:TESS/product/tess2026250081459-s0108-0000000632191421-0310-s_lc.fits",
+   "sha256": "90b58681dffca47994e930b33553be25a44b1a9fc5baca4249d4c963096be0dd"
+  },
+  {
+   "tic": 651486830,
+   "sector": 108,
+   "reason": "Mediana de brilho n\u00e3o positiva em trecho cont\u00ednuo",
+   "url": "https://mast.stsci.edu/api/v0.1/Download/file/?uri=mast:TESS/product/tess2026250081459-s0108-0000000651486830-0310-s_lc.fits",
+   "sha256": "5465ea60b4d71e9ade0fe41725d773304f3df0a5fb57e352da066a260d11422e"
+  },
+  {
+   "tic": 829125242,
+   "sector": 109,
+   "reason": "Mediana de brilho n\u00e3o positiva em trecho cont\u00ednuo",
+   "url": "https://mast.stsci.edu/api/v0.1/Download/file/?uri=mast:TESS/product/tess2026277215959-s0109-0000000829125242-0311-s_lc.fits",
+   "sha256": "3f92ec123c437823dcfcf6ea238f36726d193d055c791fb8b5ce59488c220123"
+  },
+  {
+   "tic": 671776877,
+   "sector": 109,
+   "reason": "Mediana de brilho n\u00e3o positiva em trecho cont\u00ednuo",
+   "url": "https://mast.stsci.edu/api/v0.1/Download/file/?uri=mast:TESS/product/tess2026277215959-s0109-0000000671776877-0311-s_lc.fits",
+   "sha256": "701ad071a7ed2e5be5728bdb2c168676f501aa981f70bcbced0834ddc7219749"
+  },
+  {
+   "tic": 649775196,
+   "sector": 109,
+   "reason": "Mediana de brilho n\u00e3o positiva em trecho cont\u00ednuo",
+   "url": "https://mast.stsci.edu/api/v0.1/Download/file/?uri=mast:TESS/product/tess2026277215959-s0109-0000000649775196-0311-s_lc.fits",
+   "sha256": "6b4073258493fe17bb3f6a3d6c83c2c46a2222f3c451d1e5573e77f641cd3b6c"
   }
- ]
+ ],
+ "coverage": {
+  "95": {
+   "url": "https://archive.stsci.edu/missions/tess/download_scripts/sector/tesscurl_sector_95_lc.sh",
+   "sha256": "974e0e4d23e80658863654926db9a00426b2df7d1219160ebd5597d5a2dc30b2",
+   "sample": [
+    40802388,
+    167600488,
+    269762836,
+    300290733,
+    300866979,
+    327918216,
+    341193607,
+    349832481,
+    389918400,
+    403208717,
+    419635604,
+    631412633
+   ],
+   "selected": [
+    29344935,
+    40802388,
+    52368076,
+    89020549,
+    150428135,
+    167600488,
+    231702397,
+    234523599,
+    234994474,
+    260004324,
+    260708537,
+    261136679,
+    266980320,
+    267263253,
+    269762836,
+    279741379,
+    281459670,
+    281541555,
+    289793076,
+    290131778,
+    299799658,
+    300290733,
+    300866979,
+    317060587,
+    327918216,
+    341193607,
+    349832481,
+    355703913,
+    389918400,
+    403208717,
+    403224672,
+    410214986,
+    419635604,
+    441420236,
+    631412633
+   ]
+  },
+  "107": {
+   "url": "https://archive.stsci.edu/missions/tess/download_scripts/sector/tesscurl_sector_107_lc.sh",
+   "sha256": "0027bdf819f8aba1bccc33921f4b4f09531b118d7c16d6f852e23f92cf6e22d5",
+   "sample": [
+    89239891,
+    123320241,
+    129887847,
+    172196228,
+    181164356,
+    183582165,
+    317416547,
+    444949878,
+    610083800,
+    632069246,
+    651133743,
+    2051784773
+   ],
+   "selected": [
+    89239891,
+    123320241,
+    129887847,
+    172196228,
+    181164356,
+    183582165,
+    317416547,
+    444949878,
+    610083800,
+    632069246,
+    651133743,
+    2051784773
+   ]
+  },
+  "108": {
+   "url": "https://archive.stsci.edu/missions/tess/download_scripts/sector/tesscurl_sector_108_lc.sh",
+   "sha256": "6149227541f8665ae718bc9322e42f3864ef1c711fb3289035bcfb3031c50438",
+   "sample": [
+    1045837,
+    34187770,
+    35705915,
+    93167315,
+    98726227,
+    170729393,
+    178774924,
+    632191421,
+    651439765,
+    651486830,
+    705413449,
+    10002630347
+   ],
+   "selected": [
+    1045837,
+    34187770,
+    35705915,
+    93167315,
+    98726227,
+    170729393,
+    178774924,
+    632191421,
+    651439765,
+    651486830,
+    705413449,
+    10002630347
+   ]
+  },
+  "109": {
+   "url": "https://archive.stsci.edu/missions/tess/download_scripts/sector/tesscurl_sector_109_lc.sh",
+   "sha256": "52170c6058da2efba040508c65b3fdb7c996b70be5f836a62f9ad0d1dfd11ca2",
+   "sample": [
+    34162266,
+    34187770,
+    56130597,
+    98726227,
+    143476054,
+    144361392,
+    649775196,
+    652012258,
+    671776877,
+    705413449,
+    829125242,
+    10000664594
+   ],
+   "selected": [
+    34162266,
+    34187770,
+    56130597,
+    98726227,
+    143476054,
+    144361392,
+    649775196,
+    652012258,
+    671776877,
+    705413449,
+    829125242,
+    10000664594
+   ]
+  }
+ }
 }

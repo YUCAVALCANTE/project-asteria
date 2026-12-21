@@ -102,3 +102,11 @@ Amostra fixa da investigação Kepler, sem realimentar a triagem. Conferir o has
 ## 14.1 — Validação antes da publicação
 
 O fluxo Pages chama a CI com a revisão exata, inclusive para o commit de dados semanais. O manifesto de nove JSONs é gerado na compilação. A verificação é opcional no navegador e não altera conclusões científicas. A etapa 13 navega apenas entre medições disponíveis.
+
+## 15.1 — Ampliação observacional do TESS
+
+A seleção de referência continua com 24 alvos TESS do setor 1. A cota adicional por setor sobe de três para doze TICs, mantendo a ordenação crescente pelo SHA-256 do número decimal e incluindo os alvos acompanhados disponíveis. A lista e o hash do índice do MAST ficam em coverage, com uma entrada por setor concluído. A seleção independe do brilho, dos rótulos e das pontuações. A amostra não é representativa de todo o catálogo.
+
+Revisitamos os setores 95, 107, 108 e 109 do monitor, sem alterar os dados de avaliação. Dos 36 produtos adicionais, 30 passaram e seis tiveram mediana de fluxo não positiva em trecho contínuo. O total histórico do monitor passou de 32 para 62 curvas e de 32 para 59 TICs únicos. Há 911.075 medições válidas. Cada par TIC e setor entra no máximo uma vez. Curvas auxiliares para confrontar épocas ficam fora da contagem. As comparações atuais consideram a ordem dos setores, enquanto os relatórios preservam a interpretação de cada execução.
+
+Os testes validam o encaixe da amostra antiga na nova, a reconciliação dos selecionados com curvas e exclusões, a continuidade da referência temporal e a reprodução com o modelo congelado. O protocolo não reclassifica qualquer sinal como planeta confirmado.

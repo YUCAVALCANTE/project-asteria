@@ -1,5 +1,9 @@
 # Project Asteria
 
+[Etapa 15 · Cobertura TESS](https://yucavalcante.com/project-asteria/#cobertura) · [Código da coleta](https://yucavalcante.com/project-asteria/?codigo=15)
+
+O monitor ampliado conta alvos distintos por TIC, curvas por par TIC e setor e medições que passaram pelos controles de qualidade. Os totais do painel não incluem o lote inicial nem os arquivos auxiliares de comparação.
+
 **Versão 1.0.0** · [Guia de leitura](https://yucavalcante.com/project-asteria/#guia) · [Método e código](https://yucavalcante.com/project-asteria/?codigo=1) · [Triagem Kepler](https://yucavalcante.com/project-asteria/#ia) · [Gaia DR3](https://yucavalcante.com/project-asteria/#gaia) · [Conferir arquivos](https://yucavalcante.com/project-asteria/#versao)
 
 O GitHub verifica fontes diariamente. Às segundas, às 10h41 UTC, o fluxo semanal coleta dados, executa a triagem, testa e publica as mudanças aprovadas. A amostra de cinco alvos, o cruzamento com o Gaia DR3 e a avaliação da IA ficam fixos para comparação. Consulte o [histórico](CHANGELOG.md) e o [guia de reprodução](RUNBOOK.md).

@@ -128,3 +128,9 @@ Para refazer a triagem use `python -m asteria.screen` no ambiente ativado. Para 
 O painel #versao compara os bytes servidos com integrity.json da própria compilação. Verifique a revisão do Git ao comparar publicações. A lista não cobre todos os FITS ou o pacote de simulação. Um monitor local em execução pode alterar os dados após a compilação.
 
 Se a validação falhar, a implantação fica bloqueada. Consulte a etapa que falhou em Actions e repita a execução em caso de falha transitória. Se uma publicação apresentar regressão, reverta a alteração em um novo commit revisado, preservando o histórico. Aguarde a validação e confira a revisão e os nove arquivos em #versao. Evite substituir arquivos avulsos no site.
+
+## Ampliar a cobertura do monitor
+
+Em uma cópia separada com os dados da versão 1.0.0 e o código da etapa 15, execute `python -m asteria.monitor --backfill` com o extra ml instalado e rede disponível. Esse modo consulta as listas dos setores já concluídos que ainda não têm cobertura 15.1. Usa os índices locais cache/sectorN.txt quando presentes. Em caso de falha parcial, repita o comando. Repetir o processamento preserva os pares já indexados. A execução gera outro relatório com horário próprio.
+
+Confira em web/public/research/watch/index.json os campos coverage, reports, records e excluded. O hash em coverage corresponde aos bytes da lista de produtos, enquanto raw_sha256 identifica o FITS e sha256 identifica a curva reduzida. Um arquivo da missão atualizado pode mudar o resultado de uma nova coleta. Rode os testes e recompile a interface para atualizar a lista de integridade. A rotina semanal usa o novo limite nos setores seguintes sem repetir a ampliação histórica.

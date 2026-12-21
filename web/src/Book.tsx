@@ -155,6 +155,15 @@ const steps = [
     "Release.tsx vite.config.mts ci.yml pages.yml pages.py runtime.py",
   ],
   [
+    "Ampliar a amostra",
+    "Quantas estrelas únicas aparecem no monitor?",
+    "Para cada setor, ordenamos os TICs fora do lote inicial pelo SHA-256 do número decimal. Ampliamos de 3 para até 12 por setor e mantemos o acompanhamento dos alvos disponíveis. Guardamos os identificadores selecionados e a impressão digital da lista MAST.",
+    "Somamos as medições válidas sem preencher lacunas. Cada par TIC e setor conta uma vez. A seleção não usa a profundidade do sinal e fica fora do treino e do teste de referência.",
+    "Ampliação inicial e novos setores na rotina semanal",
+    "cobertura",
+    "monitor.py tess.py expansion.py Coverage.tsx monitor.yml",
+  ],
+  [
     "Atualizar o site",
     "O que roda sozinho?",
     "A verificação diária procura mudanças no catálogo e no piloto. Toda segunda-feira às 10h41 UTC, o GitHub coleta os dados, recalcula os painéis dinâmicos e executa os testes. A publicação inclui os arquivos de código da versão compilada.",
