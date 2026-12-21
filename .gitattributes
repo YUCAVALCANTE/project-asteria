@@ -1,3 +1,4 @@
 # Preserve exact bytes of manifests and observed series across operating systems.
 web/public/research/multisector/products.json -text
 *.npz binary
+experiments/v2/events.json text eol=lf
