@@ -16,6 +16,7 @@ import "@fontsource/inter/latin-400.css";
 import "@fontsource/inter/latin-600.css";
 import "@fontsource/ibm-plex-mono/latin-400.css";
 import "@fontsource/inter/latin-900.css";
+import { Release } from "./Release";
 import { Guide } from "./Guide";
 import { Masthead, System } from "./Art";
 import { Manifesto, Evidence, targets, type Source } from "./Manifesto";
@@ -225,6 +226,7 @@ function App() {
       id = hash.slice(1).split("/")[0];
     if (
       ![
+        "versao",
         "gaia",
         "ia",
         "expansao",
@@ -698,6 +700,7 @@ function App() {
         <Validation />
         <Universe />
         <Catalog choose={choose} busy={busy} />
+        <Release />
         <footer>
           <a href="https://yucavalcante.com/#project-asteria">Open source</a> ·{" "}
           <a href="https://github.com/YUCAVALCANTE/project-asteria">GitHub</a> ·

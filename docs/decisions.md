@@ -98,3 +98,7 @@ A página Método e código usa os arquivos reais do projeto importados como tex
 ## 12.1 — Comparação independente com Gaia DR3
 
 Amostra fixa da investigação Kepler, sem realimentar a triagem. Conferir o hash FITS, buscar em 3,6″ e exigir uma única fonte até 1″ sem propagar movimento próprio. Registrar todas as soluções, diferença absoluta dividida pelo período Kepler e respostas tabulares. SB1 motiva revisão, sem decisão automática. Reproduzir com python -m asteria.gaia_check.
+
+## 14.1 — Validação antes da publicação
+
+O fluxo Pages chama a CI com a revisão exata, inclusive para o commit de dados semanais. O manifesto de nove JSONs é gerado na compilação. A verificação é opcional no navegador e não altera conclusões científicas. A etapa 13 navega apenas entre medições disponíveis.

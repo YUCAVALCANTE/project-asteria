@@ -108,3 +108,23 @@ Se o diretório do MAST falhar, o monitor consulta a lista de produtos em lote d
 ## Falsos positivos e código
 
 Acesse [Método e código](https://yucavalcante.com/project-asteria/?codigo=11). Para atualizar localmente, rode primeiro `python -m asteria.expansion`, depois `python -m asteria.screen` com o extra ml instalado e por último `npm.cmd --prefix web run build`. O fluxo semanal inclui essas etapas. Os módulos, a interface e as rotinas do GitHub aparecem no caderno ao recompilar a página.
+
+## Reproduzir a versão 1.0 e recuperar uma publicação
+
+Use uma cópia separada do código da tag v1.0.0 ou da revisão indicada no painel de conferência. Prepare o ambiente do README, incluindo o extra ml. Para conferir os dados arquivados, execute os testes antes de qualquer nova coleta.
+
+```powershell
+uv sync --frozen --python 3.13 --extra ml
+npm ci --prefix web
+npm run build --prefix web
+.\.venv\Scripts\python.exe -m pytest -q
+.\.venv\Scripts\python.exe -m asteria serve
+```
+
+Em outro terminal, com o Microsoft Edge instalado no Windows, rode `npm test --prefix web`. No GitHub a mesma suíte roda em Chromium. A CI compara duas execuções do exemplo controlado e verifica os escores de teste do modelo de referência.
+
+Para refazer a triagem use `python -m asteria.screen` no ambiente ativado. Para repetir a consulta independente use `python -m asteria.gaia_check` com acesso à rede em cópia de trabalho separada. Confira as consultas, respostas e hashes em web/public/research/gaia-check.json. Novas consultas podem devolver respostas e horários diferentes. A identificação histórica do gerador de curvas permanece asteria-0.1.0.
+
+O painel #versao compara os bytes servidos com integrity.json da própria compilação. Verifique a revisão do Git ao comparar publicações. A lista não cobre todos os FITS ou o pacote de simulação. Um monitor local em execução pode alterar os dados após a compilação.
+
+Se a validação falhar, a implantação fica bloqueada. Consulte a etapa que falhou em Actions e repita a execução em caso de falha transitória. Se uma publicação apresentar regressão, reverta a alteração em um novo commit revisado, preservando o histórico. Aguarde a validação e confira a revisão e os nove arquivos em #versao. Evite substituir arquivos avulsos no site.

@@ -1,5 +1,9 @@
 # Project Asteria
 
+**Versão 1.0.0** · [Guia de leitura](https://yucavalcante.com/project-asteria/#guia) · [Método e código](https://yucavalcante.com/project-asteria/?codigo=1) · [Triagem Kepler](https://yucavalcante.com/project-asteria/#ia) · [Gaia DR3](https://yucavalcante.com/project-asteria/#gaia) · [Conferir arquivos](https://yucavalcante.com/project-asteria/#versao)
+
+O GitHub verifica fontes diariamente. Às segundas, às 10h41 UTC, o fluxo semanal coleta dados, executa a triagem, testa e publica as mudanças aprovadas. A amostra de cinco alvos, o cruzamento com o Gaia DR3 e a avaliação da IA ficam fixos para comparação. Consulte o [histórico](CHANGELOG.md) e o [guia de reprodução](RUNBOOK.md).
+
 [Abrir o laboratório](https://yucavalcante.com/project-asteria/) · [Ranking de sinais](https://yucavalcante.com/project-asteria/#expansao) · [Open source](https://yucavalcante.com/#project-asteria)
 
 A edição pública usa os mesmos dados observados e resultados calculados na preparação da página. A simulação interativa usa Python no navegador com Pyodide 0.29.3, Astropy, SciPy e NumPy. O navegador baixa essas bibliotecas do próprio site apenas ao iniciar a simulação. O monitor contínuo e o treino permanecem disponíveis em Python. O fluxo semanal valida e publica a atualização dos dados. O histórico do Git registra cada versão. A [revisão dos trimestres](https://yucavalcante.com/project-asteria/#revisao) preserva as cinco estrelas do primeiro ranking para permitir reprodução.

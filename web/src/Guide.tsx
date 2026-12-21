@@ -70,7 +70,8 @@ export function Guide() {
       </div>
       <p>
         Toque nos termos sublinhados ou use Tab para ver as explicações. Esc
-        fecha a ajuda. <a href="./?codigo=13">Como funciona a interface ↗</a>
+        fecha a ajuda. <a href="#versao">Conferir dados ↓</a> ·{" "}
+        <a href="./?codigo=13">Como funciona a interface ↗</a>
       </p>
     </details>
   );

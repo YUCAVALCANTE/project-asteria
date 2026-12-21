@@ -1,6 +1,12 @@
 name: CI
 on:
   push:
+    branches-ignore: [main]
+  workflow_call:
+    inputs:
+      revision:
+        type: string
+        required: true
   pull_request:
 permissions:
   contents: read
@@ -12,6 +18,7 @@ jobs:
       - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
         with:
           persist-credentials: false
+          ref: ${{ inputs.revision || github.sha }}
       - run: pipx install uv==0.14.0
       - run: uv sync --frozen --python 3.13 --extra ml
       - run: .venv/bin/ruff check src tests

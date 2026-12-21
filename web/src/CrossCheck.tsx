@@ -22,7 +22,17 @@ export function CrossCheck() {
   useEffect(() => {
     fetch(url)
       .then((r) => r.json())
-      .then(set)
+      .then((report) => {
+        if (
+          !Array.isArray(report?.targets) ||
+          !report.targets.every(
+            (t: Target) =>
+              Array.isArray(t?.orbits) && Number.isFinite(t.period),
+          )
+        )
+          throw Error("Dados Gaia inválidos");
+        set(report);
+      })
       .catch(() => fail(true));
   }, []);
   return (

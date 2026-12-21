@@ -1,0 +1,41 @@
+.edition {
+  padding: 38px 0;
+  border-top: 1px solid;
+  margin-top: 56px;
+}
+.edition h2 {
+  font-size: clamp(32px, 5vw, 66px);
+  margin: 20px 0;
+  letter-spacing: -0.06em;
+}
+.edition p {
+  line-height: 1.6;
+  max-width: 72ch;
+  margin: 20px 0;
+}
+.edition > div {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 16px;
+  font-size: 14px;
+}
+.edition button {
+  padding: 15px 22px;
+  background: #181923;
+  color: white;
+}
+.edition .filecheck {
+  justify-content: space-between;
+  gap: 8px;
+  padding: 12px 0;
+  border-block-start: 1px solid #bbb;
+  font:
+    13px "IBM Plex Mono",
+    monospace;
+}
+.edition a {
+  overflow-wrap: anywhere;
+  text-decoration: underline;
+  text-underline-offset: 3px;
+}

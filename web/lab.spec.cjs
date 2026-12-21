@@ -524,11 +524,13 @@ for (const width of [1366, 390]) {
       for (const file of await files.all()) {
         await file.click();
         const name = await file.innerText();
-        const folder = name.endsWith(".py")
-          ? "../src/asteria/"
-          : name.endsWith(".yml")
-            ? "../.github/workflows/"
-            : "src/";
+        const folder = name.endsWith(".mts")
+          ? "./"
+          : name.endsWith(".py")
+            ? "../src/asteria/"
+            : name.endsWith(".yml")
+              ? "../.github/workflows/"
+              : "src/";
         const raw = require("fs")
           .readFileSync(folder + name, "utf8")
           .replaceAll("\r\n", "\n");
@@ -572,6 +574,24 @@ for (const width of [1366, 390]) {
       await plot.getAttribute("aria-valuemax"),
     );
     await expect(plot).toHaveAttribute("aria-valuetext", /milhão/);
+    expect(
+      await page.evaluate(() => document.documentElement.scrollWidth),
+    ).toBe(width);
+  });
+  test("Integridade e recuperação " + width, async ({ page }) => {
+    await page.setViewportSize({ width, height: 880 });
+    await page.goto("http://127.0.0.1:8765/#versao");
+    const section = page.locator("#versao");
+    await expect(section.locator("h2")).toBeInViewport();
+    await expect(page.locator(".orbitrow")).toHaveCount(5);
+    const file = "**/research/gaia-check.json";
+    await page.route(file, (r) => r.fulfill({ body: "{}" }));
+    await section.locator("button").click();
+    await expect(section).toContainText("8 de 9", { timeout: 15000 });
+    await expect(section).toContainText("Divergente");
+    await page.unroute(file);
+    await section.locator("button").click();
+    await expect(section).toContainText("9 de 9", { timeout: 15000 });
     expect(
       await page.evaluate(() => document.documentElement.scrollWidth),
     ).toBe(width);

@@ -2,6 +2,7 @@ import { useState, useEffect } from "react";
 import { Copy, Download, ArrowUpRight } from "lucide-react";
 import "./book.css";
 
+import buildConfig from "../vite.config.mts?raw";
 import wf0 from "../../.github/workflows/audit.yml?raw";
 import wf1 from "../../.github/workflows/ci.yml?raw";
 import wf2 from "../../.github/workflows/monitor.yml?raw";
@@ -11,6 +12,7 @@ import wf5 from "../../.github/workflows/publish.yml?raw";
 import wf6 from "../../.github/workflows/refresh.yml?raw";
 import wf7 from "../../.github/workflows/train.yml?raw";
 const sources: Record<string, string> = {
+  "./vite.config.mts": buildConfig,
   ...import.meta.glob<string>(["../../src/asteria/*.py", "./*.tsx", "./*.ts"], {
     query: "?raw",
     import: "default",
@@ -144,6 +146,15 @@ const steps = [
     "Guide.tsx main.tsx Help.tsx concepts.ts",
   ],
   [
+    "Verificar a publicação",
+    "Os arquivos são os desta edição?",
+    "A compilação lê nove arquivos JSON e registra tamanho e SHA-256. A conferência no navegador é opcional e repete o cálculo nos arquivos publicados.",
+    "Uma divergência pode ocorrer durante a troca de versão. Repita a leitura. Se persistir, consulte a revisão antes de usar os dados. A lista cobre estes arquivos, sem autenticar a origem do servidor.",
+    "A cada publicação",
+    "versao",
+    "Release.tsx vite.config.mts ci.yml pages.yml pages.py runtime.py",
+  ],
+  [
     "Atualizar o site",
     "O que roda sozinho?",
     "A verificação diária procura mudanças no catálogo e no piloto. Toda segunda-feira às 10h41 UTC, o GitHub coleta os dados, recalcula os painéis dinâmicos e executa os testes. A publicação inclui os arquivos de código da versão compilada.",
@@ -154,11 +165,13 @@ const steps = [
   ],
 ];
 const folder = (f: string) =>
-  f.endsWith(".py")
-    ? "src/asteria/"
-    : f.endsWith(".yml")
-      ? ".github/workflows/"
-      : "web/src/";
+  f.endsWith(".mts")
+    ? "web/"
+    : f.endsWith(".py")
+      ? "src/asteria/"
+      : f.endsWith(".yml")
+        ? ".github/workflows/"
+        : "web/src/";
 const repo = "https://github.com/YUCAVALCANTE/project-asteria";
 const pad = (i: number) => String(i + 1).padStart(2, "0");
 export default function Book() {
