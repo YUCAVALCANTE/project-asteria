@@ -1,0 +1,27 @@
+name: Treinar redes da etapa 16
+on:
+  workflow_dispatch:
+  push:
+    paths:
+      - src/asteria/deep.py
+      - experiments/v2/folds.npz
+      - experiments/v2/search.json
+      - .github/workflows/deep.yml
+permissions:
+  contents: read
+jobs:
+  train:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
+        with:
+          persist-credentials: false
+      - run: pipx install uv==0.14.0
+      - run: uv sync --frozen --python 3.13 --extra ml
+      - run: .venv/bin/python -m asteria.deep
+      - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        with:
+          name: deep16
+          path: runs/deep16/
+          if-no-files-found: error
