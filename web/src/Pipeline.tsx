@@ -35,9 +35,78 @@ type Report = {
   thresholds: Record<string, number>;
   records: Curve[];
   history: History[];
+  timeline: {
+    at: string;
+    trigger: string;
+    run: string | null;
+    processed: number;
+    scored: number;
+    trained: boolean;
+    pending: number;
+  }[];
 };
 const base = "./research/watch/";
-const date = (at: string) => new Date(at).toLocaleDateString("pt-BR");
+const zone = "America/Sao_Paulo";
+const date = (at: string) =>
+  new Date(at).toLocaleDateString("pt-BR", { timeZone: zone });
+function Timeline({ items }: { items: Report["timeline"] }) {
+  const [all, expand] = useState(false);
+  const events = items.slice().reverse();
+  return (
+    <div className="runlog">
+      <h3>Linha do tempo</h3>
+      <p>
+        Início de cada análise em horário de Brasília. O treino se repete uma
+        vez por mês, pelo calendário UTC.
+      </p>
+      <ol>
+        {events.slice(0, all ? events.length : 4).map((t) => (
+          <li key={t.at}>
+            <time dateTime={t.at}>
+              {date(t.at)} ·{" "}
+              {new Date(t.at).toLocaleTimeString("pt-BR", {
+                timeZone: zone,
+                hour: "2-digit",
+                minute: "2-digit",
+              })}
+            </time>
+            <span>
+              {t.trigger === "schedule"
+                ? "Agendada"
+                : t.trigger === "workflow_dispatch"
+                  ? "Manual"
+                  : "Local"}
+            </span>
+            <span>
+              {t.scored} de {t.processed} curvas avaliadas
+              {t.pending > 0 && " · Gaia pendente em " + t.pending}
+            </span>
+            <span>{t.trained ? "Análise e treino" : "Só análise"}</span>
+            {t.run ? (
+              <a
+                href={
+                  "https://github.com/YUCAVALCANTE/project-asteria/actions/runs/" +
+                  t.run
+                }
+              >
+                GitHub ↗
+              </a>
+            ) : (
+              <a href="https://github.com/YUCAVALCANTE/project-asteria/commits/main/web/public/research/watch/pipeline.json">
+                Histórico ↗
+              </a>
+            )}
+          </li>
+        ))}
+      </ol>
+      {items.length > 4 && (
+        <button aria-expanded={all} onClick={() => expand(!all)}>
+          {all ? "Mostrar as últimas quatro" : "Mostrar todas as análises"}
+        </button>
+      )}
+    </div>
+  );
+}
 const num = (n: number) =>
   n.toLocaleString("pt-BR", { maximumFractionDigits: 5 });
 function OrbitResult({
@@ -183,6 +252,7 @@ export function Pipeline() {
             }{" "}
             atingiram o da multiescala. Uma curva pode aparecer nos dois grupos.
           </p>
+          {data.timeline?.length > 0 && <Timeline items={data.timeline} />}
           <label>
             Escolha uma observação
             <select value={row.id} onChange={(e) => select(e.target.value)}>

@@ -23,6 +23,14 @@ def test_complete_snapshot():
         run["thresholds"]
         == json.loads(Path("experiments/deep16/lock.json").read_bytes())["thresholds"]
     )
+    timeline = run["timeline"]
+    assert timeline[-1]["at"] == run["at"]
+    assert timeline[-1]["processed"] == len(run["records"])
+    assert timeline[-1]["scored"] == sum("scores" in r for r in run["records"])
+    assert [t["at"] for t in timeline if t["trained"]] == [
+        h["at"] for h in run["history"]
+    ]
+    assert [t["at"] for t in timeline] == sorted({t["at"] for t in timeline})
     months = [h["at"][:7] for h in run["history"]]
     assert months and months == sorted(set(months))
     for r in run["records"]:

@@ -650,6 +650,12 @@ for (const width of [1366, 390]) {
     const s = page.locator("#rotina");
     await expect(s.locator("h2")).toBeInViewport({ timeout: 15000 });
     const data = require("./public/research/watch/pipeline.json");
+    const lines = s.locator(".runlog li");
+    await expect(lines).toHaveCount(Math.min(4, data.timeline.length));
+    await expect(lines.first().locator("time")).toHaveAttribute(
+      "datetime",
+      data.at,
+    );
     await expect(s.locator("option")).toHaveCount(data.records.length);
     const row = data.records.find((v) => v.archive && v.scores);
     await s.locator("select").selectOption(row.id);

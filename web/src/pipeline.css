@@ -73,3 +73,74 @@
     width: 100%;
   }
 }
+.runlog {
+  padding-block: 20px;
+  margin: 24px 0;
+  border-block: 1px solid var(--edge);
+}
+.runlog h3 {
+  font-size: 26px;
+  letter-spacing: -0.04em;
+  margin: 0;
+}
+.runlog p {
+  font-size: 14px;
+  margin: 8px 0 18px;
+}
+.runlog ol {
+  list-style: none;
+  padding: 0;
+  margin: 0 0 0 7px;
+}
+.runlog li {
+  display: grid;
+  grid-template-columns: 1.2fr 0.8fr 1.6fr 1fr 0.7fr;
+  gap: 12px;
+  align-items: center;
+  position: relative;
+  padding: 12px 0 12px 24px;
+  font-size: 14px;
+}
+.runlog li:before {
+  content: "";
+  position: absolute;
+  left: -1px;
+  width: 1px;
+  top: 0;
+  bottom: 0;
+  background: #999;
+}
+.runlog li:first-child:before {
+  top: 50%;
+}
+.runlog li:last-child:before {
+  bottom: 50%;
+}
+.runlog li:after {
+  content: "";
+  position: absolute;
+  left: -7px;
+  top: calc(50% - 7px);
+  width: 10px;
+  height: 10px;
+  border: 2px solid #ba3115;
+  border-radius: 50%;
+  background: #faf8f3;
+}
+.runlog li:first-child:after {
+  background: #ba3115;
+}
+.runlog time {
+  font-variant-numeric: tabular-nums;
+  font-weight: 600;
+}
+@media (max-width: 850px) {
+  .runlog li {
+    grid-template-columns: 1.5fr 1fr;
+    gap: 6px;
+    font-size: 13px;
+  }
+  .runlog li span:nth-of-type(2) {
+    grid-column: 1/-1;
+  }
+}

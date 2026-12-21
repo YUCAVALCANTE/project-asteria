@@ -125,6 +125,18 @@ def monthly(history, stamp):
     ]
 
 
+def timeline_entry(stamp, records, history, pending):
+    return {
+        "at": stamp,
+        "trigger": os.getenv("GITHUB_EVENT_NAME", "local"),
+        "run": os.getenv("GITHUB_RUN_ID"),
+        "processed": len(records),
+        "scored": sum("scores" in r for r in records),
+        "trained": any(h["at"] == stamp for h in history),
+        "pending": len(pending),
+    }
+
+
 def run(retrain=False):
     torch.set_num_threads(2)
     torch.use_deterministic_algorithms(True)
@@ -160,6 +172,10 @@ def run(retrain=False):
             "thresholds": lock["thresholds"],
             "records": records,
             "history": history,
+            "timeline": [
+                *previous.get("timeline", []),
+                timeline_entry(stamp, records, history, gaia["pending"]),
+            ],
         },
     )
     print(
