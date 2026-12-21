@@ -135,6 +135,15 @@ const steps = [
     "gaia_check.py CrossCheck.tsx",
   ],
   [
+    "Explorar sem mouse",
+    "Como navegar pelos dados?",
+    "O guia reúne perguntas e leva o foco a cada painel. Na curva de luz, as setas percorrem os índices das medições e anunciam o dia e a variação em partes por milhão.",
+    "Um salto de tempo pode indicar uma lacuna. Nenhum ponto é criado para cobrir o intervalo.",
+    "A cada compilação",
+    "guia",
+    "Guide.tsx main.tsx Help.tsx concepts.ts",
+  ],
+  [
     "Atualizar o site",
     "O que roda sozinho?",
     "A verificação diária procura mudanças no catálogo e no piloto. Toda segunda-feira às 10h41 UTC, o GitHub coleta os dados, recalcula os painéis dinâmicos e executa os testes. A publicação inclui os arquivos de código da versão compilada.",

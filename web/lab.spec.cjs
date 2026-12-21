@@ -555,6 +555,27 @@ for (const width of [1366, 390]) {
       await page.evaluate(() => document.documentElement.scrollWidth),
     ).toBe(width);
   });
+  test("Guia e teclado " + width, async ({ page }) => {
+    await page.setViewportSize({ width, height: 870 });
+    await page.emulateMedia({ reducedMotion: "reduce" });
+    await page.goto("http://127.0.0.1:8765/");
+    const guide = page.locator("#guia summary");
+    await guide.press("Enter");
+    await page.locator("#guia a").first().press("Enter");
+    await expect(page.locator("#observacoes")).toBeFocused();
+    const plot = page.locator(".plot canvas");
+    await plot.press("Home");
+    await plot.press("ArrowRight");
+    await expect(plot).toHaveAttribute("aria-valuenow", "2");
+    await plot.press("End");
+    expect(await plot.getAttribute("aria-valuenow")).toBe(
+      await plot.getAttribute("aria-valuemax"),
+    );
+    await expect(plot).toHaveAttribute("aria-valuetext", /milhão/);
+    expect(
+      await page.evaluate(() => document.documentElement.scrollWidth),
+    ).toBe(width);
+  });
   test("Análise de falsos positivos " + width, async ({ page }) => {
     await page.setViewportSize({ width, height: 880 });
     await page.goto("http://127.0.0.1:8765/#ia/7199010");

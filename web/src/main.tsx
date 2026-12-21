@@ -16,6 +16,7 @@ import "@fontsource/inter/latin-400.css";
 import "@fontsource/inter/latin-600.css";
 import "@fontsource/ibm-plex-mono/latin-400.css";
 import "@fontsource/inter/latin-900.css";
+import { Guide } from "./Guide";
 import { Masthead, System } from "./Art";
 import { Manifesto, Evidence, targets, type Source } from "./Manifesto";
 import "./style.css";
@@ -147,6 +148,11 @@ function Plot({
       g.stroke();
     }
   }, [width, data, mode]);
+  const next = times.findIndex((t) => t > time);
+  const cursor = Math.min(
+    times.length - 1,
+    hover ?? (next < 0 ? times.length - 1 : Math.max(0, next - 1)),
+  );
   function inspect(e: React.PointerEvent) {
     const t =
       ((e.clientX - e.currentTarget.getBoundingClientRect().left - left) *
@@ -166,12 +172,40 @@ function Plot({
       <canvas
         ref={ref}
         aria-label="Fluxo em partes por milhão por dia"
+        role="slider"
+        tabIndex={0}
+        aria-valuemin={1}
+        aria-valuemax={times.length}
+        aria-valuenow={cursor + 1}
+        aria-valuetext={`Dia ${fmt(times[cursor], 4)}, ${fmt(values[cursor], 1)} partes por milhão. Medição ${cursor + 1} de ${times.length}.`}
+        onFocus={() => {
+          seek(times[cursor]);
+          setHover(cursor);
+        }}
+        onBlur={() => setHover(undefined)}
+        onKeyDown={(e) => {
+          const dest: Record<string, number> = {
+            Home: 0,
+            End: times.length - 1,
+            ArrowRight: cursor + 1,
+            ArrowUp: cursor + 1,
+            ArrowLeft: cursor - 1,
+            ArrowDown: cursor - 1,
+            PageUp: cursor + 10,
+            PageDown: cursor - 10,
+          };
+          if (!Object.hasOwn(dest, e.key)) return;
+          e.preventDefault();
+          const i = Math.max(0, Math.min(times.length - 1, dest[e.key]));
+          seek(times[i]);
+          setHover(i);
+        }}
         onPointerMove={inspect}
         onPointerDown={inspect}
         onPointerLeave={() => setHover(undefined)}
       />
       <i className="cursor" style={{ left: x(time) }} />
-      {hover !== undefined && (
+      {hover !== undefined && hover < times.length && (
         <output
           style={{
             left: Math.max(0, Math.min(width - 162, x(times[hover]) - 70)),
@@ -379,9 +413,19 @@ function App() {
 
   return (
     <>
+      <a
+        href="#guia"
+        className="jumpGuide"
+        onClick={() =>
+          document.querySelector<HTMLElement>("#guia summary")?.focus()
+        }
+      >
+        Pular para o guia
+      </a>
       <Masthead />
       <main className="wrap">
         <Manifesto />
+        <Guide />
         <div id="observacoes" className="row title">
           <div>
             <small>

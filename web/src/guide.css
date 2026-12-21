@@ -1,0 +1,81 @@
+.jumpGuide {
+  position: fixed;
+  z-index: 9999;
+  top: 10px;
+  left: 12px;
+  transform: translateY(-180%);
+  background: #fff;
+  color: #111;
+  padding: 14px;
+}
+.jumpGuide:focus {
+  transform: none;
+}
+:focus-visible {
+  outline: 3px solid #005da6 !important;
+  outline-offset: 3px;
+  box-shadow: 0 0 0 3px white;
+}
+.guide {
+  border-block: 1px solid #948e83;
+  margin: 12px 0 32px;
+}
+.guide summary {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  font-weight: 600;
+  min-height: 56px;
+}
+.guide > div {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+}
+.guide > div a {
+  padding: 20px 14px;
+  border-top: 1px solid #aca697;
+  line-height: 1.5;
+  font-size: 14px;
+  text-decoration: none;
+  color: #434342;
+}
+.guide > div a:is(:hover, :focus-visible) {
+  background: #f4e6bd;
+}
+.guide > div span {
+  display: block;
+  color: #141414;
+  font-size: 18px;
+  font-weight: 600;
+  margin: 10px 0 5px;
+  letter-spacing: -0.035em;
+}
+.guide small {
+  color: #ac2516;
+}
+.guide p {
+  font-size: 14px;
+  margin: 14px 0 20px;
+}
+@media (max-width: 930px) {
+  .guide > div {
+    grid-template-columns: repeat(2, 1fr);
+  }
+}
+@media (max-width: 530px) {
+  .guide > div {
+    grid-template-columns: 1fr;
+  }
+  .guide > div a {
+    padding: 15px 0;
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *:before,
+  *:after {
+    scroll-behavior: auto !important;
+    animation: none !important;
+    transition: none !important;
+  }
+}
