@@ -218,7 +218,12 @@ def publish(state):
                     if not (dest / "curves" / name).exists():
                         shutil.copyfile(OUT / "curves" / name, dest / "curves" / name)
             write(dest / "follow.json", followup)
-        for name in ("pipeline.json", "orbits.json", "anomaly.json"):
+        for name in (
+            "pipeline.json",
+            "orbits.json",
+            "anomaly.json",
+            "investigations.json",
+        ):
             if (OUT / name).exists():
                 write(dest / name, read(OUT / name))
         write(dest / "dossiers.json", read(OUT / "dossiers.json"))

@@ -366,6 +366,9 @@ export const Research = memo(function Research() {
           <a className="studyjump" href="#descobertas">
             Fila de sinais ↓
           </a>
+          <a className="studyjump" href="#casos">
+            Investigações ↓
+          </a>
           <a className="studyjump" href="#anomalias">
             Anomalias ↓
           </a>

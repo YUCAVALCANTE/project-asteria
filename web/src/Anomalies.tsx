@@ -33,7 +33,15 @@ const fmt = (v: number, d = 2) =>
 const pattern = (e: Trace) =>
   e.streak >= 3 ? "sequence" : e.streak === 1 ? "single" : "other";
 
-function Plot({ e, cap }: { e: Trace; cap: number }) {
+export function Plot({
+  e,
+  cap,
+  gradient = "dawn17",
+}: {
+  e: Trace;
+  cap: number;
+  gradient?: string;
+}) {
   const [point, move] = useState(e.peak),
     [limited, show] = useState(false);
   const input = e.flux.map((v) => Math.max(-cap, Math.min(cap, v)));
@@ -54,7 +62,11 @@ function Plot({ e, cap }: { e: Trace; cap: number }) {
       <div
         className="agraph"
         role="slider"
-        aria-label="Medição da curva TESS"
+        aria-label={
+          gradient === "dawn17"
+            ? "Medição da curva TESS"
+            : "Medição da investigação"
+        }
         aria-valuemin={1}
         aria-valuemax={e.time.length}
         aria-valuenow={point + 1}
@@ -111,14 +123,14 @@ function Plot({ e, cap }: { e: Trace; cap: number }) {
           preserveAspectRatio="none"
         >
           <defs>
-            <linearGradient id="dawn17" x1="0" y1="0" x2="0" y2="1">
+            <linearGradient id={gradient} x1="0" y1="0" x2="0" y2="1">
               <stop stopColor="#0266d6" stopOpacity=".34" />
               <stop offset="1" stopColor="#53ddce" stopOpacity=".03" />
             </linearGradient>
           </defs>
           <polygon
             points={"0,100 " + points(observed) + " 100,100"}
-            fill="url(#dawn17)"
+            fill={"url(#" + gradient + ")"}
           />
           <path d={`M0 ${y(0)} H100`} stroke="#8e928e" strokeDasharray="4 4" />
           <polyline
@@ -316,6 +328,21 @@ export function Anomalies() {
                   <a href={"./research/watch/curves/" + r.id + ".npz"} download>
                     Baixar curva
                   </a>
+                  {e.score >= 1 && e.flux[e.peak] !== 0 && (
+                    <>
+                      {" "}
+                      ·{" "}
+                      <a
+                        href={
+                          "#casos/" +
+                          r.tic +
+                          (e.flux[e.peak] > 0 ? "-up" : "-down")
+                        }
+                      >
+                        Ver investigação ↓
+                      </a>
+                    </>
+                  )}
                 </div>
               </div>
             </>

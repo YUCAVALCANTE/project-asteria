@@ -23,16 +23,28 @@ def snapshot(previous=False):
         )
         return json.loads(raw)
 
+    file = "web/public/" + WATCH + "investigations.json"
+    legacy = (
+        previous
+        and subprocess.run(
+            ["git", "cat-file", "-e", "HEAD^:" + file],
+            stderr=subprocess.DEVNULL,
+            check=False,
+        ).returncode
+        != 0
+    )
+    cases = None if legacy else read(WATCH + "investigations")["cases"]
     return candidates(
         read(WATCH + "anomaly")["items"],
         read(WATCH + "index")["records"],
         read(WATCH + "dossiers")["items"],
         read(WATCH + "orbits")["targets"],
         read("catalog")["rows"],
+        cases,
     )
 
 
-def candidates(items, records, dossiers, targets, catalog):
+def candidates(items, records, dossiers, targets, catalog, cases=None):
     found = {}
     groups = {}
     for item in items:
@@ -46,14 +58,19 @@ def candidates(items, records, dossiers, targets, catalog):
         if not flux:
             continue
         kind = "aumento" if flux > 0 else "queda"
+        uid = str(item["tic"]) + ("-up" if flux > 0 else "-down")
+        if cases is not None:
+            case = cases[uid]
+            if not case["active"] or case["status"] != "Prioritária":
+                continue
         key = f"TIC {item['tic']} · {kind} de brilho"
-        sectors = groups.setdefault(key, {})
+        sectors = groups.setdefault((key, uid), {})
         sectors[item["sector"]] = (
             f"S{item['sector']} · BTJD {event['time'][peak]:.6f} · escore {event['score']:.2f} · {event['streak']} pontos consecutivos\n{item['url']}"
         )
-    for key, sectors in groups.items():
+    for (key, uid), sectors in groups.items():
         if len(sectors) >= 2:
-            found[key] = "\n".join(sectors.values()) + "\n" + SITE + "#anomalias"
+            found[key] = "\n".join(sectors.values()) + "\n" + SITE + "#casos/" + uid
 
     known = {str(r["tic_id"]).removeprefix("TIC ").strip() for r in catalog}
     for record in records:

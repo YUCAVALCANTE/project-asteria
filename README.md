@@ -137,3 +137,9 @@ Veja a [comparação dos nove períodos diferentes](docs/nove-sinais.md) e o [pr
 Abra [Teste entre setores](http://127.0.0.1:8765/#multissetorial). O painel investiga os cinco sinais do setor 95 que ficaram sem relação direta ou harmônica nos cinco primeiros picos do setor 1. Escolha uma estrela para comparar o período original com o ajuste e abrir as medições de cada setor. Cada dossiê desses cinco sinais também inclui o resultado e um link para o teste.
 
 Acrescentamos 26 curvas históricas a este estudo separado da fila. Os períodos ajustados não atingiram o critério de repetição nas observações reservadas. Consulte a [tabela comparativa e o protocolo](docs/multissetorial.md).
+
+## Etapa 18 · Central de Investigações
+
+Abra a [Central](https://yucavalcante.com/project-asteria/#casos) ou o [caso dos aumentos de brilho de AU Mic](https://yucavalcante.com/project-asteria/#casos/441420236-up). O painel agrupa os trechos observados por estrela e direção, permite inspecionar medições, baixar a investigação em JSON e consultar o FITS original. A etapa 18 do [caderno de código](https://yucavalcante.com/project-asteria/?codigo=18) explica as regras.
+
+A rotina semanal reconstrói a Central depois da análise de anomalias e da consulta Gaia. Para reavaliar apenas os produtos locais, execute `python -m asteria.investigations` antes de compilar o site. A rotina preserva revisões anteriores em `web/public/research/watch/investigations.json`. Consulte o protocolo em [decisões](docs/decisions.md) antes de registrar uma revisão humana.

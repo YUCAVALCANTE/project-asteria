@@ -728,3 +728,50 @@ for (const width of [1366, 390]) {
     ).toBe(width);
   });
 }
+
+for (const width of [1366, 390]) {
+  test("Investigações " + width, async ({ page }) => {
+    await page.setViewportSize({ width, height: 900 });
+    const data = require("./public/research/watch/investigations.json");
+    const id = "441420236-up";
+    await page.goto("http://127.0.0.1:8765/#casos/" + id);
+    const panel = page.locator("#casos");
+    await expect(panel.locator("h2")).toBeInViewport({ timeout: 15000 });
+    await expect(panel.locator("h3")).toContainText("AU Mic");
+    await expect(panel.locator(".cHead")).toContainText(data.cases[id].status);
+    await expect(panel.locator(".cDots i")).toHaveCount(
+      Object.keys(data.cases).length,
+    );
+    await panel.screenshot({ path: "test-results/cases" + width + ".png" });
+    if (data.cases[id].rows.length > 1) {
+      await panel.locator(".cSlots button").nth(1).click();
+      await expect(panel.getByText("FITS original")).toHaveAttribute(
+        "href",
+        data.cases[id].rows[1].url,
+      );
+    }
+    const download = page.waitForEvent("download");
+    await panel.getByText("Baixar investigação").click();
+    expect(
+      JSON.parse(
+        require("fs").readFileSync(await (await download).path(), "utf8"),
+      ).id,
+    ).toBe(id);
+    await panel.locator("input[type=search]").fill("99999999999999");
+    await expect(panel).toContainText("Nenhuma investigação");
+    await panel.getByText("Limpar filtros").click();
+    await panel.locator(".cLegend button").first().click();
+    await expect(panel.locator(".cLegend button").first()).toHaveAttribute(
+      "aria-pressed",
+      "true",
+    );
+    await panel.getByText("Limpar filtros").click();
+    await panel.locator("select").selectOption(id);
+    await expect(page).toHaveURL(/#casos\/441420236-up$/);
+    expect(
+      await page.evaluate(() => document.documentElement.scrollWidth),
+    ).toBe(width);
+    await panel.getByText("Método e código").click();
+    await expect(page.locator("pre code")).toContainText("def investigate");
+  });
+}

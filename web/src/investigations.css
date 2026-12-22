@@ -1,0 +1,256 @@
+.cases {
+  scroll-margin-top: 20px;
+}
+.caseBand,
+.caseFilters,
+.cHead,
+.cEvidence,
+.cLog {
+  display: grid;
+  gap: 24px;
+  align-items: center;
+  border-top: 1px solid;
+  padding: 22px 0;
+}
+.caseBand {
+  grid-template-columns: 1fr 1fr 2fr;
+}
+.caseBand > div:first-child strong {
+  font-size: 42px;
+  letter-spacing: -0.06em;
+}
+.cDots {
+  display: grid;
+  grid-template-columns: repeat(13, 1fr);
+  gap: 3px;
+  max-width: 250px;
+}
+.cDots i,
+.cLegend i,
+.cHead i {
+  display: inline-block;
+  border-radius: 50%;
+  aspect-ratio: 1;
+}
+.cLegend i,
+.cHead i {
+  width: 10px;
+  margin-right: 7px;
+}
+.cLegend,
+.cActions,
+.cSlots {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px 18px;
+}
+.cLegend button {
+  padding: 6px 9px;
+  border: 1px solid transparent;
+  font-size: 14px;
+  min-height: 40px;
+}
+.cLegend strong {
+  margin-left: 4px;
+}
+.cLegend button[aria-pressed="true"] {
+  border-color: currentColor;
+}
+.caseFilters {
+  grid-template-columns: 1fr 2fr auto;
+  align-items: end;
+  border-color: var(--edge);
+}
+.caseFilters label,
+.cEvidence > div {
+  min-width: 0;
+}
+.caseFilters select,
+.caseFilters input {
+  display: block;
+  width: 100%;
+  font: inherit;
+  border: 1px solid #919289;
+  background: transparent;
+  color: inherit;
+  padding: 12px 9px;
+  margin-top: 8px;
+  height: 47px;
+  border-radius: 0;
+}
+.caseFilters > button {
+  height: 47px;
+  text-decoration: underline;
+}
+.cHead {
+  grid-template-columns: 1fr auto;
+  padding: 26px;
+  background:
+    radial-gradient(
+      ellipse 26% 170% at 58% 115%,
+      #181736 0 14%,
+      #bd2247 15%,
+      #ff7140 24%,
+      #ffdf68 33%,
+      #97e9dd 45%,
+      transparent 62%
+    ),
+    #eeece2;
+}
+.cHead h3 {
+  font-size: clamp(26px, 3vw, 46px);
+  letter-spacing: -0.055em;
+  margin: 8px 0 0;
+}
+.cHead > div:last-child {
+  line-height: 1.7;
+  text-align: right;
+  font-size: 14px;
+}
+.cSlots {
+  gap: 6px;
+  margin: 20px 0;
+}
+.cSlots button {
+  padding: 9px 14px;
+  border: 1px solid #93938d;
+  border-radius: 30px;
+  font-size: 14px;
+}
+.cSlots button[aria-pressed="true"] {
+  background: var(--ink);
+  color: white;
+  border-color: var(--ink);
+}
+.cEvidence {
+  grid-template-columns: 1.55fr 1fr;
+  align-items: start;
+  padding-top: 0;
+  border-color: var(--edge);
+}
+.cEvidence aside {
+  background: #e7eee9;
+  padding: 24px;
+}
+.cEvidence p {
+  font-size: 14px;
+  margin: 12px 0;
+}
+.cases h4 {
+  font-size: 24px;
+  letter-spacing: -0.04em;
+  margin: 10px 0;
+}
+.cLog {
+  grid-template-columns: auto 1fr auto;
+  align-items: start;
+}
+.cLog ol {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  max-height: 250px;
+  overflow: auto;
+}
+.cLog li {
+  padding: 8px 0 8px 14px;
+  border-left: 2px solid #008883;
+  line-height: 1.6;
+  font-size: 14px;
+}
+.cLog time {
+  display: block;
+  color: var(--dim);
+  font:
+    12px "IBM Plex Mono",
+    monospace;
+}
+.cActions button {
+  padding-inline: 14px;
+}
+.cActions {
+  flex-direction: column;
+}
+.cActions > * {
+  display: flex;
+  align-items: center;
+  gap: 7px;
+  font-size: 14px;
+  padding: 5px 0;
+}
+.cases summary {
+  cursor: pointer;
+  padding: 16px 0;
+  border-top: 1px solid var(--edge);
+}
+@media (max-width: 960px) {
+  .caseBand {
+    grid-template-columns: 1fr 1fr;
+  }
+  .cLegend {
+    grid-column: 1/-1;
+  }
+  .cHead,
+  .cLog,
+  .cEvidence {
+    grid-template-columns: 1fr;
+    gap: 12px;
+  }
+  .cHead {
+    background:
+      radial-gradient(
+        ellipse 55% 90% at 95% 110%,
+        #181736 0 14%,
+        #bd2247 15%,
+        #ff7140 24%,
+        #ffdf68 33%,
+        #97e9dd 45%,
+        transparent 62%
+      ),
+      #eeece2;
+    padding: 18px;
+  }
+  .cHead > div:last-child {
+    text-align: left;
+    max-width: 75%;
+  }
+  .cActions {
+    flex-direction: row;
+  }
+}
+@media (max-width: 640px) {
+  .caseBand {
+    gap: 14px;
+  }
+  .caseBand > div:first-child strong {
+    font-size: 26px;
+  }
+  .caseFilters {
+    grid-template-columns: 1fr;
+    gap: 12px;
+  }
+  .caseFilters > button {
+    height: auto;
+    justify-self: start;
+  }
+  .cEvidence .aTrace {
+    padding: 18px 8px 10px 0;
+  }
+  .cLegend {
+    gap: 4px 12px;
+  }
+  .cEvidence aside {
+    padding: 16px;
+  }
+  .cSlots button {
+    font-size: 12px;
+    padding: 8px;
+  }
+}
+.cases .cEvidence small {
+  display: block;
+  line-height: 1.8;
+}
+.cases .cEvidence small a {
+  white-space: nowrap;
+}

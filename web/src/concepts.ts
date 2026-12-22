@@ -1,5 +1,10 @@
 // The short definition and the worked example are shared by help popovers and the glossary.
 export const concepts = {
+  caseAlert: [
+    "Critério de alerta",
+    "O TESS observa o céu em períodos chamados setores. O trecho principal de cada um de dois setores diferentes precisa apresentar a mesma direção, índice de pelo menos 2 e três ou mais medições seguidas acima de quatro vezes o ruído.",
+    "Três picos no mesmo setor contam como um único setor. A prioridade pede revisão humana e não confirma uma descoberta.",
+  ],
   autoencoder: [
     "Autoencoder",
     "É uma rede que resume uma sequência de medições e tenta refazer a sequência usando só esse resumo.",

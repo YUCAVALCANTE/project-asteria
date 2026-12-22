@@ -8,7 +8,7 @@ from pathlib import Path
 import numpy as np
 import torch
 
-from . import anomaly, deep, monitor, orbit_sync
+from . import anomaly, deep, investigations, monitor, orbit_sync
 from .batch import write
 from .hybrid import features
 from .monitor import OUT, now, read
@@ -164,6 +164,7 @@ def run(retrain=False):
     if gaia["pending"]:
         print("::warning::Consultas Gaia pendentes", gaia["pending"])
     write(orbit_file, gaia)
+    investigations.run()
     write(
         file,
         {

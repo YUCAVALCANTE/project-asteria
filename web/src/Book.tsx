@@ -3,6 +3,7 @@ import { Copy, Download, ArrowUpRight } from "lucide-react";
 import "./book.css";
 
 import buildConfig from "../vite.config.mts?raw";
+import wfAlerts from "../../.github/workflows/alerts.yml?raw";
 import wf0 from "../../.github/workflows/audit.yml?raw";
 import wf1 from "../../.github/workflows/ci.yml?raw";
 import wf2 from "../../.github/workflows/monitor.yml?raw";
@@ -13,6 +14,7 @@ import wf6 from "../../.github/workflows/refresh.yml?raw";
 import wf8 from "../../.github/workflows/deep.yml?raw";
 import wf7 from "../../.github/workflows/train.yml?raw";
 const sources: Record<string, string> = {
+  "../../.github/workflows/alerts.yml": wfAlerts,
   "../../.github/workflows/deep.yml": wf8,
   "./vite.config.mts": buildConfig,
   ...import.meta.glob<string>(["../../src/asteria/*.py", "./*.tsx", "./*.ts"], {
@@ -191,6 +193,15 @@ const steps = [
     "A cada atualização do monitor TESS · protocolo 17.1",
     "anomalias",
     "anomaly.py pipeline.py research.py Anomalies.tsx monitor.yml",
+  ],
+  [
+    "Investigar anomalias",
+    "O mesmo tipo de variação volta em outro setor?",
+    "Reunimos por estrela e direção os trechos com índice de anomalia a partir de 1. Comparamos a duração da sequência acima de quatro vezes o ruído, o formato, os horários em outros alvos e, para quedas, a janela prevista pela busca periódica. As coincidências são pistas, sem identificar sozinhas a causa.",
+    "Um caso ganha prioridade se o principal trecho de cada um de dois setores alcançar índice 2 e três medições consecutivas. Só mudanças de evidência ou avaliação geram revisões. Apenas uma revisão humana documentada pode explicar ou descartar um caso. Novos dados reabrem a análise. O e-mail privado é enviado após publicação quando um caso passa a ser prioritário.",
+    "A cada análise TESS · protocolo 18.1",
+    "casos",
+    "investigations.py pipeline.py alerts.py Investigations.tsx monitor.yml alerts.yml",
   ],
   [
     "Atualizar o site",

@@ -17,6 +17,7 @@ import "@fontsource/inter/latin-600.css";
 import "@fontsource/ibm-plex-mono/latin-400.css";
 import "@fontsource/inter/latin-900.css";
 import { Release } from "./Release";
+import { Investigations } from "./Investigations";
 import { Anomalies } from "./Anomalies";
 import { Pipeline } from "./Pipeline";
 import { Deep } from "./Deep";
@@ -229,6 +230,7 @@ function App() {
       id = hash.slice(1).split("/")[0];
     if (
       ![
+        "casos",
         "anomalias",
         "rotina",
         "redes",
@@ -708,6 +710,7 @@ function App() {
         <Deep />
         <Pipeline />
         <Anomalies />
+        <Investigations />
         <Universe />
         <Catalog choose={choose} busy={busy} />
         <Release />

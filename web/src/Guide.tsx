@@ -70,7 +70,8 @@ export function Guide() {
       </div>
       <p>
         Toque nos termos sublinhados ou use Tab para ver as explicações. Esc
-        fecha a ajuda. <a href="#anomalias">Anomalias ↓</a> ·{" "}
+        fecha a ajuda. <a href="#casos">Investigações ↓</a> ·{" "}
+        <a href="#anomalias">Anomalias ↓</a> ·{" "}
         <a href="#rotina">Rotina científica ↓</a> ·{" "}
         <a href="#redes">Comparar redes ↓</a> ·{" "}
         <a href="#cobertura">Cobertura TESS ↓</a> ·{" "}
