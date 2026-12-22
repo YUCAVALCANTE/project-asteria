@@ -151,3 +151,18 @@ def test_growth_baseline_and_nested_sample():
             assert set(old[key]) <= set(new[key])
     for entry in index["coverage"].values():
         assert entry["limit"] == m.SAMPLE_LIMIT
+
+
+def test_short_segment_correction_preserves_samples_and_gaps():
+    import numpy as np
+
+    from asteria.search import prepare
+
+    times = np.array([0.0, 0.001, 1.0, 1.001, 1.002])
+    flux = np.array([-1.0, 3.0, 5.0, 5.0, 5.0])
+    t, y, e = prepare(times, flux, np.ones(5), np.ones(5, dtype=bool))
+    np.testing.assert_array_equal(t, times)
+    np.testing.assert_allclose(y, [-1.0, 3.0, 1.0, 1.0, 1.0])
+    np.testing.assert_allclose(e, [1.0, 1.0, 0.2, 0.2, 0.2])
+    with pytest.raises(ValueError, match="Fluxo inválido"):
+        prepare(times, flux - 1, np.ones(5), np.ones(5, dtype=bool))

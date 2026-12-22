@@ -14,10 +14,14 @@ WATCH = "research/watch/"
 
 
 def snapshot(previous=False):
+    revision = os.getenv("ASTERIA_BASELINE") or "HEAD^"
+    if revision != "HEAD^" and not re.fullmatch("[0-9a-f]{40}", revision):
+        raise ValueError("Invalid publication revision")
+
     def read(name):
         path = "web/public/" + name + ".json"
         raw = (
-            subprocess.check_output(["git", "show", "HEAD^:" + path])
+            subprocess.check_output(["git", "show", revision + ":" + path])
             if previous
             else Path(path).read_bytes()
         )
@@ -27,7 +31,7 @@ def snapshot(previous=False):
     legacy = (
         previous
         and subprocess.run(
-            ["git", "cat-file", "-e", "HEAD^:" + file],
+            ["git", "cat-file", "-e", revision + ":" + file],
             stderr=subprocess.DEVNULL,
             check=False,
         ).returncode

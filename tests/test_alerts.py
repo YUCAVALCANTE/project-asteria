@@ -131,3 +131,9 @@ def test_redaction(monkeypatch, capsys):
         alerts.cli("test")
     assert "private" not in str(err.value)
     assert not capsys.readouterr().err
+
+
+def test_publication_baseline_is_a_commit(monkeypatch):
+    monkeypatch.setenv("ASTERIA_BASELINE", "not-a-commit")
+    with pytest.raises(ValueError):
+        alerts.snapshot(True)

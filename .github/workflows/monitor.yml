@@ -70,6 +70,7 @@ jobs:
     needs: record
     permissions:
       contents: read
+      deployments: read
       pages: write
       id-token: write
     uses: ./.github/workflows/pages.yml

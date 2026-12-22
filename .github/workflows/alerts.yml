@@ -10,6 +10,9 @@ on:
         required: true
   workflow_call:
     inputs:
+      baseline:
+        type: string
+        required: false
       revision:
         type: string
         required: true
@@ -33,6 +36,12 @@ jobs:
           ref: ${{ inputs.revision || github.sha }}
           persist-credentials: false
           fetch-depth: 2
+      - if: inputs.baseline
+        env:
+          PRIOR: ${{ inputs.baseline }}
+        run: |
+          [[ "$PRIOR" =~ ^[0-9a-f]{40}$ ]]
+          git cat-file -e "$PRIOR^{commit}" || git fetch --no-tags --depth=1 origin "$PRIOR"
       - if: inputs.mode == 'simulate'
         run: python3 -I src/asteria/alerts.py simulate
       - if: inputs.revision || inputs.mode == 'test'
@@ -41,4 +50,5 @@ jobs:
           ASTERIA_ALERT_TO: ${{ secrets.ASTERIA_ALERT_TO }}
           ASTERIA_FROM: ${{ secrets.ASTERIA_FROM }}
           MODE: ${{ inputs.revision && 'check' || 'test' }}
+          ASTERIA_BASELINE: ${{ inputs.baseline }}
         run: python3 -I src/asteria/alerts.py "$MODE"

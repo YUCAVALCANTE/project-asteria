@@ -126,12 +126,13 @@ def historical(tic, n, name, root):
     return save({"id": f"TIC{tic}-S{n}-archive"}, info, t, f, e, root)
 
 
-def follow(state, root):
+def follow(state, root, *, refresh=False):
     file = root / "follow.json"
     old = read(file) if file.exists() else {}
     ids = [i["row"]["sha256"] for i in state["records"]]
     if (
-        old.get("protocol") == "9.1"
+        not refresh
+        and old.get("protocol") == "9.1"
         and old.get("ids") == ids
         and old.get("archive") == list(ARCHIVE)
         and not old.get("failures")

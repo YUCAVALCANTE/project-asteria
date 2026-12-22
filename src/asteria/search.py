@@ -16,11 +16,17 @@ def prepare(t, flux, error, mask, window=2):
             level = np.median(flux[group])
             if level <= 0:
                 raise ValueError("Fluxo inválido")
-            trend = median_filter(
-                flux[group] / level,
-                size=int(window / cadence) // 2 * 2 + 1,
-                mode="reflect",
-            )
+            size = int(window / cadence) // 2 * 2 + 1
+            # Repeated reflection of a short, evenly split segment can select
+            # either sign. Its positive segment median is the only baseline here.
+            if len(group) < size and 2 * np.count_nonzero(flux[group] <= 0) == len(
+                group
+            ):
+                trend = 1.0
+            else:
+                trend = median_filter(flux[group] / level, size=size, mode="reflect")
+            if not np.all(np.isfinite(trend)) or np.any(trend <= 0):
+                raise ValueError("Fluxo inválido")
             y[group] /= level * trend
             dy[group] /= level * trend
     return t[idx], y[idx], dy[idx]

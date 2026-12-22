@@ -20,6 +20,11 @@ jobs:
       revision: ${{ inputs.revision || github.sha }}
   build:
     needs: validate
+    permissions:
+      contents: read
+      deployments: read
+    outputs:
+      baseline: ${{ steps.previous.outputs.sha }}
     runs-on: ubuntu-24.04
     timeout-minutes: 30
     steps:
@@ -37,6 +42,19 @@ jobs:
       - run: npm run build --prefix web -- --mode pages --outDir ../cache/site/project-asteria
       - run: .venv/bin/python -m asteria.pages
       - run: .venv/bin/python -m asteria.runtime
+      - id: previous
+        if: github.event_name == 'push'
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          for id in $(gh api "repos/$GITHUB_REPOSITORY/deployments?environment=github-pages&per_page=10" --jq '.[].id'); do
+            status=$(gh api "repos/$GITHUB_REPOSITORY/deployments/$id/statuses" --jq '.[0].state')
+            if [ "$status" = success ]; then
+              sha=$(gh api "repos/$GITHUB_REPOSITORY/deployments/$id" --jq '.sha')
+              echo "sha=$sha" >> "$GITHUB_OUTPUT"
+              break
+            fi
+          done
       - uses: actions/upload-pages-artifact@v3
         with:
           path: cache/site/project-asteria
@@ -54,10 +72,11 @@ jobs:
         uses: actions/deploy-pages@v4
   push_alerts:
     if: github.event_name == 'push' && github.ref == 'refs/heads/main'
-    needs: deploy
+    needs: [build, deploy]
     uses: ./.github/workflows/alerts.yml
     with:
       revision: ${{ github.sha }}
+      baseline: ${{ needs.build.outputs.baseline }}
     secrets:
       RESEND_API_KEY: ${{ secrets.RESEND_API_KEY }}
       ASTERIA_ALERT_TO: ${{ secrets.ASTERIA_ALERT_TO }}
