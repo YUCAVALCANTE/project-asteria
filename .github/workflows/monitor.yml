@@ -75,3 +75,12 @@ jobs:
     uses: ./.github/workflows/pages.yml
     with:
       revision: ${{ needs.record.outputs.revision }}
+  alerts:
+    needs: [record, publish]
+    uses: ./.github/workflows/alerts.yml
+    with:
+      revision: ${{ needs.record.outputs.revision }}
+    secrets:
+      RESEND_API_KEY: ${{ secrets.RESEND_API_KEY }}
+      ASTERIA_ALERT_TO: ${{ secrets.ASTERIA_ALERT_TO }}
+      ASTERIA_FROM: ${{ secrets.ASTERIA_FROM }}

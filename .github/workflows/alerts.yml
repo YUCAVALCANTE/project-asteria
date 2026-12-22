@@ -1,0 +1,44 @@
+name: Alertas privados
+on:
+  workflow_dispatch:
+    inputs:
+      mode:
+        type: choice
+        description: Simular ou enviar um e-mail de teste ao endereço configurado
+        options: [simulate, test]
+        default: simulate
+        required: true
+  workflow_call:
+    inputs:
+      revision:
+        type: string
+        required: true
+    secrets:
+      RESEND_API_KEY:
+        required: false
+      ASTERIA_ALERT_TO:
+        required: false
+      ASTERIA_FROM:
+        required: false
+permissions:
+  contents: read
+jobs:
+  notify:
+    if: github.ref == 'refs/heads/main' && github.repository == 'YUCAVALCANTE/project-asteria'
+    runs-on: ubuntu-24.04
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
+        with:
+          ref: ${{ inputs.revision || github.sha }}
+          persist-credentials: false
+          fetch-depth: 2
+      - if: inputs.mode == 'simulate'
+        run: python3 -I src/asteria/alerts.py simulate
+      - if: inputs.revision || inputs.mode == 'test'
+        env:
+          RESEND_API_KEY: ${{ secrets.RESEND_API_KEY }}
+          ASTERIA_ALERT_TO: ${{ secrets.ASTERIA_ALERT_TO }}
+          ASTERIA_FROM: ${{ secrets.ASTERIA_FROM }}
+          MODE: ${{ inputs.revision && 'check' || 'test' }}
+        run: python3 -I src/asteria/alerts.py "$MODE"
