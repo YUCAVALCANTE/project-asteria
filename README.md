@@ -149,3 +149,9 @@ A rotina semanal reconstrói a Central depois da análise de anomalias e da cons
 A [bibliografia das investigações](https://yucavalcante.com/project-asteria/#literatura) reúne referências da Crossref para cada estrela ativa. Escolha um caso, filtre pelo tema ou setor e abra o DOI para consultar a publicação. O JSON da investigação inclui as referências da mesma versão, quando disponíveis. A consulta compara metadados e não estabelece ineditismo.
 
 A rotina do monitor atualiza a bibliografia depois da etapa 18. Para repetir somente as consultas pendentes, execute `python -m asteria.literature --pending-only`. O comando sem essa opção atualiza todas as consultas. O [caderno da etapa 19](https://yucavalcante.com/project-asteria/?codigo=19) contém o método e o código.
+
+## Etapa 20 · Ampliação da amostra TESS
+
+O [mapa de cobertura](https://yucavalcante.com/project-asteria/#ampliacao) compara a referência anterior à fase 20 com o monitor atual. Permite escolher uma estrela e examinar as curvas de diferentes setores. A contagem do monitor não inclui produtos complementares do arquivo histórico, nem a amostra fixa de validação.
+
+O protocolo 20.1 amplia a amostra para até 24 identificadores por setor, preserva os alvos acompanhados e incorpora o setor 101. O monitor semanal aplica o novo limite aos setores seguintes. Para preencher apenas setores históricos ausentes ou abaixo do limite, execute `python -m asteria.monitor --backfill` com as dependências de aprendizado de máquina. Consulte o [método e código](https://yucavalcante.com/project-asteria/?codigo=20) e as [decisões de protocolo](docs/decisions.md).

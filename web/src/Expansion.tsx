@@ -36,6 +36,10 @@ type Case = {
   };
 };
 type Follow = {
+  excluded?: {
+    row: { info: { tic: number; sector: number; url: string } };
+    reason: string;
+  }[];
   archive: number[];
   cases: Case[];
   failures: string[];
@@ -261,6 +265,21 @@ function Tracking({ data: d }: { data: Follow }) {
         {d.archive.join(", ")} e as novas observações do monitor. Última análise
         em {date(d.at)}.
       </p>
+      {!!d.excluded?.length && (
+        <details>
+          <summary>Curvas históricas excluídas ({d.excluded.length})</summary>
+          <ul>
+            {d.excluded.map(({ row: { info }, reason }) => (
+              <li key={info.url}>
+                <a href={info.url}>
+                  TIC {info.tic} · S{info.sector} ↗
+                </a>{" "}
+                · {reason}
+              </li>
+            ))}
+          </ul>
+        </details>
+      )}
       {d.failures.length > 0 && (
         <p role="alert">
           Análise parcial. Consultas pendentes em {d.failures.join(", ")}.

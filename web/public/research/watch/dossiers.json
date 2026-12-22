@@ -42564,7 +42564,7 @@
    ]
   },
   "TIC317060587": {
-   "signature": "9f9746d77dfeb381addf61cea88b0649b01aa63b3f51fe5c472273bf310d9d5f",
+   "signature": "b78379594304cd9c42d719ac1d7b0cf730900b399341c5c29ecc8dc3e9585bf1",
    "sha256": "c31fb7a0652a633e3cfe0b798b2fcf1b96f1d3dcff6b52fbc3a066751ac2f282",
    "period": 12.654773462937875,
    "epoch": 1332.9320952752576,
@@ -42654,11 +42654,37 @@
        }
       ]
      }
+    },
+    {
+     "id": "TIC317060587-S101-0303",
+     "sector": 101,
+     "sha256": "a4fcbd8f8e32125b9922f539bba3953626a8f9f2c0487f09e8d8d34e251ed01f",
+     "url": "https://mast.stsci.edu/api/v0.1/Download/file/?uri=mast:TESS/product/tess2026060005000-s0101-0000000317060587-0303-s_lc.fits",
+     "matches": [],
+     "projected": {
+      "total": 2,
+      "usable": 2,
+      "positive": 1,
+      "median": 20.88,
+      "withoutLargest": null,
+      "events": [
+       {
+        "time": 4104.3274837,
+        "points": 60,
+        "depth": -26.22
+       },
+       {
+        "time": 4116.9822571,
+        "points": 60,
+        "depth": 67.99
+       }
+      ]
+     }
     }
    ]
   },
   "TIC317060587-S95-0292": {
-   "signature": "9f9746d77dfeb381addf61cea88b0649b01aa63b3f51fe5c472273bf310d9d5f",
+   "signature": "b78379594304cd9c42d719ac1d7b0cf730900b399341c5c29ecc8dc3e9585bf1",
    "sha256": "c27e38b5c3d478fcf0ad481302fadf2a3a3d1a3f96162accfd3316af3bf3a00c",
    "period": 11.289673453144689,
    "epoch": 3894.1457910066083,
@@ -42745,6 +42771,162 @@
         "time": 1342.6795906,
         "points": 120,
         "depth": -2.77
+       }
+      ]
+     }
+    },
+    {
+     "id": "TIC317060587-S101-0303",
+     "sector": 101,
+     "sha256": "a4fcbd8f8e32125b9922f539bba3953626a8f9f2c0487f09e8d8d34e251ed01f",
+     "url": "https://mast.stsci.edu/api/v0.1/Download/file/?uri=mast:TESS/product/tess2026060005000-s0101-0000000317060587-0303-s_lc.fits",
+     "matches": [],
+     "projected": {
+      "total": 2,
+      "usable": 1,
+      "positive": 1,
+      "median": 17.22,
+      "withoutLargest": null,
+      "events": [
+       {
+        "time": 4108.6495866,
+        "points": 120,
+        "depth": 17.22
+       },
+       {
+        "time": 4119.9392601,
+        "points": 118,
+        "depth": null
+       }
+      ]
+     }
+    }
+   ]
+  },
+  "TIC317060587-S101-0303": {
+   "signature": "b78379594304cd9c42d719ac1d7b0cf730900b399341c5c29ecc8dc3e9585bf1",
+   "sha256": "a4fcbd8f8e32125b9922f539bba3953626a8f9f2c0487f09e8d8d34e251ed01f",
+   "period": 9.793285020916935,
+   "epoch": 4104.709967219595,
+   "primary": {
+    "total": 3,
+    "usable": 2,
+    "positive": 2,
+    "median": 183.46,
+    "withoutLargest": null,
+    "events": [
+     {
+      "time": 4104.7099672,
+      "points": 60,
+      "depth": 139.25
+     },
+     {
+      "time": 4114.5032522,
+      "points": 60,
+      "depth": null
+     },
+     {
+      "time": 4124.2965373,
+      "points": 60,
+      "depth": 227.67
+     }
+    ]
+   },
+   "secondary": {
+    "total": 2,
+    "usable": 2,
+    "positive": 0,
+    "median": -49.32,
+    "withoutLargest": null
+   },
+   "profile": [
+    161.08,
+    -39.37,
+    64.02,
+    -152.2,
+    260.84,
+    70.31,
+    23.5,
+    -359.1,
+    -106.54,
+    -251.31,
+    197.36,
+    -70.56,
+    285.49,
+    210.88,
+    662.44,
+    243.13,
+    407.3,
+    445.52,
+    424.42,
+    369.57,
+    -44.91,
+    74.36,
+    23.4,
+    -115.97,
+    -10.98,
+    420.49,
+    69.21,
+    463.29,
+    160.09,
+    222.97,
+    -256.89,
+    270.48
+   ],
+   "others": [
+    {
+     "id": "TIC317060587",
+     "sector": 1,
+     "sha256": "c31fb7a0652a633e3cfe0b798b2fcf1b96f1d3dcff6b52fbc3a066751ac2f282",
+     "url": "https://mast.stsci.edu/api/v0.1/Download/file/?uri=mast:TESS/product/tess2018206045859-s0001-0000000317060587-0120-s_lc.fits",
+     "matches": [],
+     "projected": {
+      "total": 3,
+      "usable": 3,
+      "positive": 3,
+      "median": 55.75,
+      "withoutLargest": 34.44,
+      "events": [
+       {
+        "time": 1333.2103063,
+        "points": 60,
+        "depth": 62.24
+       },
+       {
+        "time": 1343.0035913,
+        "points": 60,
+        "depth": 13.12
+       },
+       {
+        "time": 1352.7968763,
+        "points": 61,
+        "depth": 55.75
+       }
+      ]
+     }
+    },
+    {
+     "id": "TIC317060587-S95-0292",
+     "sector": 95,
+     "sha256": "c27e38b5c3d478fcf0ad481302fadf2a3a3d1a3f96162accfd3316af3bf3a00c",
+     "url": "https://mast.stsci.edu/api/v0.1/Download/file/?uri=mast:TESS/product/tess2025206162959-s0095-0000000317060587-0292-s_lc.fits",
+     "matches": [],
+     "projected": {
+      "total": 2,
+      "usable": 2,
+      "positive": 0,
+      "median": -63.69,
+      "withoutLargest": null,
+      "events": [
+       {
+        "time": 3889.2576968,
+        "points": 60,
+        "depth": -101.29
+       },
+       {
+        "time": 3899.0509818,
+        "points": 60,
+        "depth": -26.08
        }
       ]
      }
@@ -46502,7 +46684,7 @@
    "others": []
   },
   "TIC419635604-S95-0292": {
-   "signature": "6ca30770ff2949f0c837cbc4c861765d1f27f3964c3506ae8da9fe40bf5470cb",
+   "signature": "d20d09530e181fb2198451012210a06d52e7becf49fad3efa967bb7eaf0f9d2d",
    "sha256": "07f2a237731555bd2910777f71281527b8af975d3d35c705064b693cb6e93d6b",
    "period": 1.6303777786019438,
    "epoch": 3883.232703287763,
@@ -46631,7 +46813,203 @@
     -222.37,
     -183.99
    ],
-   "others": []
+   "others": [
+    {
+     "id": "TIC419635604-S101-0303",
+     "sector": 101,
+     "sha256": "81c2beb9fbe1bdb1f0229bfc3f0ecb4157cdf47bf6d691c8ab3fbcfe7370a4e8",
+     "url": "https://mast.stsci.edu/api/v0.1/Download/file/?uri=mast:TESS/product/tess2026060005000-s0101-0000000419635604-0303-s_lc.fits",
+     "matches": [],
+     "projected": {
+      "total": 15,
+      "usable": 12,
+      "positive": 9,
+      "median": 109.22,
+      "withoutLargest": 64.18,
+      "events": [
+       {
+        "time": 4101.7033256,
+        "points": 180,
+        "depth": null
+       },
+       {
+        "time": 4103.3337034,
+        "points": 180,
+        "depth": 629.81
+       },
+       {
+        "time": 4104.9640812,
+        "points": 180,
+        "depth": -505.95
+       },
+       {
+        "time": 4106.594459,
+        "points": 180,
+        "depth": 0.7
+       },
+       {
+        "time": 4108.2248367,
+        "points": 180,
+        "depth": -890.79
+       },
+       {
+        "time": 4109.8552145,
+        "points": 180,
+        "depth": 154.25
+       },
+       {
+        "time": 4111.4855923,
+        "points": 180,
+        "depth": 20.39
+       },
+       {
+        "time": 4113.1159701,
+        "points": 0,
+        "depth": null
+       },
+       {
+        "time": 4114.7463478,
+        "points": 180,
+        "depth": null
+       },
+       {
+        "time": 4116.3767256,
+        "points": 180,
+        "depth": 64.18
+       },
+       {
+        "time": 4118.0071034,
+        "points": 180,
+        "depth": 249.86
+       },
+       {
+        "time": 4119.6374812,
+        "points": 178,
+        "depth": -2.38
+       },
+       {
+        "time": 4121.267859,
+        "points": 180,
+        "depth": 1092.25
+       },
+       {
+        "time": 4122.8982367,
+        "points": 180,
+        "depth": 206.17
+       },
+       {
+        "time": 4124.5286145,
+        "points": 180,
+        "depth": 170.98
+       }
+      ]
+     }
+    }
+   ]
+  },
+  "TIC419635604-S101-0303": {
+   "signature": "d20d09530e181fb2198451012210a06d52e7becf49fad3efa967bb7eaf0f9d2d",
+   "sha256": "81c2beb9fbe1bdb1f0229bfc3f0ecb4157cdf47bf6d691c8ab3fbcfe7370a4e8",
+   "period": 8.415814578926048,
+   "epoch": 4104.634325517619,
+   "primary": {
+    "total": 3,
+    "usable": 2,
+    "positive": 2,
+    "median": 1622.38,
+    "withoutLargest": null,
+    "events": [
+     {
+      "time": 4104.6343255,
+      "points": 180,
+      "depth": 1720.6
+     },
+     {
+      "time": 4113.0501401,
+      "points": 0,
+      "depth": null
+     },
+     {
+      "time": 4121.4659547,
+      "points": 180,
+      "depth": 1524.17
+     }
+    ]
+   },
+   "secondary": {
+    "total": 2,
+    "usable": 2,
+    "positive": 1,
+    "median": 331.58,
+    "withoutLargest": null
+   },
+   "profile": [
+    -163.69,
+    -51.78,
+    456.91,
+    559.68,
+    982.71,
+    1318.24,
+    1560.7,
+    1655.1,
+    1881.86,
+    1877.31,
+    2118.33,
+    2295.21,
+    2372.45,
+    2561.28,
+    2567.4,
+    2672.99,
+    2787.18,
+    2696.24,
+    2528.45,
+    2585.35,
+    2211.14,
+    1999.97,
+    1660.35,
+    1490.69,
+    1183.46,
+    975.7,
+    751.73,
+    354.23,
+    58.95,
+    42.38,
+    -279.96,
+    -522.17
+   ],
+   "others": [
+    {
+     "id": "TIC419635604-S95-0292",
+     "sector": 95,
+     "sha256": "07f2a237731555bd2910777f71281527b8af975d3d35c705064b693cb6e93d6b",
+     "url": "https://mast.stsci.edu/api/v0.1/Download/file/?uri=mast:TESS/product/tess2025206162959-s0095-0000000419635604-0292-s_lc.fits",
+     "matches": [],
+     "projected": {
+      "total": 3,
+      "usable": 2,
+      "positive": 2,
+      "median": 498.91,
+      "withoutLargest": null,
+      "events": [
+       {
+        "time": 3885.8231465,
+        "points": 180,
+        "depth": 193.09
+       },
+       {
+        "time": 3894.238961,
+        "points": 54,
+        "depth": null
+       },
+       {
+        "time": 3902.6547756,
+        "points": 180,
+        "depth": 804.72
+       }
+      ]
+     }
+    }
+   ]
   },
   "TIC444949878-S107-0309": {
    "signature": "66d55bf596d46763cddd886010c3bc4064e048789ace6ced801d0292eefa7c04",
@@ -47984,8 +48362,292 @@
     }
    ]
   },
+  "TIC178774924-S107-0309": {
+   "signature": "567803eae5dec4cb1c4eac37cd2d7f2332dccf074f8fc1dda4260c40152f27ad",
+   "sha256": "e9654ad4764cf778a09ce303229da0cd4a77b6ebaa6c01ed6b8d74275572ce96",
+   "period": 1.2691549672546858,
+   "epoch": 4265.115636434561,
+   "primary": {
+    "total": 21,
+    "usable": 15,
+    "positive": 10,
+    "median": 227.24,
+    "withoutLargest": 209.91,
+    "events": [
+     {
+      "time": 4265.1156364,
+      "points": 180,
+      "depth": null
+     },
+     {
+      "time": 4266.3847914,
+      "points": 180,
+      "depth": 745.93
+     },
+     {
+      "time": 4267.6539464,
+      "points": 178,
+      "depth": 405.72
+     },
+     {
+      "time": 4268.9231013,
+      "points": 67,
+      "depth": null
+     },
+     {
+      "time": 4270.1922563,
+      "points": 180,
+      "depth": 430.86
+     },
+     {
+      "time": 4271.4614113,
+      "points": 180,
+      "depth": 160.28
+     },
+     {
+      "time": 4272.7305662,
+      "points": 180,
+      "depth": 855.39
+     },
+     {
+      "time": 4273.9997212,
+      "points": 139,
+      "depth": -141.47
+     },
+     {
+      "time": 4275.2688762,
+      "points": 163,
+      "depth": 0.0
+     },
+     {
+      "time": 4276.5380311,
+      "points": 0,
+      "depth": null
+     },
+     {
+      "time": 4277.8071861,
+      "points": 0,
+      "depth": null
+     },
+     {
+      "time": 4279.0763411,
+      "points": 0,
+      "depth": null
+     },
+     {
+      "time": 4280.345496,
+      "points": 180,
+      "depth": 192.57
+     },
+     {
+      "time": 4281.614651,
+      "points": 175,
+      "depth": 0.0
+     },
+     {
+      "time": 4282.883806,
+      "points": 134,
+      "depth": 0.0
+     },
+     {
+      "time": 4284.1529609,
+      "points": 180,
+      "depth": 460.93
+     },
+     {
+      "time": 4285.4221159,
+      "points": 180,
+      "depth": 431.88
+     },
+     {
+      "time": 4286.6912709,
+      "points": 180,
+      "depth": 265.16
+     },
+     {
+      "time": 4287.9604258,
+      "points": 178,
+      "depth": 227.24
+     },
+     {
+      "time": 4289.2295808,
+      "points": 128,
+      "depth": 0.0
+     },
+     {
+      "time": 4290.4987358,
+      "points": 91,
+      "depth": null
+     }
+    ]
+   },
+   "secondary": {
+    "total": 20,
+    "usable": 15,
+    "positive": 7,
+    "median": 0.0,
+    "withoutLargest": 0.0
+   },
+   "profile": [
+    -137.05,
+    -66.52,
+    -24.97,
+    -81.62,
+    -67.08,
+    -64.4,
+    -45.1,
+    -8.41,
+    -9.11,
+    -51.83,
+    -3.89,
+    0.0,
+    137.35,
+    114.3,
+    203.84,
+    263.61,
+    320.75,
+    244.41,
+    94.67,
+    69.24,
+    -12.79,
+    -110.61,
+    2.47,
+    92.03,
+    12.36,
+    32.92,
+    48.12,
+    -63.86,
+    -188.9,
+    -263.2,
+    -172.66,
+    -107.01
+   ],
+   "others": [
+    {
+     "id": "TIC178774924-S108-0310",
+     "sector": 108,
+     "sha256": "f676700e0fd659d527c1daac24af80de0bccddf32168aa870a66930dece8f18f",
+     "url": "https://mast.stsci.edu/api/v0.1/Download/file/?uri=mast:TESS/product/tess2026250081459-s0108-0000000178774924-0310-s_lc.fits",
+     "matches": [],
+     "projected": {
+      "total": 21,
+      "usable": 12,
+      "positive": 6,
+      "median": 0.88,
+      "withoutLargest": 0.0,
+      "events": [
+       {
+        "time": 4291.7678907,
+        "points": 0,
+        "depth": null
+       },
+       {
+        "time": 4293.0370457,
+        "points": 0,
+        "depth": null
+       },
+       {
+        "time": 4294.3062007,
+        "points": 0,
+        "depth": null
+       },
+       {
+        "time": 4295.5753556,
+        "points": 145,
+        "depth": 428.37
+       },
+       {
+        "time": 4296.8445106,
+        "points": 0,
+        "depth": null
+       },
+       {
+        "time": 4298.1136656,
+        "points": 179,
+        "depth": null
+       },
+       {
+        "time": 4299.3828206,
+        "points": 180,
+        "depth": -94.51
+       },
+       {
+        "time": 4300.6519755,
+        "points": 180,
+        "depth": 255.47
+       },
+       {
+        "time": 4301.9211305,
+        "points": 137,
+        "depth": -91.7
+       },
+       {
+        "time": 4303.1902855,
+        "points": 177,
+        "depth": -113.75
+       },
+       {
+        "time": 4304.4594404,
+        "points": 109,
+        "depth": 13.88
+       },
+       {
+        "time": 4305.7285954,
+        "points": 0,
+        "depth": null
+       },
+       {
+        "time": 4306.9977504,
+        "points": 0,
+        "depth": null
+       },
+       {
+        "time": 4308.2669053,
+        "points": 0,
+        "depth": null
+       },
+       {
+        "time": 4309.5360603,
+        "points": 175,
+        "depth": 1.76
+       },
+       {
+        "time": 4310.8052153,
+        "points": 127,
+        "depth": 0.0
+       },
+       {
+        "time": 4312.0743702,
+        "points": 178,
+        "depth": null
+       },
+       {
+        "time": 4313.3435252,
+        "points": 180,
+        "depth": 129.88
+       },
+       {
+        "time": 4314.6126802,
+        "points": 180,
+        "depth": -5.36
+       },
+       {
+        "time": 4315.8818351,
+        "points": 180,
+        "depth": -348.36
+       },
+       {
+        "time": 4317.1509901,
+        "points": 158,
+        "depth": 17.93
+       }
+      ]
+     }
+    }
+   ]
+  },
   "TIC178774924-S108-0310": {
-   "signature": "c110be4992bee0e70075f5828d89486fe661fdf9af1c932b111f2b15e2f498d2",
+   "signature": "567803eae5dec4cb1c4eac37cd2d7f2332dccf074f8fc1dda4260c40152f27ad",
    "sha256": "f676700e0fd659d527c1daac24af80de0bccddf32168aa870a66930dece8f18f",
    "period": 8.312789281501962,
    "epoch": 4298.849264593067,
@@ -48054,7 +48716,44 @@
     -59.4,
     -169.41
    ],
-   "others": []
+   "others": [
+    {
+     "id": "TIC178774924-S107-0309",
+     "sector": 107,
+     "sha256": "e9654ad4764cf778a09ce303229da0cd4a77b6ebaa6c01ed6b8d74275572ce96",
+     "url": "https://mast.stsci.edu/api/v0.1/Download/file/?uri=mast:TESS/product/tess2026221103959-s0107-0000000178774924-0309-s_lc.fits",
+     "matches": [],
+     "projected": {
+      "total": 4,
+      "usable": 3,
+      "positive": 1,
+      "median": 0.0,
+      "withoutLargest": -11.02,
+      "events": [
+       {
+        "time": 4265.5981075,
+        "points": 179,
+        "depth": 29.07
+       },
+       {
+        "time": 4273.9108967,
+        "points": 141,
+        "depth": -22.04
+       },
+       {
+        "time": 4282.223686,
+        "points": 162,
+        "depth": 0.0
+       },
+       {
+        "time": 4290.5364753,
+        "points": 89,
+        "depth": null
+       }
+      ]
+     }
+    }
+   ]
   },
   "TIC93167315-S108-0310": {
    "signature": "235e9b0a2edf9adfd9caabf84afae8012bb6bb2872c37edfa61c7e8459dd6143",
@@ -48359,8 +49058,246 @@
    ],
    "others": []
   },
+  "TIC144361392-S108-0310": {
+   "signature": "9c2f15a03eb08499211670d359d2fbbd3bab0d0447a1d4e868716ecaf9523f49",
+   "sha256": "68ec02c05065f5fb07bd689ba5a6ce410581fcbd55b67d9c699abea13d37126f",
+   "period": 1.8278775069884705,
+   "epoch": 4292.594992323115,
+   "primary": {
+    "total": 15,
+    "usable": 10,
+    "positive": 8,
+    "median": 188.79,
+    "withoutLargest": 171.26,
+    "events": [
+     {
+      "time": 4292.5949923,
+      "points": 0,
+      "depth": null
+     },
+     {
+      "time": 4294.4228698,
+      "points": 179,
+      "depth": 258.42
+     },
+     {
+      "time": 4296.2507473,
+      "points": 180,
+      "depth": 319.08
+     },
+     {
+      "time": 4298.0786248,
+      "points": 158,
+      "depth": null
+     },
+     {
+      "time": 4299.9065024,
+      "points": 180,
+      "depth": 207.88
+     },
+     {
+      "time": 4301.7343799,
+      "points": 180,
+      "depth": 171.26
+     },
+     {
+      "time": 4303.5622574,
+      "points": 171,
+      "depth": 0.06
+     },
+     {
+      "time": 4305.3901349,
+      "points": 118,
+      "depth": null
+     },
+     {
+      "time": 4307.2180124,
+      "points": 0,
+      "depth": null
+     },
+     {
+      "time": 4309.0458899,
+      "points": 139,
+      "depth": 206.32
+     },
+     {
+      "time": 4310.8737674,
+      "points": 160,
+      "depth": 0.0
+     },
+     {
+      "time": 4312.7016449,
+      "points": 179,
+      "depth": 225.8
+     },
+     {
+      "time": 4314.5295224,
+      "points": 180,
+      "depth": 97.9
+     },
+     {
+      "time": 4316.3573999,
+      "points": 176,
+      "depth": 0.0
+     },
+     {
+      "time": 4318.1852774,
+      "points": 111,
+      "depth": null
+     }
+    ]
+   },
+   "secondary": {
+    "total": 15,
+    "usable": 10,
+    "positive": 5,
+    "median": 1.29,
+    "withoutLargest": 0.0
+   },
+   "profile": [
+    -21.4,
+    -23.1,
+    -47.14,
+    -54.61,
+    -7.99,
+    -26.45,
+    -13.99,
+    -34.56,
+    19.87,
+    17.34,
+    43.44,
+    15.05,
+    160.94,
+    101.23,
+    89.94,
+    144.99,
+    135.79,
+    156.67,
+    104.18,
+    184.64,
+    98.52,
+    76.01,
+    61.08,
+    18.81,
+    25.63,
+    37.27,
+    41.33,
+    40.1,
+    11.46,
+    -28.8,
+    -13.87,
+    0.0
+   ],
+   "others": [
+    {
+     "id": "TIC144361392-S109-0311",
+     "sector": 109,
+     "sha256": "421c4a0d6ec88f6093ca6385bfe7ec5ce60a8dc283f879efc885735715857154",
+     "url": "https://mast.stsci.edu/api/v0.1/Download/file/?uri=mast:TESS/product/tess2026277215959-s0109-0000000144361392-0311-s_lc.fits",
+     "matches": [
+      {
+       "rank": 1,
+       "period": 1.8118835888143399,
+       "factor": 1,
+       "delta": 0.008827232760906467
+      },
+      {
+       "rank": 2,
+       "period": 1.8312890037100702,
+       "factor": 1,
+       "delta": 0.0018628936856434075
+      },
+      {
+       "rank": 4,
+       "period": 5.480367124243892,
+       "factor": 3,
+       "delta": 0.0005958353970620944
+      }
+     ],
+     "projected": {
+      "total": 14,
+      "usable": 12,
+      "positive": 9,
+      "median": 152.09,
+      "withoutLargest": 142.75,
+      "events": [
+       {
+        "time": 4320.0131549,
+        "points": 0,
+        "depth": null
+       },
+       {
+        "time": 4321.8410324,
+        "points": 180,
+        "depth": 133.78
+       },
+       {
+        "time": 4323.6689099,
+        "points": 180,
+        "depth": 8.52
+       },
+       {
+        "time": 4325.4967874,
+        "points": 55,
+        "depth": null
+       },
+       {
+        "time": 4327.324665,
+        "points": 180,
+        "depth": 232.64
+       },
+       {
+        "time": 4329.1525425,
+        "points": 180,
+        "depth": 217.14
+       },
+       {
+        "time": 4330.98042,
+        "points": 179,
+        "depth": 142.75
+       },
+       {
+        "time": 4332.8082975,
+        "points": 180,
+        "depth": 161.43
+       },
+       {
+        "time": 4334.636175,
+        "points": 180,
+        "depth": 186.98
+       },
+       {
+        "time": 4336.4640525,
+        "points": 175,
+        "depth": -14.37
+       },
+       {
+        "time": 4338.29193,
+        "points": 127,
+        "depth": 0.0
+       },
+       {
+        "time": 4340.1198075,
+        "points": 180,
+        "depth": 179.27
+       },
+       {
+        "time": 4341.947685,
+        "points": 179,
+        "depth": 420.3
+       },
+       {
+        "time": 4343.7755625,
+        "points": 166,
+        "depth": 0.0
+       }
+      ]
+     }
+    }
+   ]
+  },
   "TIC144361392-S109-0311": {
-   "signature": "16cfc6027b702d51f54030a774dce40b02e9249aeff38c3f12330d2a53eea24d",
+   "signature": "9c2f15a03eb08499211670d359d2fbbd3bab0d0447a1d4e868716ecaf9523f49",
    "sha256": "421c4a0d6ec88f6093ca6385bfe7ec5ce60a8dc283f879efc885735715857154",
    "period": 1.8118835888143399,
    "epoch": 4320.21140453149,
@@ -48483,6 +49420,6525 @@
     -24.3,
     -18.81,
     -0.95
+   ],
+   "others": [
+    {
+     "id": "TIC144361392-S108-0310",
+     "sector": 108,
+     "sha256": "68ec02c05065f5fb07bd689ba5a6ce410581fcbd55b67d9c699abea13d37126f",
+     "url": "https://mast.stsci.edu/api/v0.1/Download/file/?uri=mast:TESS/product/tess2026250081459-s0108-0000000144361392-0310-s_lc.fits",
+     "matches": [
+      {
+       "rank": 1,
+       "period": 1.8278775069884705,
+       "factor": 1,
+       "delta": 0.008749994522598836
+      },
+      {
+       "rank": 3,
+       "period": 1.8084289885008082,
+       "factor": 1,
+       "delta": 0.0019102770058976315
+      }
+     ],
+     "projected": {
+      "total": 15,
+      "usable": 10,
+      "positive": 5,
+      "median": 1.11,
+      "withoutLargest": 0.0,
+      "events": [
+       {
+        "time": 4291.2212671,
+        "points": 158,
+        "depth": null
+       },
+       {
+        "time": 4293.0331507,
+        "points": 0,
+        "depth": null
+       },
+       {
+        "time": 4294.8450343,
+        "points": 180,
+        "depth": -145.28
+       },
+       {
+        "time": 4296.6569179,
+        "points": 115,
+        "depth": null
+       },
+       {
+        "time": 4298.4688015,
+        "points": 179,
+        "depth": 120.7
+       },
+       {
+        "time": 4300.2806851,
+        "points": 180,
+        "depth": 44.29
+       },
+       {
+        "time": 4302.0925686,
+        "points": 178,
+        "depth": -77.09
+       },
+       {
+        "time": 4303.9044522,
+        "points": 166,
+        "depth": 0.0
+       },
+       {
+        "time": 4305.7163358,
+        "points": 0,
+        "depth": null
+       },
+       {
+        "time": 4307.5282194,
+        "points": 126,
+        "depth": null
+       },
+       {
+        "time": 4309.340103,
+        "points": 177,
+        "depth": -81.36
+       },
+       {
+        "time": 4311.1519866,
+        "points": 138,
+        "depth": 0.0
+       },
+       {
+        "time": 4312.9638702,
+        "points": 180,
+        "depth": 144.87
+       },
+       {
+        "time": 4314.7757538,
+        "points": 180,
+        "depth": 85.06
+       },
+       {
+        "time": 4316.5876374,
+        "points": 173,
+        "depth": 2.23
+       }
+      ]
+     }
+    }
+   ]
+  },
+  "TIC25078597-S95-0292": {
+   "signature": "e7122d63c56e17c902210739a08b0b74469308ce351a1d9707d4f4100a2c3bf6",
+   "sha256": "920bc59398b1826541c02a7105e2e85bd94c9499c75cbcf4fa18c358e628350a",
+   "period": 11.587959837555948,
+   "epoch": 3886.0910363538387,
+   "primary": {
+    "total": 2,
+    "usable": 2,
+    "positive": 2,
+    "median": 4529.51,
+    "withoutLargest": null,
+    "events": [
+     {
+      "time": 3886.0910364,
+      "points": 180,
+      "depth": 3470.86
+     },
+     {
+      "time": 3897.6789962,
+      "points": 180,
+      "depth": 5588.15
+     }
+    ]
+   },
+   "secondary": {
+    "total": 2,
+    "usable": 2,
+    "positive": 0,
+    "median": -1344.65,
+    "withoutLargest": null
+   },
+   "profile": [
+    -361.96,
+    -1795.07,
+    -4032.72,
+    -3893.74,
+    -1645.71,
+    -1331.65,
+    -4489.66,
+    -3840.57,
+    -3180.78,
+    -724.74,
+    716.38,
+    -1018.37,
+    1782.22,
+    4197.69,
+    4815.01,
+    4568.45,
+    3591.85,
+    2468.52,
+    4677.68,
+    2514.7,
+    1231.25,
+    5086.41,
+    3203.89,
+    5046.01,
+    -278.51,
+    -108.12,
+    1247.1,
+    -452.81,
+    1417.07,
+    1017.76,
+    -1473.06,
+    -1313.64
+   ],
+   "others": []
+  },
+  "TIC453099618-S95-0292": {
+   "signature": "4f7ef7c4b6ffe6e6438f952fa4c229591171796d7e4272dc1b8277b6db972544",
+   "sha256": "1e070a5648607363e5af11797b2b4fbe407b98a5f9e58bd443f506f32e620c8b",
+   "period": 8.731683840159087,
+   "epoch": 3883.982930706226,
+   "primary": {
+    "total": 3,
+    "usable": 2,
+    "positive": 2,
+    "median": 2272.39,
+    "withoutLargest": null,
+    "events": [
+     {
+      "time": 3883.9829307,
+      "points": 180,
+      "depth": 3174.89
+     },
+     {
+      "time": 3892.7146145,
+      "points": 180,
+      "depth": 1369.89
+     },
+     {
+      "time": 3901.4462984,
+      "points": 180,
+      "depth": null
+     }
+    ]
+   },
+   "secondary": {
+    "total": 3,
+    "usable": 2,
+    "positive": 1,
+    "median": 93.54,
+    "withoutLargest": null
+   },
+   "profile": [
+    -3306.98,
+    -1741.83,
+    593.27,
+    951.48,
+    111.39,
+    1571.08,
+    334.06,
+    117.74,
+    1034.74,
+    1483.1,
+    67.23,
+    1628.36,
+    3114.73,
+    1645.07,
+    1448.39,
+    2416.78,
+    1773.31,
+    1962.46,
+    2767.2,
+    2231.25,
+    1350.86,
+    749.35,
+    524.43,
+    1256.7,
+    -67.53,
+    -349.01,
+    -619.95,
+    -1667.28,
+    -569.23,
+    -455.91,
+    237.12,
+    -743.67
+   ],
+   "others": []
+  },
+  "TIC389010277-S95-0292": {
+   "signature": "19be38eca0e6245d5bbbe7f8dc401ab950aeb3c8f03365bef6fcb75971581c08",
+   "sha256": "a539ca95e9e6b5261d1bd7a914935706773617c7f913250fd0b4d883b8a2b4ae",
+   "period": 1.272504352887049,
+   "epoch": 3883.551183520801,
+   "primary": {
+    "total": 19,
+    "usable": 16,
+    "positive": 12,
+    "median": 1849.95,
+    "withoutLargest": 1445.56,
+    "events": [
+     {
+      "time": 3883.5511835,
+      "points": 180,
+      "depth": 6619.02
+     },
+     {
+      "time": 3884.8236879,
+      "points": 180,
+      "depth": 1202.79
+     },
+     {
+      "time": 3886.0961922,
+      "points": 180,
+      "depth": 7068.81
+     },
+     {
+      "time": 3887.3686966,
+      "points": 180,
+      "depth": 72.31
+     },
+     {
+      "time": 3888.6412009,
+      "points": 179,
+      "depth": null
+     },
+     {
+      "time": 3889.9137053,
+      "points": 180,
+      "depth": -838.92
+     },
+     {
+      "time": 3891.1862096,
+      "points": 180,
+      "depth": -769.55
+     },
+     {
+      "time": 3892.458714,
+      "points": 180,
+      "depth": -288.18
+     },
+     {
+      "time": 3893.7312183,
+      "points": 180,
+      "depth": 1445.56
+     },
+     {
+      "time": 3895.0037227,
+      "points": 0,
+      "depth": null
+     },
+     {
+      "time": 3896.276227,
+      "points": 147,
+      "depth": null
+     },
+     {
+      "time": 3897.5487314,
+      "points": 180,
+      "depth": 2857.46
+     },
+     {
+      "time": 3898.8212358,
+      "points": 180,
+      "depth": 3687.25
+     },
+     {
+      "time": 3900.0937401,
+      "points": 177,
+      "depth": -313.2
+     },
+     {
+      "time": 3901.3662445,
+      "points": 123,
+      "depth": 2254.34
+     },
+     {
+      "time": 3902.6387488,
+      "points": 180,
+      "depth": 856.2
+     },
+     {
+      "time": 3903.9112532,
+      "points": 180,
+      "depth": 4245.18
+     },
+     {
+      "time": 3905.1837575,
+      "points": 180,
+      "depth": 2564.18
+     },
+     {
+      "time": 3906.4562619,
+      "points": 180,
+      "depth": 3995.23
+     }
+    ]
+   },
+   "secondary": {
+    "total": 18,
+    "usable": 15,
+    "positive": 7,
+    "median": 0.0,
+    "withoutLargest": -146.96
+   },
+   "profile": [
+    -2257.37,
+    -599.85,
+    -687.06,
+    -1308.4,
+    -1524.79,
+    -1674.72,
+    -820.42,
+    3593.03,
+    267.25,
+    621.86,
+    895.09,
+    -2281.51,
+    4011.09,
+    4667.11,
+    2055.56,
+    1654.41,
+    1263.77,
+    1791.06,
+    -795.61,
+    1770.01,
+    0.0,
+    -1255.48,
+    1606.82,
+    1299.67,
+    -512.37,
+    -533.89,
+    0.0,
+    -1716.61,
+    0.0,
+    -2039.32,
+    -258.16,
+    1564.91
+   ],
+   "others": []
+  },
+  "TIC410447919-S95-0292": {
+   "signature": "04087152a7fb83d5d594d726e80ff86b749b3dee22694f11f6919512eec08673",
+   "sha256": "4c3496a2b560c09d46e1d55068b88bc13c1fdd42f7d6eb9f3c6fecf7ddbfb969",
+   "period": 4.05542470031374,
+   "epoch": 3885.278084601557,
+   "primary": {
+    "total": 6,
+    "usable": 5,
+    "positive": 5,
+    "median": 339.4,
+    "withoutLargest": 264.38,
+    "events": [
+     {
+      "time": 3885.2780846,
+      "points": 180,
+      "depth": 45.72
+     },
+     {
+      "time": 3889.3335093,
+      "points": 180,
+      "depth": 339.4
+     },
+     {
+      "time": 3893.388934,
+      "points": 180,
+      "depth": 418.91
+     },
+     {
+      "time": 3897.4443587,
+      "points": 180,
+      "depth": 189.35
+     },
+     {
+      "time": 3901.4997834,
+      "points": 180,
+      "depth": null
+     },
+     {
+      "time": 3905.5552081,
+      "points": 180,
+      "depth": 452.48
+     }
+    ]
+   },
+   "secondary": {
+    "total": 5,
+    "usable": 4,
+    "positive": 2,
+    "median": 16.56,
+    "withoutLargest": -139.35
+   },
+   "profile": [
+    26.61,
+    69.51,
+    145.25,
+    75.59,
+    99.8,
+    161.54,
+    82.06,
+    123.68,
+    299.44,
+    241.13,
+    265.94,
+    219.59,
+    545.99,
+    549.2,
+    448.2,
+    609.85,
+    438.68,
+    368.43,
+    394.42,
+    397.72,
+    405.54,
+    478.48,
+    407.16,
+    338.65,
+    366.19,
+    311.91,
+    294.49,
+    264.65,
+    111.77,
+    -32.92,
+    -5.05,
+    18.93
+   ],
+   "others": []
+  },
+  "TIC404926864-S95-0292": {
+   "signature": "dcec4e17f4fdf3db883adeff1ab4a69abef3bc483c2b8b24f8f24d199259e932",
+   "sha256": "790a47d28f8587f54b994686f06600ff923ca3592c2ee661cc17fcce92a76623",
+   "period": 7.665647002172033,
+   "epoch": 3884.6164424148647,
+   "primary": {
+    "total": 3,
+    "usable": 3,
+    "positive": 3,
+    "median": 1372.14,
+    "withoutLargest": 1344.51,
+    "events": [
+     {
+      "time": 3884.6164424,
+      "points": 30,
+      "depth": 1372.14
+     },
+     {
+      "time": 3892.2820894,
+      "points": 30,
+      "depth": 2378.33
+     },
+     {
+      "time": 3899.9477364,
+      "points": 30,
+      "depth": 1316.88
+     }
+    ]
+   },
+   "secondary": {
+    "total": 3,
+    "usable": 1,
+    "positive": 0,
+    "median": -435.45,
+    "withoutLargest": null
+   },
+   "profile": [
+    -1209.04,
+    34.38,
+    -638.53,
+    426.7,
+    -1992.39,
+    286.24,
+    1016.16,
+    -229.03,
+    735.28,
+    366.56,
+    2093.85,
+    -594.39,
+    1115.52,
+    668.74,
+    2390.01,
+    783.23,
+    1384.15,
+    1437.22,
+    1068.91,
+    2152.36,
+    -1108.91,
+    469.12,
+    -1087.82,
+    -751.31,
+    1588.6,
+    -2091.67,
+    819.9,
+    -268.27,
+    -646.85,
+    -699.84,
+    -52.77,
+    -456.01
+   ],
+   "others": []
+  },
+  "TIC469849622-S95-0292": {
+   "signature": "2a27a3094e40cc08d152951580c19fd68c5ec4888cc2cee6ad3b177236399472",
+   "sha256": "7e767bd4ea3187af8e8015a5c0b1ca565b006479bd5a93b9907d5305d1e5f11a",
+   "period": 2.7020826197721064,
+   "epoch": 3883.1381098675897,
+   "primary": {
+    "total": 9,
+    "usable": 6,
+    "positive": 5,
+    "median": 72.9,
+    "withoutLargest": 69.42,
+    "events": [
+     {
+      "time": 3883.1381099,
+      "points": 120,
+      "depth": null
+     },
+     {
+      "time": 3885.8401925,
+      "points": 120,
+      "depth": 76.37
+     },
+     {
+      "time": 3888.5422751,
+      "points": 120,
+      "depth": null
+     },
+     {
+      "time": 3891.2443577,
+      "points": 120,
+      "depth": -38.89
+     },
+     {
+      "time": 3893.9464403,
+      "points": 120,
+      "depth": 69.42
+     },
+     {
+      "time": 3896.648523,
+      "points": 120,
+      "depth": null
+     },
+     {
+      "time": 3899.3506056,
+      "points": 120,
+      "depth": 11.82
+     },
+     {
+      "time": 3902.0526882,
+      "points": 120,
+      "depth": 102.12
+     },
+     {
+      "time": 3904.7547708,
+      "points": 120,
+      "depth": 175.16
+     }
+    ]
+   },
+   "secondary": {
+    "total": 9,
+    "usable": 8,
+    "positive": 1,
+    "median": -22.35,
+    "withoutLargest": -24.52
+   },
+   "profile": [
+    0.0,
+    -29.7,
+    39.16,
+    35.79,
+    -36.66,
+    33.02,
+    22.8,
+    22.11,
+    12.23,
+    -9.73,
+    9.1,
+    -24.58,
+    134.78,
+    101.35,
+    77.48,
+    120.5,
+    50.55,
+    36.99,
+    33.02,
+    76.7,
+    -40.85,
+    -13.26,
+    34.95,
+    -25.49,
+    11.75,
+    -14.94,
+    46.39,
+    14.7,
+    -1.57,
+    8.44,
+    -43.74,
+    26.81
+   ],
+   "others": []
+  },
+  "TIC33770863-S95-0292": {
+   "signature": "37270eda459faaf594212597db8e8a9b48366f11d31681efb3bc37a0e7afb7f2",
+   "sha256": "58f4b821f0dfe6ad658ab10d7384e613ba3f9073b85e903e9467e3a24e61994e",
+   "period": 8.320782208416581,
+   "epoch": 3888.01467693657,
+   "primary": {
+    "total": 3,
+    "usable": 1,
+    "positive": 1,
+    "median": 400.03,
+    "withoutLargest": null,
+    "events": [
+     {
+      "time": 3888.0146769,
+      "points": 180,
+      "depth": null
+     },
+     {
+      "time": 3896.3354591,
+      "points": 180,
+      "depth": null
+     },
+     {
+      "time": 3904.6562414,
+      "points": 180,
+      "depth": 400.03
+     }
+    ]
+   },
+   "secondary": {
+    "total": 3,
+    "usable": 3,
+    "positive": 1,
+    "median": 0.0,
+    "withoutLargest": -339.81
+   },
+   "profile": [
+    205.29,
+    20.06,
+    135.59,
+    91.27,
+    147.36,
+    194.69,
+    374.71,
+    485.01,
+    460.64,
+    695.48,
+    1063.08,
+    1116.63,
+    1442.2,
+    1550.72,
+    1586.46,
+    1885.2,
+    1846.89,
+    2124.89,
+    2139.94,
+    2059.51,
+    1137.82,
+    553.1,
+    710.61,
+    707.4,
+    507.14,
+    264.31,
+    322.04,
+    85.05,
+    -319.67,
+    -79.07,
+    37.56,
+    -1.86
+   ],
+   "others": []
+  },
+  "TIC38942595-S95-0292": {
+   "signature": "ebff5b6808fc83409fea9493264b8e1a762b65f463b756f846376d8235e454f6",
+   "sha256": "b75ca16b9899f33287a4e625897fc63d2cb64f0c59007dfacf53121550a58b0c",
+   "period": 1.1381699485110968,
+   "epoch": 3883.9835063957357,
+   "primary": {
+    "total": 21,
+    "usable": 16,
+    "positive": 13,
+    "median": 177.59,
+    "withoutLargest": 151.62,
+    "events": [
+     {
+      "time": 3883.9835064,
+      "points": 180,
+      "depth": -84.65
+     },
+     {
+      "time": 3885.1216763,
+      "points": 180,
+      "depth": 386.55
+     },
+     {
+      "time": 3886.2598463,
+      "points": 180,
+      "depth": 97.98
+     },
+     {
+      "time": 3887.3980162,
+      "points": 180,
+      "depth": 58.91
+     },
+     {
+      "time": 3888.5361862,
+      "points": 180,
+      "depth": null
+     },
+     {
+      "time": 3889.6743561,
+      "points": 180,
+      "depth": 64.06
+     },
+     {
+      "time": 3890.8125261,
+      "points": 180,
+      "depth": 560.96
+     },
+     {
+      "time": 3891.950696,
+      "points": 180,
+      "depth": 203.57
+     },
+     {
+      "time": 3893.088866,
+      "points": 180,
+      "depth": 487.66
+     },
+     {
+      "time": 3894.2270359,
+      "points": 0,
+      "depth": null
+     },
+     {
+      "time": 3895.3652059,
+      "points": 0,
+      "depth": null
+     },
+     {
+      "time": 3896.5033758,
+      "points": 180,
+      "depth": null
+     },
+     {
+      "time": 3897.6415458,
+      "points": 180,
+      "depth": 474.74
+     },
+     {
+      "time": 3898.7797157,
+      "points": 180,
+      "depth": -400.07
+     },
+     {
+      "time": 3899.9178857,
+      "points": 180,
+      "depth": 353.44
+     },
+     {
+      "time": 3901.0560556,
+      "points": 120,
+      "depth": 151.62
+     },
+     {
+      "time": 3902.1942256,
+      "points": 180,
+      "depth": 21.33
+     },
+     {
+      "time": 3903.3323955,
+      "points": 180,
+      "depth": 520.32
+     },
+     {
+      "time": 3904.4705655,
+      "points": 180,
+      "depth": -271.02
+     },
+     {
+      "time": 3905.6087354,
+      "points": 180,
+      "depth": 213.97
+     },
+     {
+      "time": 3906.7469054,
+      "points": 176,
+      "depth": null
+     }
+    ]
+   },
+   "secondary": {
+    "total": 21,
+    "usable": 16,
+    "positive": 9,
+    "median": 19.68,
+    "withoutLargest": 5.02
+   },
+   "profile": [
+    109.65,
+    69.66,
+    39.56,
+    0.0,
+    -168.88,
+    -302.42,
+    81.05,
+    -63.16,
+    -31.37,
+    0.0,
+    223.19,
+    -30.49,
+    65.21,
+    -21.75,
+    48.91,
+    109.45,
+    -17.47,
+    123.39,
+    246.94,
+    284.63,
+    -111.36,
+    110.2,
+    60.97,
+    0.0,
+    -179.81,
+    -97.71,
+    -163.14,
+    85.7,
+    116.57,
+    -106.15,
+    -9.82,
+    -52.38
+   ],
+   "others": []
+  },
+  "TIC220432563-S95-0292": {
+   "signature": "ea98af110bf3017bf1f78544f5b7a83fb40b79c34d14e4efd430ddbcbbc47524",
+   "sha256": "ff201903a911ff4b4c89d299a744db2a9adc996451bca9d53dde88565fc29965",
+   "period": 2.266416477713061,
+   "epoch": 3885.4912428241378,
+   "primary": {
+    "total": 10,
+    "usable": 9,
+    "positive": 9,
+    "median": 3934.47,
+    "withoutLargest": 3892.48,
+    "events": [
+     {
+      "time": 3885.4912428,
+      "points": 180,
+      "depth": 3934.47
+     },
+     {
+      "time": 3887.7576593,
+      "points": 180,
+      "depth": 3658.13
+     },
+     {
+      "time": 3890.0240758,
+      "points": 180,
+      "depth": 3940.89
+     },
+     {
+      "time": 3892.2904923,
+      "points": 180,
+      "depth": 3679.73
+     },
+     {
+      "time": 3894.5569087,
+      "points": 0,
+      "depth": null
+     },
+     {
+      "time": 3896.8233252,
+      "points": 180,
+      "depth": 5097.73
+     },
+     {
+      "time": 3899.0897417,
+      "points": 180,
+      "depth": 3019.81
+     },
+     {
+      "time": 3901.3561582,
+      "points": 119,
+      "depth": 3850.49
+     },
+     {
+      "time": 3903.6225746,
+      "points": 180,
+      "depth": 4686.72
+     },
+     {
+      "time": 3905.8889911,
+      "points": 179,
+      "depth": 6694.92
+     }
+    ]
+   },
+   "secondary": {
+    "total": 10,
+    "usable": 9,
+    "positive": 7,
+    "median": 463.75,
+    "withoutLargest": 386.13
+   },
+   "profile": [
+    -561.99,
+    -491.0,
+    -1511.71,
+    -3952.25,
+    -3252.55,
+    -1748.67,
+    -610.79,
+    -37.27,
+    695.32,
+    1948.19,
+    2216.4,
+    3175.92,
+    4245.31,
+    4766.09,
+    5185.34,
+    4855.62,
+    5018.07,
+    5595.75,
+    5003.44,
+    5100.36,
+    5092.52,
+    4340.09,
+    4235.89,
+    3319.21,
+    3574.28,
+    3856.94,
+    3118.5,
+    2958.86,
+    2334.36,
+    1952.86,
+    2528.77,
+    2034.62
+   ],
+   "others": []
+  },
+  "TIC33834502-S95-0292": {
+   "signature": "eb81666a2dabd0b1bea10dfc0c4aa46b77ff918c613a3e9925b82bab11252704",
+   "sha256": "94ea656b6d12b21a12be20c2421c60a2d9cfa2eb213037b37ac4e423ad2b8613",
+   "period": 6.453390669816264,
+   "epoch": 3888.3063217112194,
+   "primary": {
+    "total": 3,
+    "usable": 0,
+    "positive": 0,
+    "median": null,
+    "withoutLargest": null,
+    "events": [
+     {
+      "time": 3888.3063217,
+      "points": 25,
+      "depth": null
+     },
+     {
+      "time": 3894.7597124,
+      "points": 0,
+      "depth": null
+     },
+     {
+      "time": 3901.2131031,
+      "points": 25,
+      "depth": null
+     }
+    ]
+   },
+   "secondary": {
+    "total": 4,
+    "usable": 4,
+    "positive": 3,
+    "median": 60.25,
+    "withoutLargest": 4.74
+   },
+   "profile": [
+    -173.66,
+    0.0,
+    0.0,
+    84.13,
+    -97.51,
+    0.0,
+    -83.31,
+    8.33,
+    99.54,
+    -179.82,
+    36.93,
+    -24.04,
+    641.63,
+    null,
+    null,
+    null,
+    null,
+    null,
+    null,
+    1543.33,
+    -109.38,
+    -34.01,
+    -153.81,
+    -364.9,
+    -48.29,
+    -56.81,
+    118.89,
+    -66.03,
+    468.92,
+    476.31,
+    -249.57,
+    -233.51
+   ],
+   "others": []
+  },
+  "TIC144002497-S95-0292": {
+   "signature": "ada108fed44a372e81297afeeed90f023e7bcf2159d4356df35f9879b23be9b0",
+   "sha256": "184a0b67c3c61eacc6cb3941a115951934041781987ccf20bb4092dfcb0965f4",
+   "period": 1.2707037925922435,
+   "epoch": 3883.53205212622,
+   "primary": {
+    "total": 19,
+    "usable": 15,
+    "positive": 15,
+    "median": 31360.58,
+    "withoutLargest": 30141.74,
+    "events": [
+     {
+      "time": 3883.5320521,
+      "points": 120,
+      "depth": 31360.58
+     },
+     {
+      "time": 3884.8027559,
+      "points": 120,
+      "depth": 32218.0
+     },
+     {
+      "time": 3886.0734597,
+      "points": 120,
+      "depth": 26720.33
+     },
+     {
+      "time": 3887.3441635,
+      "points": 120,
+      "depth": 39018.76
+     },
+     {
+      "time": 3888.6148673,
+      "points": 119,
+      "depth": null
+     },
+     {
+      "time": 3889.8855711,
+      "points": 120,
+      "depth": 19179.1
+     },
+     {
+      "time": 3891.1562749,
+      "points": 120,
+      "depth": 28375.0
+     },
+     {
+      "time": 3892.4269787,
+      "points": 120,
+      "depth": 28922.9
+     },
+     {
+      "time": 3893.6976825,
+      "points": 120,
+      "depth": 35760.25
+     },
+     {
+      "time": 3894.9683863,
+      "points": 0,
+      "depth": null
+     },
+     {
+      "time": 3896.2390901,
+      "points": 76,
+      "depth": null
+     },
+     {
+      "time": 3897.5097938,
+      "points": 120,
+      "depth": 39836.87
+     },
+     {
+      "time": 3898.7804976,
+      "points": 120,
+      "depth": 38478.93
+     },
+     {
+      "time": 3900.0512014,
+      "points": 120,
+      "depth": 19738.26
+     },
+     {
+      "time": 3901.3219052,
+      "points": 61,
+      "depth": null
+     },
+     {
+      "time": 3902.592609,
+      "points": 120,
+      "depth": 44557.86
+     },
+     {
+      "time": 3903.8633128,
+      "points": 120,
+      "depth": 20874.05
+     },
+     {
+      "time": 3905.1340166,
+      "points": 120,
+      "depth": 41999.18
+     },
+     {
+      "time": 3906.4047204,
+      "points": 120,
+      "depth": 24182.24
+     }
+    ]
+   },
+   "secondary": {
+    "total": 18,
+    "usable": 16,
+    "positive": 15,
+    "median": 25673.68,
+    "withoutLargest": 24900.81
+   },
+   "profile": [
+    19629.8,
+    11933.66,
+    11584.94,
+    16027.66,
+    4961.34,
+    -7761.3,
+    -15293.38,
+    -29206.19,
+    -37114.4,
+    -33348.35,
+    -19403.01,
+    -4961.46,
+    18085.24,
+    22127.33,
+    25882.66,
+    25785.69,
+    13469.08,
+    15857.82,
+    18543.92,
+    14628.05,
+    -236.43,
+    -9590.62,
+    -31366.85,
+    -36665.82,
+    -39574.49,
+    -26580.64,
+    -9676.56,
+    7623.92,
+    11437.69,
+    22320.08,
+    27852.51,
+    17567.78
+   ],
+   "others": []
+  },
+  "TIC259717418-S95-0292": {
+   "signature": "76dd017dea7d96164a5aca6f195dc17b306ad743de654627af7d4dd515234d0c",
+   "sha256": "37c16fe0833676498b9724647c8e8cf86d19500d7393cf971c2732d9bbaf7a6d",
+   "period": 3.251250693117813,
+   "epoch": 3883.149634898938,
+   "primary": {
+    "total": 8,
+    "usable": 6,
+    "positive": 6,
+    "median": 242.31,
+    "withoutLargest": 236.79,
+    "events": [
+     {
+      "time": 3883.1496349,
+      "points": 60,
+      "depth": null
+     },
+     {
+      "time": 3886.4008856,
+      "points": 60,
+      "depth": 33.26
+     },
+     {
+      "time": 3889.6521363,
+      "points": 60,
+      "depth": 247.82
+     },
+     {
+      "time": 3892.903387,
+      "points": 60,
+      "depth": 253.07
+     },
+     {
+      "time": 3896.1546377,
+      "points": 58,
+      "depth": null
+     },
+     {
+      "time": 3899.4058884,
+      "points": 60,
+      "depth": 368.88
+     },
+     {
+      "time": 3902.6571391,
+      "points": 60,
+      "depth": 125.2
+     },
+     {
+      "time": 3905.9083898,
+      "points": 60,
+      "depth": 236.79
+     }
+    ]
+   },
+   "secondary": {
+    "total": 7,
+    "usable": 5,
+    "positive": 2,
+    "median": -90.37,
+    "withoutLargest": -94.93
+   },
+   "profile": [
+    -60.94,
+    53.97,
+    -116.13,
+    8.08,
+    -103.85,
+    -97.41,
+    65.59,
+    -109.23,
+    -34.14,
+    32.59,
+    -66.12,
+    40.22,
+    172.34,
+    220.18,
+    174.46,
+    166.05,
+    262.81,
+    249.09,
+    95.86,
+    246.08,
+    82.88,
+    28.43,
+    92.27,
+    60.2,
+    -61.34,
+    -106.05,
+    -144.07,
+    -163.89,
+    -6.04,
+    0.0,
+    -52.87,
+    64.28
+   ],
+   "others": [
+    {
+     "id": "TIC259717418-S101-0303",
+     "sector": 101,
+     "sha256": "41dde020971b962287254cc852e376ce53edee1b83f20130621a0496ec96682c",
+     "url": "https://mast.stsci.edu/api/v0.1/Download/file/?uri=mast:TESS/product/tess2026060005000-s0101-0000000259717418-0303-s_lc.fits",
+     "matches": [],
+     "projected": {
+      "total": 7,
+      "usable": 6,
+      "positive": 4,
+      "median": 24.59,
+      "withoutLargest": 17.8,
+      "events": [
+       {
+        "time": 4104.234682,
+        "points": 60,
+        "depth": 17.8
+       },
+       {
+        "time": 4107.4859327,
+        "points": 60,
+        "depth": 140.62
+       },
+       {
+        "time": 4110.7371834,
+        "points": 60,
+        "depth": 83.04
+       },
+       {
+        "time": 4113.9884341,
+        "points": 0,
+        "depth": null
+       },
+       {
+        "time": 4117.2396848,
+        "points": 60,
+        "depth": -71.78
+       },
+       {
+        "time": 4120.4909355,
+        "points": 60,
+        "depth": 31.39
+       },
+       {
+        "time": 4123.7421862,
+        "points": 60,
+        "depth": -103.91
+       }
+      ]
+     }
+    }
+   ]
+  },
+  "TIC259717418-S101-0303": {
+   "signature": "76dd017dea7d96164a5aca6f195dc17b306ad743de654627af7d4dd515234d0c",
+   "sha256": "41dde020971b962287254cc852e376ce53edee1b83f20130621a0496ec96682c",
+   "period": 6.6459752474640315,
+   "epoch": 4105.625717427595,
+   "primary": {
+    "total": 3,
+    "usable": 2,
+    "positive": 2,
+    "median": 193.67,
+    "withoutLargest": null,
+    "events": [
+     {
+      "time": 4105.6257174,
+      "points": 120,
+      "depth": 147.2
+     },
+     {
+      "time": 4112.2716927,
+      "points": 107,
+      "depth": null
+     },
+     {
+      "time": 4118.9176679,
+      "points": 119,
+      "depth": 240.14
+     }
+    ]
+   },
+   "secondary": {
+    "total": 4,
+    "usable": 4,
+    "positive": 1,
+    "median": -41.13,
+    "withoutLargest": -42.6
+   },
+   "profile": [
+    -76.39,
+    -247.02,
+    -129.59,
+    -60.02,
+    -144.38,
+    -15.28,
+    105.33,
+    -29.34,
+    150.67,
+    45.68,
+    -48.69,
+    16.42,
+    194.9,
+    272.59,
+    151.42,
+    168.24,
+    271.93,
+    201.15,
+    415.61,
+    346.45,
+    -137.11,
+    -97.69,
+    -96.32,
+    -14.35,
+    -99.55,
+    136.38,
+    36.37,
+    65.71,
+    -164.84,
+    120.97,
+    170.94,
+    -38.16
+   ],
+   "others": [
+    {
+     "id": "TIC259717418-S95-0292",
+     "sector": 95,
+     "sha256": "37c16fe0833676498b9724647c8e8cf86d19500d7393cf971c2732d9bbaf7a6d",
+     "url": "https://mast.stsci.edu/api/v0.1/Download/file/?uri=mast:TESS/product/tess2025206162959-s0095-0000000259717418-0292-s_lc.fits",
+     "matches": [],
+     "projected": {
+      "total": 4,
+      "usable": 4,
+      "positive": 2,
+      "median": -15.48,
+      "withoutLargest": -34.61,
+      "events": [
+       {
+        "time": 3886.3085343,
+        "points": 120,
+        "depth": -34.61
+       },
+       {
+        "time": 3892.9545095,
+        "points": 120,
+        "depth": -65.93
+       },
+       {
+        "time": 3899.6004848,
+        "points": 119,
+        "depth": 3.65
+       },
+       {
+        "time": 3906.24646,
+        "points": 120,
+        "depth": 87.44
+       }
+      ]
+     }
+    }
+   ]
+  },
+  "TIC381084725-S101-0303": {
+   "signature": "ed76b9ded62e8f849a33dc57abf3ba47dc9322f24afa77e74dcb44a0dcb78bab",
+   "sha256": "881fafad9add2e806ec965021cb2b286d687b0431a4c72bc02c14a3972a90a69",
+   "period": 7.097939137090257,
+   "epoch": 4103.428727410671,
+   "primary": {
+    "total": 4,
+    "usable": 4,
+    "positive": 4,
+    "median": 17776.82,
+    "withoutLargest": 15233.39,
+    "events": [
+     {
+      "time": 4103.4287274,
+      "points": 120,
+      "depth": 21595.5
+     },
+     {
+      "time": 4110.5266665,
+      "points": 120,
+      "depth": 15233.39
+     },
+     {
+      "time": 4117.6246057,
+      "points": 120,
+      "depth": 20320.24
+     },
+     {
+      "time": 4124.7225448,
+      "points": 120,
+      "depth": 13590.99
+     }
+    ]
+   },
+   "secondary": {
+    "total": 3,
+    "usable": 1,
+    "positive": 1,
+    "median": 396.28,
+    "withoutLargest": null
+   },
+   "profile": [
+    168.6,
+    -3192.14,
+    -1000.03,
+    -3063.05,
+    -221.62,
+    -1811.51,
+    -231.99,
+    -2624.81,
+    -1875.38,
+    -428.11,
+    614.89,
+    3352.79,
+    7048.36,
+    13304.74,
+    18575.58,
+    23947.0,
+    24361.8,
+    21706.53,
+    15346.29,
+    9435.64,
+    4812.49,
+    1437.42,
+    -1068.83,
+    -2929.25,
+    -977.73,
+    1072.94,
+    -2274.92,
+    -904.92,
+    -2956.49,
+    -530.29,
+    303.15,
+    -379.97
+   ],
+   "others": []
+  },
+  "TIC22217266-S101-0303": {
+   "signature": "ca7545dfbd24b541825cb413d2070cefe8a7ba98bb5c294c86cec4bd8321c627",
+   "sha256": "b2070ab486276be1122098272f1f29f05cd42e7299306776e4abb9aae3b469b4",
+   "period": 7.166793498099329,
+   "epoch": 4106.936089591277,
+   "primary": {
+    "total": 3,
+    "usable": 1,
+    "positive": 1,
+    "median": 445.46,
+    "withoutLargest": null,
+    "events": [
+     {
+      "time": 4106.9360896,
+      "points": 179,
+      "depth": null
+     },
+     {
+      "time": 4114.1028831,
+      "points": 8,
+      "depth": null
+     },
+     {
+      "time": 4121.2696766,
+      "points": 180,
+      "depth": 445.46
+     }
+    ]
+   },
+   "secondary": {
+    "total": 4,
+    "usable": 4,
+    "positive": 1,
+    "median": -172.77,
+    "withoutLargest": -219.6
+   },
+   "profile": [
+    -112.98,
+    -123.36,
+    -149.88,
+    -149.86,
+    -2.33,
+    102.1,
+    220.64,
+    284.57,
+    399.03,
+    503.88,
+    607.28,
+    717.0,
+    844.87,
+    930.79,
+    999.34,
+    1058.76,
+    1143.46,
+    1234.18,
+    1128.87,
+    684.19,
+    539.76,
+    448.18,
+    319.69,
+    111.42,
+    48.06,
+    33.71,
+    -295.84,
+    -440.28,
+    -204.65,
+    -120.36,
+    -159.32,
+    -149.79
+   ],
+   "others": []
+  },
+  "TIC993007859-S101-0303": {
+   "signature": "6ee80fc5c419b4c03df56cebc22f806599725a430cafa1654325a40519389c5b",
+   "sha256": "ae978f2ace3bac64c4492265b1553410004e8b9a4590eb1f8ee152b99f000058",
+   "period": 2.6523048023204696,
+   "epoch": 4102.271669844877,
+   "primary": {
+    "total": 9,
+    "usable": 8,
+    "positive": 7,
+    "median": 259548.99,
+    "withoutLargest": 259079.71,
+    "events": [
+     {
+      "time": 4102.2716698,
+      "points": 30,
+      "depth": 306067.27
+     },
+     {
+      "time": 4104.9239746,
+      "points": 30,
+      "depth": 259079.71
+     },
+     {
+      "time": 4107.5762794,
+      "points": 30,
+      "depth": 3376.99
+     },
+     {
+      "time": 4110.2285843,
+      "points": 30,
+      "depth": 260018.27
+     },
+     {
+      "time": 4112.8808891,
+      "points": 0,
+      "depth": null
+     },
+     {
+      "time": 4115.5331939,
+      "points": 30,
+      "depth": 145486.16
+     },
+     {
+      "time": 4118.1854987,
+      "points": 30,
+      "depth": -97063.24
+     },
+     {
+      "time": 4120.8378035,
+      "points": 30,
+      "depth": 520156.8
+     },
+     {
+      "time": 4123.4901083,
+      "points": 30,
+      "depth": 549595.85
+     }
+    ]
+   },
+   "secondary": {
+    "total": 9,
+    "usable": 8,
+    "positive": 1,
+    "median": -69587.79,
+    "withoutLargest": -98716.2
+   },
+   "profile": [
+    17686.51,
+    -185175.74,
+    -94946.65,
+    73019.56,
+    215564.53,
+    86238.03,
+    -153813.74,
+    -10345.62,
+    -71353.85,
+    -116701.24,
+    -31901.6,
+    -122113.64,
+    428063.88,
+    298667.52,
+    282646.01,
+    226132.86,
+    183788.85,
+    49828.19,
+    276598.89,
+    150356.33,
+    189135.82,
+    65378.83,
+    -154177.94,
+    137022.15,
+    -231954.84,
+    -9692.12,
+    322692.7,
+    -226399.91,
+    -108213.79,
+    -137730.61,
+    -38135.04,
+    106161.41
+   ],
+   "others": []
+  },
+  "TIC996989762-S101-0303": {
+   "signature": "f6ef58959ac4e01fbb04035cb345674886263f3c5c0ce58b17d2c99c682f6165",
+   "sha256": "6a6aa8d7f241eec46558955d1707245ac332bf11ad141294147506a293c6dc2e",
+   "period": 4.968014498690741,
+   "epoch": 4105.565173512102,
+   "primary": {
+    "total": 4,
+    "usable": 3,
+    "positive": 3,
+    "median": 271419.32,
+    "withoutLargest": 182095.04,
+    "events": [
+     {
+      "time": 4105.5651735,
+      "points": 180,
+      "depth": 271419.32
+     },
+     {
+      "time": 4110.533188,
+      "points": 180,
+      "depth": 92770.75
+     },
+     {
+      "time": 4115.5012025,
+      "points": 180,
+      "depth": 286714.46
+     },
+     {
+      "time": 4120.469217,
+      "points": 180,
+      "depth": null
+     }
+    ]
+   },
+   "secondary": {
+    "total": 5,
+    "usable": 4,
+    "positive": 2,
+    "median": 45757.64,
+    "withoutLargest": -28097.13
+   },
+   "profile": [
+    -34114.74,
+    -299653.33,
+    -105240.34,
+    -453196.13,
+    8527.99,
+    135628.16,
+    -117162.63,
+    311446.67,
+    165062.69,
+    49940.57,
+    -163773.11,
+    186570.94,
+    177738.73,
+    -8318.33,
+    466129.41,
+    370468.13,
+    466583.3,
+    393338.52,
+    409776.75,
+    582414.38,
+    -232647.41,
+    128242.32,
+    199663.43,
+    317871.99,
+    134049.25,
+    469315.38,
+    140840.82,
+    -242942.92,
+    -460620.36,
+    -169354.94,
+    -302881.55,
+    -201798.89
+   ],
+   "others": []
+  },
+  "TIC327788541-S101-0303": {
+   "signature": "ef14af3e08bd8cce4ae97fc56e49b870ec0421f5fe32230af922ac2adaca83fd",
+   "sha256": "fc4c64041a3dcd8e19dc4f6b09b1977602a24a9e53393f3791aab5ca08fa9ab2",
+   "period": 4.008939851213276,
+   "epoch": 4103.889091468712,
+   "primary": {
+    "total": 6,
+    "usable": 5,
+    "positive": 5,
+    "median": 50981.92,
+    "withoutLargest": 39117.97,
+    "events": [
+     {
+      "time": 4103.8890915,
+      "points": 30,
+      "depth": 84504.59
+     },
+     {
+      "time": 4107.8980313,
+      "points": 30,
+      "depth": 23308.86
+     },
+     {
+      "time": 4111.9069712,
+      "points": 30,
+      "depth": null
+     },
+     {
+      "time": 4115.915911,
+      "points": 30,
+      "depth": 27254.03
+     },
+     {
+      "time": 4119.9248509,
+      "points": 30,
+      "depth": 54835.86
+     },
+     {
+      "time": 4123.9337907,
+      "points": 30,
+      "depth": 50981.92
+     }
+    ]
+   },
+   "secondary": {
+    "total": 6,
+    "usable": 5,
+    "positive": 3,
+    "median": 13340.59,
+    "withoutLargest": 1524.74
+   },
+   "profile": [
+    727.74,
+    12717.4,
+    -1251.36,
+    -24539.68,
+    20472.67,
+    20024.19,
+    -27093.42,
+    21691.95,
+    -12468.87,
+    -39833.74,
+    33665.25,
+    -7102.03,
+    42648.65,
+    32649.09,
+    61124.37,
+    69625.78,
+    -8001.79,
+    50094.84,
+    122206.03,
+    16998.7,
+    -26478.6,
+    5627.92,
+    -40544.31,
+    -560.63,
+    -9526.63,
+    29403.99,
+    -41911.22,
+    1863.11,
+    -42111.9,
+    -12933.71,
+    17378.65,
+    -53381.2
+   ],
+   "others": []
+  },
+  "TIC93709814-S101-0303": {
+   "signature": "377bfd3bb31761f437e2b947ea5c41643dd895240c74c8ac95b474d908291651",
+   "sha256": "29e481fa7f635ccf8e4cf5ec23b6ae95f1af697f5273d8068607969e15a4ea3b",
+   "period": 1.2933566005329247,
+   "epoch": 4101.861010791375,
+   "primary": {
+    "total": 19,
+    "usable": 16,
+    "positive": 14,
+    "median": 383.33,
+    "withoutLargest": 341.27,
+    "events": [
+     {
+      "time": 4101.8610108,
+      "points": 180,
+      "depth": 629.5
+     },
+     {
+      "time": 4103.1543674,
+      "points": 180,
+      "depth": 60.83
+     },
+     {
+      "time": 4104.447724,
+      "points": 180,
+      "depth": -154.23
+     },
+     {
+      "time": 4105.7410806,
+      "points": 180,
+      "depth": 894.25
+     },
+     {
+      "time": 4107.0344372,
+      "points": 108,
+      "depth": 304.66
+     },
+     {
+      "time": 4108.3277938,
+      "points": 180,
+      "depth": 911.92
+     },
+     {
+      "time": 4109.6211504,
+      "points": 180,
+      "depth": 425.39
+     },
+     {
+      "time": 4110.914507,
+      "points": 180,
+      "depth": 458.38
+     },
+     {
+      "time": 4112.2078636,
+      "points": 180,
+      "depth": null
+     },
+     {
+      "time": 4113.5012202,
+      "points": 0,
+      "depth": null
+     },
+     {
+      "time": 4114.7945768,
+      "points": 180,
+      "depth": 226.65
+     },
+     {
+      "time": 4116.0879334,
+      "points": 180,
+      "depth": 672.47
+     },
+     {
+      "time": 4117.38129,
+      "points": 180,
+      "depth": 703.61
+     },
+     {
+      "time": 4118.6746466,
+      "points": 180,
+      "depth": 145.95
+     },
+     {
+      "time": 4119.9680032,
+      "points": 145,
+      "depth": -107.54
+     },
+     {
+      "time": 4121.2613598,
+      "points": 180,
+      "depth": 341.27
+     },
+     {
+      "time": 4122.5547164,
+      "points": 180,
+      "depth": 541.68
+     },
+     {
+      "time": 4123.848073,
+      "points": 180,
+      "depth": 43.79
+     },
+     {
+      "time": 4125.1414296,
+      "points": 180,
+      "depth": null
+     }
+    ]
+   },
+   "secondary": {
+    "total": 19,
+    "usable": 16,
+    "positive": 11,
+    "median": 97.79,
+    "withoutLargest": 93.62
+   },
+   "profile": [
+    -88.81,
+    -124.95,
+    -102.94,
+    -93.09,
+    -5.45,
+    -34.47,
+    -46.64,
+    -75.81,
+    -86.24,
+    -59.73,
+    -31.65,
+    12.75,
+    175.42,
+    227.45,
+    245.07,
+    322.5,
+    376.66,
+    315.68,
+    270.93,
+    178.0,
+    48.3,
+    75.66,
+    -38.58,
+    -50.43,
+    -149.21,
+    -212.61,
+    -126.78,
+    -24.73,
+    19.62,
+    52.47,
+    10.32,
+    69.72
+   ],
+   "others": []
+  },
+  "TIC997250752-S101-0303": {
+   "signature": "eb2440af782988c0c1b011019a424778655afe6db5e339f7f68200ec1f57fc8c",
+   "sha256": "83fbab06100427bad53d6ceda66caefe7c324240ae5c7cdcaa10e5c726b9bcd0",
+   "period": 2.700866307756867,
+   "epoch": 4103.812453871642,
+   "primary": {
+    "total": 8,
+    "usable": 6,
+    "positive": 6,
+    "median": 87869.74,
+    "withoutLargest": 69520.73,
+    "events": [
+     {
+      "time": 4103.8124539,
+      "points": 180,
+      "depth": 158684.8
+     },
+     {
+      "time": 4106.5133202,
+      "points": 180,
+      "depth": 36123.05
+     },
+     {
+      "time": 4109.2141865,
+      "points": 180,
+      "depth": 106218.76
+     },
+     {
+      "time": 4111.9150528,
+      "points": 180,
+      "depth": null
+     },
+     {
+      "time": 4114.6159191,
+      "points": 180,
+      "depth": null
+     },
+     {
+      "time": 4117.3167854,
+      "points": 180,
+      "depth": 69520.73
+     },
+     {
+      "time": 4120.0176517,
+      "points": 113,
+      "depth": 22092.21
+     },
+     {
+      "time": 4122.718518,
+      "points": 180,
+      "depth": 214725.63
+     }
+    ]
+   },
+   "secondary": {
+    "total": 9,
+    "usable": 8,
+    "positive": 3,
+    "median": -16059.71,
+    "withoutLargest": -19742.52
+   },
+   "profile": [
+    -17640.92,
+    2820.63,
+    -33903.28,
+    74728.78,
+    -17587.61,
+    61333.38,
+    -50132.54,
+    -122712.7,
+    -28604.55,
+    -87634.41,
+    -38299.54,
+    -155103.11,
+    154702.02,
+    119328.7,
+    110622.64,
+    116223.35,
+    160754.93,
+    73285.48,
+    215870.23,
+    110351.02,
+    -12178.27,
+    -53401.01,
+    -66546.86,
+    -108241.01,
+    -152986.84,
+    -117850.0,
+    -15837.18,
+    107897.14,
+    -20466.44,
+    -69561.37,
+    59189.72,
+    94969.03
+   ],
+   "others": []
+  },
+  "TIC426976719-S101-0303": {
+   "signature": "a885bc51fc529be108a97817fff5429256756e43dc82b21f194d322285c174d5",
+   "sha256": "0df5065d16357ed5a43a48255d4496fe2ef88481bfcc0208da0d4f579324bb94",
+   "period": 11.460638213859816,
+   "epoch": 4101.1605184649225,
+   "primary": {
+    "total": 3,
+    "usable": 1,
+    "positive": 1,
+    "median": 248.61,
+    "withoutLargest": null,
+    "events": [
+     {
+      "time": 4101.1605185,
+      "points": 60,
+      "depth": null
+     },
+     {
+      "time": 4112.6211567,
+      "points": 58,
+      "depth": null
+     },
+     {
+      "time": 4124.0817949,
+      "points": 60,
+      "depth": 248.61
+     }
+    ]
+   },
+   "secondary": {
+    "total": 2,
+    "usable": 2,
+    "positive": 1,
+    "median": -114.55,
+    "withoutLargest": null
+   },
+   "profile": [
+    -27.51,
+    181.81,
+    -224.53,
+    -84.13,
+    210.42,
+    423.13,
+    -10.49,
+    -35.93,
+    305.55,
+    -176.52,
+    121.13,
+    431.99,
+    258.61,
+    790.77,
+    977.13,
+    360.36,
+    377.83,
+    812.62,
+    840.69,
+    181.85,
+    -390.63,
+    178.04,
+    332.03,
+    -152.26,
+    336.51,
+    -396.43,
+    -456.62,
+    -358.24,
+    16.83,
+    56.69,
+    -373.57,
+    75.59
+   ],
+   "others": []
+  },
+  "TIC167214117-S101-0303": {
+   "signature": "fbb7ab1f33c34f56649c4f77719baacee02b38035fb753cf24ddbeb42d6445d0",
+   "sha256": "1ce9d09da11fb2c6268e6cb988c8c8ccbdcd8c3d5019f3607930357ec0257b64",
+   "period": 6.074816285188377,
+   "epoch": 4101.125472213771,
+   "primary": {
+    "total": 5,
+    "usable": 1,
+    "positive": 1,
+    "median": 234288.4,
+    "withoutLargest": null,
+    "events": [
+     {
+      "time": 4101.1254722,
+      "points": 120,
+      "depth": null
+     },
+     {
+      "time": 4107.2002885,
+      "points": 7,
+      "depth": null
+     },
+     {
+      "time": 4113.2751048,
+      "points": 0,
+      "depth": null
+     },
+     {
+      "time": 4119.3499211,
+      "points": 119,
+      "depth": 234288.4
+     },
+     {
+      "time": 4125.4247374,
+      "points": 74,
+      "depth": null
+     }
+    ]
+   },
+   "secondary": {
+    "total": 4,
+    "usable": 4,
+    "positive": 2,
+    "median": 5628.57,
+    "withoutLargest": -35563.09
+   },
+   "profile": [
+    292071.95,
+    40712.81,
+    -25961.78,
+    -63632.62,
+    134835.48,
+    -105995.08,
+    99970.37,
+    -311457.59,
+    -80545.1,
+    207840.55,
+    -188397.79,
+    -165882.74,
+    218513.59,
+    125051.01,
+    562505.78,
+    124091.93,
+    309484.13,
+    -43211.52,
+    120216.28,
+    216892.05,
+    -69843.18,
+    114281.58,
+    -24641.89,
+    42873.86,
+    -33349.14,
+    31822.01,
+    -75441.6,
+    -0.0,
+    -17599.43,
+    23216.72,
+    -32213.98,
+    -99382.05
+   ],
+   "others": []
+  },
+  "TIC298122610-S101-0303": {
+   "signature": "e01c5f7b0666cff26688a6da936c3ef5f961c5f27b66a8460dfa18937429bbb8",
+   "sha256": "3861e63176fc1a528164ffb126561c0e1c3bc32d70ad36814c62c014b2eccfb6",
+   "period": 1.6357997774151023,
+   "epoch": 4101.3223888873,
+   "primary": {
+    "total": 16,
+    "usable": 12,
+    "positive": 10,
+    "median": 210.21,
+    "withoutLargest": 171.48,
+    "events": [
+     {
+      "time": 4101.3223889,
+      "points": 180,
+      "depth": null
+     },
+     {
+      "time": 4102.9581887,
+      "points": 180,
+      "depth": 248.95
+     },
+     {
+      "time": 4104.5939884,
+      "points": 180,
+      "depth": 358.85
+     },
+     {
+      "time": 4106.2297882,
+      "points": 180,
+      "depth": 171.48
+     },
+     {
+      "time": 4107.865588,
+      "points": 180,
+      "depth": 289.22
+     },
+     {
+      "time": 4109.5013878,
+      "points": 180,
+      "depth": 548.95
+     },
+     {
+      "time": 4111.1371876,
+      "points": 180,
+      "depth": 120.59
+     },
+     {
+      "time": 4112.7729873,
+      "points": 180,
+      "depth": null
+     },
+     {
+      "time": 4114.4087871,
+      "points": 180,
+      "depth": null
+     },
+     {
+      "time": 4116.0445869,
+      "points": 180,
+      "depth": 278.62
+     },
+     {
+      "time": 4117.6803867,
+      "points": 180,
+      "depth": 158.12
+     },
+     {
+      "time": 4119.3161864,
+      "points": 178,
+      "depth": 154.68
+     },
+     {
+      "time": 4120.9519862,
+      "points": 180,
+      "depth": -0.08
+     },
+     {
+      "time": 4122.587786,
+      "points": 180,
+      "depth": 285.49
+     },
+     {
+      "time": 4124.2235858,
+      "points": 180,
+      "depth": -69.45
+     },
+     {
+      "time": 4125.8593855,
+      "points": 124,
+      "depth": null
+     }
+    ]
+   },
+   "secondary": {
+    "total": 15,
+    "usable": 13,
+    "positive": 13,
+    "median": 236.29,
+    "withoutLargest": 193.2
+   },
+   "profile": [
+    -108.61,
+    -100.86,
+    2.83,
+    -184.07,
+    -175.64,
+    -243.84,
+    -177.8,
+    -79.53,
+    -47.62,
+    -35.31,
+    37.23,
+    -64.43,
+    93.05,
+    155.66,
+    113.0,
+    193.65,
+    286.41,
+    156.9,
+    134.59,
+    122.81,
+    42.3,
+    103.89,
+    23.49,
+    -20.62,
+    31.57,
+    -102.76,
+    -81.84,
+    -142.56,
+    -76.73,
+    -210.54,
+    -154.01,
+    -42.03
+   ],
+   "others": []
+  },
+  "TIC301685185-S101-0303": {
+   "signature": "b7c31e20dc754efebd5ecbe114b3899609e09116c5575515877b3448eb5c4edb",
+   "sha256": "e72d8be955e4c42abbab0883ce510984c7117f5a7913f7878e526a1efcb62582",
+   "period": 2.303694010512023,
+   "epoch": 4101.909798318414,
+   "primary": {
+    "total": 11,
+    "usable": 10,
+    "positive": 10,
+    "median": 3819.38,
+    "withoutLargest": 2971.71,
+    "events": [
+     {
+      "time": 4101.9097983,
+      "points": 30,
+      "depth": 2971.71
+     },
+     {
+      "time": 4104.2134923,
+      "points": 30,
+      "depth": 757.3
+     },
+     {
+      "time": 4106.5171863,
+      "points": 30,
+      "depth": 1191.44
+     },
+     {
+      "time": 4108.8208803,
+      "points": 30,
+      "depth": 223.66
+     },
+     {
+      "time": 4111.1245744,
+      "points": 30,
+      "depth": 2785.45
+     },
+     {
+      "time": 4113.4282684,
+      "points": 0,
+      "depth": null
+     },
+     {
+      "time": 4115.7319624,
+      "points": 30,
+      "depth": 4841.46
+     },
+     {
+      "time": 4118.0356564,
+      "points": 30,
+      "depth": 7668.86
+     },
+     {
+      "time": 4120.3393504,
+      "points": 30,
+      "depth": 10359.19
+     },
+     {
+      "time": 4122.6430444,
+      "points": 30,
+      "depth": 4667.04
+     },
+     {
+      "time": 4124.9467384,
+      "points": 30,
+      "depth": 4972.62
+     }
+    ]
+   },
+   "secondary": {
+    "total": 10,
+    "usable": 9,
+    "positive": 6,
+    "median": 2633.17,
+    "withoutLargest": 1882.2
+   },
+   "profile": [
+    1966.23,
+    3031.81,
+    2679.07,
+    1037.15,
+    -5321.83,
+    -1424.62,
+    1863.85,
+    146.87,
+    136.81,
+    2146.59,
+    694.09,
+    -3340.05,
+    6926.14,
+    -1477.84,
+    1074.78,
+    732.17,
+    7743.93,
+    2247.07,
+    8511.87,
+    11792.61,
+    -2834.91,
+    -946.07,
+    9533.08,
+    -3198.16,
+    -2713.31,
+    3054.25,
+    -6375.42,
+    -1093.32,
+    -2765.41,
+    7247.82,
+    -1286.73,
+    1271.3
+   ],
+   "others": []
+  },
+  "TIC901524014-S101-0303": {
+   "signature": "d0facdac90aa3a06d472108ece6d4dfabb922a1ea2d0261a99a9b75f2e329861",
+   "sha256": "8bb2ada30e85d501763f6e850baddd7fa58d0705bf9f4161f5bbf004bd9449fb",
+   "period": 3.6412720066751234,
+   "epoch": 4104.222488463982,
+   "primary": {
+    "total": 6,
+    "usable": 6,
+    "positive": 6,
+    "median": 104295.58,
+    "withoutLargest": 87398.11,
+    "events": [
+     {
+      "time": 4104.2224885,
+      "points": 120,
+      "depth": 41751.8
+     },
+     {
+      "time": 4107.8637605,
+      "points": 120,
+      "depth": 251954.74
+     },
+     {
+      "time": 4111.5050325,
+      "points": 120,
+      "depth": 121193.06
+     },
+     {
+      "time": 4115.1463045,
+      "points": 120,
+      "depth": 542746.59
+     },
+     {
+      "time": 4118.7875765,
+      "points": 120,
+      "depth": 26146.11
+     },
+     {
+      "time": 4122.4288485,
+      "points": 120,
+      "depth": 87398.11
+     }
+    ]
+   },
+   "secondary": {
+    "total": 7,
+    "usable": 6,
+    "positive": 2,
+    "median": -33638.82,
+    "withoutLargest": -56889.84
+   },
+   "profile": [
+    143214.88,
+    -509.56,
+    -54376.37,
+    347047.72,
+    -143449.36,
+    5248.67,
+    321717.33,
+    43597.61,
+    145585.14,
+    -104802.62,
+    -257058.66,
+    -146582.86,
+    378669.9,
+    323058.47,
+    202669.65,
+    190027.4,
+    205707.02,
+    137732.32,
+    242548.76,
+    52227.53,
+    -137743.74,
+    -29736.49,
+    80798.36,
+    -194808.25,
+    -79963.35,
+    167727.5,
+    122085.66,
+    49500.33,
+    -183691.12,
+    248006.29,
+    250567.98,
+    -100727.46
+   ],
+   "others": []
+  },
+  "TIC998437807-S101-0303": {
+   "signature": "b11ebf3de24391a3cdf81c39b9d6917f62966c0313027f0fb1409e827b823825",
+   "sha256": "bbdc4d084420bd0ac005e526f01a90981d35848b360d971466a42461c1dc7463",
+   "period": 3.482648061866042,
+   "epoch": 4104.518268212934,
+   "primary": {
+    "total": 6,
+    "usable": 6,
+    "positive": 6,
+    "median": 99633.32,
+    "withoutLargest": 94242.17,
+    "events": [
+     {
+      "time": 4104.5182682,
+      "points": 180,
+      "depth": 156912.85
+     },
+     {
+      "time": 4108.0009163,
+      "points": 180,
+      "depth": 94242.17
+     },
+     {
+      "time": 4111.4835643,
+      "points": 180,
+      "depth": 226474.77
+     },
+     {
+      "time": 4114.9662124,
+      "points": 180,
+      "depth": 71843.39
+     },
+     {
+      "time": 4118.4488605,
+      "points": 180,
+      "depth": 28322.95
+     },
+     {
+      "time": 4121.9315085,
+      "points": 180,
+      "depth": 105024.46
+     }
+    ]
+   },
+   "secondary": {
+    "total": 7,
+    "usable": 5,
+    "positive": 1,
+    "median": -66317.82,
+    "withoutLargest": -68890.96
+   },
+   "profile": [
+    -40031.98,
+    -70876.19,
+    62012.21,
+    -32345.13,
+    113302.93,
+    -36048.69,
+    -61918.48,
+    103222.81,
+    -37201.7,
+    -59850.61,
+    -45425.96,
+    138438.44,
+    163501.37,
+    72393.23,
+    175977.45,
+    53843.46,
+    91851.55,
+    93032.16,
+    51250.6,
+    374357.58,
+    139028.79,
+    132277.63,
+    90006.89,
+    157980.84,
+    -41784.64,
+    -24637.66,
+    74116.37,
+    -19528.69,
+    -80564.26,
+    -6922.28,
+    -135523.51,
+    -34099.5
+   ],
+   "others": []
+  },
+  "TIC426024328-S101-0303": {
+   "signature": "663f966914adf761654e5e6a806732886f0cd569ff15ae4539c1ba318c9dcdd9",
+   "sha256": "ed98241251219c5e3ee2e9c774b4fda406ef56e8c1a2bf92b15a58f4fd3084db",
+   "period": 1.0073038133770909,
+   "epoch": 4101.750571667282,
+   "primary": {
+    "total": 24,
+    "usable": 22,
+    "positive": 22,
+    "median": 11643.89,
+    "withoutLargest": 11390.99,
+    "events": [
+     {
+      "time": 4101.7505717,
+      "points": 60,
+      "depth": 4740.63
+     },
+     {
+      "time": 4102.7578755,
+      "points": 60,
+      "depth": 6115.74
+     },
+     {
+      "time": 4103.7651793,
+      "points": 60,
+      "depth": 5903.19
+     },
+     {
+      "time": 4104.7724831,
+      "points": 60,
+      "depth": 4340.7
+     },
+     {
+      "time": 4105.7797869,
+      "points": 60,
+      "depth": 7345.14
+     },
+     {
+      "time": 4106.7870907,
+      "points": 60,
+      "depth": 12573.92
+     },
+     {
+      "time": 4107.7943945,
+      "points": 60,
+      "depth": 13625.17
+     },
+     {
+      "time": 4108.8016984,
+      "points": 60,
+      "depth": 11388.25
+     },
+     {
+      "time": 4109.8090022,
+      "points": 60,
+      "depth": 11896.79
+     },
+     {
+      "time": 4110.816306,
+      "points": 60,
+      "depth": 12407.63
+     },
+     {
+      "time": 4111.8236098,
+      "points": 60,
+      "depth": 11390.99
+     },
+     {
+      "time": 4112.8309136,
+      "points": 0,
+      "depth": null
+     },
+     {
+      "time": 4113.8382174,
+      "points": 0,
+      "depth": null
+     },
+     {
+      "time": 4114.8455212,
+      "points": 60,
+      "depth": 6880.2
+     },
+     {
+      "time": 4115.8528251,
+      "points": 60,
+      "depth": 7286.37
+     },
+     {
+      "time": 4116.8601289,
+      "points": 60,
+      "depth": 11292.62
+     },
+     {
+      "time": 4117.8674327,
+      "points": 60,
+      "depth": 12023.12
+     },
+     {
+      "time": 4118.8747365,
+      "points": 60,
+      "depth": 11080.76
+     },
+     {
+      "time": 4119.8820403,
+      "points": 57,
+      "depth": 12974.33
+     },
+     {
+      "time": 4120.8893441,
+      "points": 60,
+      "depth": 16093.55
+     },
+     {
+      "time": 4121.8966479,
+      "points": 60,
+      "depth": 16242.16
+     },
+     {
+      "time": 4122.9039517,
+      "points": 60,
+      "depth": 15363.25
+     },
+     {
+      "time": 4123.9112556,
+      "points": 60,
+      "depth": 14826.91
+     },
+     {
+      "time": 4124.9185594,
+      "points": 60,
+      "depth": 16991.22
+     }
+    ]
+   },
+   "secondary": {
+    "total": 24,
+    "usable": 19,
+    "positive": 18,
+    "median": 5242.97,
+    "withoutLargest": 4958.91
+   },
+   "profile": [
+    1259.99,
+    907.05,
+    140.24,
+    -1278.75,
+    -2487.05,
+    -3038.39,
+    -4515.5,
+    -5067.52,
+    -4668.4,
+    -3334.62,
+    -1409.89,
+    870.16,
+    2400.14,
+    4614.14,
+    6274.7,
+    8125.54,
+    8111.48,
+    7162.61,
+    4966.6,
+    3268.39,
+    503.81,
+    -2032.31,
+    -4278.43,
+    -6519.06,
+    -8226.21,
+    -8433.03,
+    -7765.4,
+    -6323.55,
+    -3849.22,
+    -1216.44,
+    1592.37,
+    4772.02
+   ],
+   "others": []
+  },
+  "TIC996658260-S101-0303": {
+   "signature": "0c01cb76070c9d04b5048f43cae09ebb0ba451bb8ca660195c18ce7d26deeae9",
+   "sha256": "6b9ada95e54b12fb523880afd2dc94d21692ac31cf13a127b5e1b102bf78372e",
+   "period": 5.032488416694872,
+   "epoch": 4104.964981536832,
+   "primary": {
+    "total": 5,
+    "usable": 4,
+    "positive": 4,
+    "median": 173808.42,
+    "withoutLargest": 142780.45,
+    "events": [
+     {
+      "time": 4104.9649815,
+      "points": 60,
+      "depth": 204836.38
+     },
+     {
+      "time": 4109.99747,
+      "points": 60,
+      "depth": 81445.32
+     },
+     {
+      "time": 4115.0299584,
+      "points": 60,
+      "depth": 569260.04
+     },
+     {
+      "time": 4120.0624468,
+      "points": 20,
+      "depth": null
+     },
+     {
+      "time": 4125.0949352,
+      "points": 60,
+      "depth": 142780.45
+     }
+    ]
+   },
+   "secondary": {
+    "total": 5,
+    "usable": 4,
+    "positive": 3,
+    "median": 31891.53,
+    "withoutLargest": 9861.17
+   },
+   "profile": [
+    -171335.57,
+    292327.3,
+    -158585.48,
+    -140268.95,
+    144085.8,
+    -170344.22,
+    191642.74,
+    13235.02,
+    -401700.62,
+    96072.32,
+    -175904.0,
+    -237566.67,
+    317326.24,
+    395451.82,
+    232743.34,
+    84503.61,
+    24919.13,
+    498697.86,
+    302675.68,
+    232933.01,
+    -122120.93,
+    15914.71,
+    -78202.43,
+    -127102.74,
+    32109.92,
+    -168867.79,
+    -117623.56,
+    82957.28,
+    268712.49,
+    -101615.11,
+    1541.67,
+    172652.81
+   ],
+   "others": []
+  },
+  "TIC447785589-S101-0303": {
+   "signature": "5da03bc2a852c51a5b4324b31a4a1d8858eb928ad5cf36c67132926df7e1f8c0",
+   "sha256": "38aa3c00a2160019d7e10e2bec954562feb06aae7458acb858f7356fb542a18b",
+   "period": 1.3403796967556216,
+   "epoch": 4101.644597811485,
+   "primary": {
+    "total": 18,
+    "usable": 15,
+    "positive": 11,
+    "median": 291.77,
+    "withoutLargest": 285.13,
+    "events": [
+     {
+      "time": 4101.6445978,
+      "points": 120,
+      "depth": 334.4
+     },
+     {
+      "time": 4102.9849775,
+      "points": 120,
+      "depth": -21.58
+     },
+     {
+      "time": 4104.3253572,
+      "points": 120,
+      "depth": 740.5
+     },
+     {
+      "time": 4105.6657369,
+      "points": 120,
+      "depth": 400.71
+     },
+     {
+      "time": 4107.0061166,
+      "points": 96,
+      "depth": null
+     },
+     {
+      "time": 4108.3464963,
+      "points": 120,
+      "depth": -14.58
+     },
+     {
+      "time": 4109.686876,
+      "points": 120,
+      "depth": 536.16
+     },
+     {
+      "time": 4111.0272557,
+      "points": 120,
+      "depth": -12.25
+     },
+     {
+      "time": 4112.3676354,
+      "points": 120,
+      "depth": 278.5
+     },
+     {
+      "time": 4113.7080151,
+      "points": 0,
+      "depth": null
+     },
+     {
+      "time": 4115.0483948,
+      "points": 120,
+      "depth": 208.43
+     },
+     {
+      "time": 4116.3887745,
+      "points": 120,
+      "depth": -231.93
+     },
+     {
+      "time": 4117.7291542,
+      "points": 120,
+      "depth": 291.77
+     },
+     {
+      "time": 4119.0695339,
+      "points": 120,
+      "depth": 311.47
+     },
+     {
+      "time": 4120.4099136,
+      "points": 120,
+      "depth": null
+     },
+     {
+      "time": 4121.7502933,
+      "points": 120,
+      "depth": 563.92
+     },
+     {
+      "time": 4123.090673,
+      "points": 120,
+      "depth": 217.74
+     },
+     {
+      "time": 4124.4310527,
+      "points": 120,
+      "depth": 540.09
+     }
+    ]
+   },
+   "secondary": {
+    "total": 18,
+    "usable": 16,
+    "positive": 11,
+    "median": 123.26,
+    "withoutLargest": 85.05
+   },
+   "profile": [
+    -193.92,
+    -110.07,
+    -265.75,
+    498.14,
+    -36.29,
+    -4.03,
+    126.6,
+    340.98,
+    -72.72,
+    -238.62,
+    -327.44,
+    108.71,
+    323.13,
+    322.38,
+    418.33,
+    351.28,
+    156.82,
+    284.01,
+    273.83,
+    273.67,
+    -289.51,
+    -167.01,
+    -63.06,
+    72.58,
+    -103.3,
+    -28.83,
+    -279.86,
+    -185.19,
+    158.27,
+    342.97,
+    101.21,
+    -27.83
+   ],
+   "others": []
+  },
+  "TIC407576351-S101-0303": {
+   "signature": "c361aa5b4901f59a9e5c58d424326beb64eb6af39e4e70af0a8c7fb5628827b8",
+   "sha256": "7b9917ef6689731b0afca219136895aa283dce41911a4799ce9e5c2927d5eda0",
+   "period": 6.484441992257097,
+   "epoch": 4105.883297945993,
+   "primary": {
+    "total": 4,
+    "usable": 2,
+    "positive": 1,
+    "median": 295.04,
+    "withoutLargest": null,
+    "events": [
+     {
+      "time": 4105.8832979,
+      "points": 60,
+      "depth": 599.07
+     },
+     {
+      "time": 4112.3677399,
+      "points": 60,
+      "depth": null
+     },
+     {
+      "time": 4118.8521819,
+      "points": 60,
+      "depth": -9.0
+     },
+     {
+      "time": 4125.3366239,
+      "points": 60,
+      "depth": null
+     }
+    ]
+   },
+   "secondary": {
+    "total": 4,
+    "usable": 4,
+    "positive": 3,
+    "median": 92.6,
+    "withoutLargest": 79.64
+   },
+   "profile": [
+    -3529.45,
+    -303.57,
+    1445.95,
+    981.85,
+    -1088.33,
+    -3470.1,
+    -185.35,
+    1249.67,
+    1525.11,
+    -267.25,
+    -1548.28,
+    -131.87,
+    2837.91,
+    3066.8,
+    267.6,
+    235.18,
+    452.36,
+    3037.08,
+    3082.18,
+    3030.05,
+    250.48,
+    -290.98,
+    785.37,
+    1097.74,
+    790.04,
+    -892.35,
+    562.31,
+    919.54,
+    -289.11,
+    -1028.24,
+    -233.94,
+    -9.45
+   ],
+   "others": []
+  },
+  "TIC241734596-S101-0303": {
+   "signature": "352a9bdb7a4c45eeedc8c3589b7ed9a12acc9c0ad0ad0f64148e86597d891a4e",
+   "sha256": "e3fdaf9746c79662d969090b2d2d11c99044afe7743cac9c14812b228e3dd957",
+   "period": 3.1912147849876047,
+   "epoch": 4102.41816043977,
+   "primary": {
+    "total": 8,
+    "usable": 8,
+    "positive": 7,
+    "median": 236.09,
+    "withoutLargest": 214.63,
+    "events": [
+     {
+      "time": 4102.4181604,
+      "points": 180,
+      "depth": -55.22
+     },
+     {
+      "time": 4105.6093752,
+      "points": 180,
+      "depth": 211.24
+     },
+     {
+      "time": 4108.80059,
+      "points": 180,
+      "depth": 59.02
+     },
+     {
+      "time": 4111.9918048,
+      "points": 180,
+      "depth": 551.88
+     },
+     {
+      "time": 4115.1830196,
+      "points": 180,
+      "depth": 257.56
+     },
+     {
+      "time": 4118.3742344,
+      "points": 180,
+      "depth": 312.7
+     },
+     {
+      "time": 4121.5654491,
+      "points": 180,
+      "depth": 214.63
+     },
+     {
+      "time": 4124.7566639,
+      "points": 180,
+      "depth": 275.14
+     }
+    ]
+   },
+   "secondary": {
+    "total": 7,
+    "usable": 5,
+    "positive": 2,
+    "median": -86.23,
+    "withoutLargest": -110.0
+   },
+   "profile": [
+    30.74,
+    -25.21,
+    -61.43,
+    42.59,
+    8.62,
+    -112.6,
+    -113.47,
+    -272.55,
+    -97.03,
+    -53.85,
+    37.3,
+    48.26,
+    247.13,
+    221.64,
+    125.31,
+    121.59,
+    125.52,
+    153.01,
+    163.02,
+    158.59,
+    5.29,
+    -37.7,
+    8.42,
+    -0.93,
+    -26.04,
+    -60.21,
+    -69.42,
+    -61.54,
+    15.96,
+    -9.01,
+    -62.51,
+    16.11
+   ],
+   "others": []
+  },
+  "TIC1988277896-S101-0303": {
+   "signature": "7851907603dd3908c955358bcd609b8fbd6b48237174013fdfb922c84fba8ce8",
+   "sha256": "b742f08fe7d19176757b349d431d9186ab1192d769a1f4071a3aac885f191e73",
+   "period": 8.93804377938846,
+   "epoch": 4109.5405927092115,
+   "primary": {
+    "total": 2,
+    "usable": 2,
+    "positive": 2,
+    "median": 938786.57,
+    "withoutLargest": null,
+    "events": [
+     {
+      "time": 4109.5405927,
+      "points": 30,
+      "depth": 838646.78
+     },
+     {
+      "time": 4118.4786365,
+      "points": 30,
+      "depth": 1038926.37
+     }
+    ]
+   },
+   "secondary": {
+    "total": 3,
+    "usable": 2,
+    "positive": 0,
+    "median": -182988.25,
+    "withoutLargest": null
+   },
+   "profile": [
+    128801.42,
+    -597572.19,
+    -95605.3,
+    365661.62,
+    171993.84,
+    979666.15,
+    1051233.17,
+    -378433.84,
+    -1030408.78,
+    -431095.67,
+    -88280.85,
+    322971.45,
+    899940.77,
+    366686.34,
+    1232927.48,
+    663398.83,
+    719731.66,
+    1285087.18,
+    681689.16,
+    1089951.59,
+    162624.28,
+    194861.62,
+    -981686.31,
+    426833.29,
+    -693882.78,
+    544568.35,
+    -254183.06,
+    -607030.71,
+    -339047.48,
+    -865227.43,
+    -622220.49,
+    141326.18
+   ],
+   "others": []
+  },
+  "TIC1210315897-S101-0303": {
+   "signature": "147acfa9d5290b62052da8dbd85077ec70ead9bc3ad227d3e9b805816f81bdd3",
+   "sha256": "3dadf37d8822a151e246707a10362d89db10d095ae5765ae10fa73f336498e46",
+   "period": 2.041059214829315,
+   "epoch": 4101.522694032664,
+   "primary": {
+    "total": 12,
+    "usable": 10,
+    "positive": 8,
+    "median": 264243.42,
+    "withoutLargest": 203501.54,
+    "events": [
+     {
+      "time": 4101.522694,
+      "points": 120,
+      "depth": -133359.57
+     },
+     {
+      "time": 4103.5637532,
+      "points": 120,
+      "depth": 401858.72
+     },
+     {
+      "time": 4105.6048125,
+      "points": 120,
+      "depth": 58519.71
+     },
+     {
+      "time": 4107.6458717,
+      "points": 120,
+      "depth": -191992.02
+     },
+     {
+      "time": 4109.6869309,
+      "points": 120,
+      "depth": 324985.3
+     },
+     {
+      "time": 4111.7279901,
+      "points": 120,
+      "depth": 383337.19
+     },
+     {
+      "time": 4113.7690493,
+      "points": 0,
+      "depth": null
+     },
+     {
+      "time": 4115.8101085,
+      "points": 120,
+      "depth": 712069.89
+     },
+     {
+      "time": 4117.8511678,
+      "points": 120,
+      "depth": 740799.69
+     },
+     {
+      "time": 4119.892227,
+      "points": 117,
+      "depth": null
+     },
+     {
+      "time": 4121.9332862,
+      "points": 120,
+      "depth": 65292.98
+     },
+     {
+      "time": 4123.9743454,
+      "points": 120,
+      "depth": 203501.54
+     }
+    ]
+   },
+   "secondary": {
+    "total": 12,
+    "usable": 11,
+    "positive": 9,
+    "median": 164482.28,
+    "withoutLargest": 144977.61
+   },
+   "profile": [
+    49283.86,
+    258353.81,
+    118571.51,
+    -154273.11,
+    -165407.48,
+    -119555.97,
+    32221.9,
+    -43636.15,
+    12518.25,
+    -120141.23,
+    97561.02,
+    3828.64,
+    427175.64,
+    66690.96,
+    576649.85,
+    240389.84,
+    329088.13,
+    -86929.7,
+    139817.13,
+    524793.66,
+    -256292.69,
+    203499.99,
+    -96518.79,
+    20417.26,
+    177909.46,
+    23199.08,
+    196811.33,
+    -151176.93,
+    -230591.24,
+    -47333.15,
+    179334.59,
+    -156245.07
+   ],
+   "others": []
+  },
+  "TIC242120692-S101-0303": {
+   "signature": "6e3852a71e2d10c639e9d830bb3c562d12dc17ac5506febef00ef1ea6bb79252",
+   "sha256": "0f2fd89d65ebc140625caa7e8fae11afda63eced916d546523c109aab8b4afb6",
+   "period": 1.7668429344020729,
+   "epoch": 4102.081041519379,
+   "primary": {
+    "total": 14,
+    "usable": 10,
+    "positive": 10,
+    "median": 4610.86,
+    "withoutLargest": 4404.68,
+    "events": [
+     {
+      "time": 4102.0810415,
+      "points": 180,
+      "depth": 4817.04
+     },
+     {
+      "time": 4103.8478845,
+      "points": 180,
+      "depth": 4939.09
+     },
+     {
+      "time": 4105.6147274,
+      "points": 179,
+      "depth": 3786.15
+     },
+     {
+      "time": 4107.3815703,
+      "points": 168,
+      "depth": null
+     },
+     {
+      "time": 4109.1484133,
+      "points": 180,
+      "depth": 6303.16
+     },
+     {
+      "time": 4110.9152562,
+      "points": 180,
+      "depth": 4362.47
+     },
+     {
+      "time": 4112.6820991,
+      "points": 0,
+      "depth": null
+     },
+     {
+      "time": 4114.4489421,
+      "points": 180,
+      "depth": null
+     },
+     {
+      "time": 4116.215785,
+      "points": 180,
+      "depth": 6255.61
+     },
+     {
+      "time": 4117.9826279,
+      "points": 180,
+      "depth": 4404.68
+     },
+     {
+      "time": 4119.7494709,
+      "points": 174,
+      "depth": null
+     },
+     {
+      "time": 4121.5163138,
+      "points": 180,
+      "depth": 2217.1
+     },
+     {
+      "time": 4123.2831567,
+      "points": 180,
+      "depth": 5035.22
+     },
+     {
+      "time": 4125.0499997,
+      "points": 180,
+      "depth": 4251.22
+     }
+    ]
+   },
+   "secondary": {
+    "total": 14,
+    "usable": 12,
+    "positive": 1,
+    "median": -4376.41,
+    "withoutLargest": -4811.12
+   },
+   "profile": [
+    -1575.12,
+    1175.9,
+    263.94,
+    754.5,
+    1858.92,
+    2288.24,
+    1272.14,
+    2004.47,
+    1553.15,
+    2263.55,
+    4770.55,
+    4303.55,
+    6839.96,
+    7450.82,
+    7906.61,
+    7236.46,
+    7275.2,
+    6986.42,
+    7270.83,
+    7411.13,
+    6817.3,
+    6407.05,
+    4222.35,
+    2765.46,
+    2491.7,
+    735.76,
+    1206.44,
+    1870.38,
+    -1138.8,
+    -1482.54,
+    -1100.32,
+    -2022.97
+   ],
+   "others": []
+  },
+  "TIC423765019-S107-0309": {
+   "signature": "ea7499a75e32c736d69f5af7487ac7efe38bd9ceee6462a1ebf0227e815f8613",
+   "sha256": "dd8ee4e9b852a1622efe0211142e8596ee21d8ab0341bd9a1372bdfaea0c97fc",
+   "period": 2.031170603634102,
+   "epoch": 4266.366879456544,
+   "primary": {
+    "total": 13,
+    "usable": 9,
+    "positive": 7,
+    "median": 436.71,
+    "withoutLargest": 328.96,
+    "events": [
+     {
+      "time": 4266.3668795,
+      "points": 30,
+      "depth": 1042.82
+     },
+     {
+      "time": 4268.3980501,
+      "points": 30,
+      "depth": -28.79
+     },
+     {
+      "time": 4270.4292207,
+      "points": 30,
+      "depth": 852.14
+     },
+     {
+      "time": 4272.4603913,
+      "points": 30,
+      "depth": 849.73
+     },
+     {
+      "time": 4274.4915619,
+      "points": 29,
+      "depth": 134.82
+     },
+     {
+      "time": 4276.5227325,
+      "points": 0,
+      "depth": null
+     },
+     {
+      "time": 4278.5539031,
+      "points": 0,
+      "depth": null
+     },
+     {
+      "time": 4280.5850737,
+      "points": 29,
+      "depth": 221.22
+     },
+     {
+      "time": 4282.6162443,
+      "points": 1,
+      "depth": null
+     },
+     {
+      "time": 4284.6474149,
+      "points": 30,
+      "depth": 474.68
+     },
+     {
+      "time": 4286.6785855,
+      "points": 30,
+      "depth": -97.78
+     },
+     {
+      "time": 4288.7097561,
+      "points": 28,
+      "depth": 436.71
+     },
+     {
+      "time": 4290.7409267,
+      "points": 3,
+      "depth": null
+     }
+    ]
+   },
+   "secondary": {
+    "total": 13,
+    "usable": 9,
+    "positive": 8,
+    "median": 165.35,
+    "withoutLargest": 149.06
+   },
+   "profile": [
+    177.31,
+    0.0,
+    -181.75,
+    133.95,
+    -494.14,
+    350.18,
+    -293.54,
+    -162.8,
+    -226.79,
+    -577.13,
+    138.12,
+    282.46,
+    0.0,
+    465.59,
+    429.34,
+    530.76,
+    872.42,
+    81.07,
+    -178.8,
+    595.29,
+    -116.22,
+    -296.29,
+    -172.95,
+    83.3,
+    0.0,
+    147.79,
+    -42.6,
+    -239.35,
+    209.83,
+    -148.1,
+    -227.78,
+    222.06
+   ],
+   "others": []
+  },
+  "TIC632191421-S107-0309": {
+   "signature": "c5006f5d3159ccd454d23d4e665bbd0d8c93bfcb58844fcb882e1fa48732f5f9",
+   "sha256": "a75602864e3f60cbada305eaba599a05ac24f868089c10c99787dd9aa84748cf",
+   "period": 2.1946342236021468,
+   "epoch": 4267.102126658106,
+   "primary": {
+    "total": 11,
+    "usable": 9,
+    "positive": 9,
+    "median": 154411.49,
+    "withoutLargest": 120711.85,
+    "events": [
+     {
+      "time": 4267.1021267,
+      "points": 30,
+      "depth": 87012.2
+     },
+     {
+      "time": 4269.2967609,
+      "points": 30,
+      "depth": 206570.79
+     },
+     {
+      "time": 4271.4913951,
+      "points": 30,
+      "depth": 222811.89
+     },
+     {
+      "time": 4273.6860293,
+      "points": 30,
+      "depth": 229877.08
+     },
+     {
+      "time": 4275.8806636,
+      "points": 29,
+      "depth": null
+     },
+     {
+      "time": 4278.0752978,
+      "points": 0,
+      "depth": null
+     },
+     {
+      "time": 4280.269932,
+      "points": 30,
+      "depth": 84325.27
+     },
+     {
+      "time": 4282.4645662,
+      "points": 27,
+      "depth": 22181.62
+     },
+     {
+      "time": 4284.6592004,
+      "points": 30,
+      "depth": 191529.17
+     },
+     {
+      "time": 4286.8538347,
+      "points": 30,
+      "depth": 154411.49
+     },
+     {
+      "time": 4289.0484689,
+      "points": 28,
+      "depth": 65090.35
+     }
+    ]
+   },
+   "secondary": {
+    "total": 12,
+    "usable": 9,
+    "positive": 5,
+    "median": 28481.53,
+    "withoutLargest": 7963.86
+   },
+   "profile": [
+    169966.97,
+    -59395.03,
+    -67260.71,
+    -188567.19,
+    -32121.1,
+    -54495.34,
+    -57793.08,
+    2988.77,
+    -99196.74,
+    51334.64,
+    -6443.58,
+    -68051.71,
+    84089.07,
+    83077.49,
+    98587.7,
+    110105.14,
+    -2876.03,
+    109388.8,
+    22273.76,
+    153819.02,
+    -38662.89,
+    22503.16,
+    -118847.99,
+    -67524.86,
+    119442.82,
+    -11501.42,
+    -77053.0,
+    33939.01,
+    -58928.12,
+    68125.71,
+    -42962.18,
+    -4464.3
+   ],
+   "others": []
+  },
+  "TIC12420894-S107-0309": {
+   "signature": "2e80c4c5c1e3ce3348493f60e07e6dbb865304dd07bf85458aba0e995559f519",
+   "sha256": "775d8bee7e724a3593ededb597af8426b39bc288bbab64b8e2563cb9a42c2cf4",
+   "period": 8.891985842659805,
+   "epoch": 4269.519280652,
+   "primary": {
+    "total": 3,
+    "usable": 2,
+    "positive": 2,
+    "median": 975.61,
+    "withoutLargest": null,
+    "events": [
+     {
+      "time": 4269.5192807,
+      "points": 180,
+      "depth": 1002.94
+     },
+     {
+      "time": 4278.4112665,
+      "points": 0,
+      "depth": null
+     },
+     {
+      "time": 4287.3032523,
+      "points": 180,
+      "depth": 948.27
+     }
+    ]
+   },
+   "secondary": {
+    "total": 3,
+    "usable": 2,
+    "positive": 2,
+    "median": 62.51,
+    "withoutLargest": null
+   },
+   "profile": [
+    558.33,
+    422.59,
+    216.29,
+    267.03,
+    0.0,
+    -94.19,
+    -287.59,
+    -65.11,
+    109.8,
+    158.04,
+    327.91,
+    190.4,
+    443.58,
+    534.77,
+    734.5,
+    902.09,
+    1043.89,
+    1069.06,
+    664.0,
+    578.59,
+    -198.81,
+    -492.44,
+    -660.27,
+    -706.78,
+    -703.41,
+    -841.89,
+    -637.73,
+    -346.84,
+    -41.63,
+    71.61,
+    80.96,
+    -112.53
+   ],
+   "others": []
+  },
+  "TIC66465945-S107-0309": {
+   "signature": "7be312fb8f7db4160e118288d1896797a00a9b8cc9f119ba72b12465d6bdaabb",
+   "sha256": "5e6f358e39675d2edab7078775f9bd1a8c06bb4554d64b56c9dc7abdb2bb60b6",
+   "period": 8.064407675489887,
+   "epoch": 4270.70719860624,
+   "primary": {
+    "total": 3,
+    "usable": 2,
+    "positive": 2,
+    "median": 991.66,
+    "withoutLargest": null,
+    "events": [
+     {
+      "time": 4270.7071986,
+      "points": 180,
+      "depth": 1353.12
+     },
+     {
+      "time": 4278.7716063,
+      "points": 0,
+      "depth": null
+     },
+     {
+      "time": 4286.836014,
+      "points": 155,
+      "depth": 630.21
+     }
+    ]
+   },
+   "secondary": {
+    "total": 3,
+    "usable": 3,
+    "positive": 0,
+    "median": -2.07,
+    "withoutLargest": -204.52
+   },
+   "profile": [
+    151.91,
+    124.51,
+    114.11,
+    102.27,
+    85.55,
+    73.37,
+    9.39,
+    71.94,
+    23.91,
+    179.68,
+    -70.39,
+    340.46,
+    1608.03,
+    771.1,
+    1430.23,
+    829.78,
+    1196.77,
+    713.2,
+    1018.09,
+    1008.32,
+    833.22,
+    -86.29,
+    490.33,
+    -164.94,
+    208.17,
+    -13.5,
+    46.49,
+    -68.25,
+    -25.77,
+    -37.98,
+    -3.32,
+    -20.46
+   ],
+   "others": []
+  },
+  "TIC97484036-S107-0309": {
+   "signature": "d0a87bb05780908c523d76dc98b2d0dc1bda97da39740b63db965fcce09bd797",
+   "sha256": "6b660219b1df256bad670bf24be666e628881411f994a44de017f9bc77922ab2",
+   "period": 1.6998690844761801,
+   "epoch": 4266.230263955747,
+   "primary": {
+    "total": 15,
+    "usable": 11,
+    "positive": 9,
+    "median": 338.85,
+    "withoutLargest": 327.25,
+    "events": [
+     {
+      "time": 4266.230264,
+      "points": 60,
+      "depth": 1578.28
+     },
+     {
+      "time": 4267.930133,
+      "points": 29,
+      "depth": null
+     },
+     {
+      "time": 4269.6300021,
+      "points": 60,
+      "depth": 64.16
+     },
+     {
+      "time": 4271.3298712,
+      "points": 60,
+      "depth": 1387.65
+     },
+     {
+      "time": 4273.0297403,
+      "points": 53,
+      "depth": 931.58
+     },
+     {
+      "time": 4274.7296094,
+      "points": 57,
+      "depth": 338.85
+     },
+     {
+      "time": 4276.4294785,
+      "points": 0,
+      "depth": null
+     },
+     {
+      "time": 4278.1293475,
+      "points": 0,
+      "depth": null
+     },
+     {
+      "time": 4279.8292166,
+      "points": 0,
+      "depth": null
+     },
+     {
+      "time": 4281.5290857,
+      "points": 59,
+      "depth": -45.96
+     },
+     {
+      "time": 4283.2289548,
+      "points": 45,
+      "depth": 0.0
+     },
+     {
+      "time": 4284.9288239,
+      "points": 60,
+      "depth": 845.57
+     },
+     {
+      "time": 4286.628693,
+      "points": 60,
+      "depth": 487.42
+     },
+     {
+      "time": 4288.3285621,
+      "points": 53,
+      "depth": 95.89
+     },
+     {
+      "time": 4290.0284311,
+      "points": 30,
+      "depth": 315.64
+     }
+    ]
+   },
+   "secondary": {
+    "total": 15,
+    "usable": 13,
+    "positive": 10,
+    "median": 221.94,
+    "withoutLargest": 210.55
+   },
+   "profile": [
+    -225.23,
+    -450.23,
+    -375.78,
+    556.19,
+    741.91,
+    275.73,
+    187.37,
+    385.5,
+    -944.11,
+    1139.05,
+    -565.96,
+    -668.85,
+    1915.15,
+    1077.73,
+    1367.08,
+    428.27,
+    1759.86,
+    429.51,
+    -269.48,
+    1565.28,
+    -48.86,
+    408.52,
+    1830.25,
+    -1113.81,
+    402.52,
+    -66.07,
+    -377.84,
+    0.0,
+    -109.96,
+    395.64,
+    219.11,
+    -342.24
+   ],
+   "others": []
+  },
+  "TIC12377881-S107-0309": {
+   "signature": "9297cc365bd077974ec6c9c63c29c51a24f7e328a781fedbd924cd9440333caa",
+   "sha256": "3f495f8bbf769ad969747c5f29e466e21d4d857e0ec188b65b76573e0768b141",
+   "period": 10.031931588650963,
+   "epoch": 4266.737397854631,
+   "primary": {
+    "total": 3,
+    "usable": 2,
+    "positive": 2,
+    "median": 22796.99,
+    "withoutLargest": null,
+    "events": [
+     {
+      "time": 4266.7373979,
+      "points": 120,
+      "depth": 21377.2
+     },
+     {
+      "time": 4276.7693294,
+      "points": 0,
+      "depth": null
+     },
+     {
+      "time": 4286.801261,
+      "points": 120,
+      "depth": 24216.77
+     }
+    ]
+   },
+   "secondary": {
+    "total": 2,
+    "usable": 2,
+    "positive": 2,
+    "median": 2511.04,
+    "withoutLargest": null
+   },
+   "profile": [
+    4095.38,
+    -36865.94,
+    2146.89,
+    28172.67,
+    -28203.95,
+    7172.79,
+    -2456.26,
+    -1646.68,
+    23112.52,
+    -12924.92,
+    -22616.32,
+    2351.66,
+    43549.71,
+    37620.07,
+    46727.94,
+    14246.97,
+    -17803.0,
+    40334.03,
+    19131.64,
+    30196.0,
+    -22125.96,
+    -1996.08,
+    null,
+    21032.23,
+    14657.03,
+    12094.38,
+    -4689.08,
+    -24200.86,
+    11959.32,
+    -13248.79,
+    24068.02,
+    26979.15
+   ],
+   "others": []
+  },
+  "TIC380859028-S107-0309": {
+   "signature": "10e9624eafaf7f2973c112edc79a85f271f01642123468863bd4928ea42e137e",
+   "sha256": "c94f19115dd00b30d241e16e3b86740336490887c2770e9582574dad8533ec95",
+   "period": 7.198943891136859,
+   "epoch": 4265.106973203873,
+   "primary": {
+    "total": 4,
+    "usable": 3,
+    "positive": 3,
+    "median": 422.96,
+    "withoutLargest": 417.21,
+    "events": [
+     {
+      "time": 4265.1069732,
+      "points": 120,
+      "depth": 422.96
+     },
+     {
+      "time": 4272.3059171,
+      "points": 120,
+      "depth": 411.46
+     },
+     {
+      "time": 4279.504861,
+      "points": 0,
+      "depth": null
+     },
+     {
+      "time": 4286.7038049,
+      "points": 120,
+      "depth": 590.42
+     }
+    ]
+   },
+   "secondary": {
+    "total": 4,
+    "usable": 3,
+    "positive": 0,
+    "median": 0.0,
+    "withoutLargest": 0.0
+   },
+   "profile": [
+    -87.59,
+    -34.4,
+    281.78,
+    25.97,
+    -287.46,
+    -341.61,
+    129.41,
+    63.17,
+    -46.77,
+    -149.79,
+    -104.37,
+    161.65,
+    564.59,
+    672.85,
+    511.94,
+    174.85,
+    309.09,
+    246.58,
+    416.13,
+    401.1,
+    164.4,
+    11.77,
+    -317.86,
+    -88.77,
+    -89.51,
+    70.97,
+    -75.61,
+    -154.6,
+    -181.77,
+    -212.25,
+    -127.95,
+    172.1
+   ],
+   "others": []
+  },
+  "TIC229071102-S107-0309": {
+   "signature": "f24cbb61949cf265c429ba8921776ac42590b318c7ea15684631eee049c2f575",
+   "sha256": "b4da43d7dfbd411fe206a2fdbf6267a2f1a1ce25ab841bdb246ba8b44447f085",
+   "period": 9.276084987472485,
+   "epoch": 4267.377942896336,
+   "primary": {
+    "total": 3,
+    "usable": 2,
+    "positive": 2,
+    "median": 1471.4,
+    "withoutLargest": null,
+    "events": [
+     {
+      "time": 4267.3779429,
+      "points": 180,
+      "depth": 1585.24
+     },
+     {
+      "time": 4276.6540279,
+      "points": 0,
+      "depth": null
+     },
+     {
+      "time": 4285.9301129,
+      "points": 180,
+      "depth": 1357.57
+     }
+    ]
+   },
+   "secondary": {
+    "total": 3,
+    "usable": 2,
+    "positive": 0,
+    "median": -606.52,
+    "withoutLargest": null
+   },
+   "profile": [
+    -118.39,
+    -4.2,
+    90.81,
+    139.73,
+    -1093.8,
+    800.3,
+    -708.54,
+    1130.93,
+    -367.97,
+    1358.76,
+    53.1,
+    1774.18,
+    570.84,
+    2034.82,
+    1112.34,
+    2157.06,
+    1548.56,
+    2149.21,
+    2030.61,
+    2181.02,
+    1118.99,
+    1656.02,
+    274.56,
+    1061.47,
+    514.62,
+    495.92,
+    67.89,
+    149.81,
+    46.08,
+    13.81,
+    63.32,
+    161.28
+   ],
+   "others": []
+  },
+  "TIC406448864-S108-0310": {
+   "signature": "6379c399c914602e87c2e6a3da840895db90f85b82b52905d2598ce7ddca77f6",
+   "sha256": "a50fbf5cfba18d4f50d48357959c46c3d576d1618132618986eba7a66111ec55",
+   "period": 3.797596045540385,
+   "epoch": 4297.225983492299,
+   "primary": {
+    "total": 6,
+    "usable": 3,
+    "positive": 3,
+    "median": 440.89,
+    "withoutLargest": 316.24,
+    "events": [
+     {
+      "time": 4297.2259835,
+      "points": 0,
+      "depth": null
+     },
+     {
+      "time": 4301.0235795,
+      "points": 60,
+      "depth": 440.89
+     },
+     {
+      "time": 4304.8211756,
+      "points": 59,
+      "depth": null
+     },
+     {
+      "time": 4308.6187716,
+      "points": 60,
+      "depth": null
+     },
+     {
+      "time": 4312.4163677,
+      "points": 60,
+      "depth": 449.79
+     },
+     {
+      "time": 4316.2139637,
+      "points": 58,
+      "depth": 191.59
+     }
+    ]
+   },
+   "secondary": {
+    "total": 7,
+    "usable": 6,
+    "positive": 2,
+    "median": 0.0,
+    "withoutLargest": 0.0
+   },
+   "profile": [
+    898.59,
+    -125.72,
+    34.96,
+    -148.92,
+    171.33,
+    -171.85,
+    -204.74,
+    -174.75,
+    -158.1,
+    -85.22,
+    -13.66,
+    -82.66,
+    413.91,
+    130.08,
+    95.73,
+    99.57,
+    322.72,
+    261.25,
+    672.03,
+    328.91,
+    -15.91,
+    -21.79,
+    -168.72,
+    88.49,
+    -89.69,
+    -151.09,
+    -44.73,
+    -204.18,
+    -214.24,
+    308.17,
+    301.25,
+    -199.42
+   ],
+   "others": []
+  },
+  "TIC179014841-S108-0310": {
+   "signature": "5681165d3457cafa615c54efb7cdb8600c63f79c4dd0d15f87af81ed6f397e1e",
+   "sha256": "aa3c44a3aaedea6b0ade9eead9ca95369a8fe2aa579fb82ef23d9cca1d23d178",
+   "period": 5.953693491425512,
+   "epoch": 4294.769662172321,
+   "primary": {
+    "total": 4,
+    "usable": 3,
+    "positive": 3,
+    "median": 564.33,
+    "withoutLargest": 481.62,
+    "events": [
+     {
+      "time": 4294.7696622,
+      "points": 60,
+      "depth": 564.33
+     },
+     {
+      "time": 4300.7233557,
+      "points": 60,
+      "depth": 398.9
+     },
+     {
+      "time": 4306.6770492,
+      "points": 0,
+      "depth": null
+     },
+     {
+      "time": 4312.6307426,
+      "points": 60,
+      "depth": 1243.51
+     }
+    ]
+   },
+   "secondary": {
+    "total": 5,
+    "usable": 3,
+    "positive": 2,
+    "median": 174.32,
+    "withoutLargest": 80.16
+   },
+   "profile": [
+    -162.81,
+    -211.67,
+    -169.75,
+    -208.51,
+    155.96,
+    -361.07,
+    -53.16,
+    229.23,
+    145.29,
+    253.39,
+    357.35,
+    549.77,
+    573.9,
+    504.53,
+    956.19,
+    899.76,
+    747.04,
+    534.61,
+    477.18,
+    587.31,
+    265.87,
+    276.9,
+    -217.33,
+    -215.48,
+    -196.64,
+    -253.95,
+    -139.16,
+    -253.84,
+    14.69,
+    119.91,
+    195.29,
+    140.23
+   ],
+   "others": [
+    {
+     "id": "TIC179014841-S109-0311",
+     "sector": 109,
+     "sha256": "1ca8390af9f34277c3997aa9dce40f9328e992e4a5c7a88cd43c092935e8d2f6",
+     "url": "https://mast.stsci.edu/api/v0.1/Download/file/?uri=mast:TESS/product/tess2026277215959-s0109-0000000179014841-0311-s_lc.fits",
+     "matches": [
+      {
+       "rank": 1,
+       "period": 11.894596234447848,
+       "factor": 2,
+       "delta": 0.0010753411171817717
+      }
+     ],
+     "projected": {
+      "total": 5,
+      "usable": 4,
+      "positive": 3,
+      "median": 77.91,
+      "withoutLargest": 32.85,
+      "events": [
+       {
+        "time": 4318.5844361,
+        "points": 44,
+        "depth": null
+       },
+       {
+        "time": 4324.5381296,
+        "points": 60,
+        "depth": 32.85
+       },
+       {
+        "time": 4330.4918231,
+        "points": 60,
+        "depth": -188.26
+       },
+       {
+        "time": 4336.4455166,
+        "points": 57,
+        "depth": 122.96
+       },
+       {
+        "time": 4342.3992101,
+        "points": 60,
+        "depth": 314.72
+       }
+      ]
+     }
+    }
+   ]
+  },
+  "TIC179014841-S109-0311": {
+   "signature": "5681165d3457cafa615c54efb7cdb8600c63f79c4dd0d15f87af81ed6f397e1e",
+   "sha256": "1ca8390af9f34277c3997aa9dce40f9328e992e4a5c7a88cd43c092935e8d2f6",
+   "period": 11.894596234447848,
+   "epoch": 4328.982449218116,
+   "primary": {
+    "total": 2,
+    "usable": 2,
+    "positive": 2,
+    "median": 487.04,
+    "withoutLargest": null,
+    "events": [
+     {
+      "time": 4328.9824492,
+      "points": 180,
+      "depth": 704.24
+     },
+     {
+      "time": 4340.8770455,
+      "points": 180,
+      "depth": 269.84
+     }
+    ]
+   },
+   "secondary": {
+    "total": 2,
+    "usable": 1,
+    "positive": 0,
+    "median": -249.91,
+    "withoutLargest": null
+   },
+   "profile": [
+    -196.19,
+    194.13,
+    36.73,
+    32.29,
+    113.44,
+    -36.02,
+    105.74,
+    93.95,
+    47.16,
+    168.46,
+    40.84,
+    286.15,
+    477.52,
+    538.9,
+    446.74,
+    719.5,
+    596.63,
+    546.13,
+    497.71,
+    426.54,
+    228.6,
+    -42.47,
+    -75.74,
+    30.08,
+    -28.45,
+    -89.32,
+    -101.84,
+    189.53,
+    285.31,
+    434.88,
+    115.22,
+    -63.74
+   ],
+   "others": [
+    {
+     "id": "TIC179014841-S108-0310",
+     "sector": 108,
+     "sha256": "aa3c44a3aaedea6b0ade9eead9ca95369a8fe2aa579fb82ef23d9cca1d23d178",
+     "url": "https://mast.stsci.edu/api/v0.1/Download/file/?uri=mast:TESS/product/tess2026250081459-s0108-0000000179014841-0310-s_lc.fits",
+     "matches": [
+      {
+       "rank": 1,
+       "period": 5.953693491425512,
+       "factor": 0.5,
+       "delta": 0.0010741860008075532
+      },
+      {
+       "rank": 3,
+       "period": 11.828943048335608,
+       "factor": 1,
+       "delta": 0.0055502157584128575
+      }
+     ],
+     "projected": {
+      "total": 3,
+      "usable": 1,
+      "positive": 0,
+      "median": -0.83,
+      "withoutLargest": null,
+      "events": [
+       {
+        "time": 4293.2986605,
+        "points": 0,
+        "depth": null
+       },
+       {
+        "time": 4305.1932567,
+        "points": 167,
+        "depth": null
+       },
+       {
+        "time": 4317.087853,
+        "points": 163,
+        "depth": -0.83
+       }
+      ]
+     }
+    }
+   ]
+  },
+  "TIC10000436051-S108-0310": {
+   "signature": "6f514d6b11400d8ee7fd8855ba1587ef3424d4c867e3d3eebf35ac2f43cf3d2d",
+   "sha256": "577fca05e4d6302d450d15ce895273a73147d4c6a00300a291a6016d8a886249",
+   "period": 6.93557958342146,
+   "epoch": 4294.901084422381,
+   "primary": {
+    "total": 4,
+    "usable": 4,
+    "positive": 4,
+    "median": 4811.61,
+    "withoutLargest": 4789.14,
+    "events": [
+     {
+      "time": 4294.9010844,
+      "points": 30,
+      "depth": 4789.14
+     },
+     {
+      "time": 4301.836664,
+      "points": 30,
+      "depth": 4834.09
+     },
+     {
+      "time": 4308.7722436,
+      "points": 30,
+      "depth": 5474.94
+     },
+     {
+      "time": 4315.7078232,
+      "points": 30,
+      "depth": 1778.47
+     }
+    ]
+   },
+   "secondary": {
+    "total": 3,
+    "usable": 2,
+    "positive": 1,
+    "median": -252.85,
+    "withoutLargest": null
+   },
+   "profile": [
+    841.86,
+    -285.15,
+    -1432.42,
+    -2950.66,
+    2153.0,
+    -4925.19,
+    -1514.83,
+    -3115.53,
+    2539.93,
+    820.28,
+    792.13,
+    -1197.48,
+    1594.36,
+    4868.18,
+    5747.76,
+    3578.54,
+    4371.06,
+    970.32,
+    984.77,
+    4555.5,
+    876.75,
+    -1022.44,
+    1334.86,
+    -3706.17,
+    -1539.32,
+    -934.15,
+    -2406.16,
+    770.22,
+    -370.52,
+    -1577.19,
+    -2025.25,
+    663.8
+   ],
+   "others": [
+    {
+     "id": "TIC10000436051-S109-0311",
+     "sector": 109,
+     "sha256": "c0e61217a03a85e91ee25bfd06523203841057b4c833bf4334ba42b5c1e4cd95",
+     "url": "https://mast.stsci.edu/api/v0.1/Download/file/?uri=mast:TESS/product/tess2026277215959-s0109-0000010000436051-0311-s_lc.fits",
+     "matches": [],
+     "projected": {
+      "total": 4,
+      "usable": 4,
+      "positive": 1,
+      "median": -372.24,
+      "withoutLargest": -378.47,
+      "events": [
+       {
+        "time": 4322.6434028,
+        "points": 30,
+        "depth": -3593.77
+       },
+       {
+        "time": 4329.5789823,
+        "points": 30,
+        "depth": 1345.44
+       },
+       {
+        "time": 4336.5145619,
+        "points": 28,
+        "depth": -378.47
+       },
+       {
+        "time": 4343.4501415,
+        "points": 26,
+        "depth": -366.0
+       }
+      ]
+     }
+    }
+   ]
+  },
+  "TIC10000436051-S109-0311": {
+   "signature": "6f514d6b11400d8ee7fd8855ba1587ef3424d4c867e3d3eebf35ac2f43cf3d2d",
+   "sha256": "c0e61217a03a85e91ee25bfd06523203841057b4c833bf4334ba42b5c1e4cd95",
+   "period": 13.35837087040045,
+   "epoch": 4319.432019957709,
+   "primary": {
+    "total": 2,
+    "usable": 0,
+    "positive": 0,
+    "median": null,
+    "withoutLargest": null,
+    "events": [
+     {
+      "time": 4319.43202,
+      "points": 91,
+      "depth": null
+     },
+     {
+      "time": 4332.7903908,
+      "points": 10,
+      "depth": null
+     }
+    ]
+   },
+   "secondary": {
+    "total": 2,
+    "usable": 2,
+    "positive": 1,
+    "median": 100.44,
+    "withoutLargest": null
+   },
+   "profile": [
+    -2434.67,
+    -680.74,
+    2449.25,
+    -1174.71,
+    2041.55,
+    -1660.93,
+    -1493.9,
+    -1245.39,
+    232.35,
+    13.57,
+    -1126.27,
+    835.16,
+    3867.9,
+    2574.87,
+    3690.38,
+    9134.18,
+    2977.26,
+    8094.81,
+    -5775.08,
+    null,
+    null,
+    null,
+    null,
+    null,
+    null,
+    null,
+    null,
+    null,
+    null,
+    null,
+    null,
+    null
+   ],
+   "others": [
+    {
+     "id": "TIC10000436051-S108-0310",
+     "sector": 108,
+     "sha256": "577fca05e4d6302d450d15ce895273a73147d4c6a00300a291a6016d8a886249",
+     "url": "https://mast.stsci.edu/api/v0.1/Download/file/?uri=mast:TESS/product/tess2026250081459-s0108-0000010000436051-0310-s_lc.fits",
+     "matches": [],
+     "projected": {
+      "total": 1,
+      "usable": 0,
+      "positive": 0,
+      "median": null,
+      "withoutLargest": null,
+      "events": [
+       {
+        "time": 4306.0736491,
+        "points": 0,
+        "depth": null
+       }
+      ]
+     }
+    }
+   ]
+  },
+  "TIC65414277-S108-0310": {
+   "signature": "1b14ecdd0059fd7ec340da8328840abb6922673d3f8f86dec6576632c5ae3050",
+   "sha256": "d920114984c45da7d0e52832d5df308b5b1e699312ab5b20c800d83ca48e6f73",
+   "period": 7.8804244451750245,
+   "epoch": 4297.2346277168535,
+   "primary": {
+    "total": 3,
+    "usable": 1,
+    "positive": 1,
+    "median": 42860.2,
+    "withoutLargest": null,
+    "events": [
+     {
+      "time": 4297.2346277,
+      "points": 0,
+      "depth": null
+     },
+     {
+      "time": 4305.1150522,
+      "points": 59,
+      "depth": null
+     },
+     {
+      "time": 4312.9954766,
+      "points": 60,
+      "depth": 42860.2
+     }
+    ]
+   },
+   "secondary": {
+    "total": 4,
+    "usable": 1,
+    "positive": 1,
+    "median": 15807.5,
+    "withoutLargest": null
+   },
+   "profile": [
+    9057.55,
+    -55662.55,
+    -4946.15,
+    -37503.38,
+    10068.82,
+    20862.63,
+    39923.19,
+    8061.02,
+    36397.98,
+    -17179.3,
+    -9809.15,
+    4316.12,
+    83686.45,
+    87651.37,
+    66609.91,
+    13536.15,
+    29408.52,
+    51504.87,
+    82528.35,
+    57800.24,
+    -4209.68,
+    19247.3,
+    -73808.16,
+    19736.45,
+    -14426.49,
+    31157.56,
+    -7957.27,
+    695.08,
+    27243.47,
+    -42124.55,
+    -35996.52,
+    20421.46
+   ],
+   "others": []
+  },
+  "TIC149212278-S108-0310": {
+   "signature": "9f55edd9e1227c0ffee9841fbadd5bdc2aa5291b1d3d115849cd043fde9e0886",
+   "sha256": "f805527efc7ce47dfb393de7fe52381d7137131436ae20df49cb67e2a6cc48e2",
+   "period": 8.909227684961925,
+   "epoch": 4296.316029940192,
+   "primary": {
+    "total": 3,
+    "usable": 2,
+    "positive": 2,
+    "median": 45153.54,
+    "withoutLargest": null,
+    "events": [
+     {
+      "time": 4296.3160299,
+      "points": 180,
+      "depth": 46774.23
+     },
+     {
+      "time": 4305.2252576,
+      "points": 180,
+      "depth": null
+     },
+     {
+      "time": 4314.1344853,
+      "points": 180,
+      "depth": 43532.85
+     }
+    ]
+   },
+   "secondary": {
+    "total": 3,
+    "usable": 2,
+    "positive": 1,
+    "median": 2080.66,
+    "withoutLargest": null
+   },
+   "profile": [
+    -27012.57,
+    1319.79,
+    -27621.78,
+    -23888.87,
+    -33066.09,
+    -44964.17,
+    -20077.13,
+    -40586.81,
+    -35967.83,
+    3167.96,
+    10773.5,
+    -12323.63,
+    46600.28,
+    40686.62,
+    40191.53,
+    21116.33,
+    71030.69,
+    28972.56,
+    41949.4,
+    26178.41,
+    -11710.2,
+    -13228.88,
+    8244.6,
+    -4600.47,
+    4142.59,
+    0.0,
+    -5308.64,
+    13144.27,
+    -21410.65,
+    6009.49,
+    2341.39,
+    -6629.07
+   ],
+   "others": [
+    {
+     "id": "TIC149212278-S109-0311",
+     "sector": 109,
+     "sha256": "d34fc35168d99bfba5722275776ee8823d3cdbabf1715fc81dba9a530040cb34",
+     "url": "https://mast.stsci.edu/api/v0.1/Download/file/?uri=mast:TESS/product/tess2026277215959-s0109-0000000149212278-0311-s_lc.fits",
+     "matches": [],
+     "projected": {
+      "total": 3,
+      "usable": 3,
+      "positive": 2,
+      "median": 1521.07,
+      "withoutLargest": -1518.75,
+      "events": [
+       {
+        "time": 4323.043713,
+        "points": 177,
+        "depth": 1521.07
+       },
+       {
+        "time": 4331.9529407,
+        "points": 119,
+        "depth": -4558.57
+       },
+       {
+        "time": 4340.8621684,
+        "points": 180,
+        "depth": 17232.55
+       }
+      ]
+     }
+    }
+   ]
+  },
+  "TIC149212278-S109-0311": {
+   "signature": "9f55edd9e1227c0ffee9841fbadd5bdc2aa5291b1d3d115849cd043fde9e0886",
+   "sha256": "d34fc35168d99bfba5722275776ee8823d3cdbabf1715fc81dba9a530040cb34",
+   "period": 1.93688503589733,
+   "epoch": 4318.915988655818,
+   "primary": {
+    "total": 14,
+    "usable": 12,
+    "positive": 9,
+    "median": 1952.66,
+    "withoutLargest": 1471.72,
+    "events": [
+     {
+      "time": 4318.9159887,
+      "points": 180,
+      "depth": 1471.72
+     },
+     {
+      "time": 4320.8528737,
+      "points": 0,
+      "depth": null
+     },
+     {
+      "time": 4322.7897587,
+      "points": 179,
+      "depth": 10377.14
+     },
+     {
+      "time": 4324.7266438,
+      "points": 174,
+      "depth": 747.4
+     },
+     {
+      "time": 4326.6635288,
+      "points": 180,
+      "depth": 16893.21
+     },
+     {
+      "time": 4328.6004138,
+      "points": 180,
+      "depth": -10583.45
+     },
+     {
+      "time": 4330.5372989,
+      "points": 174,
+      "depth": 9539.61
+     },
+     {
+      "time": 4332.4741839,
+      "points": 180,
+      "depth": 16449.5
+     },
+     {
+      "time": 4334.4110689,
+      "points": 0,
+      "depth": null
+     },
+     {
+      "time": 4336.347954,
+      "points": 176,
+      "depth": 610.35
+     },
+     {
+      "time": 4338.284839,
+      "points": 127,
+      "depth": 0.0
+     },
+     {
+      "time": 4340.2217241,
+      "points": 180,
+      "depth": 12449.63
+     },
+     {
+      "time": 4342.1586091,
+      "points": 176,
+      "depth": 2433.6
+     },
+     {
+      "time": 4344.0954941,
+      "points": 160,
+      "depth": 0.0
+     }
+    ]
+   },
+   "secondary": {
+    "total": 14,
+    "usable": 8,
+    "positive": 4,
+    "median": 4241.42,
+    "withoutLargest": 0.0
+   },
+   "profile": [
+    -8514.32,
+    0.0,
+    -6506.28,
+    0.0,
+    0.0,
+    -206.14,
+    -192.48,
+    8636.7,
+    0.0,
+    0.0,
+    0.0,
+    -1005.51,
+    8310.82,
+    7995.19,
+    -3004.26,
+    65.15,
+    -425.39,
+    217.15,
+    1684.21,
+    18090.79,
+    -1692.35,
+    -4984.76,
+    -3496.31,
+    -3199.08,
+    -3724.96,
+    -874.21,
+    -1254.61,
+    -2235.24,
+    0.0,
+    255.81,
+    0.0,
+    -3073.25
+   ],
+   "others": [
+    {
+     "id": "TIC149212278-S108-0310",
+     "sector": 108,
+     "sha256": "f805527efc7ce47dfb393de7fe52381d7137131436ae20df49cb67e2a6cc48e2",
+     "url": "https://mast.stsci.edu/api/v0.1/Download/file/?uri=mast:TESS/product/tess2026250081459-s0108-0000000149212278-0310-s_lc.fits",
+     "matches": [],
+     "projected": {
+      "total": 14,
+      "usable": 8,
+      "positive": 3,
+      "median": 0.0,
+      "withoutLargest": 0.0,
+      "events": [
+       {
+        "time": 4291.7995982,
+        "points": 0,
+        "depth": null
+       },
+       {
+        "time": 4293.7364832,
+        "points": 0,
+        "depth": null
+       },
+       {
+        "time": 4295.6733682,
+        "points": 180,
+        "depth": -23040.06
+       },
+       {
+        "time": 4297.6102533,
+        "points": 0,
+        "depth": null
+       },
+       {
+        "time": 4299.5471383,
+        "points": 180,
+        "depth": 12716.12
+       },
+       {
+        "time": 4301.4840233,
+        "points": 180,
+        "depth": -16803.4
+       },
+       {
+        "time": 4303.4209084,
+        "points": 172,
+        "depth": 558.63
+       },
+       {
+        "time": 4305.3577934,
+        "points": 142,
+        "depth": null
+       },
+       {
+        "time": 4307.2946784,
+        "points": 0,
+        "depth": null
+       },
+       {
+        "time": 4309.2315635,
+        "points": 63,
+        "depth": null
+       },
+       {
+        "time": 4311.1684485,
+        "points": 135,
+        "depth": 0.0
+       },
+       {
+        "time": 4313.1053335,
+        "points": 180,
+        "depth": 3338.23
+       },
+       {
+        "time": 4315.0422186,
+        "points": 180,
+        "depth": -1274.57
+       },
+       {
+        "time": 4316.9791036,
+        "points": 171,
+        "depth": 0.0
+       }
+      ]
+     }
+    }
+   ]
+  },
+  "TIC141653007-S108-0310": {
+   "signature": "55ed6b831b6e7d6dd6b0ceab2b0b1e576f7b8cf562939fa0f9d394ea029d3ff5",
+   "sha256": "5bb5d7db0ece305956080c578efc3103784c603b306f4144e447ad2c173a1dfa",
+   "period": 10.49884536007497,
+   "epoch": 4294.336349860816,
+   "primary": {
+    "total": 3,
+    "usable": 2,
+    "positive": 2,
+    "median": 141033.59,
+    "withoutLargest": null,
+    "events": [
+     {
+      "time": 4294.3363499,
+      "points": 120,
+      "depth": 179718.13
+     },
+     {
+      "time": 4304.8351952,
+      "points": 119,
+      "depth": null
+     },
+     {
+      "time": 4315.3340406,
+      "points": 79,
+      "depth": 102349.05
+     }
+    ]
+   },
+   "secondary": {
+    "total": 2,
+    "usable": 2,
+    "positive": 0,
+    "median": -34593.88,
+    "withoutLargest": null
+   },
+   "profile": [
+    -68110.92,
+    -21517.67,
+    -59880.74,
+    131242.77,
+    5224.38,
+    -74453.37,
+    78077.23,
+    25812.78,
+    266393.95,
+    84962.8,
+    -59209.03,
+    51005.62,
+    293895.39,
+    125065.76,
+    68723.25,
+    351152.91,
+    244845.3,
+    56959.51,
+    15764.73,
+    146549.59,
+    -74939.8,
+    31372.55,
+    52698.68,
+    35817.23,
+    108316.53,
+    54444.01,
+    56390.92,
+    -97643.29,
+    -50825.17,
+    22469.73,
+    93847.13,
+    -47074.62
+   ],
+   "others": [
+    {
+     "id": "TIC141653007-S109-0311",
+     "sector": 109,
+     "sha256": "75090178d0fec3e65fae395a11bce650e4edae4961ac309e4cf21464e452c059",
+     "url": "https://mast.stsci.edu/api/v0.1/Download/file/?uri=mast:TESS/product/tess2026277215959-s0109-0000000141653007-0311-s_lc.fits",
+     "matches": [],
+     "projected": {
+      "total": 2,
+      "usable": 1,
+      "positive": 1,
+      "median": 17475.34,
+      "withoutLargest": null,
+      "events": [
+       {
+        "time": 4325.8328859,
+        "points": 120,
+        "depth": null
+       },
+       {
+        "time": 4336.3317313,
+        "points": 119,
+        "depth": 17475.34
+       }
+      ]
+     }
+    }
+   ]
+  },
+  "TIC141653007-S109-0311": {
+   "signature": "55ed6b831b6e7d6dd6b0ceab2b0b1e576f7b8cf562939fa0f9d394ea029d3ff5",
+   "sha256": "75090178d0fec3e65fae395a11bce650e4edae4961ac309e4cf21464e452c059",
+   "period": 6.600670758209453,
+   "epoch": 4320.236611389246,
+   "primary": {
+    "total": 4,
+    "usable": 3,
+    "positive": 3,
+    "median": 130843.26,
+    "withoutLargest": 77719.22,
+    "events": [
+     {
+      "time": 4320.2366114,
+      "points": 30,
+      "depth": null
+     },
+     {
+      "time": 4326.8372821,
+      "points": 30,
+      "depth": 141417.48
+     },
+     {
+      "time": 4333.4379529,
+      "points": 30,
+      "depth": 24595.18
+     },
+     {
+      "time": 4340.0386237,
+      "points": 30,
+      "depth": 130843.26
+     }
+    ]
+   },
+   "secondary": {
+    "total": 4,
+    "usable": 4,
+    "positive": 2,
+    "median": -7808.98,
+    "withoutLargest": -40144.36
+   },
+   "profile": [
+    87788.31,
+    -53774.83,
+    12515.91,
+    155630.54,
+    110553.47,
+    -99365.09,
+    47578.39,
+    -7408.66,
+    53140.59,
+    177341.26,
+    42689.7,
+    -35181.77,
+    119354.97,
+    194680.47,
+    238900.52,
+    57147.52,
+    108366.69,
+    54867.62,
+    128639.01,
+    191513.47,
+    15640.35,
+    -25313.04,
+    54930.38,
+    -31150.8,
+    -26305.78,
+    -106723.01,
+    52233.53,
+    -61409.16,
+    -66747.68,
+    -71845.58,
+    177260.32,
+    -33886.91
+   ],
+   "others": [
+    {
+     "id": "TIC141653007-S108-0310",
+     "sector": 108,
+     "sha256": "5bb5d7db0ece305956080c578efc3103784c603b306f4144e447ad2c173a1dfa",
+     "url": "https://mast.stsci.edu/api/v0.1/Download/file/?uri=mast:TESS/product/tess2026250081459-s0108-0000000141653007-0310-s_lc.fits",
+     "matches": [],
+     "projected": {
+      "total": 4,
+      "usable": 3,
+      "positive": 0,
+      "median": -48426.95,
+      "withoutLargest": -84130.01,
+      "events": [
+       {
+        "time": 4293.8339284,
+        "points": 30,
+        "depth": -7667.57
+       },
+       {
+        "time": 4300.4345991,
+        "points": 30,
+        "depth": -119833.07
+       },
+       {
+        "time": 4307.0352699,
+        "points": 0,
+        "depth": null
+       },
+       {
+        "time": 4313.6359406,
+        "points": 30,
+        "depth": -48426.95
+       }
+      ]
+     }
+    }
+   ]
+  },
+  "TIC734989459-S108-0310": {
+   "signature": "4ce706401a476e64264eda58ede51ff505a6dd5d6729561f5d8ad40573485544",
+   "sha256": "5a0d48f74995fe420c54157dc2204f1656d559be2a2dd5d2858b1d7bb21d6241",
+   "period": 7.107830655449006,
+   "epoch": 4291.460118548873,
+   "primary": {
+    "total": 4,
+    "usable": 2,
+    "positive": 2,
+    "median": 8142.28,
+    "withoutLargest": null,
+    "events": [
+     {
+      "time": 4291.4601185,
+      "points": 0,
+      "depth": null
+     },
+     {
+      "time": 4298.5679492,
+      "points": 120,
+      "depth": 5959.65
+     },
+     {
+      "time": 4305.6757799,
+      "points": 0,
+      "depth": null
+     },
+     {
+      "time": 4312.7836105,
+      "points": 120,
+      "depth": 10324.91
+     }
+    ]
+   },
+   "secondary": {
+    "total": 4,
+    "usable": 3,
+    "positive": 3,
+    "median": 1325.94,
+    "withoutLargest": 1260.95
+   },
+   "profile": [
+    -92.19,
+    5164.67,
+    -6059.52,
+    1114.07,
+    -11647.75,
+    -2123.88,
+    -3788.12,
+    -134.73,
+    3330.98,
+    -156.52,
+    -3346.11,
+    -6678.97,
+    7670.04,
+    3474.37,
+    13394.57,
+    3717.49,
+    4452.75,
+    10258.27,
+    7480.27,
+    7011.84,
+    -11072.93,
+    2036.59,
+    -1784.3,
+    2636.76,
+    25.41,
+    6284.68,
+    -3810.24,
+    -2237.8,
+    -4237.56,
+    4747.86,
+    -6284.36,
+    -9089.66
+   ],
+   "others": []
+  },
+  "TIC160347548-S108-0310": {
+   "signature": "0ff35751af4820b7837c550606653b3d63f17ad75132a9d7a59e432a65a2835c",
+   "sha256": "4feaf11002cefb7314821537034836730f69a21475419a9dfd098885612cedd8",
+   "period": 3.995142202148855,
+   "epoch": 4294.2887721924535,
+   "primary": {
+    "total": 7,
+    "usable": 4,
+    "positive": 4,
+    "median": 8771.17,
+    "withoutLargest": 4899.57,
+    "events": [
+     {
+      "time": 4294.2887722,
+      "points": 0,
+      "depth": null
+     },
+     {
+      "time": 4298.2839144,
+      "points": 120,
+      "depth": 12642.77
+     },
+     {
+      "time": 4302.2790566,
+      "points": 118,
+      "depth": 4899.57
+     },
+     {
+      "time": 4306.2741988,
+      "points": 0,
+      "depth": null
+     },
+     {
+      "time": 4310.269341,
+      "points": 111,
+      "depth": 940.68
+     },
+     {
+      "time": 4314.2644832,
+      "points": 120,
+      "depth": 13408.12
+     },
+     {
+      "time": 4318.2596254,
+      "points": 55,
+      "depth": null
+     }
+    ]
+   },
+   "secondary": {
+    "total": 7,
+    "usable": 5,
+    "positive": 3,
+    "median": 296.63,
+    "withoutLargest": 148.31
+   },
+   "profile": [
+    1639.92,
+    748.27,
+    157.09,
+    82.21,
+    -1643.47,
+    -2233.53,
+    -1911.9,
+    -1968.87,
+    -2224.82,
+    -2216.33,
+    -3278.85,
+    -2263.69,
+    3695.27,
+    3616.37,
+    6889.44,
+    5901.88,
+    5312.13,
+    7416.55,
+    5970.26,
+    4698.63,
+    -4967.45,
+    -5387.28,
+    -3306.27,
+    -3324.68,
+    -3607.91,
+    -679.08,
+    -2470.41,
+    -1384.52,
+    -1636.24,
+    -1579.37,
+    -538.65,
+    -1370.02
+   ],
+   "others": [
+    {
+     "id": "TIC160347548-S109-0311",
+     "sector": 109,
+     "sha256": "929373d63128d5f68bca9518be0b4d0f19fa944112c756deeb893245ea4e3114",
+     "url": "https://mast.stsci.edu/api/v0.1/Download/file/?uri=mast:TESS/product/tess2026277215959-s0109-0000000160347548-0311-s_lc.fits",
+     "matches": [
+      {
+       "rank": 1,
+       "period": 3.9959389035201975,
+       "factor": 1,
+       "delta": 0.00019937776592149348
+      },
+      {
+       "rank": 2,
+       "period": 11.990618911755236,
+       "factor": 3,
+       "delta": 0.0004330306339384027
+      },
+      {
+       "rank": 3,
+       "period": 7.99374594117015,
+       "factor": 2,
+       "delta": 0.0004330306339375145
+      }
+     ],
+     "projected": {
+      "total": 6,
+      "usable": 5,
+      "positive": 4,
+      "median": 11726.25,
+      "withoutLargest": 9274.68,
+      "events": [
+       {
+        "time": 4322.2547676,
+        "points": 120,
+        "depth": 14280.98
+       },
+       {
+        "time": 4326.2499098,
+        "points": 120,
+        "depth": 6823.11
+       },
+       {
+        "time": 4330.245052,
+        "points": 120,
+        "depth": 14426.15
+       },
+       {
+        "time": 4334.2401942,
+        "points": 88,
+        "depth": null
+       },
+       {
+        "time": 4338.2353364,
+        "points": 99,
+        "depth": 0.0
+       },
+       {
+        "time": 4342.2304786,
+        "points": 120,
+        "depth": 11726.25
+       }
+      ]
+     }
+    }
+   ]
+  },
+  "TIC160347548-S109-0311": {
+   "signature": "0ff35751af4820b7837c550606653b3d63f17ad75132a9d7a59e432a65a2835c",
+   "sha256": "929373d63128d5f68bca9518be0b4d0f19fa944112c756deeb893245ea4e3114",
+   "period": 3.9959389035201975,
+   "epoch": 4322.247189038055,
+   "primary": {
+    "total": 6,
+    "usable": 5,
+    "positive": 4,
+    "median": 11620.67,
+    "withoutLargest": 9303.33,
+    "events": [
+     {
+      "time": 4322.247189,
+      "points": 120,
+      "depth": 14189.97
+     },
+     {
+      "time": 4326.2431279,
+      "points": 120,
+      "depth": 6985.99
+     },
+     {
+      "time": 4330.2390668,
+      "points": 120,
+      "depth": 14362.63
+     },
+     {
+      "time": 4334.2350057,
+      "points": 84,
+      "depth": null
+     },
+     {
+      "time": 4338.2309447,
+      "points": 99,
+      "depth": 0.0
+     },
+     {
+      "time": 4342.2268836,
+      "points": 120,
+      "depth": 11620.67
+     }
+    ]
+   },
+   "secondary": {
+    "total": 7,
+    "usable": 6,
+    "positive": 2,
+    "median": -55.94,
+    "withoutLargest": -111.88
+   },
+   "profile": [
+    3421.1,
+    1266.41,
+    2270.8,
+    2254.14,
+    1448.01,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    -357.9,
+    -1377.05,
+    -233.94,
+    8461.92,
+    10772.33,
+    11811.38,
+    9633.83,
+    12408.44,
+    11130.14,
+    9799.58,
+    9310.03,
+    -974.63,
+    465.25,
+    -1000.23,
+    299.73,
+    -155.38,
+    -607.44,
+    411.82,
+    420.61,
+    0.0,
+    -2589.81,
+    -2260.65,
+    -1441.56
+   ],
+   "others": [
+    {
+     "id": "TIC160347548-S108-0310",
+     "sector": 108,
+     "sha256": "4feaf11002cefb7314821537034836730f69a21475419a9dfd098885612cedd8",
+     "url": "https://mast.stsci.edu/api/v0.1/Download/file/?uri=mast:TESS/product/tess2026250081459-s0108-0000000160347548-0310-s_lc.fits",
+     "matches": [
+      {
+       "rank": 1,
+       "period": 3.995142202148855,
+       "factor": 1,
+       "delta": 0.0001994175253421382
+      }
+     ],
+     "projected": {
+      "total": 7,
+      "usable": 4,
+      "positive": 4,
+      "median": 8433.32,
+      "withoutLargest": 4773.71,
+      "events": [
+       {
+        "time": 4294.2756167,
+        "points": 0,
+        "depth": null
+       },
+       {
+        "time": 4298.2715556,
+        "points": 120,
+        "depth": 12092.92
+       },
+       {
+        "time": 4302.2674945,
+        "points": 118,
+        "depth": 4773.71
+       },
+       {
+        "time": 4306.2634334,
+        "points": 0,
+        "depth": null
+       },
+       {
+        "time": 4310.2593723,
+        "points": 111,
+        "depth": 214.92
+       },
+       {
+        "time": 4314.2553112,
+        "points": 120,
+        "depth": 13406.81
+       },
+       {
+        "time": 4318.2512501,
+        "points": 53,
+        "depth": null
+       }
+      ]
+     }
+    }
+   ]
+  },
+  "TIC423783852-S108-0310": {
+   "signature": "8ca5bbeb7385bdf660d4b018d35a2ffab5bfb05386ebbad2b3a494a48e4c3c02",
+   "sha256": "6d9069abbd29d1d329c583d6f8a01fe65a2fcbb80847a127dd3c6f5a2af98ec5",
+   "period": 6.927825666727334,
+   "epoch": 4295.254613969697,
+   "primary": {
+    "total": 4,
+    "usable": 2,
+    "positive": 2,
+    "median": 154749.4,
+    "withoutLargest": null,
+    "events": [
+     {
+      "time": 4295.254614,
+      "points": 60,
+      "depth": null
+     },
+     {
+      "time": 4302.1824396,
+      "points": 59,
+      "depth": 201429.22
+     },
+     {
+      "time": 4309.1102653,
+      "points": 0,
+      "depth": null
+     },
+     {
+      "time": 4316.038091,
+      "points": 31,
+      "depth": 108069.59
+     }
+    ]
+   },
+   "secondary": {
+    "total": 4,
+    "usable": 2,
+    "positive": 2,
+    "median": 34305.26,
+    "withoutLargest": null
+   },
+   "profile": [
+    -72102.73,
+    -175590.08,
+    -64311.9,
+    -51430.55,
+    3516.26,
+    156430.55,
+    -174664.66,
+    153883.47,
+    38167.23,
+    41136.7,
+    118134.39,
+    -15998.47,
+    321148.75,
+    173788.74,
+    69610.26,
+    40290.94,
+    158675.53,
+    84103.63,
+    162273.91,
+    339131.49,
+    -6931.85,
+    -247411.15,
+    -12528.0,
+    43789.29,
+    47525.39,
+    11522.46,
+    38143.07,
+    -42390.69,
+    -83576.56,
+    -45190.02,
+    -86534.73,
+    -141959.0
+   ],
+   "others": []
+  },
+  "TIC186975208-S109-0311": {
+   "signature": "7c1ff7dcb70263abe6d790072170e87b3b4d4e1f7ca030b10bef41f5dc132fcc",
+   "sha256": "10d1f370e1105b2bcb7079e528c36591b03074475c4c665cc94d416f00a3916a",
+   "period": 13.311578837304827,
+   "epoch": 4319.4354268051175,
+   "primary": {
+    "total": 2,
+    "usable": 0,
+    "positive": 0,
+    "median": null,
+    "withoutLargest": null,
+    "events": [
+     {
+      "time": 4319.4354268,
+      "points": 176,
+      "depth": null
+     },
+     {
+      "time": 4332.7470056,
+      "points": 158,
+      "depth": null
+     }
+    ]
+   },
+   "secondary": {
+    "total": 2,
+    "usable": 2,
+    "positive": 1,
+    "median": 19243.78,
+    "withoutLargest": null
+   },
+   "profile": [
+    -103253.71,
+    -162406.51,
+    4891.7,
+    -168930.48,
+    -89599.54,
+    7119.81,
+    32766.75,
+    45447.83,
+    15302.32,
+    -30139.01,
+    140860.05,
+    -106334.18,
+    174518.57,
+    -3195.27,
+    184947.26,
+    134086.75,
+    179078.16,
+    283790.61,
+    276408.59,
+    130078.1,
+    null,
+    null,
+    null,
+    null,
+    null,
+    null,
+    null,
+    null,
+    null,
+    null,
+    null,
+    null
+   ],
+   "others": []
+  },
+  "TIC144632795-S109-0311": {
+   "signature": "c10c9821035a431ca8f33ed6a50fa93cc3adc2084409f55ebdb98e8d63a48e51",
+   "sha256": "83cc0a22948dda1cbe26f16bbeaa09b8e1a0a72bec27faa81da1397118a1f98c",
+   "period": 6.907221103043392,
+   "epoch": 4319.323824583967,
+   "primary": {
+    "total": 4,
+    "usable": 4,
+    "positive": 4,
+    "median": 897.08,
+    "withoutLargest": 101.05,
+    "events": [
+     {
+      "time": 4319.3238246,
+      "points": 180,
+      "depth": 1693.12
+     },
+     {
+      "time": 4326.2310457,
+      "points": 180,
+      "depth": 2000.98
+     },
+     {
+      "time": 4333.1382668,
+      "points": 180,
+      "depth": 69.34
+     },
+     {
+      "time": 4340.0454879,
+      "points": 180,
+      "depth": 101.05
+     }
+    ]
+   },
+   "secondary": {
+    "total": 4,
+    "usable": 4,
+    "positive": 1,
+    "median": -2.85,
+    "withoutLargest": -5.7
+   },
+   "profile": [
+    -333.51,
+    -314.47,
+    -180.75,
+    -63.32,
+    38.82,
+    -52.54,
+    99.37,
+    175.67,
+    325.89,
+    399.77,
+    551.06,
+    593.97,
+    520.73,
+    776.57,
+    859.92,
+    807.2,
+    1018.84,
+    1116.42,
+    722.78,
+    767.22,
+    109.21,
+    13.91,
+    25.28,
+    6.62,
+    160.95,
+    -57.61,
+    -4.07,
+    -122.08,
+    -17.54,
+    -30.68,
+    -42.92,
+    -81.66
+   ],
+   "others": []
+  },
+  "TIC173755791-S109-0311": {
+   "signature": "15295b09f37d5591fc633daeaa352eb878164aaa63784e4896336264f46ad476",
+   "sha256": "87ec9c919261a7bb594733c054c84b3ddad25ec4061776e6a98891713486fbce",
+   "period": 2.6935501471664893,
+   "epoch": 4318.774604617147,
+   "primary": {
+    "total": 10,
+    "usable": 10,
+    "positive": 8,
+    "median": 88060.39,
+    "withoutLargest": 60845.07,
+    "events": [
+     {
+      "time": 4318.7746046,
+      "points": 30,
+      "depth": 60369.12
+     },
+     {
+      "time": 4321.4681548,
+      "points": 30,
+      "depth": -114156.39
+     },
+     {
+      "time": 4324.1617049,
+      "points": 30,
+      "depth": 198389.34
+     },
+     {
+      "time": 4326.8552551,
+      "points": 30,
+      "depth": 44978.71
+     },
+     {
+      "time": 4329.5488052,
+      "points": 30,
+      "depth": 60845.07
+     },
+     {
+      "time": 4332.2423554,
+      "points": 30,
+      "depth": 115275.71
+     },
+     {
+      "time": 4334.9359055,
+      "points": 30,
+      "depth": 243352.5
+     },
+     {
+      "time": 4337.6294556,
+      "points": 29,
+      "depth": 0.0
+     },
+     {
+      "time": 4340.3230058,
+      "points": 30,
+      "depth": 203139.91
+     },
+     {
+      "time": 4343.0165559,
+      "points": 30,
+      "depth": 152258.75
+     }
+    ]
+   },
+   "secondary": {
+    "total": 10,
+    "usable": 6,
+    "positive": 2,
+    "median": -4546.94,
+    "withoutLargest": -7194.63
+   },
+   "profile": [
+    10319.45,
+    20029.82,
+    -21776.63,
+    -24449.39,
+    49766.18,
+    -48260.33,
+    -6358.27,
+    4520.11,
+    -121281.86,
+    0.0,
+    57828.03,
+    -49236.45,
+    89798.92,
+    100052.98,
+    98005.51,
+    93339.12,
+    50304.09,
+    112744.9,
+    27781.52,
+    132907.85,
+    68577.32,
+    -81643.09,
+    -12654.65,
+    -6568.67,
+    12125.54,
+    -5966.17,
+    -123835.46,
+    -50418.66,
+    -34276.08,
+    -35497.33,
+    -24280.89,
+    19556.05
+   ],
+   "others": []
+  },
+  "TIC63428034-S109-0311": {
+   "signature": "089d488bc0037c3797dfcb29f21926c8d115f3999b7174c2a7be035038eecd55",
+   "sha256": "66bafe8afdc97da0a329c309e8bc4138bdce7b48b3e0c75821a7e697eaea4d03",
+   "period": 1.6394747359250983,
+   "epoch": 4319.333551371979,
+   "primary": {
+    "total": 16,
+    "usable": 12,
+    "positive": 12,
+    "median": 11841.51,
+    "withoutLargest": 11355.68,
+    "events": [
+     {
+      "time": 4319.3335514,
+      "points": 120,
+      "depth": null
+     },
+     {
+      "time": 4320.9730261,
+      "points": 0,
+      "depth": null
+     },
+     {
+      "time": 4322.6125008,
+      "points": 120,
+      "depth": 17511.71
+     },
+     {
+      "time": 4324.2519756,
+      "points": 116,
+      "depth": 4015.0
+     },
+     {
+      "time": 4325.8914503,
+      "points": 120,
+      "depth": 15203.21
+     },
+     {
+      "time": 4327.5309251,
+      "points": 120,
+      "depth": 19427.15
+     },
+     {
+      "time": 4329.1703998,
+      "points": 120,
+      "depth": 11355.68
+     },
+     {
+      "time": 4330.8098745,
+      "points": 120,
+      "depth": 371.22
+     },
+     {
+      "time": 4332.4493493,
+      "points": 120,
+      "depth": 6731.07
+     },
+     {
+      "time": 4334.088824,
+      "points": 0,
+      "depth": null
+     },
+     {
+      "time": 4335.7282987,
+      "points": 120,
+      "depth": 16444.84
+     },
+     {
+      "time": 4337.3677735,
+      "points": 108,
+      "depth": 732.51
+     },
+     {
+      "time": 4339.0072482,
+      "points": 96,
+      "depth": null
+     },
+     {
+      "time": 4340.6467229,
+      "points": 120,
+      "depth": 12327.34
+     },
+     {
+      "time": 4342.2861977,
+      "points": 120,
+      "depth": 19597.97
+     },
+     {
+      "time": 4343.9256724,
+      "points": 105,
+      "depth": 353.22
+     }
+    ]
+   },
+   "secondary": {
+    "total": 16,
+    "usable": 11,
+    "positive": 8,
+    "median": 1863.69,
+    "withoutLargest": 1388.58
+   },
+   "profile": [
+    2064.57,
+    702.32,
+    -2233.59,
+    -4236.85,
+    -5451.17,
+    -7805.66,
+    -7952.46,
+    -7818.02,
+    -7699.13,
+    -4854.87,
+    -1730.87,
+    148.11,
+    3429.54,
+    3722.68,
+    5190.27,
+    6085.07,
+    6206.48,
+    6542.68,
+    5583.91,
+    3218.7,
+    134.8,
+    -1212.31,
+    -3139.36,
+    -4703.89,
+    -6420.79,
+    -7893.91,
+    -6797.31,
+    -5301.31,
+    -4354.25,
+    -1544.19,
+    -513.2,
+    502.76
+   ],
+   "others": []
+  },
+  "TIC185742441-S109-0311": {
+   "signature": "48dec4527aa180a9003af603fa64ea3ea07a991a6f7e25938d2c747893b9be42",
+   "sha256": "b175b84991888615f8de7a84a8295427cb4b8b6d371343aadfede8c77845d1e9",
+   "period": 1.8013855257540239,
+   "epoch": 4319.310667370395,
+   "primary": {
+    "total": 15,
+    "usable": 13,
+    "positive": 10,
+    "median": 312.75,
+    "withoutLargest": 307.64,
+    "events": [
+     {
+      "time": 4319.3106674,
+      "points": 180,
+      "depth": -108.25
+     },
+     {
+      "time": 4321.1120529,
+      "points": 177,
+      "depth": 650.41
+     },
+     {
+      "time": 4322.9134384,
+      "points": 177,
+      "depth": 452.55
+     },
+     {
+      "time": 4324.7148239,
+      "points": 174,
+      "depth": -28.63
+     },
+     {
+      "time": 4326.5162095,
+      "points": 180,
+      "depth": 1058.85
+     },
+     {
+      "time": 4328.317595,
+      "points": 180,
+      "depth": 630.77
+     },
+     {
+      "time": 4330.1189805,
+      "points": 177,
+      "depth": 302.53
+     },
+     {
+      "time": 4331.9203661,
+      "points": 96,
+      "depth": 312.75
+     },
+     {
+      "time": 4333.7217516,
+      "points": 134,
+      "depth": null
+     },
+     {
+      "time": 4335.5231371,
+      "points": 180,
+      "depth": 789.55
+     },
+     {
+      "time": 4337.3245226,
+      "points": 168,
+      "depth": 11.88
+     },
+     {
+      "time": 4339.1259082,
+      "points": 179,
+      "depth": null
+     },
+     {
+      "time": 4340.9272937,
+      "points": 180,
+      "depth": 765.07
+     },
+     {
+      "time": 4342.7286792,
+      "points": 169,
+      "depth": 88.51
+     },
+     {
+      "time": 4344.5300647,
+      "points": 138,
+      "depth": 0.0
+     }
+    ]
+   },
+   "secondary": {
+    "total": 14,
+    "usable": 12,
+    "positive": 4,
+    "median": -16.16,
+    "withoutLargest": -28.62
+   },
+   "profile": [
+    -121.49,
+    -89.16,
+    -79.7,
+    -91.3,
+    -64.7,
+    -79.43,
+    -67.05,
+    -34.11,
+    -131.29,
+    -34.85,
+    -75.61,
+    46.4,
+    215.18,
+    297.48,
+    265.61,
+    359.2,
+    372.39,
+    269.08,
+    367.45,
+    276.32,
+    92.0,
+    130.94,
+    37.32,
+    -1.71,
+    -56.19,
+    -112.0,
+    -138.19,
+    -184.41,
+    -151.03,
+    -82.18,
+    -133.99,
+    -58.67
+   ],
+   "others": []
+  },
+  "TIC190650404-S109-0311": {
+   "signature": "f75e51a1ac82c7c091a6534ebf97239da572230ade8120aab5dc773e0b32e9da",
+   "sha256": "9075026ab533a96c7b027baf122ecd5bd358b1f69603893e716c56f205abf054",
+   "period": 12.75056335754687,
+   "epoch": 4321.060713714171,
+   "primary": {
+    "total": 2,
+    "usable": 1,
+    "positive": 1,
+    "median": 498.73,
+    "withoutLargest": null,
+    "events": [
+     {
+      "time": 4321.0607137,
+      "points": 177,
+      "depth": 498.73
+     },
+     {
+      "time": 4333.8112771,
+      "points": 70,
+      "depth": null
+     }
+    ]
+   },
+   "secondary": {
+    "total": 2,
+    "usable": 2,
+    "positive": 2,
+    "median": 134.78,
+    "withoutLargest": null
+   },
+   "profile": [
+    -153.19,
+    -320.77,
+    3.32,
+    -0.8,
+    353.25,
+    101.84,
+    -98.59,
+    -78.23,
+    159.83,
+    448.46,
+    381.45,
+    87.37,
+    781.09,
+    351.45,
+    370.3,
+    930.47,
+    417.04,
+    -402.97,
+    706.34,
+    -26.3,
+    -113.78,
+    -59.41,
+    551.41,
+    368.5,
+    319.05,
+    -101.78,
+    169.31,
+    -41.05,
+    -297.58,
+    -285.02,
+    -98.88,
+    135.39
    ],
    "others": []
   }

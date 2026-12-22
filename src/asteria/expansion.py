@@ -137,12 +137,27 @@ def follow(state, root):
         and not old.get("failures")
     ):
         return old
+    # A previously validated follow-up curve can be read from the repository.
+    # read_series checks its digest, reference epoch and usable count below.
+    stored = {
+        r["info"]["product"]: r
+        for case in old.get("cases", [])
+        for r in case["products"]
+        if r["id"].endswith("-archive")
+    }
+    stored.update(
+        {
+            entry["row"]["info"]["product"]: entry["row"]
+            for entry in old.get("excluded", [])
+        }
+    )
     data = {}
     references = {r["info"]["tic"] for r in read(ROOT / "tess.json") if "info" in r}
     for item in state["records"]:
         info = item["row"]["info"]
         if info["tic"] not in references:
             data.setdefault(info["tic"], {})[info["sector"]] = item
+    excluded = []
     failures = []
     archive = {}
     for n in ARCHIVE:
@@ -153,7 +168,7 @@ def follow(state, root):
                 if path.exists()
                 else get(LIST.replace("_1_", f"_{n}_")).content
             )
-            selected = products(raw.decode(), n, set(data))
+            selected = products(raw.decode(), n, set(data), 0)
             if not path.exists():
                 path.parent.mkdir(exist_ok=True)
                 path.write_bytes(raw)
@@ -176,9 +191,21 @@ def follow(state, root):
                 other = (
                     entries[n]["row"]
                     if n in entries
-                    else historical(tic, n, archive[n][tic], root)
+                    else stored.get(archive[n][tic])
+                    or historical(tic, n, archive[n][tic], root)
                 )
-                curves[n] = read_series(other, root)
+                try:
+                    curves[n] = read_series(other, root)
+                except ValueError as exc:
+                    if str(exc) != "Fluxo inválido" or n in entries:
+                        raise
+                    excluded.append(
+                        {
+                            "row": other,
+                            "reason": "Mediana de brilho não positiva em trecho contínuo",
+                        }
+                    )
+                    continue
                 rows.append(other)
             except (OSError, ValueError, KeyError, IndexError, TypeError) as exc:
                 failures.append(f"TIC {tic} S{n} · {type(exc).__name__}")
@@ -196,6 +223,7 @@ def follow(state, root):
         "protocol": "9.1",
         "at": now(),
         "archive": list(ARCHIVE),
+        "excluded": excluded,
         "ids": ids,
         "failures": failures,
         "cases": cases,

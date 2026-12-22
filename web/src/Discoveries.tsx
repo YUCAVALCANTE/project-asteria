@@ -4,6 +4,7 @@ import { Review as KeplerReview } from "./Review";
 import { Expansion } from "./Expansion";
 import { MultiSector, useMulti } from "./MultiSector";
 import { Dossier } from "./Dossier";
+import { Growth } from "./Growth";
 import { Coverage } from "./Coverage";
 import { Monitor, type Watch } from "./Monitor";
 import { memo, useEffect, useMemo, useRef, useState } from "react";
@@ -265,6 +266,9 @@ export const Discoveries = memo(function Discoveries({
         >
           Coletas TESS
         </button>
+        <a className="studyjump" href="#ampliacao">
+          Mapa de cobertura ↓
+        </a>
         <a className="studyjump" href="#cobertura">
           Cobertura TESS ↓
         </a>
@@ -442,6 +446,9 @@ export const Discoveries = memo(function Discoveries({
       )}
       <Monitor watch={watch} failed={failed} open={open} />
       {watch && <Coverage watch={watch} open={open} />}
+      {watch?.growth && (
+        <Growth watch={watch} growth={watch.growth} open={open} />
+      )}
       <Dossier
         all={all}
         data={data}

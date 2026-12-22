@@ -96,7 +96,7 @@ def test_extended_cohort_is_nested():
     old = m.products(" ".join(listing), 109, {1})
     new = m.products(" ".join(reversed(listing)), 109, {1}, m.SAMPLE_LIMIT)
     assert old.items() <= new.items()
-    assert len(new) == 13 and 1 in new
+    assert len(new) == 25 and 1 in new
     assert set(m.products(" ".join(listing), 109, {1}, 0)) == {1}
 
 
@@ -117,3 +117,37 @@ def test_coverage_accounting():
         assert set(entry["selected"]) == {
             tic for sector, tic in pairs | rejected if sector == int(n)
         }
+
+
+def test_growth_backfill_is_incremental():
+    state = {
+        "done": [95, 107, 108, 109],
+        "coverage": {"95": {"limit": 12}, "107": {"limit": 24}},
+    }
+    assert m.growth_plan(state) == [95, 101, 108, 109]
+    state["done"].append(101)
+    state["coverage"] = {str(n): {"limit": 24} for n in state["done"]}
+    assert not m.growth_plan(state)
+
+
+def test_growth_baseline_and_nested_sample():
+    index = m.read(m.OUT / "index.json")
+    growth = index["growth"]
+    assert growth["current"] == m.totals(index["records"])
+    previous = {
+        uid
+        for report in index["reports"]
+        if report["at"] < growth["started"]
+        for uid in report["added"]
+    }
+    original = [i for i in index["records"] if i["row"]["id"] in previous]
+    assert len(previous) == len(original)
+    assert m.totals(original) == growth["baseline"]
+    assert growth["current"]["stars"] > growth["baseline"]["stars"]
+    assert 101 in growth["current"]["sectors"]
+    for n, old in growth["before"].items():
+        new = index["coverage"][n]
+        for key in ("sample", "selected"):
+            assert set(old[key]) <= set(new[key])
+    for entry in index["coverage"].values():
+        assert entry["limit"] == m.SAMPLE_LIMIT

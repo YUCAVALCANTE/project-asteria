@@ -1,0 +1,174 @@
+.growth {
+  scroll-margin-top: 16px;
+}
+.gCompare {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  border-block: 1px solid var(--ink);
+  margin: 26px 0;
+}
+.gCompare > div {
+  padding: 21px 16px;
+  min-width: 0;
+  font-size: 14px;
+}
+.gCompare > div + div {
+  border-left: 1px solid var(--edge);
+}
+.gCompare strong {
+  display: block;
+  font-size: clamp(29px, 3.7vw, 57px);
+  letter-spacing: -0.07em;
+  margin: 12px 0;
+}
+.gTrack {
+  height: 13px;
+  margin: 14px 0 9px;
+}
+.gTrack i {
+  display: block;
+  background: var(--ink);
+  height: 100%;
+  border-right: 2px solid #f8f7ef;
+}
+.gDelta,
+.gTitle,
+.gButtons,
+.gFoot {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: 8px;
+}
+.gDelta {
+  font:
+    12px "IBM Plex Mono",
+    monospace;
+}
+.gMap {
+  background: linear-gradient(125deg, #e1eee6, #f5eedc 60%, #f4decb);
+  padding: 26px;
+}
+.gTitle h3 {
+  font-size: clamp(24px, 3vw, 40px);
+  letter-spacing: -0.05em;
+  margin: 0;
+}
+.gButtons button[aria-pressed="true"] {
+  background: var(--ink);
+  color: white;
+}
+.gControls {
+  display: grid;
+  grid-template-columns: 1fr 2fr;
+  gap: 14px;
+  margin: 20px 0;
+}
+.gControls label {
+  min-width: 0;
+  font-size: 14px;
+}
+.gControls input,
+.gControls select {
+  display: block;
+  width: 100%;
+  border-radius: 0;
+  border: 1px solid #767874;
+  padding: 10px 12px;
+  background: #fff9;
+  font: 15px Inter;
+  height: 46px;
+  margin-top: 7px;
+  color: var(--ink);
+}
+.gSectors {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(132px, 1fr));
+  gap: 7px;
+}
+.gSectors button {
+  display: grid;
+  justify-items: center;
+  gap: 14px;
+  padding: 16px 4px;
+  border-radius: 0;
+  border-color: #a6a69c;
+  background: #fff5;
+}
+.gSectors button[aria-pressed="true"] {
+  box-shadow: inset 0 0 0 2px var(--ink);
+  background: #fff9;
+  border-color: var(--ink);
+}
+.gSectors i {
+  width: 32px;
+  height: 32px;
+  border-radius: 50%;
+  box-shadow: inset 0 0 0 1px #29293440;
+}
+.gSectors button:disabled {
+  opacity: 1;
+  color: #525458;
+  background: transparent;
+}
+.gSectors span:last-child {
+  font:
+    12px "IBM Plex Mono",
+    monospace;
+}
+.gFoot {
+  margin-top: 20px;
+  line-height: 1.6;
+}
+.gFoot div {
+  margin-right: auto;
+}
+.growth summary {
+  cursor: pointer;
+  padding: 18px 0;
+  border-bottom: 1px solid var(--edge);
+}
+@media (max-width: 950px) {
+  .gCompare {
+    grid-template-columns: 1fr 1fr;
+  }
+  .gCompare > div:nth-child(3) {
+    border-left: none;
+  }
+  .gCompare > div:nth-child(n + 3) {
+    border-top: 1px solid var(--edge);
+  }
+}
+@media (max-width: 600px) {
+  .gMap {
+    padding: 16px;
+  }
+  .gCompare > div {
+    padding: 14px 9px;
+    font-size: 13px;
+  }
+  .gCompare > div > span {
+    display: block;
+    min-height: 34px;
+  }
+  .gControls {
+    grid-template-columns: 1fr;
+  }
+  .gButtons button {
+    font-size: 12px;
+    padding: 0 10px;
+  }
+  .gFoot {
+    font-size: 14px;
+  }
+  .gSectors {
+    grid-template-columns: 1fr 1fr;
+  }
+  .gSectors button {
+    gap: 9px;
+  }
+  .gSectors span:last-child {
+    font-size: 11px;
+  }
+}

@@ -109,9 +109,9 @@ export function Coverage({
           <small>Como selecionamos</small>
           <p>
             Ordenamos os identificadores das estrelas por um cálculo
-            reproduzível antes de olhar o brilho. Selecionamos até 12 por setor,
-            além de acompanhar estrelas já conhecidas pelo monitor. Essa amostra
-            não representa todo o céu.
+            reproduzível antes de olhar o brilho. Selecionamos até{" "}
+            {source?.limit ?? 12} por setor, além de acompanhar estrelas já
+            conhecidas pelo monitor. Essa amostra não representa todo o céu.
           </p>
           {source && <a href={source.url}>Lista do MAST · setor {batch.n} ↗</a>}{" "}
           ·{" "}

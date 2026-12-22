@@ -80,3 +80,17 @@ def test_local_browser_can_preconnect():
         finally:
             server.shutdown()
             worker.join()
+
+
+def test_historical_exclusions_are_auditable():
+    import pytest
+
+    root = x.ROOT / "watch"
+    report = x.read(root / "follow.json")
+    available = {r["id"] for case in report["cases"] for r in case["products"]}
+    for entry in report["excluded"]:
+        row = entry["row"]
+        assert row["id"] not in available
+        assert row["info"]["url"].startswith(x.BASE)
+        with pytest.raises(ValueError, match="Fluxo inválido"):
+            x.read_series(row, root)

@@ -73,6 +73,7 @@ def candidates(items, records, dossiers, targets, catalog, cases=None):
             found[key] = "\n".join(sectors.values()) + "\n" + SITE + "#casos/" + uid
 
     known = {str(r["tic_id"]).removeprefix("TIC ").strip() for r in catalog}
+    by_id = {r["row"]["id"]: r for r in records}
     for record in records:
         row = record["row"]
         info = row["info"]
@@ -98,8 +99,20 @@ def candidates(items, records, dossiers, targets, catalog, cases=None):
         for other in d["others"]:
             if other["sector"] == info["sector"] or not sustained(other["projected"]):
                 continue
+            supporting = by_id.get(other["id"])
+            if not supporting or supporting["row"]["sha256"] != other["sha256"]:
+                continue
+            second = supporting["row"]["info"]
+            if second["tic"] != tic or second["sector"] != other["sector"]:
+                continue
+            peaks = supporting["peaks"]
             if any(
-                m["factor"] == 1 and abs(m["delta"]) < 0.01 for m in other["matches"]
+                m["factor"] == 1
+                and abs(m["delta"]) < 0.01
+                and 1 <= m["rank"] <= len(peaks)
+                and peaks[m["rank"] - 1]["period"] == m["period"]
+                and not peaks[m["rank"] - 1]["alerts"]
+                for m in other["matches"]
             ):
                 found[f"TIC {tic} · queda periódica"] = (
                     f"Período {peak['period']:.6f} dias · S{info['sector']} e S{other['sector']}\n"

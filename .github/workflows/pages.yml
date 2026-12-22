@@ -52,3 +52,13 @@ jobs:
     steps:
       - id: publish
         uses: actions/deploy-pages@v4
+  push_alerts:
+    if: github.event_name == 'push' && github.ref == 'refs/heads/main'
+    needs: deploy
+    uses: ./.github/workflows/alerts.yml
+    with:
+      revision: ${{ github.sha }}
+    secrets:
+      RESEND_API_KEY: ${{ secrets.RESEND_API_KEY }}
+      ASTERIA_ALERT_TO: ${{ secrets.ASTERIA_ALERT_TO }}
+      ASTERIA_FROM: ${{ secrets.ASTERIA_FROM }}

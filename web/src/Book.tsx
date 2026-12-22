@@ -213,6 +213,15 @@ const steps = [
     "literature.py pipeline.py Literature.tsx Investigations.tsx monitor.yml",
   ],
   [
+    "Ampliar o monitor TESS",
+    "Quantas estrelas conseguimos observar de novo?",
+    "Ampliamos a amostra de 12 para até 24 TICs por setor e incorporamos o setor 101. A ordem pelo SHA-256 do identificador é determinada antes de consultar o brilho. Mantemos os alvos de referência e acompanhamos os já monitorados disponíveis na lista. Os 24 podem incluir repetições.",
+    "A comparação usa a cobertura anterior à etapa 20 como base fixa. Cada estrela conta uma vez e cada par de estrela e setor contribui com uma curva válida. O mapa separa ausência de observação no monitor e exclusão por qualidade. As curvas extras do arquivo histórico entram na análise multissetorial, fora desses totais.",
+    "Novos setores a cada atualização · protocolo 20.1",
+    "ampliacao",
+    "monitor.py expansion.py pipeline.py Growth.tsx Coverage.tsx monitor.yml",
+  ],
+  [
     "Atualizar o site",
     "O que roda sozinho?",
     "A verificação diária procura mudanças no catálogo e no piloto. Toda segunda-feira às 10h41 UTC, o GitHub coleta os dados, recalcula os painéis dinâmicos e executa os testes. A publicação inclui os arquivos de código da versão compilada.",

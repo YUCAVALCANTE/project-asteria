@@ -1,39 +1,51 @@
 {
  "protocol": "19.1",
- "at": "2026-12-22T01:40:24.931757+00:00",
+ "at": "2026-12-22T02:25:53.885059+00:00",
  "source": "https://api.crossref.org/works",
  "limit": 30,
  "names": {
-  "10000664594": [
-   "TIC 10000664594"
-  ],
-  "10002630347": [
-   "TIC 10002630347"
-  ],
-  "1045837": [
-   "TIC 1045837"
+  "10000436051": [
+   "TIC 10000436051"
   ],
   "123320241": [
    "TIC 123320241"
   ],
+  "12377881": [
+   "TIC 12377881"
+  ],
+  "12420894": [
+   "TIC 12420894"
+  ],
   "129887847": [
    "TIC 129887847"
+  ],
+  "141653007": [
+   "TIC 141653007"
   ],
   "143476054": [
    "TIC 143476054"
   ],
+  "144002497": [
+   "TIC 144002497"
+  ],
   "144361392": [
    "TIC 144361392"
+  ],
+  "144632795": [
+   "TIC 144632795"
+  ],
+  "149212278": [
+   "TIC 149212278"
   ],
   "150428135": [
    "TIC 150428135",
    "TOI-700"
   ],
-  "170729393": [
-   "TIC 170729393"
+  "160347548": [
+   "TIC 160347548"
   ],
-  "172196228": [
-   "TIC 172196228"
+  "173755791": [
+   "TIC 173755791"
   ],
   "178774924": [
    "TIC 178774924"
@@ -44,17 +56,30 @@
   "183582165": [
    "TIC 183582165"
   ],
-  "231702397": [
-   "TIC 231702397",
-   "TOI-122"
+  "185742441": [
+   "TIC 185742441"
+  ],
+  "220432563": [
+   "TIC 220432563"
+  ],
+  "22217266": [
+   "TIC 22217266"
   ],
   "234523599": [
    "HATS-71",
    "TIC 234523599"
   ],
-  "234994474": [
-   "L 168-9",
-   "TIC 234994474"
+  "241734596": [
+   "TIC 241734596"
+  ],
+  "242120692": [
+   "TIC 242120692"
+  ],
+  "25078597": [
+   "TIC 25078597"
+  ],
+  "259717418": [
+   "TIC 259717418"
   ],
   "260708537": [
    "GJ 238",
@@ -63,6 +88,10 @@
   "261136679": [
    "HD 39091",
    "TIC 261136679"
+  ],
+  "266980320": [
+   "HD 219666",
+   "TIC 266980320"
   ],
   "267263253": [
    "HD 2685",
@@ -75,17 +104,24 @@
    "GJ 143",
    "TIC 279741379"
   ],
+  "281459670": [
+   "HATS-30",
+   "TIC 281459670"
+  ],
   "281541555": [
    "HATS-46",
    "TIC 281541555"
   ],
-  "289793076": [
-   "HATS-13",
-   "TIC 289793076"
-  ],
   "290131778": [
    "HD 202772 A",
    "TIC 290131778"
+  ],
+  "29344935": [
+   "HATS-14",
+   "TIC 29344935"
+  ],
+  "298122610": [
+   "TIC 298122610"
   ],
   "299799658": [
    "TIC 299799658",
@@ -97,6 +133,9 @@
   "300866979": [
    "TIC 300866979"
   ],
+  "301685185": [
+   "TIC 301685185"
+  ],
   "317060587": [
    "TIC 317060587",
    "TOI-1052"
@@ -106,6 +145,9 @@
   ],
   "327918216": [
    "TIC 327918216"
+  ],
+  "33834502": [
+   "TIC 33834502"
   ],
   "341193607": [
    "TIC 341193607"
@@ -119,22 +161,15 @@
   "349832481": [
    "TIC 349832481"
   ],
-  "355703913": [
-   "HATS-34",
-   "TIC 355703913"
-  ],
-  "35705915": [
-   "TIC 35705915"
-  ],
-  "389918400": [
-   "TIC 389918400"
-  ],
-  "403208717": [
-   "TIC 403208717"
+  "381084725": [
+   "TIC 381084725"
   ],
   "403224672": [
    "HD 213885",
    "TIC 403224672"
+  ],
+  "407576351": [
+   "TIC 407576351"
   ],
   "40802388": [
    "TIC 40802388"
@@ -143,8 +178,20 @@
    "DS Tuc A",
    "TIC 410214986"
   ],
+  "410447919": [
+   "TIC 410447919"
+  ],
   "419635604": [
    "TIC 419635604"
+  ],
+  "423765019": [
+   "TIC 423765019"
+  ],
+  "426024328": [
+   "TIC 426024328"
+  ],
+  "426976719": [
+   "TIC 426976719"
   ],
   "441420236": [
    "AU Mic",
@@ -153,28 +200,35 @@
   "444949878": [
    "TIC 444949878"
   ],
-  "52368076": [
-   "TIC 52368076",
-   "TOI-125"
+  "453099618": [
+   "TIC 453099618"
+  ],
+  "469849622": [
+   "TIC 469849622"
+  ],
+  "56130597": [
+   "TIC 56130597"
+  ],
+  "610083800": [
+   "TIC 610083800"
   ],
   "632069246": [
    "TIC 632069246"
   ],
-  "705413449": [
-   "TIC 705413449"
+  "63428034": [
+   "TIC 63428034"
   ],
-  "89020549": [
-   "TIC 89020549",
-   "TOI-132"
-  ],
-  "89239891": [
-   "TIC 89239891"
+  "65414277": [
+   "TIC 65414277"
   ],
   "93167315": [
    "TIC 93167315"
   ],
-  "98726227": [
-   "TIC 98726227"
+  "93709814": [
+   "TIC 93709814"
+  ],
+  "97484036": [
+   "TIC 97484036"
   ]
  },
  "queries": {
@@ -393,205 +447,6 @@
    ],
    "pending": false
   },
-  "299799658:TIC 299799658": {
-   "at": "2026-12-22T01:40:24.931757+00:00",
-   "papers": [],
-   "pending": false
-  },
-  "299799658:TOI-1062": {
-   "at": "2026-12-22T01:40:24.931757+00:00",
-   "papers": [
-    {
-     "doi": "10.1051/0004-6361/202040247",
-     "title": "TESS and HARPS reveal two sub-Neptunes around TOI 1062",
-     "year": 2021,
-     "name": "TOI-1062",
-     "topics": []
-    }
-   ],
-   "pending": false
-  },
-  "317060587:TIC 317060587": {
-   "at": "2026-12-22T01:40:24.931757+00:00",
-   "papers": [],
-   "pending": false
-  },
-  "317060587:TOI-1052": {
-   "at": "2026-12-22T01:40:24.931757+00:00",
-   "papers": [],
-   "pending": false
-  },
-  "355703913:HATS-34": {
-   "at": "2026-12-22T01:40:24.931757+00:00",
-   "papers": [],
-   "pending": false
-  },
-  "355703913:TIC 355703913": {
-   "at": "2026-12-22T01:40:24.931757+00:00",
-   "papers": [],
-   "pending": false
-  },
-  "403224672:HD 213885": {
-   "at": "2026-12-22T01:40:24.931757+00:00",
-   "papers": [],
-   "pending": false
-  },
-  "403224672:TIC 403224672": {
-   "at": "2026-12-22T01:40:24.931757+00:00",
-   "papers": [],
-   "pending": false
-  },
-  "410214986:DS Tuc A": {
-   "at": "2026-12-22T01:40:24.931757+00:00",
-   "papers": [],
-   "pending": false
-  },
-  "410214986:TIC 410214986": {
-   "at": "2026-12-22T01:40:24.931757+00:00",
-   "papers": [],
-   "pending": false
-  },
-  "52368076:TIC 52368076": {
-   "at": "2026-12-22T01:40:24.931757+00:00",
-   "papers": [],
-   "pending": false
-  },
-  "52368076:TOI-125": {
-   "at": "2026-12-22T01:40:24.931757+00:00",
-   "papers": [
-    {
-     "doi": "10.1093/mnras/staa197",
-     "title": "Mass determinations of the three mini-Neptunes transiting TOI-125",
-     "year": 2020,
-     "name": "TOI-125",
-     "topics": [
-      "transit"
-     ]
-    },
-    {
-     "doi": "10.1051/0004-6361/202662626",
-     "title": "Transit timing variations and a fourth sub-Neptune in the near-resonant system TOI-125",
-     "year": 2026,
-     "name": "TOI-125",
-     "topics": [
-      "transit"
-     ]
-    },
-    {
-     "doi": "10.3847/1538-3881/aeb88b",
-     "title": "JWST NIRSpec G395H Transmission Spectra of Two Similar Sub-Neptunes in the TOI-125 System",
-     "year": 2026,
-     "name": "TOI-125",
-     "topics": []
-    }
-   ],
-   "pending": false
-  },
-  "89020549:TIC 89020549": {
-   "at": "2026-12-22T01:40:24.931757+00:00",
-   "papers": [],
-   "pending": false
-  },
-  "89020549:TOI-132": {
-   "at": "2026-12-22T01:40:24.931757+00:00",
-   "papers": [],
-   "pending": false
-  },
-  "300290733:TIC 300290733": {
-   "at": "2026-12-22T01:40:24.931757+00:00",
-   "papers": [],
-   "pending": false
-  },
-  "300866979:TIC 300866979": {
-   "at": "2026-12-22T01:40:24.931757+00:00",
-   "papers": [],
-   "pending": false
-  },
-  "317416547:TIC 317416547": {
-   "at": "2026-12-22T01:40:24.931757+00:00",
-   "papers": [],
-   "pending": false
-  },
-  "327918216:TIC 327918216": {
-   "at": "2026-12-22T01:40:24.931757+00:00",
-   "papers": [],
-   "pending": false
-  },
-  "341193607:TIC 341193607": {
-   "at": "2026-12-22T01:40:24.931757+00:00",
-   "papers": [],
-   "pending": false
-  },
-  "34162266:TIC 34162266": {
-   "at": "2026-12-22T01:40:24.931757+00:00",
-   "papers": [],
-   "pending": false
-  },
-  "34187770:TIC 34187770": {
-   "at": "2026-12-22T01:40:24.931757+00:00",
-   "papers": [],
-   "pending": false
-  },
-  "349832481:TIC 349832481": {
-   "at": "2026-12-22T01:40:24.931757+00:00",
-   "papers": [],
-   "pending": false
-  },
-  "35705915:TIC 35705915": {
-   "at": "2026-12-22T01:40:24.931757+00:00",
-   "papers": [],
-   "pending": false
-  },
-  "389918400:TIC 389918400": {
-   "at": "2026-12-22T01:40:24.931757+00:00",
-   "papers": [],
-   "pending": false
-  },
-  "403208717:TIC 403208717": {
-   "at": "2026-12-22T01:40:24.931757+00:00",
-   "papers": [],
-   "pending": false
-  },
-  "40802388:TIC 40802388": {
-   "at": "2026-12-22T01:40:24.931757+00:00",
-   "papers": [],
-   "pending": false
-  },
-  "419635604:TIC 419635604": {
-   "at": "2026-12-22T01:40:24.931757+00:00",
-   "papers": [],
-   "pending": false
-  },
-  "444949878:TIC 444949878": {
-   "at": "2026-12-22T01:40:24.931757+00:00",
-   "papers": [],
-   "pending": false
-  },
-  "632069246:TIC 632069246": {
-   "at": "2026-12-22T01:40:24.931757+00:00",
-   "papers": [],
-   "pending": false
-  },
-  "705413449:TIC 705413449": {
-   "at": "2026-12-22T01:40:24.931757+00:00",
-   "papers": [],
-   "pending": false
-  },
-  "89239891:TIC 89239891": {
-   "at": "2026-12-22T01:40:24.931757+00:00",
-   "papers": [],
-   "pending": false
-  },
-  "93167315:TIC 93167315": {
-   "at": "2026-12-22T01:40:24.931757+00:00",
-   "papers": [],
-   "pending": false
-  },
-  "98726227:TIC 98726227": {
-   "at": "2026-12-22T01:40:24.931757+00:00",
-   "papers": [],
-   "pending": false
-  },
   "150428135:TIC 150428135": {
    "at": "2026-12-22T01:36:28.649453+00:00",
    "papers": [],
@@ -659,32 +514,12 @@
    ],
    "pending": false
   },
-  "231702397:TIC 231702397": {
-   "at": "2026-12-22T01:36:28.649453+00:00",
-   "papers": [],
-   "pending": false
-  },
-  "231702397:TOI-122": {
-   "at": "2026-12-22T01:36:28.649453+00:00",
-   "papers": [],
-   "pending": false
-  },
   "234523599:HATS-71": {
    "at": "2026-12-22T01:36:28.649453+00:00",
    "papers": [],
    "pending": false
   },
   "234523599:TIC 234523599": {
-   "at": "2026-12-22T01:36:28.649453+00:00",
-   "papers": [],
-   "pending": false
-  },
-  "234994474:L 168-9": {
-   "at": "2026-12-22T01:36:28.649453+00:00",
-   "papers": [],
-   "pending": false
-  },
-  "234994474:TIC 234994474": {
    "at": "2026-12-22T01:36:28.649453+00:00",
    "papers": [],
    "pending": false
@@ -725,6 +560,31 @@
    "papers": [],
    "pending": false
   },
+  "266980320:HD 219666": {
+   "at": "2026-12-22T02:22:39.917914+00:00",
+   "papers": [
+    {
+     "doi": "10.1051/0004-6361/201834853",
+     "title": "HD 219666 b: a hot-Neptune from TESS Sector 1",
+     "year": 2019,
+     "name": "HD 219666",
+     "topics": []
+    },
+    {
+     "doi": "10.3847/1538-3881/adc684",
+     "title": "HST Transmission Spectra of the Hot Neptune HD 219666 b: Detection of Water and the Challenge of Constraining Both Water and Methane",
+     "year": 2025,
+     "name": "HD 219666",
+     "topics": []
+    }
+   ],
+   "pending": false
+  },
+  "266980320:TIC 266980320": {
+   "at": "2026-12-22T02:12:55.156929+00:00",
+   "papers": [],
+   "pending": false
+  },
   "267263253:HD 2685": {
    "at": "2026-12-22T01:36:28.649453+00:00",
    "papers": [
@@ -760,6 +620,16 @@
    "papers": [],
    "pending": false
   },
+  "281459670:HATS-30": {
+   "at": "2026-12-22T02:22:39.917914+00:00",
+   "papers": [],
+   "pending": false
+  },
+  "281459670:TIC 281459670": {
+   "at": "2026-12-22T02:12:55.156929+00:00",
+   "papers": [],
+   "pending": false
+  },
   "281541555:HATS-46": {
    "at": "2026-12-22T01:36:28.649453+00:00",
    "papers": [
@@ -778,16 +648,6 @@
    "papers": [],
    "pending": false
   },
-  "289793076:HATS-13": {
-   "at": "2026-12-22T01:36:28.649453+00:00",
-   "papers": [],
-   "pending": false
-  },
-  "289793076:TIC 289793076": {
-   "at": "2026-12-22T01:36:28.649453+00:00",
-   "papers": [],
-   "pending": false
-  },
   "290131778:HD 202772 A": {
    "at": "2026-12-22T01:36:28.649453+00:00",
    "papers": [],
@@ -798,18 +658,66 @@
    "papers": [],
    "pending": false
   },
-  "10000664594:TIC 10000664594": {
-   "at": "2026-12-22T01:36:28.649453+00:00",
+  "29344935:HATS-14": {
+   "at": "2026-12-22T02:22:39.917914+00:00",
    "papers": [],
    "pending": false
   },
-  "10002630347:TIC 10002630347": {
-   "at": "2026-12-22T01:36:28.649453+00:00",
+  "29344935:TIC 29344935": {
+   "at": "2026-12-22T02:12:55.156929+00:00",
    "papers": [],
    "pending": false
   },
-  "1045837:TIC 1045837": {
-   "at": "2026-12-22T01:36:28.649453+00:00",
+  "299799658:TIC 299799658": {
+   "at": "2026-12-22T01:40:24.931757+00:00",
+   "papers": [],
+   "pending": false
+  },
+  "299799658:TOI-1062": {
+   "at": "2026-12-22T01:40:24.931757+00:00",
+   "papers": [
+    {
+     "doi": "10.1051/0004-6361/202040247",
+     "title": "TESS and HARPS reveal two sub-Neptunes around TOI 1062",
+     "year": 2021,
+     "name": "TOI-1062",
+     "topics": []
+    }
+   ],
+   "pending": false
+  },
+  "317060587:TIC 317060587": {
+   "at": "2026-12-22T01:40:24.931757+00:00",
+   "papers": [],
+   "pending": false
+  },
+  "317060587:TOI-1052": {
+   "at": "2026-12-22T01:40:24.931757+00:00",
+   "papers": [],
+   "pending": false
+  },
+  "403224672:HD 213885": {
+   "at": "2026-12-22T01:40:24.931757+00:00",
+   "papers": [],
+   "pending": false
+  },
+  "403224672:TIC 403224672": {
+   "at": "2026-12-22T01:40:24.931757+00:00",
+   "papers": [],
+   "pending": false
+  },
+  "410214986:DS Tuc A": {
+   "at": "2026-12-22T01:40:24.931757+00:00",
+   "papers": [],
+   "pending": false
+  },
+  "410214986:TIC 410214986": {
+   "at": "2026-12-22T01:40:24.931757+00:00",
+   "papers": [],
+   "pending": false
+  },
+  "10000436051:TIC 10000436051": {
+   "at": "2026-12-22T02:12:55.156929+00:00",
    "papers": [],
    "pending": false
   },
@@ -818,8 +726,23 @@
    "papers": [],
    "pending": false
   },
+  "12377881:TIC 12377881": {
+   "at": "2026-12-22T02:12:55.156929+00:00",
+   "papers": [],
+   "pending": false
+  },
+  "12420894:TIC 12420894": {
+   "at": "2026-12-22T02:12:55.156929+00:00",
+   "papers": [],
+   "pending": false
+  },
   "129887847:TIC 129887847": {
    "at": "2026-12-22T01:36:28.649453+00:00",
+   "papers": [],
+   "pending": false
+  },
+  "141653007:TIC 141653007": {
+   "at": "2026-12-22T02:12:55.156929+00:00",
    "papers": [],
    "pending": false
   },
@@ -828,18 +751,33 @@
    "papers": [],
    "pending": false
   },
+  "144002497:TIC 144002497": {
+   "at": "2026-12-22T02:12:55.156929+00:00",
+   "papers": [],
+   "pending": false
+  },
   "144361392:TIC 144361392": {
    "at": "2026-12-22T01:36:28.649453+00:00",
    "papers": [],
    "pending": false
   },
-  "170729393:TIC 170729393": {
-   "at": "2026-12-22T01:36:28.649453+00:00",
+  "144632795:TIC 144632795": {
+   "at": "2026-12-22T02:12:55.156929+00:00",
    "papers": [],
    "pending": false
   },
-  "172196228:TIC 172196228": {
-   "at": "2026-12-22T01:36:28.649453+00:00",
+  "149212278:TIC 149212278": {
+   "at": "2026-12-22T02:12:55.156929+00:00",
+   "papers": [],
+   "pending": false
+  },
+  "160347548:TIC 160347548": {
+   "at": "2026-12-22T02:12:55.156929+00:00",
+   "papers": [],
+   "pending": false
+  },
+  "173755791:TIC 173755791": {
+   "at": "2026-12-22T02:12:55.156929+00:00",
    "papers": [],
    "pending": false
   },
@@ -858,8 +796,193 @@
    "papers": [],
    "pending": false
   },
+  "185742441:TIC 185742441": {
+   "at": "2026-12-22T02:12:55.156929+00:00",
+   "papers": [],
+   "pending": false
+  },
+  "220432563:TIC 220432563": {
+   "at": "2026-12-22T02:12:55.156929+00:00",
+   "papers": [],
+   "pending": false
+  },
+  "22217266:TIC 22217266": {
+   "at": "2026-12-22T02:12:55.156929+00:00",
+   "papers": [],
+   "pending": false
+  },
+  "241734596:TIC 241734596": {
+   "at": "2026-12-22T02:12:55.156929+00:00",
+   "papers": [],
+   "pending": false
+  },
+  "242120692:TIC 242120692": {
+   "at": "2026-12-22T02:12:55.156929+00:00",
+   "papers": [],
+   "pending": false
+  },
+  "25078597:TIC 25078597": {
+   "at": "2026-12-22T02:12:55.156929+00:00",
+   "papers": [],
+   "pending": false
+  },
+  "259717418:TIC 259717418": {
+   "at": "2026-12-22T02:12:55.156929+00:00",
+   "papers": [],
+   "pending": false
+  },
   "269762836:TIC 269762836": {
    "at": "2026-12-22T01:36:28.649453+00:00",
+   "papers": [],
+   "pending": false
+  },
+  "298122610:TIC 298122610": {
+   "at": "2026-12-22T02:12:55.156929+00:00",
+   "papers": [],
+   "pending": false
+  },
+  "300290733:TIC 300290733": {
+   "at": "2026-12-22T01:40:24.931757+00:00",
+   "papers": [],
+   "pending": false
+  },
+  "300866979:TIC 300866979": {
+   "at": "2026-12-22T01:40:24.931757+00:00",
+   "papers": [],
+   "pending": false
+  },
+  "301685185:TIC 301685185": {
+   "at": "2026-12-22T02:12:55.156929+00:00",
+   "papers": [],
+   "pending": false
+  },
+  "317416547:TIC 317416547": {
+   "at": "2026-12-22T01:40:24.931757+00:00",
+   "papers": [],
+   "pending": false
+  },
+  "327918216:TIC 327918216": {
+   "at": "2026-12-22T01:40:24.931757+00:00",
+   "papers": [],
+   "pending": false
+  },
+  "33834502:TIC 33834502": {
+   "at": "2026-12-22T02:12:55.156929+00:00",
+   "papers": [],
+   "pending": false
+  },
+  "341193607:TIC 341193607": {
+   "at": "2026-12-22T01:40:24.931757+00:00",
+   "papers": [],
+   "pending": false
+  },
+  "34162266:TIC 34162266": {
+   "at": "2026-12-22T01:40:24.931757+00:00",
+   "papers": [],
+   "pending": false
+  },
+  "34187770:TIC 34187770": {
+   "at": "2026-12-22T01:40:24.931757+00:00",
+   "papers": [],
+   "pending": false
+  },
+  "349832481:TIC 349832481": {
+   "at": "2026-12-22T01:40:24.931757+00:00",
+   "papers": [],
+   "pending": false
+  },
+  "381084725:TIC 381084725": {
+   "at": "2026-12-22T02:12:55.156929+00:00",
+   "papers": [],
+   "pending": false
+  },
+  "407576351:TIC 407576351": {
+   "at": "2026-12-22T02:12:55.156929+00:00",
+   "papers": [],
+   "pending": false
+  },
+  "40802388:TIC 40802388": {
+   "at": "2026-12-22T01:40:24.931757+00:00",
+   "papers": [],
+   "pending": false
+  },
+  "410447919:TIC 410447919": {
+   "at": "2026-12-22T02:12:55.156929+00:00",
+   "papers": [],
+   "pending": false
+  },
+  "419635604:TIC 419635604": {
+   "at": "2026-12-22T01:40:24.931757+00:00",
+   "papers": [],
+   "pending": false
+  },
+  "423765019:TIC 423765019": {
+   "at": "2026-12-22T02:12:55.156929+00:00",
+   "papers": [],
+   "pending": false
+  },
+  "426024328:TIC 426024328": {
+   "at": "2026-12-22T02:12:55.156929+00:00",
+   "papers": [],
+   "pending": false
+  },
+  "426976719:TIC 426976719": {
+   "at": "2026-12-22T02:12:55.156929+00:00",
+   "papers": [],
+   "pending": false
+  },
+  "444949878:TIC 444949878": {
+   "at": "2026-12-22T01:40:24.931757+00:00",
+   "papers": [],
+   "pending": false
+  },
+  "453099618:TIC 453099618": {
+   "at": "2026-12-22T02:12:55.156929+00:00",
+   "papers": [],
+   "pending": false
+  },
+  "469849622:TIC 469849622": {
+   "at": "2026-12-22T02:12:55.156929+00:00",
+   "papers": [],
+   "pending": false
+  },
+  "56130597:TIC 56130597": {
+   "at": "2026-12-22T02:12:55.156929+00:00",
+   "papers": [],
+   "pending": false
+  },
+  "610083800:TIC 610083800": {
+   "at": "2026-12-22T02:12:55.156929+00:00",
+   "papers": [],
+   "pending": false
+  },
+  "632069246:TIC 632069246": {
+   "at": "2026-12-22T01:40:24.931757+00:00",
+   "papers": [],
+   "pending": false
+  },
+  "63428034:TIC 63428034": {
+   "at": "2026-12-22T02:12:55.156929+00:00",
+   "papers": [],
+   "pending": false
+  },
+  "65414277:TIC 65414277": {
+   "at": "2026-12-22T02:12:55.156929+00:00",
+   "papers": [],
+   "pending": false
+  },
+  "93167315:TIC 93167315": {
+   "at": "2026-12-22T01:40:24.931757+00:00",
+   "papers": [],
+   "pending": false
+  },
+  "93709814:TIC 93709814": {
+   "at": "2026-12-22T02:22:39.917914+00:00",
+   "papers": [],
+   "pending": false
+  },
+  "97484036:TIC 97484036": {
+   "at": "2026-12-22T02:22:39.917914+00:00",
    "papers": [],
    "pending": false
   }
@@ -874,134 +997,198 @@
   }
  },
  "links": {
-  "1045837-down": {
-   "fingerprint": "89ffe1beeef70ee77578947cb39bc1edae71b8a740a41c5b91b5b8bfcc01e4ba",
+  "12377881-down": {
+   "fingerprint": "e954e7d7b0e2c227e3102032095cc1dd08a3ac1d588659f0f76abb183cd6ffbc",
+   "pending": 0,
+   "papers": []
+  },
+  "12377881-up": {
+   "fingerprint": "9d6fc14995e18757ad608e39495201ddf9d3ef55ea14b7d9156e50166cb714c4",
+   "pending": 0,
+   "papers": []
+  },
+  "12420894-up": {
+   "fingerprint": "8172973da108e7980e6b0217c258383903dc4dcbbb5ecd7f2916473ac6193cf0",
+   "pending": 0,
+   "papers": []
+  },
+  "22217266-up": {
+   "fingerprint": "d08263a2470c9b341d4a90361d51b61380d98fb514d81b8d49e90dcfaf2d05cc",
+   "pending": 0,
+   "papers": []
+  },
+  "25078597-down": {
+   "fingerprint": "a354a753543d77ae60a176e88704670c0990bba4ed71997f31390243279bd4cb",
+   "pending": 0,
+   "papers": []
+  },
+  "25078597-up": {
+   "fingerprint": "1aa292bda978a55382ee30a3413bab9747641c3d5489c0725d30b97503e26f8d",
+   "pending": 0,
+   "papers": []
+  },
+  "29344935-down": {
+   "fingerprint": "2bd5fe7d660f35ebbaab73faac4edeccf8990d53a706cfc2b6cbdf43df5ea1d2",
+   "pending": 0,
+   "papers": []
+  },
+  "29344935-up": {
+   "fingerprint": "cb3ed1417bd0e80f25266ddbd1e678e2e6d6c85ccc162f489612df1169370400",
+   "pending": 0,
+   "papers": []
+  },
+  "33834502-down": {
+   "fingerprint": "b71ad72ccb0b117a9800795d7a6380cc4882bd5b95240e2d67fa006f7841bc59",
+   "pending": 0,
+   "papers": []
+  },
+  "33834502-up": {
+   "fingerprint": "db3d9753f8d8778dadc597cd492ac30579a921fe37d9cbd5341632399b0279e4",
    "pending": 0,
    "papers": []
   },
   "34162266-down": {
-   "fingerprint": "5f331db06f7c613d080e1e031f9be7d006700005a29770e55afeea08a6f06b41",
+   "fingerprint": "671fc2f42a26d35c98d65eeb41faa833cc5bbf47b4655bb141d8890c4b618f57",
    "pending": 0,
    "papers": []
   },
   "34162266-up": {
-   "fingerprint": "f140489ea1e20186945aaf913306db390526d3af364381de7e0312d043633789",
+   "fingerprint": "51b918c96649943ab008d3d3c12eb9b68191cb11d52e1f16fa205fb3d4e42f9f",
    "pending": 0,
    "papers": []
   },
   "34187770-down": {
-   "fingerprint": "d0678390e8b86a3aef883e038868eb4e23f599e716190fbc16651da5bfbe3462",
+   "fingerprint": "89cceafc15a7031fe2179dd3496c2a04eefea2e10bf6de109163b286c8d95871",
    "pending": 0,
    "papers": []
   },
   "34187770-up": {
-   "fingerprint": "ccdd437e58fe290c84366a5daa0db796ae1b2a6741dec4575d8fdea0109ceabd",
+   "fingerprint": "4b2ea3a8284d62e4cf9125c92642c9fdaf4ceafface93923f74ccd59bdb59dae",
    "pending": 0,
    "papers": []
   },
-  "35705915-up": {
-   "fingerprint": "0ae8a4da45318fe26d6c37e3c2aac53032de8a4b1b893c356f59c70916c927b2",
+  "40802388-down": {
+   "fingerprint": "7f7ed015a413212c1a32687a489f85f3418e829b31383708cbe175db46f9cd83",
    "pending": 0,
    "papers": []
   },
   "40802388-up": {
-   "fingerprint": "7bc688640598049b3bf6e0c1ce383ef5d7980271564614be9329c0f81ad125bb",
+   "fingerprint": "3ca4fca1d71cfaa7a2f72560b34c53473c58580876622c759cf3caec94ccef86",
    "pending": 0,
    "papers": []
   },
-  "52368076-down": {
-   "fingerprint": "dcd3b11293a841c77d27da1ff3d86e7bf2b6b5366249202ed92058ff5e3214d1",
-   "pending": 0,
-   "papers": [
-    {
-     "doi": "10.1051/0004-6361/202662626",
-     "title": "Transit timing variations and a fourth sub-Neptune in the near-resonant system TOI-125",
-     "year": 2026,
-     "name": "TOI-125",
-     "topics": [
-      "transit"
-     ],
-     "sectors": [],
-     "related": [
-      "transit"
-     ]
-    },
-    {
-     "doi": "10.1093/mnras/staa197",
-     "title": "Mass determinations of the three mini-Neptunes transiting TOI-125",
-     "year": 2020,
-     "name": "TOI-125",
-     "topics": [
-      "transit"
-     ],
-     "sectors": [],
-     "related": [
-      "transit"
-     ]
-    },
-    {
-     "doi": "10.3847/1538-3881/aeb88b",
-     "title": "JWST NIRSpec G395H Transmission Spectra of Two Similar Sub-Neptunes in the TOI-125 System",
-     "year": 2026,
-     "name": "TOI-125",
-     "topics": [],
-     "sectors": [],
-     "related": []
-    }
-   ]
-  },
-  "89020549-down": {
-   "fingerprint": "d6697cad273fa2c73417c2f7fd95f2925e6aaa970822ed353848569fbc6c4d36",
+  "56130597-down": {
+   "fingerprint": "315dc776d825d035b22100a7dab8ff68c00ba5df55f99ad862085764abccc4cd",
    "pending": 0,
    "papers": []
   },
-  "89239891-up": {
-   "fingerprint": "64dc368d68c3e4c0581ee737c0dc91728860c01137d2ee2107703b95624dc888",
+  "63428034-down": {
+   "fingerprint": "691e9bad502d8df4c31e299cb3c0ae326334054c46b988e14d2630fc51729300",
+   "pending": 0,
+   "papers": []
+  },
+  "63428034-up": {
+   "fingerprint": "33f05c1d3a01242513418e6bdf7faa8956bd0235d95cfe71c06cebd15053e661",
+   "pending": 0,
+   "papers": []
+  },
+  "65414277-down": {
+   "fingerprint": "1874bba9afa74216717259e76f3afb57e5691439b94f843b8073af29c346ebab",
+   "pending": 0,
+   "papers": []
+  },
+  "65414277-up": {
+   "fingerprint": "ed511c030fd0e04e2db9c836b4a6189c1f8a5352ff566f4c8a47d037bf34e630",
    "pending": 0,
    "papers": []
   },
   "93167315-up": {
-   "fingerprint": "87be4cccfd92c44a9d85fcf407f12503749d2138e0e0f80e1ebd233667fb594b",
+   "fingerprint": "5db16c3e5fcfa62f4067a431c7dd221ce751fdd18228b309c92716a02c38b39f",
    "pending": 0,
    "papers": []
   },
-  "98726227-up": {
-   "fingerprint": "ba02c2864f101e834ed3fd529cbfcd64869a85a10cdb10444e1bb33ca3df26f4",
+  "93709814-up": {
+   "fingerprint": "a51e586d332763ef8452dba4b4523ecd1f022d34247d22392f97696a5ea1520f",
+   "pending": 0,
+   "papers": []
+  },
+  "97484036-down": {
+   "fingerprint": "c4f4f1a0f57565ecc66f680261ed044d4185b88b8b18add162a391f9126b368c",
+   "pending": 0,
+   "papers": []
+  },
+  "97484036-up": {
+   "fingerprint": "5b3d97608c8e0e0b64d9ddee6a204c9030498760cc80fcf38fc912de63e73de3",
    "pending": 0,
    "papers": []
   },
   "123320241-down": {
-   "fingerprint": "5bbff22bd5e462c0efb76ceb9690b376a3c884468ad5ed4fe997b3395d293ae1",
+   "fingerprint": "0ba83ac9b76b24eb4a0820583d58094a09eba78e852b2b8c512799a812cfdb81",
    "pending": 0,
    "papers": []
   },
   "123320241-up": {
-   "fingerprint": "accc9349aa8fec49d9b65ce09b356cad1c9e89f11218d275c683e173f716dd22",
+   "fingerprint": "9b06f06a7275d36e9bf65e046b357ba20ad92837f00dc2ddf2d82ad1d5ff0178",
    "pending": 0,
    "papers": []
   },
   "129887847-up": {
-   "fingerprint": "5ad980b09ac0bc6293ac2bb1dcf0cb2375ce2e8456c5b33ce7493298e72bccd0",
+   "fingerprint": "bf716d5f3bcd3b63294813f17810fdd1d925adfed751f26b04edbf1f81e014ac",
+   "pending": 0,
+   "papers": []
+  },
+  "141653007-down": {
+   "fingerprint": "f59a33789bbbeb30b4eea59577addadb07637277b0b18f1f9829fa411b253f97",
+   "pending": 0,
+   "papers": []
+  },
+  "141653007-up": {
+   "fingerprint": "3cf5b89f73ab34f187ebaacf60fbf8903e5f26d7e0911f639d12d8a50a0d0ccc",
    "pending": 0,
    "papers": []
   },
   "143476054-down": {
-   "fingerprint": "08d23a61cb5b1f136896d6a5e42e40d1c55d44c947130c587667d90b47d11471",
+   "fingerprint": "8badc3736ba803e9a681d2112a9cf7ca37dcfce8207f6b424447eba88ca03d12",
    "pending": 0,
    "papers": []
   },
-  "143476054-up": {
-   "fingerprint": "98e0b244fc8900e62e8537b7e0f810f2678cbfd0fbf6f784c4baf351c1aba02f",
+  "144002497-down": {
+   "fingerprint": "9f4aa61d6c4dfc3f0121d089166d01cc291bfbb6d54c48e5ccd13b33c4a196e9",
+   "pending": 0,
+   "papers": []
+  },
+  "144002497-up": {
+   "fingerprint": "7d82ae23286f3a4bd8c3c35e8335aa72ad75a812fab0399eadb5742f71c1c541",
    "pending": 0,
    "papers": []
   },
   "144361392-down": {
-   "fingerprint": "839dbf2b5636fe23f042c5ee96a5cb24b6ddd35fb85e2e03827fc4d695d39053",
+   "fingerprint": "d4476fde6f6c0599d24acf8d7e3cb1355a3aa96b07b4640f4af1f62411d8a864",
+   "pending": 0,
+   "papers": []
+  },
+  "144361392-up": {
+   "fingerprint": "c4f708ae4266747274083b94cff21b41d7773fe0150d28c3dca8c8262f47e103",
+   "pending": 0,
+   "papers": []
+  },
+  "144632795-down": {
+   "fingerprint": "5d903aaeff80b43b96c876c834c1c3e793d94e98f3e80bd5957797db37bdf1b4",
+   "pending": 0,
+   "papers": []
+  },
+  "149212278-down": {
+   "fingerprint": "4476233a5811a33b503dc700f517043ef55eb11521efbee896d4c98b20e00ce0",
+   "pending": 0,
+   "papers": []
+  },
+  "149212278-up": {
+   "fingerprint": "957179d381a186c2048f399ef492d2f3a9d4943bb148f6619345b1871ad9000b",
    "pending": 0,
    "papers": []
   },
   "150428135-up": {
-   "fingerprint": "7e7b83e84ce71ebba9e50f815943c8dd864c61042d778c409e58802164f652d7",
+   "fingerprint": "b16e95670f28e545e01607630d0790c27074a9d85b3d270de4784c7d8ac72fe2",
    "pending": 0,
    "papers": [
     {
@@ -1078,63 +1265,93 @@
     }
    ]
   },
-  "170729393-down": {
-   "fingerprint": "7d9a1eaec965790dee6b0a6cef230046b8672423c5173cee5c97e94ab5dd95e9",
+  "160347548-down": {
+   "fingerprint": "be1491f03fee52a7e46c354699e7cafafd8d56058cdb79cc728c096f71e13ec6",
    "pending": 0,
    "papers": []
   },
-  "170729393-up": {
-   "fingerprint": "99c30f151a8ce91c7df359ad8cb4104e786808510954f3191abdbb9e81a61730",
+  "160347548-up": {
+   "fingerprint": "51451671a3de87ddb1ed16a9d11597117bdef624580e88cd78b593f5f5c0610d",
    "pending": 0,
    "papers": []
   },
-  "172196228-down": {
-   "fingerprint": "0090f6faa03842800896072d9aebf03534605de9510aedb34f467e3491b6b360",
+  "173755791-down": {
+   "fingerprint": "f0d455628038b37d7e5a1623f2d822137d5815191db534ed11d8d8ce255d4a86",
+   "pending": 0,
+   "papers": []
+  },
+  "173755791-up": {
+   "fingerprint": "ac502497f3ec0fb533faa0855fd4f36f82a194b0ed2bc35eabe9ec256634a925",
+   "pending": 0,
+   "papers": []
+  },
+  "178774924-down": {
+   "fingerprint": "726d415af339aede01d12b0929e770e394a7a8cb7b2670830875ed38b4507774",
    "pending": 0,
    "papers": []
   },
   "178774924-up": {
-   "fingerprint": "92b05c50fe90ee3aaa0fcfb11dfe3428c3eb91dcd369d790914b557d8d9d59cd",
+   "fingerprint": "fc3ab71c2c423b8986df2c9b680e4c93a599d61adf46715b7b5d0914b1835643",
    "pending": 0,
    "papers": []
   },
   "181164356-up": {
-   "fingerprint": "2f6303570526aec60b577657aa2cb2192b7888c22fd175c65d6fa24c0f13056d",
-   "pending": 0,
-   "papers": []
-  },
-  "183582165-down": {
-   "fingerprint": "d7768eef19b87eb28382489645ef7fb0ddce1fae9f51a816708d06cc696d5d41",
+   "fingerprint": "09cfcb92edb2c7f43f9e68ea9276d478677d763bae4515be5267463784bbbe86",
    "pending": 0,
    "papers": []
   },
   "183582165-up": {
-   "fingerprint": "d72f3759f2dbadffc33cd8a6d27daf32b2929f6affc36c1b1e49733c5016bc67",
+   "fingerprint": "e008fa41ad524d1d00e52b3f39c278da78365893e2c4a1fc4b542224488e0cd2",
    "pending": 0,
    "papers": []
   },
-  "231702397-down": {
-   "fingerprint": "c2514ba73a8b9c0860c225945b5516bc3932356aff02f41981ccd88e63b293af",
+  "185742441-down": {
+   "fingerprint": "61d8399c7af630899ca1aeda0db8473cb3d4cc212373fd362a66b351dac8c6b9",
    "pending": 0,
    "papers": []
   },
-  "234523599-down": {
-   "fingerprint": "56cd94709bb113ca2c8efd154427bac95a5e440eff180da0132e7081befa27cc",
+  "185742441-up": {
+   "fingerprint": "3d49be97cefce8604fe7d6b8de47ceb77d9712adf9889f142262779e5ee6019c",
+   "pending": 0,
+   "papers": []
+  },
+  "220432563-up": {
+   "fingerprint": "464b8b9f73f4ef318d49d64a5eeec6fbd7570954d937305a4c86df98f84f9026",
    "pending": 0,
    "papers": []
   },
   "234523599-up": {
-   "fingerprint": "f9b9bc1d1c36b56493e8e346f1db25fa88103b56f2451b3968dcfc3a0d365ea6",
+   "fingerprint": "6b5ace3ab12d99fccc9a106599067db5e8262ef2edc56462c26073bf32bb7100",
    "pending": 0,
    "papers": []
   },
-  "234994474-up": {
-   "fingerprint": "e8ee0f7a3387f0cd6f84cda47ed8e9570182b8d6069bcccd72afd804f7f2e89e",
+  "241734596-down": {
+   "fingerprint": "b200d2f399e6eab58ea8fe0b2fa64c6888af6619cce0f25b6531561f6ad35f76",
+   "pending": 0,
+   "papers": []
+  },
+  "241734596-up": {
+   "fingerprint": "8425085dbac41d4c71915ddfde740a0b05c858afcd58d6426e813f870f81ce1b",
+   "pending": 0,
+   "papers": []
+  },
+  "242120692-up": {
+   "fingerprint": "5110a24ce975f08cbc253d0bb086cd679b4ebdced51a40eacbbd9bae1bde6306",
+   "pending": 0,
+   "papers": []
+  },
+  "259717418-down": {
+   "fingerprint": "73e9b71caa8189ace4be0dd8b152d55734a3a5313d76531517d07faca9fa5976",
+   "pending": 0,
+   "papers": []
+  },
+  "259717418-up": {
+   "fingerprint": "d7c91f3e177994af9bd06f403253028c3793eb71c210a3459641f8979cf6b6c4",
    "pending": 0,
    "papers": []
   },
   "260708537-down": {
-   "fingerprint": "c70c370536a9a46115b9e83d191d8f2713ffb1d0dc44912cc6f81e2abdef6380",
+   "fingerprint": "9af970e7b9377800109c0274a6562a0de4ba09fe7742ddbb5fffaa5bc8fa70e2",
    "pending": 0,
    "papers": [
     {
@@ -1149,7 +1366,7 @@
    ]
   },
   "260708537-up": {
-   "fingerprint": "45571a0c7ae597e721f89f4075ee023b77a03f5ce99b6a22118b02974583c6ca",
+   "fingerprint": "f61fe3a9f6650c5868923bb6195a27921b2d1d24053c33c35d28844fe7b8f6d6",
    "pending": 0,
    "papers": [
     {
@@ -1164,7 +1381,7 @@
    ]
   },
   "261136679-down": {
-   "fingerprint": "05444891e6257972f4bc58f945610462d1c1af7216d5d4617bc9209b4d6c66ec",
+   "fingerprint": "becf2bd68712a6d1e19a36b230a83145a43d1eb2ab9e6ceb6561af0f5a42481a",
    "pending": 0,
    "papers": [
     {
@@ -1179,7 +1396,7 @@
    ]
   },
   "261136679-up": {
-   "fingerprint": "2fb66ac316a03695ede34c2f57a11435d5a3628e417fce2676f55027d701cad8",
+   "fingerprint": "98da4c027820c70c548d0b3db85f2b2a613ed1f0348ffe0c645eb9709ba6be8b",
    "pending": 0,
    "papers": [
     {
@@ -1193,8 +1410,80 @@
     }
    ]
   },
+  "266980320-down": {
+   "fingerprint": "3d073594f7029066dcd9c31718307a4d6d1266b22de3c2ecdf59165eb92d495b",
+   "pending": 0,
+   "papers": [
+    {
+     "doi": "10.3847/1538-3881/adc684",
+     "title": "HST Transmission Spectra of the Hot Neptune HD 219666 b: Detection of Water and the Challenge of Constraining Both Water and Methane",
+     "year": 2025,
+     "name": "HD 219666",
+     "topics": [],
+     "sectors": [],
+     "related": []
+    },
+    {
+     "doi": "10.1051/0004-6361/201834853",
+     "title": "HD 219666 b: a hot-Neptune from TESS Sector 1",
+     "year": 2019,
+     "name": "HD 219666",
+     "topics": [],
+     "sectors": [],
+     "related": []
+    }
+   ]
+  },
+  "266980320-up": {
+   "fingerprint": "cbf04c68fd3a5e8ddfcadaeba3b931b7eee74ec31fa6a5697e4f436ed8b5d4c3",
+   "pending": 0,
+   "papers": [
+    {
+     "doi": "10.3847/1538-3881/adc684",
+     "title": "HST Transmission Spectra of the Hot Neptune HD 219666 b: Detection of Water and the Challenge of Constraining Both Water and Methane",
+     "year": 2025,
+     "name": "HD 219666",
+     "topics": [],
+     "sectors": [],
+     "related": []
+    },
+    {
+     "doi": "10.1051/0004-6361/201834853",
+     "title": "HD 219666 b: a hot-Neptune from TESS Sector 1",
+     "year": 2019,
+     "name": "HD 219666",
+     "topics": [],
+     "sectors": [],
+     "related": []
+    }
+   ]
+  },
   "267263253-down": {
-   "fingerprint": "575576aeec5983d779ebacfbdbb1504393e5a59764f1e296e43dec68a435f68e",
+   "fingerprint": "62824ee2baa9d3540daf44f97e36f70386363636bc498f235dae8aa6f8e93c33",
+   "pending": 0,
+   "papers": [
+    {
+     "doi": "10.1093/mnras/stag1041",
+     "title": "A comprehensive Rossiter\u2013McLaughlin modelling framework in tlcm : application to HD 2685 = TOI-135 system",
+     "year": 2026,
+     "name": "HD 2685",
+     "topics": [],
+     "sectors": [],
+     "related": []
+    },
+    {
+     "doi": "10.1051/0004-6361/201834640",
+     "title": "HD 2685 b: a hot Jupiter orbiting an early F-type star detected by TESS",
+     "year": 2019,
+     "name": "HD 2685",
+     "topics": [],
+     "sectors": [],
+     "related": []
+    }
+   ]
+  },
+  "267263253-up": {
+   "fingerprint": "d7b91cb5e46038d7f61a3e0809889f5e88424964f9ac2f2a63a25af33e885e38",
    "pending": 0,
    "papers": [
     {
@@ -1218,22 +1507,32 @@
    ]
   },
   "269762836-down": {
-   "fingerprint": "64f1ac8a6a2651d0d99aeb0d170fd20c0774dcea91037bb530b192c7ea64594d",
+   "fingerprint": "d0270f8835b58a2a8f30ddc3c8d612b5a3e9aba768ed0246d8e237a55c4c8343",
    "pending": 0,
    "papers": []
   },
   "269762836-up": {
-   "fingerprint": "9d9d1360f51416d39cc9d8a8b095bae3c1ab43df4f4f3588cde41ee6be6dc02c",
+   "fingerprint": "5ba4d45406907ccd69937702bb0828b81dfec3cc55bdad157adafe33fe2cc363",
    "pending": 0,
    "papers": []
   },
   "279741379-down": {
-   "fingerprint": "c6ddd27d5dca1c5fb4903c6589b3a3fc0349e95bb946c02f42c06f468bcb3705",
+   "fingerprint": "8b0616db7f988769a47f32ffdefe02c8f785688b005dd67c4d005b13b3a3dd5d",
+   "pending": 0,
+   "papers": []
+  },
+  "281459670-down": {
+   "fingerprint": "8eac82fa73aa991251d49cfa97775064cad308091113f7de7dd4055ed89d214f",
+   "pending": 0,
+   "papers": []
+  },
+  "281459670-up": {
+   "fingerprint": "e3661960187b11d8f2c383af7c7bba1335c994c503e3b1389d82dd13c72d8a6d",
    "pending": 0,
    "papers": []
   },
   "281541555-down": {
-   "fingerprint": "9d46938b7b7c7a1394f48a12261fc35a87ecc8b9f89186d542771d3d0eccbe3b",
+   "fingerprint": "e7099ae394a9bce0215a5e03478d2e12b08247e78bd4720c72ca3d59ae673d20",
    "pending": 0,
    "papers": [
     {
@@ -1248,7 +1547,7 @@
    ]
   },
   "281541555-up": {
-   "fingerprint": "805a8a2d32a86d3a2001505d4029c5351e623e0d206db8dae84db9d3d91b49cc",
+   "fingerprint": "fedf247f11f2296aa3a79ebf1b3c5ccee52a06efb53bf20af10e4aa25531a6e9",
    "pending": 0,
    "papers": [
     {
@@ -1262,23 +1561,23 @@
     }
    ]
   },
-  "289793076-down": {
-   "fingerprint": "320779eb187e0e79a9b78d31dac095f043278c747bb16001cb607107b34253f6",
-   "pending": 0,
-   "papers": []
-  },
-  "289793076-up": {
-   "fingerprint": "8d565801d658e5024a1c526d1af9ff1ae7ec6c2b4ab2635cee971a683c7a4e9c",
-   "pending": 0,
-   "papers": []
-  },
   "290131778-down": {
-   "fingerprint": "b13d8e419ed49949491488298d9312a5cc60d60c7b536f374f4b2ce3d40a334a",
+   "fingerprint": "7ea53e166e892dbc8c4c92a93326e6fc7a53cfddb8d7ea268a7bafc4f2b0ea4b",
+   "pending": 0,
+   "papers": []
+  },
+  "298122610-down": {
+   "fingerprint": "26b90f85404e76c9c078bbdf54d170d7703aeb5eb1e5043c5c631f68ed96cad7",
+   "pending": 0,
+   "papers": []
+  },
+  "298122610-up": {
+   "fingerprint": "e07446dda220813cc98b642fa3966df58ea7efc0ad00c93ef1c4cee07571054c",
    "pending": 0,
    "papers": []
   },
   "299799658-down": {
-   "fingerprint": "1d25ffbab879cb4397bba7192f6a8ba6d9d2958b08b7542905ecd09cc2675475",
+   "fingerprint": "98ac4ac37b217e68b797685e17696c3f819e531c483cc42ab8b9a0e62ca40b53",
    "pending": 0,
    "papers": [
     {
@@ -1293,7 +1592,7 @@
    ]
   },
   "299799658-up": {
-   "fingerprint": "892a4073fa07315c4db1aa51f324709018cfa73d0fad49b3f3d92c5b907d2ad6",
+   "fingerprint": "6ae06380e5e7fdba5edfe908b68071d912ab9392150b3e4cd577486f84ebedb9",
    "pending": 0,
    "papers": [
     {
@@ -1308,117 +1607,422 @@
    ]
   },
   "300290733-down": {
-   "fingerprint": "279b9a52ea1062b57b90caebcbd30eb17bb4f8d7c1d1e727dce80323b097447b",
+   "fingerprint": "ff07cea953d5f351ffdaa90e1adbea762ade0807791a8923405438a2f58af9fa",
    "pending": 0,
    "papers": []
   },
   "300290733-up": {
-   "fingerprint": "bfd3bf261d771e2b0ed774c42af769abf3d8b8ef073902ec3a588000d2f2b2a1",
-   "pending": 0,
-   "papers": []
-  },
-  "300866979-down": {
-   "fingerprint": "5b7d216f193225efb10492d0c45ac9236a256f435c68682bed0bf4fce1887c51",
+   "fingerprint": "60119bc6c9d95123126c613b88961a0b7908c44afccb6facb1c030f751bfb314",
    "pending": 0,
    "papers": []
   },
   "300866979-up": {
-   "fingerprint": "abd9b827fb8849dfc443f8bcd06406dad50301cec144bfb5335a13ac537ebcac",
+   "fingerprint": "be92e0f5226c2ad779f2941f2c98047378b62e95d86b1321706fff0f2dc63b03",
+   "pending": 0,
+   "papers": []
+  },
+  "301685185-down": {
+   "fingerprint": "64ebfe874c6ad42b2f7584066b812af12bde42efe1f879bc60c12b006297a767",
+   "pending": 0,
+   "papers": []
+  },
+  "301685185-up": {
+   "fingerprint": "f07ca0df4c3eb5674127f56f2dca34da42dd29a0d35f717b47699f3798630c34",
    "pending": 0,
    "papers": []
   },
   "317060587-down": {
-   "fingerprint": "7ffd6ba6208028026ce36802f6ac0d234cf32ba0e2837e309549d513609fc27e",
+   "fingerprint": "017f4ee0abf47914c7c8976d348cdfbb9d4be183b2b67b58a3ac028acb69c577",
    "pending": 0,
    "papers": []
   },
   "317060587-up": {
-   "fingerprint": "702ea8bb7ec74ae60268a2f2ce63466ce21fb22f5b2d66001c1f9620ed5640ed",
+   "fingerprint": "642f0ebe2bc32eb988dca3e24ebf50db8c91cab945d392e771ac7ca0236abb7a",
    "pending": 0,
    "papers": []
   },
   "317416547-down": {
-   "fingerprint": "5d80b712affd3316f02ca7a9208118860878b6902bb9c9d5962e324bc761d3c6",
+   "fingerprint": "8164532d45be227f2336b9b961aad84d29d04a796559ef269485c806d786b490",
    "pending": 0,
    "papers": []
   },
   "317416547-up": {
-   "fingerprint": "9bdd546efc8941e66b3687151a4c99f06b61c4af743cdd06150a2dae02358694",
+   "fingerprint": "90271018be5c3a4e99336b203d706123f83d51aa792d1e19a235a3d2c8a88176",
    "pending": 0,
    "papers": []
   },
   "327918216-down": {
-   "fingerprint": "281d79fa4e0f32e8f2665da081723b3205fc11865b8d1f5cc3d20be00dc4aeb3",
+   "fingerprint": "ad4af57142ee28897c5cc2852ad04f6c9be31f785bd4cda52d0be39b2692a024",
    "pending": 0,
    "papers": []
   },
   "327918216-up": {
-   "fingerprint": "04b16ba0d93ed0370e652ef445997b8909368bd6e9a742041b2384bd9e4019b6",
+   "fingerprint": "ab7e39cb2702deaf43119754209c2e37f2bda0897dfc5d72ae0c07b45529a286",
    "pending": 0,
    "papers": []
   },
   "341193607-down": {
-   "fingerprint": "ef002826b6a04c789ab2cc4f410083f1308f18dd3bafbb1f9e52eea7506b73a0",
+   "fingerprint": "d857dc1cbf6da12c5f37f8f4c388b98c5d362f759b08e493b94fd8c450bca5af",
    "pending": 0,
    "papers": []
   },
   "341193607-up": {
-   "fingerprint": "37b391d9779ad59a35d3c181982a941bc22c181c420d1e926c7866c1785bc871",
+   "fingerprint": "fead8adf89a79e228b09a0275384458e848edeb70713c94fe94eaabcf8d7a82a",
+   "pending": 0,
+   "papers": []
+  },
+  "349832481-down": {
+   "fingerprint": "6ba06fca07486de79744613dd8fb230719fdacb9bff12d9b2113adbe42c13959",
    "pending": 0,
    "papers": []
   },
   "349832481-up": {
-   "fingerprint": "6733f5de643581683530226eecba33e35531c3aeaf002b09e1c0867124a2793a",
+   "fingerprint": "70a1bd03c60bc5841d4ccce453ff267f85f2e12d7b892bc61a1911976639b1b8",
    "pending": 0,
    "papers": []
   },
-  "355703913-down": {
-   "fingerprint": "0ef7f8abe1f70c9cbec03f83b5148aaaed93ae749bb384c1bb744311f75a988a",
+  "381084725-down": {
+   "fingerprint": "1e8e103c67c6420e6cf37a0e6c86e511769ee2ed2f7af4b9c45b6ae9d9727e15",
    "pending": 0,
    "papers": []
   },
-  "389918400-up": {
-   "fingerprint": "e8765fdfdc3b28ed891b743e657af7c3b120efdc4476e175e78a0f16253bf4e7",
-   "pending": 0,
-   "papers": []
-  },
-  "403208717-down": {
-   "fingerprint": "14434e54a498dc3063ed5d877d67c250b4777bba91946b45cb6db75d6554513c",
-   "pending": 0,
-   "papers": []
-  },
-  "403208717-up": {
-   "fingerprint": "81b9c7fcf5f115dd5d0733dc69ce9eaa79f5a6bfb3517ae58923103c42d929e1",
+  "381084725-up": {
+   "fingerprint": "31c6310f142139a55cac2f7101a8a436f374ccf8e7354bc8eb2ef5efec775434",
    "pending": 0,
    "papers": []
   },
   "403224672-down": {
-   "fingerprint": "d66624bace8f379fa78b4d678ee614102b5013839bb0d47f68df77eb7aa8ccdb",
+   "fingerprint": "4dbb23d614de67a5f2abc4c81ad36e0c563ba71d685cb8a730e60cc4dfde98e3",
    "pending": 0,
    "papers": []
   },
   "403224672-up": {
-   "fingerprint": "8326f9d0696db63923204bd750d87693c16f992c64eccc0689c099a87d523cdc",
+   "fingerprint": "f085ac4c338255d5b7b6150f558826ea227f2a0d138e09227e9bd91b424d2270",
+   "pending": 0,
+   "papers": []
+  },
+  "407576351-down": {
+   "fingerprint": "797e8fbea85b885a9087a917ebed71bfa31bed5fb8838baf91a0556066753e18",
+   "pending": 0,
+   "papers": []
+  },
+  "407576351-up": {
+   "fingerprint": "71eea1b5d52db1b0c9b2bfacb69a96d07ff91dd2aec170867268f8d8cbdbe592",
    "pending": 0,
    "papers": []
   },
   "410214986-up": {
-   "fingerprint": "9b0be4e9554999a700a6e80b50c646060f021109c949bef304209427f7808621",
+   "fingerprint": "30a347bf1b22b69745bb158b0870dfad68c8835bbe878a13a4472334f50912ec",
+   "pending": 0,
+   "papers": []
+  },
+  "410447919-down": {
+   "fingerprint": "6514c26048e85a37573e9738a77c632340906d912e329ac20a7e5727edaab73d",
+   "pending": 0,
+   "papers": []
+  },
+  "410447919-up": {
+   "fingerprint": "e48f0865b2590850a9c7703170efd781ff5b30d42f4735b3d837d63ff633832e",
    "pending": 0,
    "papers": []
   },
   "419635604-down": {
-   "fingerprint": "33724e3e069c4593b6d203980aa90951388eee69796d07ed3fffdd0c49e79f52",
+   "fingerprint": "0d5ad779f8080c2c733a2e38acbdc63c7f59220b61b8cf21418c1317b2b05851",
    "pending": 0,
    "papers": []
   },
   "419635604-up": {
-   "fingerprint": "2ce7b46d5a7cd1fe6026e1e080226b3fe491a4cccb2c4f9dada1152598cd84b1",
+   "fingerprint": "556efdf9fb0c3b0970531dbb730819d38c842efd53b29c34574cda26293058d9",
    "pending": 0,
    "papers": []
   },
+  "423765019-down": {
+   "fingerprint": "972b219ba57316684aca67645d673c93585954109263d871d72a92e86be3cdd1",
+   "pending": 0,
+   "papers": []
+  },
+  "423765019-up": {
+   "fingerprint": "a3cdefa7994c45c06d4bca6e051e5cdb7ff5f266c28a9739cde490eba6ab366b",
+   "pending": 0,
+   "papers": []
+  },
+  "426024328-down": {
+   "fingerprint": "7711fe1b7981a5d02fe58cffbebaaee9d9a14152a6c7b8377ead26302e367778",
+   "pending": 0,
+   "papers": []
+  },
+  "426024328-up": {
+   "fingerprint": "7191457dca6d41e0106a1367e7b8415b900eb282c3f7b01864d23d4ff337542e",
+   "pending": 0,
+   "papers": []
+  },
+  "426976719-up": {
+   "fingerprint": "f68d0c1e1683bd0e464bf28787c6952a569fb3ff89e93bf2877b3dcb17cf3feb",
+   "pending": 0,
+   "papers": []
+  },
+  "441420236-down": {
+   "fingerprint": "663681e752b5a87f9faf2266b125f4f773ee2f6aaf5cd3e0e7d9e999e91be028",
+   "pending": 0,
+   "papers": [
+    {
+     "doi": "10.1093/mnras/stag1463",
+     "title": "Comparative white light flare activity of young and old planet hosting M dwarfs: AU Mic and Proxima Centauri",
+     "year": 2026,
+     "name": "AU Mic",
+     "topics": [
+      "flare",
+      "activity"
+     ],
+     "sectors": [
+      95
+     ],
+     "related": []
+    },
+    {
+     "doi": "10.1051/0004-6361/202452699",
+     "title": "Transit-timing variations in the AU Mic system observed with CHEOPS",
+     "year": 2025,
+     "name": "AU Mic",
+     "topics": [
+      "transit"
+     ],
+     "sectors": [],
+     "related": [
+      "transit"
+     ]
+    },
+    {
+     "doi": "10.1051/0004-6361/202450047",
+     "title": "Revisiting the dynamical masses of the transiting planets in the young AU Mic system: Potential AU Mic b inflation at ~20 Myr",
+     "year": 2024,
+     "name": "AU Mic",
+     "topics": [
+      "transit"
+     ],
+     "sectors": [],
+     "related": [
+      "transit"
+     ]
+    },
+    {
+     "doi": "10.3847/1538-4357/ae9d50",
+     "title": "Broadband 12\u201326 GHz Radio Radiation Reveals Evidence for Microflares on AU Mic",
+     "year": 2026,
+     "name": "AU Mic",
+     "topics": [],
+     "sectors": [],
+     "related": []
+    },
+    {
+     "doi": "10.1051/0004-6361/202555371",
+     "title": "Six-year SPIRou monitoring of the young planet-host AU Mic",
+     "year": 2025,
+     "name": "AU Mic",
+     "topics": [],
+     "sectors": [],
+     "related": []
+    },
+    {
+     "doi": "10.3847/1538-4357/ae1691",
+     "title": "Far-ultraviolet Emission Line Investigation of Flares on AU Mic",
+     "year": 2025,
+     "name": "AU Mic",
+     "topics": [
+      "flare"
+     ],
+     "sectors": [],
+     "related": []
+    },
+    {
+     "doi": "10.1017/s1743921324001418",
+     "title": "Spectroscopy of flares on AU Mic",
+     "year": 2024,
+     "name": "AU Mic",
+     "topics": [
+      "flare"
+     ],
+     "sectors": [],
+     "related": []
+    },
+    {
+     "doi": "10.1093/mnras/stae2655",
+     "title": "A possible misaligned orbit for the young planet AU Mic c",
+     "year": 2024,
+     "name": "AU Mic",
+     "topics": [],
+     "sectors": [],
+     "related": []
+    },
+    {
+     "doi": "10.1093/mnras/stae2752",
+     "title": "Spectroscopic observations of flares and superflares on AU Mic",
+     "year": 2024,
+     "name": "AU Mic",
+     "topics": [
+      "flare"
+     ],
+     "sectors": [],
+     "related": []
+    },
+    {
+     "doi": "10.1093/mnras/stad1193",
+     "title": "The magnetic field and multiple planets of the young dwarf AU Mic",
+     "year": 2023,
+     "name": "AU Mic",
+     "topics": [],
+     "sectors": [],
+     "related": []
+    },
+    {
+     "doi": "10.3847/1538-3881/ac23ca",
+     "title": "Flares, Rotation, and Planets of the AU Mic System from TESS Observations",
+     "year": 2022,
+     "name": "AU Mic",
+     "topics": [
+      "flare",
+      "activity"
+     ],
+     "sectors": [],
+     "related": []
+    },
+    {
+     "doi": "10.3847/1538-4357/ac7643",
+     "title": "The Mysterious Affair of the H2 in AU Mic",
+     "year": 2022,
+     "name": "AU Mic",
+     "topics": [],
+     "sectors": [],
+     "related": []
+    },
+    {
+     "doi": "10.1093/mnrasl/slaa127",
+     "title": "The dichotomy of atmospheric escape in AU Mic b",
+     "year": 2020,
+     "name": "AU Mic",
+     "topics": [],
+     "sectors": [],
+     "related": []
+    },
+    {
+     "doi": "10.3847/1538-4357/abb2a2",
+     "title": "The Magnetic Field of the Active Planet-hosting M Dwarf AU Mic",
+     "year": 2020,
+     "name": "AU Mic",
+     "topics": [],
+     "sectors": [],
+     "related": []
+    },
+    {
+     "doi": "10.3847/2041-8213/ab65bb",
+     "title": "The Eroding Disk of AU Mic",
+     "year": 2020,
+     "name": "AU Mic",
+     "topics": [],
+     "sectors": [],
+     "related": []
+    },
+    {
+     "doi": "10.3847/1538-3881/aaa1a7",
+     "title": "Optical Coronagraphic Spectroscopy of AU Mic: Evidence of Time Variable Colors?",
+     "year": 2018,
+     "name": "AU Mic",
+     "topics": [],
+     "sectors": [],
+     "related": []
+    },
+    {
+     "doi": "10.3847/1538-4357/aa89e6",
+     "title": "Stellar Winds and Dust Avalanches in the AU Mic Debris Disk",
+     "year": 2017,
+     "name": "AU Mic",
+     "topics": [],
+     "sectors": [],
+     "related": []
+    },
+    {
+     "doi": "10.1007/s10509-016-2886-x",
+     "title": "The triple system AT Mic AB + AU Mic in the \u03b2 $\\beta $ Pictoris association",
+     "year": 2016,
+     "name": "AU Mic",
+     "topics": [],
+     "sectors": [],
+     "related": []
+    },
+    {
+     "doi": "10.1088/0004-637x/811/2/100",
+     "title": "THE AU MIC DEBRIS DISK: FAR-INFRARED AND SUBMILLIMETER RESOLVED IMAGING",
+     "year": 2015,
+     "name": "AU Mic",
+     "topics": [],
+     "sectors": [],
+     "related": []
+    },
+    {
+     "doi": "10.1017/s1743921313008752",
+     "title": "A Resolved Millimeter Emission Belt in the AU Mic Debris Disk",
+     "year": 2013,
+     "name": "AU Mic",
+     "topics": [],
+     "sectors": [],
+     "related": []
+    },
+    {
+     "doi": "10.1088/2041-8205/749/2/l27",
+     "title": "A RESOLVED MILLIMETER EMISSION BELT IN THE AU Mic DEBRIS DISK",
+     "year": 2012,
+     "name": "AU Mic",
+     "topics": [],
+     "sectors": [],
+     "related": []
+    },
+    {
+     "doi": "10.1016/s0273-1177(03)00321-1",
+     "title": "An XMM-Newton observation of the flare star AU MIC",
+     "year": 2003,
+     "name": "AU Mic",
+     "topics": [
+      "flare"
+     ],
+     "sectors": [],
+     "related": []
+    },
+    {
+     "doi": "10.1051/0004-6361:20020690",
+     "title": "Opacity in the upper atmosphere of AU Mic",
+     "year": 2002,
+     "name": "AU Mic",
+     "topics": [],
+     "sectors": [],
+     "related": []
+    },
+    {
+     "doi": "10.1017/s0252921100034886",
+     "title": "Post-flare Coronal Activity on AU Mic Detected by EUVE",
+     "year": 1995,
+     "name": "AU Mic",
+     "topics": [
+      "flare",
+      "activity"
+     ],
+     "sectors": [],
+     "related": []
+    },
+    {
+     "doi": "10.1017/s0252921100096172",
+     "title": "IUE Spectra of The by Dra/Flare Star AU Mic",
+     "year": 1983,
+     "name": "AU Mic",
+     "topics": [
+      "flare"
+     ],
+     "sectors": [],
+     "related": []
+    }
+   ]
+  },
   "441420236-up": {
-   "fingerprint": "991bb21538fd8ae5fb736f08e90afad5ae163556028116cc33fcf5c841b31939",
+   "fingerprint": "1f6e1f5617be0f1d88f6d5cd70b2fa833a963c8f8a61affbd52b0e7d14e157af",
    "pending": 0,
    "papers": [
     {
@@ -1693,42 +2297,57 @@
    ]
   },
   "444949878-down": {
-   "fingerprint": "793ceae31538602e1017a9eea4e6743f88a3b0fe249327e0dc4602ec137149ec",
+   "fingerprint": "4d13c312d9e7e8f83ba780478c8fe6e24a2ce38714bf257d5109174e11fc406f",
    "pending": 0,
    "papers": []
   },
   "444949878-up": {
-   "fingerprint": "5532e26f0e18211ed8bdff76eb2e482a19e506be2fb859232607c89f7d182c0e",
+   "fingerprint": "f45991a2c32acb9b88edb15da263c84075ac767d886fc1d2988636089d395e8b",
+   "pending": 0,
+   "papers": []
+  },
+  "453099618-down": {
+   "fingerprint": "65fec97d36330f604b0fc470ef46bb7c601acde01d836f3c2f7349a75dcf0505",
+   "pending": 0,
+   "papers": []
+  },
+  "469849622-down": {
+   "fingerprint": "8cb77d7ed28d85ebf177f14cc63aa4ec8c18a92cedcf49d5a4ccd5a4366287ef",
+   "pending": 0,
+   "papers": []
+  },
+  "469849622-up": {
+   "fingerprint": "8befbd1e57b4f1d342af8e3f373fa70e737f0f316eb28a28fc59575eea5ba770",
+   "pending": 0,
+   "papers": []
+  },
+  "610083800-down": {
+   "fingerprint": "80595f046f6efcd45777638d22a93be161740aae3ba7d3d7b4cd462509fd5cea",
+   "pending": 0,
+   "papers": []
+  },
+  "610083800-up": {
+   "fingerprint": "173b103dbfa379881e2ca1b96d86e58a673a7dff8bf63590ebd28d83791ec8f8",
    "pending": 0,
    "papers": []
   },
   "632069246-down": {
-   "fingerprint": "9fc3dd9a2c7a4253dabc6ca660b251ead355f493cf45fcc28ed9c704d9a75d3d",
+   "fingerprint": "fc90c514bf41942015e93a8a701b970c0af1062cd89f6120e356ce4915d8bd71",
    "pending": 0,
    "papers": []
   },
   "632069246-up": {
-   "fingerprint": "9d1b99880f3003e4602b907c31d6efb00229abfd026b7de9a66758996ecfd174",
+   "fingerprint": "15dc94eaa43fb9d11830fc2d583ec136ad043ea5daf519f016ee003f7aa39cd6",
    "pending": 0,
    "papers": []
   },
-  "705413449-down": {
-   "fingerprint": "25e772cbdeaca651346273728f358d9b986d470632c0eb0009268eae0e076270",
+  "10000436051-down": {
+   "fingerprint": "57313b8579bf6171ecd51304a13fbd32361b12a9124b3c8a3cc306af37f56733",
    "pending": 0,
    "papers": []
   },
-  "705413449-up": {
-   "fingerprint": "4f87d24364a7c9dc559e0b791fe767ac05c98ebce4b72b5e652fb5986c8009a7",
-   "pending": 0,
-   "papers": []
-  },
-  "10000664594-down": {
-   "fingerprint": "3a11184d4b995f276016edfefbe97b4fc1a34bed9721255ce4baf4cd257488e5",
-   "pending": 0,
-   "papers": []
-  },
-  "10002630347-down": {
-   "fingerprint": "6e99bc1b74a7e664cf03b6b2fa4539cb979eb22c0211df55d2b8ea409dc7fffb",
+  "10000436051-up": {
+   "fingerprint": "a346ccfc0b7db1e07d2a7186287dab55759bfb0823fc202d8923d0369d32ffa7",
    "pending": 0,
    "papers": []
   }

@@ -819,3 +819,41 @@ for (const width of [1366, 390]) {
     await expect(page.locator("pre code")).toContainText("def link_cases");
   });
 }
+
+for (const width of [1366, 390]) {
+  test("Ampliação TESS " + width, async ({ page }) => {
+    const data = require("./public/research/watch/index.json");
+    const current = data.growth.current;
+    await page.setViewportSize({ width, height: 920 });
+    await page.goto("http://127.0.0.1:8765/#ampliacao");
+    const s = page.locator("#ampliacao");
+    await expect(s.locator("h2")).toBeInViewport({ timeout: 15000 });
+    await expect(s.locator(".gCompare strong").first()).toHaveText(
+      String(current.stars),
+    );
+    await expect(s.locator("option")).toHaveCount(current.repeated);
+    await expect(s.locator(".gSectors button")).toHaveCount(
+      current.sectors.length,
+    );
+    await s.locator(".gSectors button:enabled").last().click();
+    const tic = Number(await s.locator("select").inputValue());
+    const observations = data.records
+      .map((r) => r.row.info)
+      .filter((r) => r.tic === tic)
+      .sort((a, b) => a.sector - b.sector);
+    await expect(s.locator(".gFoot a")).toHaveAttribute(
+      "href",
+      observations.at(-1).url,
+    );
+    await s.screenshot({ path: "test-results/growth" + width + ".png" });
+    await s.locator("input").fill("00000000000000000000");
+    await expect(s).toContainText("Nenhuma estrela");
+    await s.getByText("Todas as estrelas").click();
+    await expect(s.locator("option")).toHaveCount(current.stars);
+    expect(
+      await page.evaluate(() => document.documentElement.scrollWidth),
+    ).toBe(width);
+    await s.getByText("Código da etapa 20").click();
+    await expect(page.locator("pre code")).toContainText("def growth_plan");
+  });
+}

@@ -231,7 +231,31 @@ def publish(state):
         write(dest / "index.json", state)
 
 
-SAMPLE_LIMIT = 12
+SAMPLE_LIMIT = 24
+ADDITIONAL_SECTORS = {101}
+
+
+def growth_plan(state):
+    coverage = state.get("coverage", {})
+    return sorted(
+        n
+        for n in ADDITIONAL_SECTORS | set(state["done"])
+        if coverage.get(str(n), {}).get("limit", 0) < SAMPLE_LIMIT
+    )
+
+
+def totals(records):
+    rows = [i["row"]["info"] for i in records]
+    stars = {}
+    for row in rows:
+        stars.setdefault(row["tic"], set()).add(row["sector"])
+    return {
+        "stars": len(stars),
+        "curves": len(rows),
+        "measurements": sum(r["usable"] for r in rows),
+        "sectors": sorted({r["sector"] for r in rows}),
+        "repeated": sum(len(sectors) > 1 for sectors in stars.values()),
+    }
 
 
 def run(*, backfill=False):
@@ -265,10 +289,16 @@ def run(*, backfill=False):
         "latest": None,
     }
     coverage = state.setdefault("coverage", {})
-    report.update(protocol="15.1", limit=SAMPLE_LIMIT, backfill=backfill)
+    report.update(protocol="20.1", limit=SAMPLE_LIMIT, backfill=backfill)
+    if "growth" not in state:
+        state["growth"] = {
+            "baseline": totals(state["records"]),
+            "before": dict(coverage),
+            "started": report["at"],
+        }
     if backfill:
-        # Revisit only completed sectors. Do not claim a live index check.
-        report["sectors"] = sorted(n for n in state["done"] if str(n) not in coverage)
+        # Historical lists do not establish the latest available sector.
+        report["sectors"] = growth_plan(state)
     else:
         try:
             sectors = available()
@@ -278,6 +308,7 @@ def run(*, backfill=False):
             report["sectors"] = sorted(
                 set(plan(sectors, state["done"] + state.get("pending", [])))
                 | set(state.get("pending", []))
+                | set(growth_plan(state))
             )
         except (OSError, ValueError) as exc:
             report["failures"].append(f"MAST · {type(exc).__name__}")
@@ -296,7 +327,13 @@ def run(*, backfill=False):
             sample = sorted(selected.keys() - targets.keys())
             tracked = {item["row"]["info"]["tic"] for item in state["records"]}
             selected.update(products(listing, n, tracked, 0))
+            old = coverage.get(str(n), {})
+            if not set(old.get("sample", [])) <= set(sample) or not set(
+                old.get("selected", [])
+            ) <= set(selected):
+                raise ValueError("A lista revisada perdeu alvos anteriores")
             selection = {
+                "limit": SAMPLE_LIMIT,
                 "url": url,
                 "sha256": hashlib.sha256(raw).hexdigest(),
                 "sample": sample,
@@ -352,6 +389,7 @@ def run(*, backfill=False):
         for i in state["records"]
         if i["row"]["id"] in report["added"]
     ]
+    state["growth"]["current"] = totals(state["records"])
     state["reports"].append(report)
     generate(state, OUT)
     write(file, state)

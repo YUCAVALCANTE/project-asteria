@@ -99,6 +99,26 @@ def sync(records, previous, stamp):
         if data.get(key, {}).get("at", "")[:7] != stamp[:7]:
             positions[key] = [item["ra"], item["dec"]]
     raw = {i["row"]["id"]: i["row"]["info"]["raw_sha256"] for i in records}
+    # A different sector can refer to exactly the same Gaia DR3 cone.
+    # Only reuse a direct lookup for the same TIC and both exact coordinates.
+    direct = {
+        (key.split("-")[0], *value["position"]): key
+        for key, value in data.items()
+        if key.startswith("TIC")
+        and "reusedFrom" not in value
+        and "position" in value
+        and key not in positions
+    }
+    aliases = {}
+    for key, position in list(positions.items()):
+        if not key.startswith("TIC"):
+            continue
+        token = (key.split("-")[0], *position)
+        if token in direct:
+            aliases[key] = direct[token]
+            del positions[key]
+        else:
+            direct[token] = key
     for keys in batched(positions, 6):
         try:
             results, sources = cross({k: positions[k] for k in keys})
@@ -109,4 +129,15 @@ def sync(records, previous, stamp):
             data[k] = result | {"at": stamp, "raw": raw.get(k), "query": len(logs)}
         logs.append({"at": stamp, "keys": keys, "sources": sources})
         print("Gaia", len(data), flush=True)
+    for key, source in aliases.items():
+        if source in pending or source not in data:
+            pending.append(key)
+            continue
+        original = data[source]
+        idx = original["query"]
+        logs[idx] = {
+            **logs[idx],
+            "keys": list(dict.fromkeys([*logs[idx]["keys"], key])),
+        }
+        data[key] = {**original, "raw": raw[key], "reusedFrom": source}
     return state

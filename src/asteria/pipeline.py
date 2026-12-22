@@ -137,7 +137,7 @@ def timeline_entry(stamp, records, history, pending):
     }
 
 
-def run(retrain=False):
+def run(retrain=False, *, pending_literature=False):
     torch.set_num_threads(2)
     torch.use_deterministic_algorithms(True)
     stamp = now()
@@ -154,6 +154,20 @@ def run(retrain=False):
         curve = load_curve(r["id"], r["sha256"], OUT)
         records.append(analyze(item, curve, models, reference))
     anomaly.run(records, stamp)
+    finish(index, items, records, stamp, lock, previous, retrain, pending_literature)
+
+
+def finish(
+    index,
+    items,
+    records,
+    stamp,
+    lock,
+    previous,
+    retrain=False,
+    pending_literature=False,
+):
+    file = OUT / "pipeline.json"
     orbit_file = OUT / "orbits.json"
     gaia = orbit_sync.sync(
         items, read(orbit_file) if orbit_file.exists() else {}, stamp
@@ -165,7 +179,7 @@ def run(retrain=False):
         print("::warning::Consultas Gaia pendentes", gaia["pending"])
     write(orbit_file, gaia)
     investigations.run()
-    literature.run()
+    literature.run(pending_only=pending_literature)
     write(
         file,
         {
@@ -193,4 +207,6 @@ def run(retrain=False):
 if __name__ == "__main__":
     parser = argparse.ArgumentParser()
     parser.add_argument("--monthly", action="store_true")
-    run(parser.parse_args().monthly)
+    parser.add_argument("--pending-literature", action="store_true")
+    options = parser.parse_args()
+    run(options.monthly, pending_literature=options.pending_literature)

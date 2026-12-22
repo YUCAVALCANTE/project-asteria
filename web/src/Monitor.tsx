@@ -23,8 +23,19 @@ type Report = {
   failures: string[];
   excluded?: { tic: number; sector: number; reason: string }[];
 };
+export type GrowthTotals = {
+  stars: number;
+  curves: number;
+  measurements: number;
+  sectors: number[];
+  repeated: number;
+};
 export type Watch = {
-  coverage?: Record<string, { url: string }>;
+  growth?: { baseline: GrowthTotals; current: GrowthTotals; started: string };
+  coverage?: Record<
+    string,
+    { url: string; limit?: number; selected: number[]; sample: number[] }
+  >;
   thresholds: Record<string, number>;
   version: string;
   reports: Report[];

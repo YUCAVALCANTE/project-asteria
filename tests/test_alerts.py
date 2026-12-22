@@ -43,18 +43,41 @@ def test_transit():
         "comparison": {"category": "Sinal consistente"},
     }
     stats = {"positive": 3, "withoutLargest": 2}
-    match = {"factor": 1, "delta": 0.005}
-    other = {"projected": stats, "matches": [match], "sector": 2, "url": "b"}
+    match = {"factor": 1, "delta": 0.005, "rank": 1, "period": 3.015}
+    second_peak = {"period": 3.015, "alerts": []}
+    support = {
+        "row": {
+            "id": "y",
+            "sha256": "h2",
+            "label": {},
+            "info": {"tic": 42, "sector": 2},
+        },
+        "peaks": [second_peak],
+        "comparison": {"category": "Resultado dividido"},
+    }
+    other = {
+        "id": "y",
+        "sha256": "h2",
+        "projected": stats,
+        "matches": [match],
+        "sector": 2,
+        "url": "b",
+    }
     d = {"primary": stats, "period": 3, "sha256": "hash", "others": [other]}
     g = {"raw": "raw", "close": [{}], "orbits": []}
 
     def run(catalog=None):
-        return alerts.candidates([], [record], {"x": d}, {"x": g}, catalog or [])
+        return alerts.candidates(
+            [], [record, support], {"x": d}, {"x": g}, catalog or []
+        )
 
     assert run()
     assert not run([{"tic_id": "TIC 42"}])
     for obj, key, value in [
         (match, "factor", 2),
+        (second_peak, "alerts", ["eclipse"]),
+        (match, "rank", 0),
+        (other, "sha256", "stale"),
         (other, "sector", 1),
         (g, "orbits", [1]),
         (stats, "withoutLargest", 0),
