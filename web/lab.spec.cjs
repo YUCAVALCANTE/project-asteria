@@ -736,7 +736,9 @@ for (const width of [1366, 390]) {
     const id = "441420236-up";
     await page.goto("http://127.0.0.1:8765/#casos/" + id);
     const panel = page.locator("#casos");
-    await expect(panel.locator("h2")).toBeInViewport({ timeout: 15000 });
+    await expect(panel.locator(":scope > .row h2")).toBeInViewport({
+      timeout: 15000,
+    });
     await expect(panel.locator("h3")).toContainText("AU Mic");
     await expect(panel.locator(".cHead")).toContainText(data.cases[id].status);
     await expect(panel.locator(".cDots i")).toHaveCount(
@@ -766,12 +768,54 @@ for (const width of [1366, 390]) {
       "true",
     );
     await panel.getByText("Mostrar todos os casos").click();
-    await panel.locator("select").selectOption(id);
+    await panel.locator(".caseFilters select").selectOption(id);
     await expect(page).toHaveURL(/#casos\/441420236-up$/);
     expect(
       await page.evaluate(() => document.documentElement.scrollWidth),
     ).toBe(width);
     await panel.getByText("Método e código").click();
     await expect(page.locator("pre code")).toContainText("def investigate");
+  });
+}
+
+for (const width of [1366, 390]) {
+  test("Literatura " + width, async ({ page }) => {
+    await page.setViewportSize({ width, height: 900 });
+    const source = require("./public/research/watch/literature.json");
+    const id = "441420236-up";
+    const record = source.links[id];
+    await page.goto("http://127.0.0.1:8765/#literatura/" + id);
+    const panel = page.locator("#literatura");
+    await expect(panel.locator("h2")).toBeInViewport({ timeout: 15000 });
+    await expect(panel.locator("select")).toHaveValue(id);
+    await expect(panel).toContainText(
+      "Evento específico ainda sem verificação",
+    );
+    if (record?.papers.length) {
+      await expect(panel.locator(".litList a").first()).toHaveAttribute(
+        "href",
+        "https://doi.org/" + record.papers[0].doi,
+      );
+      await panel.getByRole("button", { name: /Mesmo setor/ }).click();
+      await expect(panel.locator(".litList li")).toHaveCount(
+        Math.min(4, record.papers.filter((p) => p.sectors.length).length),
+      );
+      await panel.getByRole("button", { name: /Todas/ }).click();
+    }
+    await panel.screenshot({ path: "test-results/lit" + width + ".png" });
+    const empty = Object.keys(source.links).find(
+      (k) => !source.links[k].papers.length && !source.links[k].pending,
+    );
+    if (empty) {
+      await panel.locator("select").selectOption(empty);
+      await expect(panel).toContainText("Nenhum título correspondente");
+      await expect(page.locator(".caseFilters select")).toHaveValue(empty);
+      await panel.locator("select").selectOption(id);
+    }
+    expect(
+      await page.evaluate(() => document.documentElement.scrollWidth),
+    ).toBe(width);
+    await panel.getByText("Código da etapa 19").click();
+    await expect(page.locator("pre code")).toContainText("def link_cases");
   });
 }

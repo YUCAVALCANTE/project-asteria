@@ -1,0 +1,1736 @@
+{
+ "protocol": "19.1",
+ "at": "2026-12-22T01:40:24.931757+00:00",
+ "source": "https://api.crossref.org/works",
+ "limit": 30,
+ "names": {
+  "10000664594": [
+   "TIC 10000664594"
+  ],
+  "10002630347": [
+   "TIC 10002630347"
+  ],
+  "1045837": [
+   "TIC 1045837"
+  ],
+  "123320241": [
+   "TIC 123320241"
+  ],
+  "129887847": [
+   "TIC 129887847"
+  ],
+  "143476054": [
+   "TIC 143476054"
+  ],
+  "144361392": [
+   "TIC 144361392"
+  ],
+  "150428135": [
+   "TIC 150428135",
+   "TOI-700"
+  ],
+  "170729393": [
+   "TIC 170729393"
+  ],
+  "172196228": [
+   "TIC 172196228"
+  ],
+  "178774924": [
+   "TIC 178774924"
+  ],
+  "181164356": [
+   "TIC 181164356"
+  ],
+  "183582165": [
+   "TIC 183582165"
+  ],
+  "231702397": [
+   "TIC 231702397",
+   "TOI-122"
+  ],
+  "234523599": [
+   "HATS-71",
+   "TIC 234523599"
+  ],
+  "234994474": [
+   "L 168-9",
+   "TIC 234994474"
+  ],
+  "260708537": [
+   "GJ 238",
+   "TIC 260708537"
+  ],
+  "261136679": [
+   "HD 39091",
+   "TIC 261136679"
+  ],
+  "267263253": [
+   "HD 2685",
+   "TIC 267263253"
+  ],
+  "269762836": [
+   "TIC 269762836"
+  ],
+  "279741379": [
+   "GJ 143",
+   "TIC 279741379"
+  ],
+  "281541555": [
+   "HATS-46",
+   "TIC 281541555"
+  ],
+  "289793076": [
+   "HATS-13",
+   "TIC 289793076"
+  ],
+  "290131778": [
+   "HD 202772 A",
+   "TIC 290131778"
+  ],
+  "299799658": [
+   "TIC 299799658",
+   "TOI-1062"
+  ],
+  "300290733": [
+   "TIC 300290733"
+  ],
+  "300866979": [
+   "TIC 300866979"
+  ],
+  "317060587": [
+   "TIC 317060587",
+   "TOI-1052"
+  ],
+  "317416547": [
+   "TIC 317416547"
+  ],
+  "327918216": [
+   "TIC 327918216"
+  ],
+  "341193607": [
+   "TIC 341193607"
+  ],
+  "34162266": [
+   "TIC 34162266"
+  ],
+  "34187770": [
+   "TIC 34187770"
+  ],
+  "349832481": [
+   "TIC 349832481"
+  ],
+  "355703913": [
+   "HATS-34",
+   "TIC 355703913"
+  ],
+  "35705915": [
+   "TIC 35705915"
+  ],
+  "389918400": [
+   "TIC 389918400"
+  ],
+  "403208717": [
+   "TIC 403208717"
+  ],
+  "403224672": [
+   "HD 213885",
+   "TIC 403224672"
+  ],
+  "40802388": [
+   "TIC 40802388"
+  ],
+  "410214986": [
+   "DS Tuc A",
+   "TIC 410214986"
+  ],
+  "419635604": [
+   "TIC 419635604"
+  ],
+  "441420236": [
+   "AU Mic",
+   "TIC 441420236"
+  ],
+  "444949878": [
+   "TIC 444949878"
+  ],
+  "52368076": [
+   "TIC 52368076",
+   "TOI-125"
+  ],
+  "632069246": [
+   "TIC 632069246"
+  ],
+  "705413449": [
+   "TIC 705413449"
+  ],
+  "89020549": [
+   "TIC 89020549",
+   "TOI-132"
+  ],
+  "89239891": [
+   "TIC 89239891"
+  ],
+  "93167315": [
+   "TIC 93167315"
+  ],
+  "98726227": [
+   "TIC 98726227"
+  ]
+ },
+ "queries": {
+  "441420236:AU Mic": {
+   "at": "2026-12-22T01:40:24.931757+00:00",
+   "papers": [
+    {
+     "doi": "10.3847/2041-8213/ab65bb",
+     "title": "The Eroding Disk of AU Mic",
+     "year": 2020,
+     "name": "AU Mic",
+     "topics": []
+    },
+    {
+     "doi": "10.1017/s1743921324001418",
+     "title": "Spectroscopy of flares on AU Mic",
+     "year": 2024,
+     "name": "AU Mic",
+     "topics": [
+      "flare"
+     ]
+    },
+    {
+     "doi": "10.1007/s10509-016-2886-x",
+     "title": "The triple system AT Mic AB + AU Mic in the \u03b2 $\\beta $ Pictoris association",
+     "year": 2016,
+     "name": "AU Mic",
+     "topics": []
+    },
+    {
+     "doi": "10.1051/0004-6361:20020690",
+     "title": "Opacity in the upper atmosphere of AU Mic",
+     "year": 2002,
+     "name": "AU Mic",
+     "topics": []
+    },
+    {
+     "doi": "10.1093/mnrasl/slaa127",
+     "title": "The dichotomy of atmospheric escape in AU Mic b",
+     "year": 2020,
+     "name": "AU Mic",
+     "topics": []
+    },
+    {
+     "doi": "10.1093/mnras/stae2752",
+     "title": "Spectroscopic observations of flares and superflares on AU Mic",
+     "year": 2024,
+     "name": "AU Mic",
+     "topics": [
+      "flare"
+     ]
+    },
+    {
+     "doi": "10.1051/0004-6361/202450047",
+     "title": "Revisiting the dynamical masses of the transiting planets in the young AU Mic system: Potential AU Mic b inflation at ~20 Myr",
+     "year": 2024,
+     "name": "AU Mic",
+     "topics": [
+      "transit"
+     ]
+    },
+    {
+     "doi": "10.1016/s0273-1177(03)00321-1",
+     "title": "An XMM-Newton observation of the flare star AU MIC",
+     "year": 2003,
+     "name": "AU Mic",
+     "topics": [
+      "flare"
+     ]
+    },
+    {
+     "doi": "10.1017/s0252921100034886",
+     "title": "Post-flare Coronal Activity on AU Mic Detected by EUVE",
+     "year": 1995,
+     "name": "AU Mic",
+     "topics": [
+      "flare",
+      "activity"
+     ]
+    },
+    {
+     "doi": "10.3847/1538-4357/ae1691",
+     "title": "Far-ultraviolet Emission Line Investigation of Flares on AU Mic",
+     "year": 2025,
+     "name": "AU Mic",
+     "topics": [
+      "flare"
+     ]
+    },
+    {
+     "doi": "10.1017/s0252921100096172",
+     "title": "IUE Spectra of The by Dra/Flare Star AU Mic",
+     "year": 1983,
+     "name": "AU Mic",
+     "topics": [
+      "flare"
+     ]
+    },
+    {
+     "doi": "10.3847/1538-3881/aaa1a7",
+     "title": "Optical Coronagraphic Spectroscopy of AU Mic: Evidence of Time Variable Colors?",
+     "year": 2018,
+     "name": "AU Mic",
+     "topics": []
+    },
+    {
+     "doi": "10.1017/s1743921313008752",
+     "title": "A Resolved Millimeter Emission Belt in the AU Mic Debris Disk",
+     "year": 2013,
+     "name": "AU Mic",
+     "topics": []
+    },
+    {
+     "doi": "10.1051/0004-6361/202452699",
+     "title": "Transit-timing variations in the AU Mic system observed with CHEOPS",
+     "year": 2025,
+     "name": "AU Mic",
+     "topics": [
+      "transit"
+     ]
+    },
+    {
+     "doi": "10.1051/0004-6361/202555371",
+     "title": "Six-year SPIRou monitoring of the young planet-host AU Mic",
+     "year": 2025,
+     "name": "AU Mic",
+     "topics": []
+    },
+    {
+     "doi": "10.1088/0004-637x/811/2/100",
+     "title": "THE AU MIC DEBRIS DISK: FAR-INFRARED AND SUBMILLIMETER RESOLVED IMAGING",
+     "year": 2015,
+     "name": "AU Mic",
+     "topics": []
+    },
+    {
+     "doi": "10.1093/mnras/stae2655",
+     "title": "A possible misaligned orbit for the young planet AU Mic c",
+     "year": 2024,
+     "name": "AU Mic",
+     "topics": []
+    },
+    {
+     "doi": "10.1088/2041-8205/749/2/l27",
+     "title": "A RESOLVED MILLIMETER EMISSION BELT IN THE AU Mic DEBRIS DISK",
+     "year": 2012,
+     "name": "AU Mic",
+     "topics": []
+    },
+    {
+     "doi": "10.3847/1538-4357/aa89e6",
+     "title": "Stellar Winds and Dust Avalanches in the AU Mic Debris Disk",
+     "year": 2017,
+     "name": "AU Mic",
+     "topics": []
+    },
+    {
+     "doi": "10.1093/mnras/stad1193",
+     "title": "The magnetic field and multiple planets of the young dwarf AU Mic",
+     "year": 2023,
+     "name": "AU Mic",
+     "topics": []
+    },
+    {
+     "doi": "10.3847/1538-4357/abb2a2",
+     "title": "The Magnetic Field of the Active Planet-hosting M Dwarf AU Mic",
+     "year": 2020,
+     "name": "AU Mic",
+     "topics": []
+    },
+    {
+     "doi": "10.3847/1538-4357/ac7643",
+     "title": "The Mysterious Affair of the H2 in AU Mic",
+     "year": 2022,
+     "name": "AU Mic",
+     "topics": []
+    },
+    {
+     "doi": "10.3847/1538-3881/ac23ca",
+     "title": "Flares, Rotation, and Planets of the AU Mic System from TESS Observations",
+     "year": 2022,
+     "name": "AU Mic",
+     "topics": [
+      "flare",
+      "activity"
+     ]
+    },
+    {
+     "doi": "10.3847/1538-4357/ae9d50",
+     "title": "Broadband 12\u201326 GHz Radio Radiation Reveals Evidence for Microflares on AU Mic",
+     "year": 2026,
+     "name": "AU Mic",
+     "topics": []
+    }
+   ],
+   "pending": false
+  },
+  "441420236:TIC 441420236": {
+   "at": "2026-12-22T01:40:24.931757+00:00",
+   "papers": [],
+   "pending": false
+  },
+  "441420236:10.1093/mnras/stag1463": {
+   "at": "2026-12-22T01:40:24.931757+00:00",
+   "papers": [
+    {
+     "doi": "10.1093/mnras/stag1463",
+     "title": "Comparative white light flare activity of young and old planet hosting M dwarfs: AU Mic and Proxima Centauri",
+     "year": 2026,
+     "name": "AU Mic",
+     "topics": [
+      "flare",
+      "activity"
+     ]
+    }
+   ],
+   "pending": false
+  },
+  "299799658:TIC 299799658": {
+   "at": "2026-12-22T01:40:24.931757+00:00",
+   "papers": [],
+   "pending": false
+  },
+  "299799658:TOI-1062": {
+   "at": "2026-12-22T01:40:24.931757+00:00",
+   "papers": [
+    {
+     "doi": "10.1051/0004-6361/202040247",
+     "title": "TESS and HARPS reveal two sub-Neptunes around TOI 1062",
+     "year": 2021,
+     "name": "TOI-1062",
+     "topics": []
+    }
+   ],
+   "pending": false
+  },
+  "317060587:TIC 317060587": {
+   "at": "2026-12-22T01:40:24.931757+00:00",
+   "papers": [],
+   "pending": false
+  },
+  "317060587:TOI-1052": {
+   "at": "2026-12-22T01:40:24.931757+00:00",
+   "papers": [],
+   "pending": false
+  },
+  "355703913:HATS-34": {
+   "at": "2026-12-22T01:40:24.931757+00:00",
+   "papers": [],
+   "pending": false
+  },
+  "355703913:TIC 355703913": {
+   "at": "2026-12-22T01:40:24.931757+00:00",
+   "papers": [],
+   "pending": false
+  },
+  "403224672:HD 213885": {
+   "at": "2026-12-22T01:40:24.931757+00:00",
+   "papers": [],
+   "pending": false
+  },
+  "403224672:TIC 403224672": {
+   "at": "2026-12-22T01:40:24.931757+00:00",
+   "papers": [],
+   "pending": false
+  },
+  "410214986:DS Tuc A": {
+   "at": "2026-12-22T01:40:24.931757+00:00",
+   "papers": [],
+   "pending": false
+  },
+  "410214986:TIC 410214986": {
+   "at": "2026-12-22T01:40:24.931757+00:00",
+   "papers": [],
+   "pending": false
+  },
+  "52368076:TIC 52368076": {
+   "at": "2026-12-22T01:40:24.931757+00:00",
+   "papers": [],
+   "pending": false
+  },
+  "52368076:TOI-125": {
+   "at": "2026-12-22T01:40:24.931757+00:00",
+   "papers": [
+    {
+     "doi": "10.1093/mnras/staa197",
+     "title": "Mass determinations of the three mini-Neptunes transiting TOI-125",
+     "year": 2020,
+     "name": "TOI-125",
+     "topics": [
+      "transit"
+     ]
+    },
+    {
+     "doi": "10.1051/0004-6361/202662626",
+     "title": "Transit timing variations and a fourth sub-Neptune in the near-resonant system TOI-125",
+     "year": 2026,
+     "name": "TOI-125",
+     "topics": [
+      "transit"
+     ]
+    },
+    {
+     "doi": "10.3847/1538-3881/aeb88b",
+     "title": "JWST NIRSpec G395H Transmission Spectra of Two Similar Sub-Neptunes in the TOI-125 System",
+     "year": 2026,
+     "name": "TOI-125",
+     "topics": []
+    }
+   ],
+   "pending": false
+  },
+  "89020549:TIC 89020549": {
+   "at": "2026-12-22T01:40:24.931757+00:00",
+   "papers": [],
+   "pending": false
+  },
+  "89020549:TOI-132": {
+   "at": "2026-12-22T01:40:24.931757+00:00",
+   "papers": [],
+   "pending": false
+  },
+  "300290733:TIC 300290733": {
+   "at": "2026-12-22T01:40:24.931757+00:00",
+   "papers": [],
+   "pending": false
+  },
+  "300866979:TIC 300866979": {
+   "at": "2026-12-22T01:40:24.931757+00:00",
+   "papers": [],
+   "pending": false
+  },
+  "317416547:TIC 317416547": {
+   "at": "2026-12-22T01:40:24.931757+00:00",
+   "papers": [],
+   "pending": false
+  },
+  "327918216:TIC 327918216": {
+   "at": "2026-12-22T01:40:24.931757+00:00",
+   "papers": [],
+   "pending": false
+  },
+  "341193607:TIC 341193607": {
+   "at": "2026-12-22T01:40:24.931757+00:00",
+   "papers": [],
+   "pending": false
+  },
+  "34162266:TIC 34162266": {
+   "at": "2026-12-22T01:40:24.931757+00:00",
+   "papers": [],
+   "pending": false
+  },
+  "34187770:TIC 34187770": {
+   "at": "2026-12-22T01:40:24.931757+00:00",
+   "papers": [],
+   "pending": false
+  },
+  "349832481:TIC 349832481": {
+   "at": "2026-12-22T01:40:24.931757+00:00",
+   "papers": [],
+   "pending": false
+  },
+  "35705915:TIC 35705915": {
+   "at": "2026-12-22T01:40:24.931757+00:00",
+   "papers": [],
+   "pending": false
+  },
+  "389918400:TIC 389918400": {
+   "at": "2026-12-22T01:40:24.931757+00:00",
+   "papers": [],
+   "pending": false
+  },
+  "403208717:TIC 403208717": {
+   "at": "2026-12-22T01:40:24.931757+00:00",
+   "papers": [],
+   "pending": false
+  },
+  "40802388:TIC 40802388": {
+   "at": "2026-12-22T01:40:24.931757+00:00",
+   "papers": [],
+   "pending": false
+  },
+  "419635604:TIC 419635604": {
+   "at": "2026-12-22T01:40:24.931757+00:00",
+   "papers": [],
+   "pending": false
+  },
+  "444949878:TIC 444949878": {
+   "at": "2026-12-22T01:40:24.931757+00:00",
+   "papers": [],
+   "pending": false
+  },
+  "632069246:TIC 632069246": {
+   "at": "2026-12-22T01:40:24.931757+00:00",
+   "papers": [],
+   "pending": false
+  },
+  "705413449:TIC 705413449": {
+   "at": "2026-12-22T01:40:24.931757+00:00",
+   "papers": [],
+   "pending": false
+  },
+  "89239891:TIC 89239891": {
+   "at": "2026-12-22T01:40:24.931757+00:00",
+   "papers": [],
+   "pending": false
+  },
+  "93167315:TIC 93167315": {
+   "at": "2026-12-22T01:40:24.931757+00:00",
+   "papers": [],
+   "pending": false
+  },
+  "98726227:TIC 98726227": {
+   "at": "2026-12-22T01:40:24.931757+00:00",
+   "papers": [],
+   "pending": false
+  },
+  "150428135:TIC 150428135": {
+   "at": "2026-12-22T01:36:28.649453+00:00",
+   "papers": [],
+   "pending": false
+  },
+  "150428135:TOI-700": {
+   "at": "2026-12-22T01:36:28.649453+00:00",
+   "papers": [
+    {
+     "doi": "10.3847/2041-8213/ab982f",
+     "title": "Atmospheric Escape From TOI-700 d: Venus versus Earth Analogs",
+     "year": 2020,
+     "name": "TOI-700",
+     "topics": []
+    },
+    {
+     "doi": "10.1088/1538-3873/ae3eb6",
+     "title": "Dynamical Interactions and Habitability in the TOI-700 Multi-planet System",
+     "year": 2026,
+     "name": "TOI-700",
+     "topics": []
+    },
+    {
+     "doi": "10.1029/2023ja031405",
+     "title": "Study of Atmospheric Ion Escape From Exoplanet TOI\u2010700 d: Venus Analogs",
+     "year": 2023,
+     "name": "TOI-700",
+     "topics": []
+    },
+    {
+     "doi": "10.3847/1538-4357/ab9637",
+     "title": "The Space Environment and Atmospheric Joule Heating of the Habitable Zone Exoplanet TOI 700 d",
+     "year": 2020,
+     "name": "TOI-700",
+     "topics": []
+    },
+    {
+     "doi": "10.3847/2041-8213/acb599",
+     "title": "A Second Earth-sized Planet in the Habitable Zone of the M Dwarf, TOI-700",
+     "year": 2023,
+     "name": "TOI-700",
+     "topics": []
+    },
+    {
+     "doi": "10.3847/1538-3881/aba4b3",
+     "title": "The First Habitable-zone Earth-sized Planet from TESS. II. Spitzer Confirms TOI-700 d",
+     "year": 2020,
+     "name": "TOI-700",
+     "topics": []
+    },
+    {
+     "doi": "10.3847/1538-3881/aba4b2",
+     "title": "The First Habitable-zone Earth-sized Planet from TESS. I. Validation of the TOI-700 System",
+     "year": 2020,
+     "name": "TOI-700",
+     "topics": []
+    },
+    {
+     "doi": "10.3847/1538-4357/ae1230",
+     "title": "Evaluating Habitability and Biosignature Detection on TOI-700 d: The Role of UV Environment and Atmospheric Pressure",
+     "year": 2025,
+     "name": "TOI-700",
+     "topics": []
+    }
+   ],
+   "pending": false
+  },
+  "231702397:TIC 231702397": {
+   "at": "2026-12-22T01:36:28.649453+00:00",
+   "papers": [],
+   "pending": false
+  },
+  "231702397:TOI-122": {
+   "at": "2026-12-22T01:36:28.649453+00:00",
+   "papers": [],
+   "pending": false
+  },
+  "234523599:HATS-71": {
+   "at": "2026-12-22T01:36:28.649453+00:00",
+   "papers": [],
+   "pending": false
+  },
+  "234523599:TIC 234523599": {
+   "at": "2026-12-22T01:36:28.649453+00:00",
+   "papers": [],
+   "pending": false
+  },
+  "234994474:L 168-9": {
+   "at": "2026-12-22T01:36:28.649453+00:00",
+   "papers": [],
+   "pending": false
+  },
+  "234994474:TIC 234994474": {
+   "at": "2026-12-22T01:36:28.649453+00:00",
+   "papers": [],
+   "pending": false
+  },
+  "260708537:GJ 238": {
+   "at": "2026-12-22T01:36:28.649453+00:00",
+   "papers": [
+    {
+     "doi": "10.3847/1538-3881/ad3df1",
+     "title": "GJ 238 b: A 0.57 Earth Radius Planet Orbiting an M2.5 Dwarf Star at 15.2 pc",
+     "year": 2024,
+     "name": "GJ 238",
+     "topics": []
+    }
+   ],
+   "pending": false
+  },
+  "260708537:TIC 260708537": {
+   "at": "2026-12-22T01:36:28.649453+00:00",
+   "papers": [],
+   "pending": false
+  },
+  "261136679:HD 39091": {
+   "at": "2026-12-22T01:36:28.649453+00:00",
+   "papers": [
+    {
+     "doi": "10.1046/j.1365-8711.2002.05459.x",
+     "title": "A probable planetary companion to HD 39091 from the Anglo-Australian Planet Search",
+     "year": 2002,
+     "name": "HD 39091",
+     "topics": []
+    }
+   ],
+   "pending": false
+  },
+  "261136679:TIC 261136679": {
+   "at": "2026-12-22T01:36:28.649453+00:00",
+   "papers": [],
+   "pending": false
+  },
+  "267263253:HD 2685": {
+   "at": "2026-12-22T01:36:28.649453+00:00",
+   "papers": [
+    {
+     "doi": "10.1051/0004-6361/201834640",
+     "title": "HD 2685 b: a hot Jupiter orbiting an early F-type star detected by TESS",
+     "year": 2019,
+     "name": "HD 2685",
+     "topics": []
+    },
+    {
+     "doi": "10.1093/mnras/stag1041",
+     "title": "A comprehensive Rossiter\u2013McLaughlin modelling framework in tlcm : application to HD 2685 = TOI-135 system",
+     "year": 2026,
+     "name": "HD 2685",
+     "topics": []
+    }
+   ],
+   "pending": false
+  },
+  "267263253:TIC 267263253": {
+   "at": "2026-12-22T01:36:28.649453+00:00",
+   "papers": [],
+   "pending": false
+  },
+  "279741379:GJ 143": {
+   "at": "2026-12-22T01:36:28.649453+00:00",
+   "papers": [],
+   "pending": false
+  },
+  "279741379:TIC 279741379": {
+   "at": "2026-12-22T01:36:28.649453+00:00",
+   "papers": [],
+   "pending": false
+  },
+  "281541555:HATS-46": {
+   "at": "2026-12-22T01:36:28.649453+00:00",
+   "papers": [
+    {
+     "doi": "10.1093/mnras/stad779",
+     "title": "LRG-BEASTS: evidence for clouds in the transmission spectrum of HATS-46 b",
+     "year": 2023,
+     "name": "HATS-46",
+     "topics": []
+    }
+   ],
+   "pending": false
+  },
+  "281541555:TIC 281541555": {
+   "at": "2026-12-22T01:36:28.649453+00:00",
+   "papers": [],
+   "pending": false
+  },
+  "289793076:HATS-13": {
+   "at": "2026-12-22T01:36:28.649453+00:00",
+   "papers": [],
+   "pending": false
+  },
+  "289793076:TIC 289793076": {
+   "at": "2026-12-22T01:36:28.649453+00:00",
+   "papers": [],
+   "pending": false
+  },
+  "290131778:HD 202772 A": {
+   "at": "2026-12-22T01:36:28.649453+00:00",
+   "papers": [],
+   "pending": false
+  },
+  "290131778:TIC 290131778": {
+   "at": "2026-12-22T01:36:28.649453+00:00",
+   "papers": [],
+   "pending": false
+  },
+  "10000664594:TIC 10000664594": {
+   "at": "2026-12-22T01:36:28.649453+00:00",
+   "papers": [],
+   "pending": false
+  },
+  "10002630347:TIC 10002630347": {
+   "at": "2026-12-22T01:36:28.649453+00:00",
+   "papers": [],
+   "pending": false
+  },
+  "1045837:TIC 1045837": {
+   "at": "2026-12-22T01:36:28.649453+00:00",
+   "papers": [],
+   "pending": false
+  },
+  "123320241:TIC 123320241": {
+   "at": "2026-12-22T01:36:28.649453+00:00",
+   "papers": [],
+   "pending": false
+  },
+  "129887847:TIC 129887847": {
+   "at": "2026-12-22T01:36:28.649453+00:00",
+   "papers": [],
+   "pending": false
+  },
+  "143476054:TIC 143476054": {
+   "at": "2026-12-22T01:36:28.649453+00:00",
+   "papers": [],
+   "pending": false
+  },
+  "144361392:TIC 144361392": {
+   "at": "2026-12-22T01:36:28.649453+00:00",
+   "papers": [],
+   "pending": false
+  },
+  "170729393:TIC 170729393": {
+   "at": "2026-12-22T01:36:28.649453+00:00",
+   "papers": [],
+   "pending": false
+  },
+  "172196228:TIC 172196228": {
+   "at": "2026-12-22T01:36:28.649453+00:00",
+   "papers": [],
+   "pending": false
+  },
+  "178774924:TIC 178774924": {
+   "at": "2026-12-22T01:36:28.649453+00:00",
+   "papers": [],
+   "pending": false
+  },
+  "181164356:TIC 181164356": {
+   "at": "2026-12-22T01:36:28.649453+00:00",
+   "papers": [],
+   "pending": false
+  },
+  "183582165:TIC 183582165": {
+   "at": "2026-12-22T01:36:28.649453+00:00",
+   "papers": [],
+   "pending": false
+  },
+  "269762836:TIC 269762836": {
+   "at": "2026-12-22T01:36:28.649453+00:00",
+   "papers": [],
+   "pending": false
+  }
+ },
+ "context": {
+  "441420236": {
+   "10.1093/mnras/stag1463": [
+    1,
+    27,
+    95
+   ]
+  }
+ },
+ "links": {
+  "1045837-down": {
+   "fingerprint": "89ffe1beeef70ee77578947cb39bc1edae71b8a740a41c5b91b5b8bfcc01e4ba",
+   "pending": 0,
+   "papers": []
+  },
+  "34162266-down": {
+   "fingerprint": "5f331db06f7c613d080e1e031f9be7d006700005a29770e55afeea08a6f06b41",
+   "pending": 0,
+   "papers": []
+  },
+  "34162266-up": {
+   "fingerprint": "f140489ea1e20186945aaf913306db390526d3af364381de7e0312d043633789",
+   "pending": 0,
+   "papers": []
+  },
+  "34187770-down": {
+   "fingerprint": "d0678390e8b86a3aef883e038868eb4e23f599e716190fbc16651da5bfbe3462",
+   "pending": 0,
+   "papers": []
+  },
+  "34187770-up": {
+   "fingerprint": "ccdd437e58fe290c84366a5daa0db796ae1b2a6741dec4575d8fdea0109ceabd",
+   "pending": 0,
+   "papers": []
+  },
+  "35705915-up": {
+   "fingerprint": "0ae8a4da45318fe26d6c37e3c2aac53032de8a4b1b893c356f59c70916c927b2",
+   "pending": 0,
+   "papers": []
+  },
+  "40802388-up": {
+   "fingerprint": "7bc688640598049b3bf6e0c1ce383ef5d7980271564614be9329c0f81ad125bb",
+   "pending": 0,
+   "papers": []
+  },
+  "52368076-down": {
+   "fingerprint": "dcd3b11293a841c77d27da1ff3d86e7bf2b6b5366249202ed92058ff5e3214d1",
+   "pending": 0,
+   "papers": [
+    {
+     "doi": "10.1051/0004-6361/202662626",
+     "title": "Transit timing variations and a fourth sub-Neptune in the near-resonant system TOI-125",
+     "year": 2026,
+     "name": "TOI-125",
+     "topics": [
+      "transit"
+     ],
+     "sectors": [],
+     "related": [
+      "transit"
+     ]
+    },
+    {
+     "doi": "10.1093/mnras/staa197",
+     "title": "Mass determinations of the three mini-Neptunes transiting TOI-125",
+     "year": 2020,
+     "name": "TOI-125",
+     "topics": [
+      "transit"
+     ],
+     "sectors": [],
+     "related": [
+      "transit"
+     ]
+    },
+    {
+     "doi": "10.3847/1538-3881/aeb88b",
+     "title": "JWST NIRSpec G395H Transmission Spectra of Two Similar Sub-Neptunes in the TOI-125 System",
+     "year": 2026,
+     "name": "TOI-125",
+     "topics": [],
+     "sectors": [],
+     "related": []
+    }
+   ]
+  },
+  "89020549-down": {
+   "fingerprint": "d6697cad273fa2c73417c2f7fd95f2925e6aaa970822ed353848569fbc6c4d36",
+   "pending": 0,
+   "papers": []
+  },
+  "89239891-up": {
+   "fingerprint": "64dc368d68c3e4c0581ee737c0dc91728860c01137d2ee2107703b95624dc888",
+   "pending": 0,
+   "papers": []
+  },
+  "93167315-up": {
+   "fingerprint": "87be4cccfd92c44a9d85fcf407f12503749d2138e0e0f80e1ebd233667fb594b",
+   "pending": 0,
+   "papers": []
+  },
+  "98726227-up": {
+   "fingerprint": "ba02c2864f101e834ed3fd529cbfcd64869a85a10cdb10444e1bb33ca3df26f4",
+   "pending": 0,
+   "papers": []
+  },
+  "123320241-down": {
+   "fingerprint": "5bbff22bd5e462c0efb76ceb9690b376a3c884468ad5ed4fe997b3395d293ae1",
+   "pending": 0,
+   "papers": []
+  },
+  "123320241-up": {
+   "fingerprint": "accc9349aa8fec49d9b65ce09b356cad1c9e89f11218d275c683e173f716dd22",
+   "pending": 0,
+   "papers": []
+  },
+  "129887847-up": {
+   "fingerprint": "5ad980b09ac0bc6293ac2bb1dcf0cb2375ce2e8456c5b33ce7493298e72bccd0",
+   "pending": 0,
+   "papers": []
+  },
+  "143476054-down": {
+   "fingerprint": "08d23a61cb5b1f136896d6a5e42e40d1c55d44c947130c587667d90b47d11471",
+   "pending": 0,
+   "papers": []
+  },
+  "143476054-up": {
+   "fingerprint": "98e0b244fc8900e62e8537b7e0f810f2678cbfd0fbf6f784c4baf351c1aba02f",
+   "pending": 0,
+   "papers": []
+  },
+  "144361392-down": {
+   "fingerprint": "839dbf2b5636fe23f042c5ee96a5cb24b6ddd35fb85e2e03827fc4d695d39053",
+   "pending": 0,
+   "papers": []
+  },
+  "150428135-up": {
+   "fingerprint": "7e7b83e84ce71ebba9e50f815943c8dd864c61042d778c409e58802164f652d7",
+   "pending": 0,
+   "papers": [
+    {
+     "doi": "10.1088/1538-3873/ae3eb6",
+     "title": "Dynamical Interactions and Habitability in the TOI-700 Multi-planet System",
+     "year": 2026,
+     "name": "TOI-700",
+     "topics": [],
+     "sectors": [],
+     "related": []
+    },
+    {
+     "doi": "10.3847/1538-4357/ae1230",
+     "title": "Evaluating Habitability and Biosignature Detection on TOI-700 d: The Role of UV Environment and Atmospheric Pressure",
+     "year": 2025,
+     "name": "TOI-700",
+     "topics": [],
+     "sectors": [],
+     "related": []
+    },
+    {
+     "doi": "10.1029/2023ja031405",
+     "title": "Study of Atmospheric Ion Escape From Exoplanet TOI\u2010700 d: Venus Analogs",
+     "year": 2023,
+     "name": "TOI-700",
+     "topics": [],
+     "sectors": [],
+     "related": []
+    },
+    {
+     "doi": "10.3847/2041-8213/acb599",
+     "title": "A Second Earth-sized Planet in the Habitable Zone of the M Dwarf, TOI-700",
+     "year": 2023,
+     "name": "TOI-700",
+     "topics": [],
+     "sectors": [],
+     "related": []
+    },
+    {
+     "doi": "10.3847/1538-3881/aba4b2",
+     "title": "The First Habitable-zone Earth-sized Planet from TESS. I. Validation of the TOI-700 System",
+     "year": 2020,
+     "name": "TOI-700",
+     "topics": [],
+     "sectors": [],
+     "related": []
+    },
+    {
+     "doi": "10.3847/1538-3881/aba4b3",
+     "title": "The First Habitable-zone Earth-sized Planet from TESS. II. Spitzer Confirms TOI-700 d",
+     "year": 2020,
+     "name": "TOI-700",
+     "topics": [],
+     "sectors": [],
+     "related": []
+    },
+    {
+     "doi": "10.3847/1538-4357/ab9637",
+     "title": "The Space Environment and Atmospheric Joule Heating of the Habitable Zone Exoplanet TOI 700 d",
+     "year": 2020,
+     "name": "TOI-700",
+     "topics": [],
+     "sectors": [],
+     "related": []
+    },
+    {
+     "doi": "10.3847/2041-8213/ab982f",
+     "title": "Atmospheric Escape From TOI-700 d: Venus versus Earth Analogs",
+     "year": 2020,
+     "name": "TOI-700",
+     "topics": [],
+     "sectors": [],
+     "related": []
+    }
+   ]
+  },
+  "170729393-down": {
+   "fingerprint": "7d9a1eaec965790dee6b0a6cef230046b8672423c5173cee5c97e94ab5dd95e9",
+   "pending": 0,
+   "papers": []
+  },
+  "170729393-up": {
+   "fingerprint": "99c30f151a8ce91c7df359ad8cb4104e786808510954f3191abdbb9e81a61730",
+   "pending": 0,
+   "papers": []
+  },
+  "172196228-down": {
+   "fingerprint": "0090f6faa03842800896072d9aebf03534605de9510aedb34f467e3491b6b360",
+   "pending": 0,
+   "papers": []
+  },
+  "178774924-up": {
+   "fingerprint": "92b05c50fe90ee3aaa0fcfb11dfe3428c3eb91dcd369d790914b557d8d9d59cd",
+   "pending": 0,
+   "papers": []
+  },
+  "181164356-up": {
+   "fingerprint": "2f6303570526aec60b577657aa2cb2192b7888c22fd175c65d6fa24c0f13056d",
+   "pending": 0,
+   "papers": []
+  },
+  "183582165-down": {
+   "fingerprint": "d7768eef19b87eb28382489645ef7fb0ddce1fae9f51a816708d06cc696d5d41",
+   "pending": 0,
+   "papers": []
+  },
+  "183582165-up": {
+   "fingerprint": "d72f3759f2dbadffc33cd8a6d27daf32b2929f6affc36c1b1e49733c5016bc67",
+   "pending": 0,
+   "papers": []
+  },
+  "231702397-down": {
+   "fingerprint": "c2514ba73a8b9c0860c225945b5516bc3932356aff02f41981ccd88e63b293af",
+   "pending": 0,
+   "papers": []
+  },
+  "234523599-down": {
+   "fingerprint": "56cd94709bb113ca2c8efd154427bac95a5e440eff180da0132e7081befa27cc",
+   "pending": 0,
+   "papers": []
+  },
+  "234523599-up": {
+   "fingerprint": "f9b9bc1d1c36b56493e8e346f1db25fa88103b56f2451b3968dcfc3a0d365ea6",
+   "pending": 0,
+   "papers": []
+  },
+  "234994474-up": {
+   "fingerprint": "e8ee0f7a3387f0cd6f84cda47ed8e9570182b8d6069bcccd72afd804f7f2e89e",
+   "pending": 0,
+   "papers": []
+  },
+  "260708537-down": {
+   "fingerprint": "c70c370536a9a46115b9e83d191d8f2713ffb1d0dc44912cc6f81e2abdef6380",
+   "pending": 0,
+   "papers": [
+    {
+     "doi": "10.3847/1538-3881/ad3df1",
+     "title": "GJ 238 b: A 0.57 Earth Radius Planet Orbiting an M2.5 Dwarf Star at 15.2 pc",
+     "year": 2024,
+     "name": "GJ 238",
+     "topics": [],
+     "sectors": [],
+     "related": []
+    }
+   ]
+  },
+  "260708537-up": {
+   "fingerprint": "45571a0c7ae597e721f89f4075ee023b77a03f5ce99b6a22118b02974583c6ca",
+   "pending": 0,
+   "papers": [
+    {
+     "doi": "10.3847/1538-3881/ad3df1",
+     "title": "GJ 238 b: A 0.57 Earth Radius Planet Orbiting an M2.5 Dwarf Star at 15.2 pc",
+     "year": 2024,
+     "name": "GJ 238",
+     "topics": [],
+     "sectors": [],
+     "related": []
+    }
+   ]
+  },
+  "261136679-down": {
+   "fingerprint": "05444891e6257972f4bc58f945610462d1c1af7216d5d4617bc9209b4d6c66ec",
+   "pending": 0,
+   "papers": [
+    {
+     "doi": "10.1046/j.1365-8711.2002.05459.x",
+     "title": "A probable planetary companion to HD 39091 from the Anglo-Australian Planet Search",
+     "year": 2002,
+     "name": "HD 39091",
+     "topics": [],
+     "sectors": [],
+     "related": []
+    }
+   ]
+  },
+  "261136679-up": {
+   "fingerprint": "2fb66ac316a03695ede34c2f57a11435d5a3628e417fce2676f55027d701cad8",
+   "pending": 0,
+   "papers": [
+    {
+     "doi": "10.1046/j.1365-8711.2002.05459.x",
+     "title": "A probable planetary companion to HD 39091 from the Anglo-Australian Planet Search",
+     "year": 2002,
+     "name": "HD 39091",
+     "topics": [],
+     "sectors": [],
+     "related": []
+    }
+   ]
+  },
+  "267263253-down": {
+   "fingerprint": "575576aeec5983d779ebacfbdbb1504393e5a59764f1e296e43dec68a435f68e",
+   "pending": 0,
+   "papers": [
+    {
+     "doi": "10.1093/mnras/stag1041",
+     "title": "A comprehensive Rossiter\u2013McLaughlin modelling framework in tlcm : application to HD 2685 = TOI-135 system",
+     "year": 2026,
+     "name": "HD 2685",
+     "topics": [],
+     "sectors": [],
+     "related": []
+    },
+    {
+     "doi": "10.1051/0004-6361/201834640",
+     "title": "HD 2685 b: a hot Jupiter orbiting an early F-type star detected by TESS",
+     "year": 2019,
+     "name": "HD 2685",
+     "topics": [],
+     "sectors": [],
+     "related": []
+    }
+   ]
+  },
+  "269762836-down": {
+   "fingerprint": "64f1ac8a6a2651d0d99aeb0d170fd20c0774dcea91037bb530b192c7ea64594d",
+   "pending": 0,
+   "papers": []
+  },
+  "269762836-up": {
+   "fingerprint": "9d9d1360f51416d39cc9d8a8b095bae3c1ab43df4f4f3588cde41ee6be6dc02c",
+   "pending": 0,
+   "papers": []
+  },
+  "279741379-down": {
+   "fingerprint": "c6ddd27d5dca1c5fb4903c6589b3a3fc0349e95bb946c02f42c06f468bcb3705",
+   "pending": 0,
+   "papers": []
+  },
+  "281541555-down": {
+   "fingerprint": "9d46938b7b7c7a1394f48a12261fc35a87ecc8b9f89186d542771d3d0eccbe3b",
+   "pending": 0,
+   "papers": [
+    {
+     "doi": "10.1093/mnras/stad779",
+     "title": "LRG-BEASTS: evidence for clouds in the transmission spectrum of HATS-46 b",
+     "year": 2023,
+     "name": "HATS-46",
+     "topics": [],
+     "sectors": [],
+     "related": []
+    }
+   ]
+  },
+  "281541555-up": {
+   "fingerprint": "805a8a2d32a86d3a2001505d4029c5351e623e0d206db8dae84db9d3d91b49cc",
+   "pending": 0,
+   "papers": [
+    {
+     "doi": "10.1093/mnras/stad779",
+     "title": "LRG-BEASTS: evidence for clouds in the transmission spectrum of HATS-46 b",
+     "year": 2023,
+     "name": "HATS-46",
+     "topics": [],
+     "sectors": [],
+     "related": []
+    }
+   ]
+  },
+  "289793076-down": {
+   "fingerprint": "320779eb187e0e79a9b78d31dac095f043278c747bb16001cb607107b34253f6",
+   "pending": 0,
+   "papers": []
+  },
+  "289793076-up": {
+   "fingerprint": "8d565801d658e5024a1c526d1af9ff1ae7ec6c2b4ab2635cee971a683c7a4e9c",
+   "pending": 0,
+   "papers": []
+  },
+  "290131778-down": {
+   "fingerprint": "b13d8e419ed49949491488298d9312a5cc60d60c7b536f374f4b2ce3d40a334a",
+   "pending": 0,
+   "papers": []
+  },
+  "299799658-down": {
+   "fingerprint": "1d25ffbab879cb4397bba7192f6a8ba6d9d2958b08b7542905ecd09cc2675475",
+   "pending": 0,
+   "papers": [
+    {
+     "doi": "10.1051/0004-6361/202040247",
+     "title": "TESS and HARPS reveal two sub-Neptunes around TOI 1062",
+     "year": 2021,
+     "name": "TOI-1062",
+     "topics": [],
+     "sectors": [],
+     "related": []
+    }
+   ]
+  },
+  "299799658-up": {
+   "fingerprint": "892a4073fa07315c4db1aa51f324709018cfa73d0fad49b3f3d92c5b907d2ad6",
+   "pending": 0,
+   "papers": [
+    {
+     "doi": "10.1051/0004-6361/202040247",
+     "title": "TESS and HARPS reveal two sub-Neptunes around TOI 1062",
+     "year": 2021,
+     "name": "TOI-1062",
+     "topics": [],
+     "sectors": [],
+     "related": []
+    }
+   ]
+  },
+  "300290733-down": {
+   "fingerprint": "279b9a52ea1062b57b90caebcbd30eb17bb4f8d7c1d1e727dce80323b097447b",
+   "pending": 0,
+   "papers": []
+  },
+  "300290733-up": {
+   "fingerprint": "bfd3bf261d771e2b0ed774c42af769abf3d8b8ef073902ec3a588000d2f2b2a1",
+   "pending": 0,
+   "papers": []
+  },
+  "300866979-down": {
+   "fingerprint": "5b7d216f193225efb10492d0c45ac9236a256f435c68682bed0bf4fce1887c51",
+   "pending": 0,
+   "papers": []
+  },
+  "300866979-up": {
+   "fingerprint": "abd9b827fb8849dfc443f8bcd06406dad50301cec144bfb5335a13ac537ebcac",
+   "pending": 0,
+   "papers": []
+  },
+  "317060587-down": {
+   "fingerprint": "7ffd6ba6208028026ce36802f6ac0d234cf32ba0e2837e309549d513609fc27e",
+   "pending": 0,
+   "papers": []
+  },
+  "317060587-up": {
+   "fingerprint": "702ea8bb7ec74ae60268a2f2ce63466ce21fb22f5b2d66001c1f9620ed5640ed",
+   "pending": 0,
+   "papers": []
+  },
+  "317416547-down": {
+   "fingerprint": "5d80b712affd3316f02ca7a9208118860878b6902bb9c9d5962e324bc761d3c6",
+   "pending": 0,
+   "papers": []
+  },
+  "317416547-up": {
+   "fingerprint": "9bdd546efc8941e66b3687151a4c99f06b61c4af743cdd06150a2dae02358694",
+   "pending": 0,
+   "papers": []
+  },
+  "327918216-down": {
+   "fingerprint": "281d79fa4e0f32e8f2665da081723b3205fc11865b8d1f5cc3d20be00dc4aeb3",
+   "pending": 0,
+   "papers": []
+  },
+  "327918216-up": {
+   "fingerprint": "04b16ba0d93ed0370e652ef445997b8909368bd6e9a742041b2384bd9e4019b6",
+   "pending": 0,
+   "papers": []
+  },
+  "341193607-down": {
+   "fingerprint": "ef002826b6a04c789ab2cc4f410083f1308f18dd3bafbb1f9e52eea7506b73a0",
+   "pending": 0,
+   "papers": []
+  },
+  "341193607-up": {
+   "fingerprint": "37b391d9779ad59a35d3c181982a941bc22c181c420d1e926c7866c1785bc871",
+   "pending": 0,
+   "papers": []
+  },
+  "349832481-up": {
+   "fingerprint": "6733f5de643581683530226eecba33e35531c3aeaf002b09e1c0867124a2793a",
+   "pending": 0,
+   "papers": []
+  },
+  "355703913-down": {
+   "fingerprint": "0ef7f8abe1f70c9cbec03f83b5148aaaed93ae749bb384c1bb744311f75a988a",
+   "pending": 0,
+   "papers": []
+  },
+  "389918400-up": {
+   "fingerprint": "e8765fdfdc3b28ed891b743e657af7c3b120efdc4476e175e78a0f16253bf4e7",
+   "pending": 0,
+   "papers": []
+  },
+  "403208717-down": {
+   "fingerprint": "14434e54a498dc3063ed5d877d67c250b4777bba91946b45cb6db75d6554513c",
+   "pending": 0,
+   "papers": []
+  },
+  "403208717-up": {
+   "fingerprint": "81b9c7fcf5f115dd5d0733dc69ce9eaa79f5a6bfb3517ae58923103c42d929e1",
+   "pending": 0,
+   "papers": []
+  },
+  "403224672-down": {
+   "fingerprint": "d66624bace8f379fa78b4d678ee614102b5013839bb0d47f68df77eb7aa8ccdb",
+   "pending": 0,
+   "papers": []
+  },
+  "403224672-up": {
+   "fingerprint": "8326f9d0696db63923204bd750d87693c16f992c64eccc0689c099a87d523cdc",
+   "pending": 0,
+   "papers": []
+  },
+  "410214986-up": {
+   "fingerprint": "9b0be4e9554999a700a6e80b50c646060f021109c949bef304209427f7808621",
+   "pending": 0,
+   "papers": []
+  },
+  "419635604-down": {
+   "fingerprint": "33724e3e069c4593b6d203980aa90951388eee69796d07ed3fffdd0c49e79f52",
+   "pending": 0,
+   "papers": []
+  },
+  "419635604-up": {
+   "fingerprint": "2ce7b46d5a7cd1fe6026e1e080226b3fe491a4cccb2c4f9dada1152598cd84b1",
+   "pending": 0,
+   "papers": []
+  },
+  "441420236-up": {
+   "fingerprint": "991bb21538fd8ae5fb736f08e90afad5ae163556028116cc33fcf5c841b31939",
+   "pending": 0,
+   "papers": [
+    {
+     "doi": "10.1093/mnras/stag1463",
+     "title": "Comparative white light flare activity of young and old planet hosting M dwarfs: AU Mic and Proxima Centauri",
+     "year": 2026,
+     "name": "AU Mic",
+     "topics": [
+      "flare",
+      "activity"
+     ],
+     "sectors": [
+      95
+     ],
+     "related": [
+      "activity",
+      "flare"
+     ]
+    },
+    {
+     "doi": "10.3847/1538-4357/ae1691",
+     "title": "Far-ultraviolet Emission Line Investigation of Flares on AU Mic",
+     "year": 2025,
+     "name": "AU Mic",
+     "topics": [
+      "flare"
+     ],
+     "sectors": [],
+     "related": [
+      "flare"
+     ]
+    },
+    {
+     "doi": "10.1017/s1743921324001418",
+     "title": "Spectroscopy of flares on AU Mic",
+     "year": 2024,
+     "name": "AU Mic",
+     "topics": [
+      "flare"
+     ],
+     "sectors": [],
+     "related": [
+      "flare"
+     ]
+    },
+    {
+     "doi": "10.1093/mnras/stae2752",
+     "title": "Spectroscopic observations of flares and superflares on AU Mic",
+     "year": 2024,
+     "name": "AU Mic",
+     "topics": [
+      "flare"
+     ],
+     "sectors": [],
+     "related": [
+      "flare"
+     ]
+    },
+    {
+     "doi": "10.3847/1538-3881/ac23ca",
+     "title": "Flares, Rotation, and Planets of the AU Mic System from TESS Observations",
+     "year": 2022,
+     "name": "AU Mic",
+     "topics": [
+      "flare",
+      "activity"
+     ],
+     "sectors": [],
+     "related": [
+      "activity",
+      "flare"
+     ]
+    },
+    {
+     "doi": "10.1016/s0273-1177(03)00321-1",
+     "title": "An XMM-Newton observation of the flare star AU MIC",
+     "year": 2003,
+     "name": "AU Mic",
+     "topics": [
+      "flare"
+     ],
+     "sectors": [],
+     "related": [
+      "flare"
+     ]
+    },
+    {
+     "doi": "10.1017/s0252921100034886",
+     "title": "Post-flare Coronal Activity on AU Mic Detected by EUVE",
+     "year": 1995,
+     "name": "AU Mic",
+     "topics": [
+      "flare",
+      "activity"
+     ],
+     "sectors": [],
+     "related": [
+      "activity",
+      "flare"
+     ]
+    },
+    {
+     "doi": "10.1017/s0252921100096172",
+     "title": "IUE Spectra of The by Dra/Flare Star AU Mic",
+     "year": 1983,
+     "name": "AU Mic",
+     "topics": [
+      "flare"
+     ],
+     "sectors": [],
+     "related": [
+      "flare"
+     ]
+    },
+    {
+     "doi": "10.3847/1538-4357/ae9d50",
+     "title": "Broadband 12\u201326 GHz Radio Radiation Reveals Evidence for Microflares on AU Mic",
+     "year": 2026,
+     "name": "AU Mic",
+     "topics": [],
+     "sectors": [],
+     "related": []
+    },
+    {
+     "doi": "10.1051/0004-6361/202452699",
+     "title": "Transit-timing variations in the AU Mic system observed with CHEOPS",
+     "year": 2025,
+     "name": "AU Mic",
+     "topics": [
+      "transit"
+     ],
+     "sectors": [],
+     "related": []
+    },
+    {
+     "doi": "10.1051/0004-6361/202555371",
+     "title": "Six-year SPIRou monitoring of the young planet-host AU Mic",
+     "year": 2025,
+     "name": "AU Mic",
+     "topics": [],
+     "sectors": [],
+     "related": []
+    },
+    {
+     "doi": "10.1051/0004-6361/202450047",
+     "title": "Revisiting the dynamical masses of the transiting planets in the young AU Mic system: Potential AU Mic b inflation at ~20 Myr",
+     "year": 2024,
+     "name": "AU Mic",
+     "topics": [
+      "transit"
+     ],
+     "sectors": [],
+     "related": []
+    },
+    {
+     "doi": "10.1093/mnras/stae2655",
+     "title": "A possible misaligned orbit for the young planet AU Mic c",
+     "year": 2024,
+     "name": "AU Mic",
+     "topics": [],
+     "sectors": [],
+     "related": []
+    },
+    {
+     "doi": "10.1093/mnras/stad1193",
+     "title": "The magnetic field and multiple planets of the young dwarf AU Mic",
+     "year": 2023,
+     "name": "AU Mic",
+     "topics": [],
+     "sectors": [],
+     "related": []
+    },
+    {
+     "doi": "10.3847/1538-4357/ac7643",
+     "title": "The Mysterious Affair of the H2 in AU Mic",
+     "year": 2022,
+     "name": "AU Mic",
+     "topics": [],
+     "sectors": [],
+     "related": []
+    },
+    {
+     "doi": "10.1093/mnrasl/slaa127",
+     "title": "The dichotomy of atmospheric escape in AU Mic b",
+     "year": 2020,
+     "name": "AU Mic",
+     "topics": [],
+     "sectors": [],
+     "related": []
+    },
+    {
+     "doi": "10.3847/1538-4357/abb2a2",
+     "title": "The Magnetic Field of the Active Planet-hosting M Dwarf AU Mic",
+     "year": 2020,
+     "name": "AU Mic",
+     "topics": [],
+     "sectors": [],
+     "related": []
+    },
+    {
+     "doi": "10.3847/2041-8213/ab65bb",
+     "title": "The Eroding Disk of AU Mic",
+     "year": 2020,
+     "name": "AU Mic",
+     "topics": [],
+     "sectors": [],
+     "related": []
+    },
+    {
+     "doi": "10.3847/1538-3881/aaa1a7",
+     "title": "Optical Coronagraphic Spectroscopy of AU Mic: Evidence of Time Variable Colors?",
+     "year": 2018,
+     "name": "AU Mic",
+     "topics": [],
+     "sectors": [],
+     "related": []
+    },
+    {
+     "doi": "10.3847/1538-4357/aa89e6",
+     "title": "Stellar Winds and Dust Avalanches in the AU Mic Debris Disk",
+     "year": 2017,
+     "name": "AU Mic",
+     "topics": [],
+     "sectors": [],
+     "related": []
+    },
+    {
+     "doi": "10.1007/s10509-016-2886-x",
+     "title": "The triple system AT Mic AB + AU Mic in the \u03b2 $\\beta $ Pictoris association",
+     "year": 2016,
+     "name": "AU Mic",
+     "topics": [],
+     "sectors": [],
+     "related": []
+    },
+    {
+     "doi": "10.1088/0004-637x/811/2/100",
+     "title": "THE AU MIC DEBRIS DISK: FAR-INFRARED AND SUBMILLIMETER RESOLVED IMAGING",
+     "year": 2015,
+     "name": "AU Mic",
+     "topics": [],
+     "sectors": [],
+     "related": []
+    },
+    {
+     "doi": "10.1017/s1743921313008752",
+     "title": "A Resolved Millimeter Emission Belt in the AU Mic Debris Disk",
+     "year": 2013,
+     "name": "AU Mic",
+     "topics": [],
+     "sectors": [],
+     "related": []
+    },
+    {
+     "doi": "10.1088/2041-8205/749/2/l27",
+     "title": "A RESOLVED MILLIMETER EMISSION BELT IN THE AU Mic DEBRIS DISK",
+     "year": 2012,
+     "name": "AU Mic",
+     "topics": [],
+     "sectors": [],
+     "related": []
+    },
+    {
+     "doi": "10.1051/0004-6361:20020690",
+     "title": "Opacity in the upper atmosphere of AU Mic",
+     "year": 2002,
+     "name": "AU Mic",
+     "topics": [],
+     "sectors": [],
+     "related": []
+    }
+   ]
+  },
+  "444949878-down": {
+   "fingerprint": "793ceae31538602e1017a9eea4e6743f88a3b0fe249327e0dc4602ec137149ec",
+   "pending": 0,
+   "papers": []
+  },
+  "444949878-up": {
+   "fingerprint": "5532e26f0e18211ed8bdff76eb2e482a19e506be2fb859232607c89f7d182c0e",
+   "pending": 0,
+   "papers": []
+  },
+  "632069246-down": {
+   "fingerprint": "9fc3dd9a2c7a4253dabc6ca660b251ead355f493cf45fcc28ed9c704d9a75d3d",
+   "pending": 0,
+   "papers": []
+  },
+  "632069246-up": {
+   "fingerprint": "9d1b99880f3003e4602b907c31d6efb00229abfd026b7de9a66758996ecfd174",
+   "pending": 0,
+   "papers": []
+  },
+  "705413449-down": {
+   "fingerprint": "25e772cbdeaca651346273728f358d9b986d470632c0eb0009268eae0e076270",
+   "pending": 0,
+   "papers": []
+  },
+  "705413449-up": {
+   "fingerprint": "4f87d24364a7c9dc559e0b791fe767ac05c98ebce4b72b5e652fb5986c8009a7",
+   "pending": 0,
+   "papers": []
+  },
+  "10000664594-down": {
+   "fingerprint": "3a11184d4b995f276016edfefbe97b4fc1a34bed9721255ce4baf4cd257488e5",
+   "pending": 0,
+   "papers": []
+  },
+  "10002630347-down": {
+   "fingerprint": "6e99bc1b74a7e664cf03b6b2fa4539cb979eb22c0211df55d2b8ea409dc7fffb",
+   "pending": 0,
+   "papers": []
+  }
+ }
+}

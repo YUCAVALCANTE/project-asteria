@@ -1,4 +1,5 @@
 import { useState, useEffect, type ComponentProps } from "react";
+import { Literature, useLiterature, bibliography } from "./Literature";
 import { Plot } from "./Anomalies";
 import { Term } from "./Help";
 import { Download, Link2 } from "lucide-react";
@@ -28,6 +29,7 @@ type Revision = {
   review?: Review;
 };
 type Case = {
+  fingerprint: string;
   id: string;
   tic: number;
   direction: "up" | "down";
@@ -88,12 +90,13 @@ const when = (s: string) =>
     timeStyle: "short",
   });
 const fromHash = () =>
-  location.hash.startsWith("#casos/") ? location.hash.slice(7) : "";
+  /^#(?:casos|literatura)\/([^/]+)$/.exec(location.hash)?.[1] ?? "";
 const title = (c: Case) =>
   (c.tic === 441420236 ? "AU Mic · " : "") + "TIC " + c.tic;
 const sense = (c: Case) => (c.direction === "up" ? "Aumento" : "Queda");
 
 export function Investigations() {
+  const library = useLiterature();
   const [report, set] = useState<Report>(),
     [error, fail] = useState(false),
     [attempt, retry] = useState(0);
@@ -116,12 +119,15 @@ export function Investigations() {
   }, [attempt]);
   useEffect(() => {
     function follow() {
-      if (!location.hash.startsWith("#casos")) return;
+      const section = location.hash.slice(1).split("/")[0];
+      if (!["casos", "literatura"].includes(section)) return;
       pick(fromHash());
       select("");
       search("");
       choose(0);
-      document.getElementById("casos")?.scrollIntoView();
+      requestAnimationFrame(() =>
+        document.getElementById(section)?.scrollIntoView(),
+      );
     }
     window.addEventListener("hashchange", follow);
     return () => window.removeEventListener("hashchange", follow);
@@ -347,11 +353,7 @@ export function Investigations() {
                         ? "Há órbita registrada no Gaia. Verifique a possibilidade de sistema binário."
                         : "Nenhuma órbita na consulta Gaia. Uma estrela companheira ainda é possível."}
                   </p>
-                  {c.tic === 441420236 && (
-                    <a href="https://doi.org/10.1093/mnras/stag1463">
-                      Estudo sobre erupções em AU Mic ↗
-                    </a>
-                  )}
+                  <a href={"#literatura/" + c.id}>Consultar literatura ↓</a>
                 </aside>
               </div>
               <div className="cLog">
@@ -385,7 +387,12 @@ export function Investigations() {
                         new Blob(
                           [
                             JSON.stringify(
-                              { at: report.at, dataAt: report.dataAt, ...c },
+                              {
+                                at: report.at,
+                                dataAt: report.dataAt,
+                                ...c,
+                                literature: bibliography(library.data, c),
+                              },
                               null,
                               2,
                             ),
@@ -426,6 +433,26 @@ export function Investigations() {
               </p>
             ))}
           </details>
+          {c && (
+            <Literature
+              key={c.id}
+              cases={all}
+              focus={c}
+              library={library}
+              onPick={(uid) => {
+                search("");
+                select("");
+                pick(uid);
+                choose(0);
+                history.replaceState(null, "", "#literatura/" + uid);
+                requestAnimationFrame(() =>
+                  document
+                    .getElementById("literatura")
+                    ?.scrollIntoView({ behavior: "instant" }),
+                );
+              }}
+            />
+          )}
         </>
       )}
     </section>

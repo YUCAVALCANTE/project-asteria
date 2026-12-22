@@ -230,6 +230,7 @@ function App() {
       id = hash.slice(1).split("/")[0];
     if (
       ![
+        "literatura",
         "casos",
         "anomalias",
         "rotina",

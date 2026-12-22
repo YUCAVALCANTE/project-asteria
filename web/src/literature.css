@@ -1,0 +1,152 @@
+.lit {
+  margin-top: 48px;
+  border-top: 1px solid;
+  padding: 38px 0 0;
+  scroll-margin-top: 24px;
+}
+.litTop {
+  display: grid;
+  grid-template-columns: 1fr 1.5fr;
+  gap: 6%;
+  align-items: center;
+  padding: 26px;
+  background: linear-gradient(110deg, #def1ef, #f6f2d9 48%, #f6ddc9);
+  border-block: 1px solid;
+}
+.litNum {
+  font-size: 44px;
+  letter-spacing: -0.06em;
+  font-weight: 650;
+  margin: 6px 0;
+}
+.litNum span {
+  color: #50535a;
+  font-size: 25px;
+}
+.litBar {
+  display: flex;
+  gap: 2px;
+  height: 20px;
+}
+.litBar i {
+  flex: 1;
+  background: #26354722;
+}
+.litBar i.found {
+  background: #005d87;
+}
+.litTop label {
+  min-width: 0;
+}
+.litTop select {
+  display: block;
+  width: 100%;
+  background: #fff9;
+  margin-top: 9px;
+  border-radius: 0;
+  padding: 8px;
+}
+.litMeta,
+.litTabs,
+.litTags {
+  display: flex;
+  gap: 10px 18px;
+  flex-wrap: wrap;
+  align-items: center;
+}
+.litMeta {
+  font:
+    13px "IBM Plex Mono",
+    monospace;
+  margin: 20px 0;
+}
+.litMeta a {
+  margin-left: auto;
+}
+.litTabs {
+  gap: 6px;
+}
+.litTabs button[aria-pressed="true"] {
+  background: var(--ink);
+  color: white;
+}
+.litList {
+  padding: 0;
+  margin: 20px 0;
+}
+.litList li {
+  display: grid;
+  grid-template-columns: 65px 1fr 25%;
+  align-items: start;
+  gap: 18px;
+  padding: 20px 0;
+  border-top: 1px solid var(--edge);
+  overflow-wrap: anywhere;
+}
+.litList li > span {
+  font:
+    17px "IBM Plex Mono",
+    monospace;
+}
+.litList li a {
+  color: var(--ink);
+  font-size: 18px;
+  line-height: 1.4;
+  letter-spacing: -0.025em;
+  text-decoration: none;
+}
+.litList li a:hover {
+  text-decoration: underline;
+}
+.litDoi {
+  font:
+    12px "IBM Plex Mono",
+    monospace;
+  color: var(--dim);
+  margin-top: 8px;
+}
+.litTags {
+  gap: 6px;
+  justify-content: flex-end;
+}
+.litTags span {
+  font-size: 12px;
+  background: #d5ebe9;
+  padding: 6px 9px;
+}
+.litTags span:last-child {
+  background: #eeeade;
+}
+.lit .litNote,
+.lit .litWarn {
+  padding: 12px 18px;
+  border-left: 3px solid #ed4c27;
+  background: #f4efe3;
+  font-size: 14px;
+  max-width: none;
+}
+.lit details li {
+  line-height: 1.7;
+  overflow-wrap: anywhere;
+}
+@media (max-width: 700px) {
+  .litTop {
+    grid-template-columns: 1fr;
+    gap: 18px;
+    padding: 18px;
+  }
+  .litList li {
+    grid-template-columns: 1fr;
+    gap: 9px;
+  }
+  .litTags {
+    justify-content: flex-start;
+  }
+  .litMeta a {
+    margin-left: 0;
+  }
+  .litTabs button {
+    font-size: 12px;
+    padding: 0 10px;
+  }
+}

@@ -204,6 +204,15 @@ const steps = [
     "investigations.py pipeline.py alerts.py Investigations.tsx monitor.yml alerts.yml",
   ],
   [
+    "Cruzar com a literatura",
+    "Há publicações sobre esta estrela e o mesmo tipo de variação?",
+    "Para cada estrela com caso ativo, procuramos no Crossref até 30 artigos por identificador TIC e por nome de estrela com associação única no catálogo da NASA. Conferimos o nome no título, reunimos registros com o mesmo DOI e destacamos temas conforme a direção do sinal.",
+    "A coincidência de setor exige uma fonte revisada. O horário do evento precisa de verificação separada. Se uma consulta falha, mantemos o resultado anterior identificado como pendente. A classificação científica e os alertas continuam independentes.",
+    "A cada análise TESS · protocolo 19.1",
+    "literatura",
+    "literature.py pipeline.py Literature.tsx Investigations.tsx monitor.yml",
+  ],
+  [
     "Atualizar o site",
     "O que roda sozinho?",
     "A verificação diária procura mudanças no catálogo e no piloto. Toda segunda-feira às 10h41 UTC, o GitHub coleta os dados, recalcula os painéis dinâmicos e executa os testes. A publicação inclui os arquivos de código da versão compilada.",

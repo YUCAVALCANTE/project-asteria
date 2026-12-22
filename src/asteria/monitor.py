@@ -223,6 +223,7 @@ def publish(state):
             "orbits.json",
             "anomaly.json",
             "investigations.json",
+            "literature.json",
         ):
             if (OUT / name).exists():
                 write(dest / name, read(OUT / name))

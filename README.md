@@ -143,3 +143,9 @@ Acrescentamos 26 curvas históricas a este estudo separado da fila. Os períodos
 Abra a [Central](https://yucavalcante.com/project-asteria/#casos) ou o [caso dos aumentos de brilho de AU Mic](https://yucavalcante.com/project-asteria/#casos/441420236-up). O painel agrupa os trechos observados por estrela e direção, permite inspecionar medições, baixar a investigação em JSON e consultar o FITS original. A etapa 18 do [caderno de código](https://yucavalcante.com/project-asteria/?codigo=18) explica as regras.
 
 A rotina semanal reconstrói a Central depois da análise de anomalias e da consulta Gaia. Para reavaliar apenas os produtos locais, execute `python -m asteria.investigations` antes de compilar o site. A rotina preserva revisões anteriores em `web/public/research/watch/investigations.json`. Consulte o protocolo em [decisões](docs/decisions.md) antes de registrar uma revisão humana.
+
+## Etapa 19 · Literatura científica
+
+A [bibliografia das investigações](https://yucavalcante.com/project-asteria/#literatura) reúne referências da Crossref para cada estrela ativa. Escolha um caso, filtre pelo tema ou setor e abra o DOI para consultar a publicação. O JSON da investigação inclui as referências da mesma versão, quando disponíveis. A consulta compara metadados e não estabelece ineditismo.
+
+A rotina do monitor atualiza a bibliografia depois da etapa 18. Para repetir somente as consultas pendentes, execute `python -m asteria.literature --pending-only`. O comando sem essa opção atualiza todas as consultas. O [caderno da etapa 19](https://yucavalcante.com/project-asteria/?codigo=19) contém o método e o código.
