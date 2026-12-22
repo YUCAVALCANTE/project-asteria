@@ -240,7 +240,7 @@ export function Investigations() {
                 change();
               }}
             >
-              Limpar filtros
+              Mostrar todos os casos
             </button>
           </div>
           {c && r ? (

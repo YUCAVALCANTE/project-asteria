@@ -759,13 +759,13 @@ for (const width of [1366, 390]) {
     ).toBe(id);
     await panel.locator("input[type=search]").fill("99999999999999");
     await expect(panel).toContainText("Nenhuma investigação");
-    await panel.getByText("Limpar filtros").click();
+    await panel.getByText("Mostrar todos os casos").click();
     await panel.locator(".cLegend button").first().click();
     await expect(panel.locator(".cLegend button").first()).toHaveAttribute(
       "aria-pressed",
       "true",
     );
-    await panel.getByText("Limpar filtros").click();
+    await panel.getByText("Mostrar todos os casos").click();
     await panel.locator("select").selectOption(id);
     await expect(page).toHaveURL(/#casos\/441420236-up$/);
     expect(
