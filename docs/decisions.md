@@ -132,3 +132,13 @@ O cruzamento usa coordenadas dos cabeçalhos FITS verificados, com cones de 3,6 
 O histórico de arquivos no Git preserva os relatórios anteriores. Falhas de integridade nas curvas reduzidas ou nos pesos interrompem a execução. A conferência do site inclui os dois novos relatórios, totalizando doze arquivos.
 
 A linha do tempo registra o início de cada análise em UTC e exibe o horário de Brasília. As três primeiras entradas vieram das revisões b27986a, 7a0a0ea e e76fdf9. O histórico separa a reavaliação das curvas do treino mensal. O horário de disparo do GitHub pode diferir do agendamento.
+
+## 17.1 — Anomalias sem rótulos em curvas observadas do TESS
+
+O módulo anomaly.py lê somente a curva verificada e seus identificadores de produto. O número TIC define a divisão por estrela via SHA-256 módulo cinco. Em cada rodada, avaliamos um grupo, calibramos com o seguinte e treinamos com os outros três. Setores e produtos históricos da mesma estrela ficam juntos. Nenhum catálogo, classe, pontuação supervisionada ou injeção é usado no ajuste. Para equilibrar o peso das estrelas, amostramos por posição 512 janelas por TIC no treino e na calibração, com repetição em caso de escassez.
+
+Usamos 31 amostras por janela, cerca de 60 minutos de ponta a ponta, e passo de cinco amostras. Descartamos janelas com fluxo não positivo ou intervalos fora de um a três minutos. Os tempos BTJD são preservados. No fluxo relativo à mediana da curva, subtraímos a mediana da janela. Dividimos pelo maior entre o erro mediano informado e 1,4826 vezes o desvio absoluto mediano das primeiras diferenças consecutivas dividido pela raiz de dois. Limitamos a entrada a ±12 nessa escala. O gráfico permite inspecionar as duas versões em ppm.
+
+Treinamos cinco autoencoders 31–20–5–20–31 com GELU, AdamW, taxa 0,003, perda Smooth L1, lotes de 128 e 400 passos. As sementes vão de 1701 a 1705. O índice é a raiz do erro quadrático médio da reconstrução da entrada limitada, dividida pelo percentil 99 de erros de calibração. Guardamos até três janelas sem sobreposição por curva, por seleção gulosa em ordem decrescente do índice. Registramos a sequência em torno do maior desvio absoluto do brilho observado, com mesmo sinal e amplitude de pelo menos quatro vezes a escala de ruído. Este filtro descritivo não determina a origem de um evento.
+
+O primeiro processamento avaliou 253.727 janelas sobrepostas em 97 curvas de 59 TICs. Uma posição alta pode resultar da atividade estelar, do instrumento, de uma curva longa ou de outra fonte de variabilidade. O índice não é uma probabilidade ou um teste de significância corrigido por múltiplas comparações. O protocolo não altera rótulos, decisões ou pesos do monitor. A entrada de novas estrelas pode mudar a calibração e a ordem.

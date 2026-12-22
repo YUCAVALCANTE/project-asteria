@@ -1,5 +1,9 @@
 # Project Asteria
 
+[Etapa 17 · Fora do padrão](https://yucavalcante.com/project-asteria/#anomalias) · [Código e método](https://yucavalcante.com/project-asteria/?codigo=17)
+
+O detector explora trechos de uma hora nas curvas do TESS, incluindo o acompanhamento histórico. Compare o brilho observado, a entrada limitada e a reconstrução do autoencoder. A fila é exploratória. Não identifica a causa física de uma variação e não modifica as decisões do monitor.
+
 [Etapa 16.1 · Rotina científica](https://yucavalcante.com/project-asteria/#rotina) · [Método e código](https://yucavalcante.com/project-asteria/?codigo=16.1)
 
 Na segunda-feira, o fluxo semanal analisa as curvas do monitor TESS e as curvas auxiliares do acompanhamento histórico. Aplica as redes experimentais separadamente, consulta o Gaia para novos produtos e repete consultas pendentes. Na primeira execução mensal do fluxo, revisita as cinco posições Kepler e repete o treino em dados fixos revisados. O painel registra as métricas por mês. Nenhum modelo é promovido automaticamente.

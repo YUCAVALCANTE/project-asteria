@@ -184,6 +184,15 @@ const steps = [
     "pipeline.py orbit_sync.py gaia_check.py monitor.py stage3_features.py hybrid.py deep.py Pipeline.tsx monitor.yml",
   ],
   [
+    "Detectar anomalias",
+    "Que trechos são difíceis de reconstruir?",
+    "Dividimos as estrelas por TIC em cinco grupos. Em cada rodada, três grupos treinam um autoencoder, um define a escala e o último é avaliado. Cada estrela empresta 512 janelas amostradas de forma uniforme ao treino ou à calibração, com repetição se necessário. Cada rede comprime 31 medições em cinco números e tenta reconstruí-las.",
+    "A razão entre a raiz do erro quadrático médio e o percentil 99 de calibração ordena os trechos. Os dados são centrados na mediana da janela, divididos pelo ruído da curva e limitados a 12 vezes esse ruído. Retemos até três trechos sem sobreposição por curva. Eventos frequentes, ruído e artefatos também podem aparecer no topo.",
+    "A cada atualização do monitor TESS · protocolo 17.1",
+    "anomalias",
+    "anomaly.py pipeline.py research.py Anomalies.tsx monitor.yml",
+  ],
+  [
     "Atualizar o site",
     "O que roda sozinho?",
     "A verificação diária procura mudanças no catálogo e no piloto. Toda segunda-feira às 10h41 UTC, o GitHub coleta os dados, recalcula os painéis dinâmicos e executa os testes. A publicação inclui os arquivos de código da versão compilada.",

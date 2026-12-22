@@ -13,6 +13,7 @@ const files = [
     "deep",
     "watch/index",
     "watch/pipeline",
+    "watch/anomaly",
     "watch/orbits",
     "watch/dossiers",
     "watch/follow",

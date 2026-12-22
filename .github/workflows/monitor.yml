@@ -20,7 +20,7 @@ jobs:
       - run: pipx install uv==0.14.0
       - run: uv sync --frozen --python 3.13 --extra ml
       - run: .venv/bin/python -m asteria.catalog
-      - name: Monitorar TESS, verificar Gaia, aplicar redes e repetir o treino mensal
+      - name: Monitorar TESS, detectar anomalias, verificar Gaia e executar as redes
         run: .venv/bin/python -m asteria.monitor --keep-offline --monthly
       - run: .venv/bin/python -m asteria.expansion
       - run: .venv/bin/python -m asteria.screen

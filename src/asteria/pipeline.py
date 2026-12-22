@@ -8,7 +8,7 @@ from pathlib import Path
 import numpy as np
 import torch
 
-from . import deep, monitor, orbit_sync
+from . import anomaly, deep, monitor, orbit_sync
 from .batch import write
 from .hybrid import features
 from .monitor import OUT, now, read
@@ -153,6 +153,7 @@ def run(retrain=False):
         r = item["row"]
         curve = load_curve(r["id"], r["sha256"], OUT)
         records.append(analyze(item, curve, models, reference))
+    anomaly.run(records, stamp)
     orbit_file = OUT / "orbits.json"
     gaia = orbit_sync.sync(
         items, read(orbit_file) if orbit_file.exists() else {}, stamp

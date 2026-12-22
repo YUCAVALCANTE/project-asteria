@@ -42,8 +42,8 @@ export function Release() {
       const m = await (await read("integrity.json")).json();
       if (
         !Array.isArray(m.files) ||
-        m.files.length !== 12 ||
-        new Set(m.files.map((f: Entry) => f.path)).size !== 12 ||
+        m.files.length !== 13 ||
+        new Set(m.files.map((f: Entry) => f.path)).size !== 13 ||
         !m.files.every((f: Entry) => /^[a-z0-9/-]+\.json$/.test(f.path))
       )
         throw Error();
@@ -73,7 +73,7 @@ export function Release() {
       </small>
       <h2>Confira os dados</h2>
       <p>
-        A cada publicação, calculamos uma impressão digital (SHA-256) de doze
+        A cada publicação, calculamos uma impressão digital (SHA-256) de treze
         arquivos do catálogo, mapa, monitor e estudos. Seu navegador pode
         baixá-los e comparar cada um com a lista desta edição. A conferência
         detecta diferenças nos arquivos. A interpretação científica continua

@@ -394,6 +394,7 @@ export function Pipeline() {
             ))}
           </details>
           <p>
+            <a href="#anomalias">Examinar anomalias ↓</a> ·{" "}
             <a href={base + "pipeline.json"} download>
               Baixar análises e histórico
             </a>{" "}

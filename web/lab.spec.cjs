@@ -587,11 +587,11 @@ for (const width of [1366, 390]) {
     const file = "**/research/gaia-check.json";
     await page.route(file, (r) => r.fulfill({ body: "{}" }));
     await section.locator("button").click();
-    await expect(section).toContainText("11 de 12", { timeout: 15000 });
+    await expect(section).toContainText("12 de 13", { timeout: 15000 });
     await expect(section).toContainText("Divergente");
     await page.unroute(file);
     await section.locator("button").click();
-    await expect(section).toContainText("12 de 12", { timeout: 15000 });
+    await expect(section).toContainText("13 de 13", { timeout: 15000 });
     expect(
       await page.evaluate(() => document.documentElement.scrollWidth),
     ).toBe(width);
@@ -672,6 +672,43 @@ for (const width of [1366, 390]) {
     await s.getByText("Método e código").click();
     await expect(page.locator("pre code")).toContainText("def monthly");
     await expect(page.locator(".bookgrid article")).toContainText("16.1");
+  });
+  test("Anomalias " + width, async ({ page }) => {
+    await page.setViewportSize({ width, height: 870 });
+    await page.goto("http://127.0.0.1:8765/#anomalias");
+    const panel = page.locator("#anomalias");
+    const report = require("./public/research/watch/anomaly.json");
+    await expect(panel.locator("h2")).toBeInViewport({ timeout: 15000 });
+    await expect(
+      panel.locator(".afilters select").last().locator("option"),
+    ).toHaveCount(report.items.length);
+    await expect(panel.locator(".areason h3")).toContainText(
+      String(report.items[0].tic),
+    );
+    await panel.screenshot({ path: "test-results/odd" + width + ".png" });
+    const chart = panel.locator(".agraph");
+    await chart.press("Home");
+    await chart.press("ArrowRight");
+    await expect(chart).toHaveAttribute("aria-valuenow", "2");
+    await panel.locator("input").check();
+    await expect(panel.locator(".akey")).toContainText("Entrada da rede");
+    await panel.getByRole("button", { name: "Trecho 2", exact: true }).click();
+    await expect(panel.locator("input")).not.toBeChecked();
+    await panel.locator("select").first().selectOption("single");
+    const isolated = report.items.find((r) => r.events[0].streak === 1);
+    await expect(panel.locator(".areason")).toContainText("Só uma medição");
+    await expect(panel.locator(".areason a").first()).toHaveAttribute(
+      "href",
+      isolated.url,
+    );
+    await panel.locator("select").first().selectOption("sequence");
+    await expect(panel.locator(".areason")).toContainText("medições seguidas");
+    expect(
+      await page.evaluate(() => document.documentElement.scrollWidth),
+    ).toBe(width);
+    await panel.getByText("Método e código").click();
+    await expect(page.locator("pre code")).toContainText("def windows(");
+    await expect(page.locator(".bookgrid article")).toContainText("Etapa 17");
   });
   test("Análise de falsos positivos " + width, async ({ page }) => {
     await page.setViewportSize({ width, height: 880 });

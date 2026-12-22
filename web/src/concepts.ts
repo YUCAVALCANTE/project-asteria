@@ -1,5 +1,25 @@
 // The short definition and the worked example are shared by help popovers and the glossary.
 export const concepts = {
+  autoencoder: [
+    "Autoencoder",
+    "É uma rede que resume uma sequência de medições e tenta refazer a sequência usando só esse resumo.",
+    "Aqui, 31 medições viram cinco números. Se a curva refeita fica distante da entrada, o trecho merece uma revisão.",
+  ],
+  oddity: [
+    "Índice de anomalia",
+    "Comparamos o erro de reconstrução com um valor que supera cerca de 99% dos erros em janelas de outras estrelas usadas na calibração.",
+    "Um índice 2 significa o dobro desse valor. Muitas janelas da mesma curva se sobrepõem. Isso não dá uma probabilidade de descoberta.",
+  ],
+  btjd17: [
+    "Tempo BTJD",
+    "É o relógio usado nestas curvas do TESS. O horário é corrigido em relação ao centro de massa do Sistema Solar e expresso em dias.",
+    "Para obter BJD na escala TDB, some 2.457.000 ao número mostrado. O gráfico usa minutos desde o início do trecho.",
+  ],
+  noise17: [
+    "Escala de ruído",
+    "Estimamos quanto o brilho costuma variar entre medições consecutivas, sem atravessar intervalos sem dados. Usamos a maior entre essa estimativa robusta e a incerteza mediana informada pelo instrumento.",
+    "Uma variação quatro vezes maior chama atenção. Mesmo uma sequência de pontos pode ter origem instrumental.",
+  ],
   sensitivity16: [
     "Sensibilidade",
     "De todos os trânsitos que sabemos que existem nesta amostra, qual fração o modelo encontrou?",

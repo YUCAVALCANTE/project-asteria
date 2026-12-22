@@ -1,0 +1,194 @@
+.acount {
+  border-block: 1px solid var(--edge);
+  font:
+    14px/1.7 "IBM Plex Mono",
+    monospace;
+  padding: 12px 0;
+}
+.afilters {
+  display: grid;
+  grid-template-columns: 1fr 1.2fr;
+  gap: 22px;
+  padding: 24px 0;
+}
+.afilters label {
+  font-size: 14px;
+  min-width: 0;
+}
+.afilters select {
+  display: block;
+  width: 100%;
+  min-height: 44px;
+  margin-top: 9px;
+  font-size: 15px;
+}
+.aslots {
+  display: flex;
+  gap: 6px;
+  margin-bottom: 14px;
+}
+.aslots button {
+  border: 1px solid #9f9c94;
+  border-radius: 40px;
+  padding: 11px 18px;
+  font-size: 14px;
+  min-height: 44px;
+}
+.aslots button[aria-pressed="true"] {
+  color: white;
+  background: #181923;
+}
+.aanalysis {
+  display: grid;
+  grid-template-columns: 1.95fr 1fr;
+  border-block: 1px solid #646467;
+}
+.areason {
+  background:
+    radial-gradient(ellipse at 100% 0, #ffcc5299, transparent 30%),
+    radial-gradient(ellipse at 80% 0, #ff534555, transparent 33%), #edeae2;
+  padding: 26px;
+  overflow-wrap: anywhere;
+}
+.areason h3 {
+  font-size: clamp(21px, 2.2vw, 34px);
+  margin: 10px 0 20px;
+  letter-spacing: -0.04em;
+}
+.areason p,
+.aTrace p {
+  font-size: 14px;
+  margin: 14px 0;
+}
+.ascore {
+  font-size: clamp(42px, 5vw, 72px);
+  font-weight: 600;
+  line-height: 1;
+  letter-spacing: -0.07em;
+  color: #114f96;
+  margin: 7px 0 20px;
+}
+.aTrace {
+  min-width: 0;
+  padding: 24px 34px 18px 0;
+}
+.akey {
+  display: flex;
+  gap: 20px;
+  flex-wrap: wrap;
+  font-size: 14px;
+}
+.akey span:before {
+  content: "";
+  display: inline-block;
+  width: 24px;
+  vertical-align: middle;
+  border-top: 3px solid #065eaa;
+  margin-right: 7px;
+}
+.akey span + span:before {
+  border-top: 3px dashed #c63616;
+}
+.agraph {
+  position: relative;
+  margin: 24px 8px 45px 62px;
+  height: clamp(205px, 23vw, 336px);
+  background: repeating-linear-gradient(
+    0deg,
+    #a39d901f 0 1px,
+    transparent 1px 20%
+  );
+  border-block: 1px solid #bab7af;
+  touch-action: pan-y;
+  cursor: crosshair;
+}
+.agraph svg {
+  width: 100%;
+  height: 100%;
+  overflow: visible;
+  display: block;
+}
+.agraph svg * {
+  vector-effect: non-scaling-stroke;
+}
+.agraph > span:not(.adot) {
+  position: absolute;
+  right: calc(100% + 9px);
+  transform: translateY(-50%);
+  font:
+    11px "IBM Plex Mono",
+    monospace;
+}
+.adot {
+  position: absolute;
+  width: 12px;
+  height: 12px;
+  background: #065eaa;
+  border: 2px solid white;
+  box-shadow: 0 0 0 1px #065eaa;
+  border-radius: 50%;
+  transform: translate(-50%, -50%);
+}
+.aticks {
+  position: absolute;
+  top: calc(100% + 8px);
+  width: 100%;
+  display: flex;
+  justify-content: space-between;
+  font:
+    11px "IBM Plex Mono",
+    monospace;
+}
+.aTrace output {
+  position: static;
+  display: block;
+  margin: 0 0 12px;
+  color: #18202a;
+  background: none;
+  font:
+    15px/1.5 "IBM Plex Mono",
+    monospace;
+}
+.aTrace label {
+  display: inline-flex;
+  gap: 8px;
+  align-items: center;
+  font-size: 14px;
+  cursor: pointer;
+}
+.aTrace input {
+  appearance: auto;
+  margin: 0;
+  width: 18px;
+  height: 18px;
+  accent-color: #065eaa;
+}
+@media (max-width: 850px) {
+  .aanalysis {
+    grid-template-columns: 1fr;
+  }
+  .aTrace {
+    padding-right: 0;
+  }
+  .areason {
+    padding: 20px;
+  }
+  .afilters {
+    grid-template-columns: 1fr;
+    gap: 14px;
+  }
+  .akey {
+    font-size: 12px;
+    gap: 10px;
+  }
+  .akey span:before {
+    width: 14px;
+  }
+  .aslots button {
+    font-size: 13px;
+    padding: 8px 11px;
+  }
+  .aTrace output {
+    font-size: 13px;
+  }
+}
