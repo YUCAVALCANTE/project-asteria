@@ -6,6 +6,6 @@ O laboratório público permite acompanhar uma observação até o arquivo origi
 - [Triagem](https://yucavalcante.com/project-asteria/#ia) aplica o modelo de referência a sinais Kepler separados das estrelas de desenvolvimento e avaliação.
 - [Comparação com o Gaia](https://yucavalcante.com/project-asteria/#gaia) documenta cinco alvos fixos. A proximidade dos períodos da KIC 7869590 merece investigação. A natureza da companheira permanece em aberto.
 - [Guia de leitura](https://yucavalcante.com/project-asteria/#guia) facilita a exploração por pergunta e por teclado.
-- [Conferência](https://yucavalcante.com/project-asteria/#versao) compara nove arquivos publicados com o manifesto SHA-256 gerado a cada compilação.
+- [Conferência](https://yucavalcante.com/project-asteria/#versao) compara treze arquivos publicados com o manifesto SHA-256 gerado a cada compilação.
 
 A atualização semanal mantém as amostras históricas e a avaliação de referência separadas dos painéis dinâmicos. As detecções são hipóteses para revisão.

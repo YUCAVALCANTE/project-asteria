@@ -1,3 +1,4 @@
+import { locale, t } from "./i18n";
 import {
   useEffect,
   useLayoutEffect,
@@ -9,8 +10,13 @@ import {
 import { createPortal } from "react-dom";
 import { BookOpen, X } from "lucide-react";
 import { concepts, type Concept } from "./concepts";
+import { conceptsEn } from "./concepts.en";
 import "./help.css";
 
+const terms = t<Record<Concept, readonly [string, string, string]>>(
+  concepts,
+  conceptsEn,
+);
 export function Term({ k, children }: { k: Concept; children?: ReactNode }) {
   const [open, show] = useState(false),
     button = useRef<HTMLButtonElement>(null),
@@ -18,7 +24,7 @@ export function Term({ k, children }: { k: Concept; children?: ReactNode }) {
   const pinned = useRef(false),
     timer = useRef(0),
     id = useId();
-  const [title, definition, example] = concepts[k];
+  const [title, definition, example] = terms[k];
   function cancel() {
     clearTimeout(timer.current);
   }
@@ -149,8 +155,8 @@ const tidy = (s: string) =>
     .normalize("NFD")
     .replace(/[\u0300-\u036f]/g, "")
     .toLowerCase();
-const entries = Object.values(concepts).sort(([a], [b]) =>
-  a.localeCompare(b, "pt-BR"),
+const entries = Object.values(terms).sort(([a], [b]) =>
+  a.localeCompare(b, locale),
 );
 export function Glossary() {
   const ref = useRef<HTMLDialogElement>(null);
@@ -172,32 +178,37 @@ export function Glossary() {
           ref.current?.showModal();
         }}
       >
-        <BookOpen /> Glossário
+        <BookOpen /> {t("Glossário", "Glossary")}
       </button>
       <dialog
         onClose={() => setActive(false)}
         className="dictionary"
-        aria-label="Glossário"
+        aria-label={t("Glossário", "Glossary")}
         ref={ref}
       >
         <div className="dictTop">
           <div className="row">
-            <h2>Glossário</h2>
+            <h2>{t("Glossário", "Glossary")}</h2>
             <form method="dialog">
-              <button aria-label="Fechar glossário">
+              <button aria-label={t("Fechar glossário", "Close glossary")}>
                 <X />
               </button>
             </form>
           </div>
           <p>
-            Passe o mouse, use a tecla Tab ou toque nos termos sublinhados do
-            site para ler as explicações.
+            {t(
+              "Passe o mouse, use a tecla Tab ou toque nos termos sublinhados do site para ler as explicações.",
+              "Hover, press Tab or tap the underlined terms on the site to read the explanations.",
+            )}
           </p>
           <input
             autoFocus
             type="search"
-            placeholder="Ex.: eclipse, raio, CNN"
-            aria-label="Buscar explicação"
+            placeholder={t(
+              "Ex.: eclipse, raio, CNN",
+              "E.g. eclipse, radius, CNN",
+            )}
+            aria-label={t("Buscar explicação", "Search explanations")}
             value={query}
             onChange={(e) => filter(e.target.value)}
           />
@@ -211,7 +222,12 @@ export function Glossary() {
             </article>
           ))}
         {!results.length && (
-          <p>Nenhum termo encontrado. Tente uma palavra mais curta.</p>
+          <p>
+            {t(
+              "Nenhum termo encontrado. Tente uma palavra mais curta.",
+              "No term found. Try a shorter word.",
+            )}
+          </p>
         )}
       </dialog>
     </>

@@ -1,3 +1,4 @@
+import { locale, t } from "./i18n";
 import { useEffect, useState } from "react";
 import { Term } from "./Help";
 import "./screening.css";
@@ -9,16 +10,28 @@ type Report = {
   matrix: number[][];
 };
 const groups = [
-  "Planeta",
-  "Eclipse estelar",
-  "Sem padrão de trânsito",
-  "Outros falsos positivos",
+  t("Planeta", "Planet"),
+  t("Eclipse estelar", "Stellar eclipse"),
+  t("Sem padrão de trânsito", "No transit pattern"),
+  t("Outros falsos positivos", "Other false positives"),
 ];
 const hints = [
-  "O sinal lembra exemplos de planetas confirmados. Eclipses e efeitos do instrumento também podem imitar essa forma.",
-  "O padrão lembra eclipses entre estrelas. Compare as quedas alternadas e procure uma segunda queda no meio do ciclo.",
-  "A curva pode refletir variação da própria estrela, ruído ou efeitos instrumentais. A IA não separa essas causas.",
-  "Aqui ficam falsos positivos de outras origens, como luz de uma estrela próxima que entrou na medição.",
+  t(
+    "O sinal lembra exemplos de planetas confirmados. Eclipses e efeitos do instrumento também podem imitar essa forma.",
+    "The signal resembles examples of confirmed planets. Eclipses and instrument effects can also mimic this shape.",
+  ),
+  t(
+    "O padrão lembra eclipses entre estrelas. Compare as quedas alternadas e procure uma segunda queda no meio do ciclo.",
+    "The pattern resembles eclipses between stars. Compare the alternating dips and look for a second dip in the middle of the cycle.",
+  ),
+  t(
+    "A curva pode refletir variação da própria estrela, ruído ou efeitos instrumentais. A IA não separa essas causas.",
+    "The curve may reflect variation of the star itself, noise or instrument effects. The AI does not separate these causes.",
+  ),
+  t(
+    "Aqui ficam falsos positivos de outras origens, como luz de uma estrela próxima que entrou na medição.",
+    "These are false positives of other origins, such as light from a nearby star that got into the measurement.",
+  ),
 ];
 const top = (e: Entry) => e.scores.indexOf(Math.max(...e.scores));
 export function Screening() {
@@ -81,22 +94,41 @@ export function Screening() {
   return (
     <section id="ia" className="multisector">
       <small>
-        <i className="spectrum" />
-        Etapa 11 · Kepler / DR25
+        {t(
+          <>
+            <i className="spectrum" />
+            Etapa 11 · Kepler / DR25
+          </>,
+          <>
+            <i className="spectrum" /> Stage 11 · Kepler / DR25
+          </>,
+        )}
       </small>
       <div className="row">
-        <h2>O que a IA vê?</h2>
-        <a href="./?codigo=11" target="_blank" rel="noopener">
-          Método e código ↗
+        <h2>{t("O que a IA vê?", "What does the AI see?")}</h2>
+        <a href="?codigo=11" target="_blank" rel="noopener">
+          {t("Método e código ↗", "Method and code ↗")}
         </a>
       </div>
       {data ? (
         <>
           <p>
-            Em {new Date(data.at).toLocaleDateString("pt-BR")}, comparamos{" "}
-            {data.items.length.toLocaleString("pt-BR")} sinais do ranking com
-            exemplos conhecidos. O modelo usa 18 medições do Kepler. A pontuação
-            indica semelhança com cada grupo, sem confirmar a causa da queda.
+            {t(
+              <>
+                Em {new Date(data.at).toLocaleDateString(locale)}, comparamos{" "}
+                {data.items.length.toLocaleString(locale)} sinais do ranking com
+                exemplos conhecidos. O modelo usa 18 medições do Kepler. A
+                pontuação indica semelhança com cada grupo, sem confirmar a
+                causa da queda.
+              </>,
+              <>
+                On {new Date(data.at).toLocaleDateString(locale)}, we compared{" "}
+                {data.items.length.toLocaleString(locale)} signals from the
+                ranking with known examples. The model uses 18 Kepler
+                measurements. The score shows how similar the signal is to each
+                group, without confirming the cause of the dip.
+              </>,
+            )}
           </p>
           <div className="scgroups">
             {groups.map((label, i) => (
@@ -108,21 +140,23 @@ export function Screening() {
                 <strong>
                   {data.items
                     .filter((v) => top(v) === i)
-                    .length.toLocaleString("pt-BR")}
+                    .length.toLocaleString(locale)}
                 </strong>
                 {label}
               </button>
             ))}
           </div>
           <p>
-            Escolha o grupo com maior pontuação para filtrar. Toque nele de novo
-            para ver todos os sinais.
+            {t(
+              "Escolha o grupo com maior pontuação para filtrar. Toque nele de novo para ver todos os sinais.",
+              "Choose the top-scoring group to filter. Tap it again to see all signals.",
+            )}
           </p>
           <div className="xfilters">
             <input
               type="search"
-              aria-label="Consultar IA por KIC"
-              placeholder="Buscar por KIC"
+              aria-label={t("Consultar IA por KIC", "Ask the AI by KIC")}
+              placeholder={t("Buscar por KIC", "Search by KIC")}
               value={query}
               onChange={(ev) => {
                 search(ev.target.value);
@@ -141,7 +175,14 @@ export function Screening() {
                 {i.kic}
               </button>
             ))}
-            {!found.length && <span>Nenhum resultado para esta busca.</span>}
+            {!found.length && (
+              <span>
+                {t(
+                  "Nenhum resultado para esta busca.",
+                  "No results for this search.",
+                )}
+              </span>
+            )}
           </div>
           {matches.length > 5 && (
             <div className="xfilters">
@@ -152,7 +193,7 @@ export function Screening() {
                   pick(matches[(page - 1) * 5].kic);
                 }}
               >
-                Anterior
+                {t("Anterior", "Previous")}
               </button>
               {page + 1} / {Math.ceil(matches.length / 5)}
               <button
@@ -162,7 +203,7 @@ export function Screening() {
                   pick(matches[(page + 1) * 5].kic);
                 }}
               >
-                Próxima
+                {t("Próxima", "Next")}
               </button>
             </div>
           )}
@@ -170,21 +211,29 @@ export function Screening() {
             <Result item={e} matrix={data.matrix} />
           ) : (
             <p>
-              Este sinal não consta no ranking atual. Escolha outra estrela.
+              {t(
+                "Este sinal não consta no ranking atual. Escolha outra estrela.",
+                "This signal is not in the current ranking. Choose another star.",
+              )}
             </p>
           )}
           <div className="row">
             <a href="./research/screen.json" download>
-              Baixar todas as pontuações ↓
+              {t("Baixar todas as pontuações ↓", "Download all scores ↓")}
             </a>
-            <a href="#validacao">Conferir a validação →</a>
+            <a href="#validacao">
+              {t("Conferir a validação →", "See the validation →")}
+            </a>
           </div>
         </>
       ) : (
         <p>
           {failed
-            ? "Análise indisponível. Recarregue a página."
-            : "Carregando análise…"}
+            ? t(
+                "Análise indisponível. Recarregue a página.",
+                "Analysis unavailable. Reload the page.",
+              )
+            : t("Carregando análise…", "Loading analysis…")}
         </p>
       )}
     </section>
@@ -197,17 +246,24 @@ function Result({ item: e, matrix }: { item: Entry; matrix: number[][] }) {
     <div className="scgrid" aria-live="polite">
       <div>
         <small>
-          KIC {e.kic} · Evento {e.event}
+          {t(
+            <>
+              KIC {e.kic} · Evento {e.event}
+            </>,
+            <>
+              KIC {e.kic} · Event {e.event}
+            </>,
+          )}
         </small>
         <h3>
-          <Term k="aiScore">Pontuação do modelo</Term>
+          <Term k="aiScore">{t("Pontuação do modelo", "Model score")}</Term>
         </h3>
         {groups.map((label, i) => (
           <div key={label} className="scbar">
             <div>
               {label}
               <strong>
-                {(100 * e.scores[i]).toLocaleString("pt-BR", {
+                {(100 * e.scores[i]).toLocaleString(locale, {
                   minimumFractionDigits: 1,
                   maximumFractionDigits: 1,
                 })}{" "}
@@ -221,23 +277,44 @@ function Result({ item: e, matrix }: { item: Entry; matrix: number[][] }) {
         ))}
         {e.missing > 0 && (
           <p>
-            {e.missing} de 18 medidas ausentes. Usamos as medianas do treino
-            para preencher esses campos.
+            {t(
+              <>
+                {e.missing} de 18 medidas ausentes. Usamos as medianas do treino
+                para preencher esses campos.
+              </>,
+              <>
+                {e.missing} of 18 measurements missing. We fill these fields
+                with the training medians.
+              </>,
+            )}
           </p>
         )}
       </div>
       <div>
-        <small>Maior pontuação</small>
+        <small>{t("Maior pontuação", "Highest score")}</small>
         <h3>{groups[g]}</h3>
         <p>{hints[g]}</p>
         <p>
-          No teste com estrelas separadas do treino, a IA escolheu esse grupo em{" "}
-          {total} casos e acertou {matrix[g][g]}. O ranking reúne estrelas
-          diferentes. Esse resultado não mede a chance de acerto aqui.
+          {t(
+            <>
+              No teste com estrelas separadas do treino, a IA escolheu esse
+              grupo em {total} casos e acertou {matrix[g][g]}. O ranking reúne
+              estrelas diferentes. Esse resultado não mede a chance de acerto
+              aqui.
+            </>,
+            <>
+              In the test on stars kept out of training, the AI chose this group
+              in {total} cases and was right in {matrix[g][g]}. The ranking
+              contains different stars. This result does not measure the chance
+              of being right here.
+            </>,
+          )}
         </p>
         <p>
-          As pontuações usam os dados do catálogo, sem incorporar as medições da
-          etapa 10. Não alteram a ordem do ranking.
+          {t(
+            "As pontuações usam os dados do catálogo, sem incorporar as medições da etapa 10. Não alteram a ordem do ranking.",
+            "The scores use catalog data, without the stage 10 measurements. They do not change the ranking order.",
+          )}
         </p>
       </div>
     </div>

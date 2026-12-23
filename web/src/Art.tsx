@@ -1,5 +1,5 @@
-import { Term, Glossary } from "./Help";
 import { en, locale, t } from "./i18n";
+import { Term, Glossary } from "./Help";
 import { pageNames, useView, type Page } from "./routes";
 import { useState } from "react";
 import { ArrowUpRight, X } from "lucide-react";
@@ -46,11 +46,11 @@ export function Masthead() {
           <span>
             <a
               className="sourceLink"
-              href="./?codigo=1"
+              href="?codigo=1"
               target="_blank"
               rel="noopener"
             >
-              Código ↗
+              {t("Código ↗", "Code ↗")}
             </a>
           </span>
           <Glossary />
@@ -71,42 +71,69 @@ export function Masthead() {
         <div className="row">
           <h2>{t("Método", "Method")}</h2>
           <form method="dialog">
-            <button aria-label="Fechar">
+            <button aria-label={t("Fechar", "Close")}>
               <X />
             </button>
           </form>
         </div>
-        <a href="./?codigo=1" target="_blank" rel="noopener">
-          Método e código de todas as etapas ↗
+        <a href="?codigo=1" target="_blank" rel="noopener">
+          {t(
+            "Método e código de todas as etapas ↗",
+            "Method and code for every stage ↗",
+          )}
         </a>
-        <h3>01 / Leia a curva</h3>
+        <h3>{t("01 / Leia a curva", "01 / Read the curve")}</h3>
         <p>
-          Cada ponto representa uma exposição real de longa cadência da missão
-          Kepler. O fluxo original é o <Term k="corrected">brilho PDCSAP</Term>{" "}
-          dividido pela mediana da série. Na curva corrigida, uma mediana móvel
-          de dois dias reduz tendências em cada segmento. Lacunas ficam vazias.
+          {t(
+            <>
+              Cada ponto representa uma exposição real de longa cadência da
+              missão Kepler. O fluxo original é o{" "}
+              <Term k="corrected">brilho PDCSAP</Term> dividido pela mediana da
+              série. Na curva corrigida, uma mediana móvel de dois dias reduz
+              tendências em cada segmento. Lacunas ficam vazias.
+            </>,
+            <>
+              Each point is a real long-cadence exposure from the Kepler
+              mission. The original flux is the{" "}
+              <Term k="corrected">PDCSAP brightness</Term> divided by the median
+              of the series. In the corrected curve, a two-day moving median
+              reduces trends in each segment. Gaps stay empty.
+            </>,
+          )}
         </p>
-        <h3>02 / Procure repetições</h3>
+        <h3>{t("02 / Procure repetições", "02 / Look for repetitions")}</h3>
         <p>
-          O algoritmo <Term k="bls">Box Least Squares (BLS)</Term> procura
-          quedas com duração de 1, 2, 4 ou 6 horas e períodos de 1 a 30 dias. A
-          busca recebe somente tempos, fluxos, erros e máscara. O{" "}
-          <Term k="dr25">catálogo DR25</Term> fornece a órbita ilustrada e a
-          referência de comparação. A ilustração é esquemática.
+          {t(
+            <>
+              O algoritmo <Term k="bls">Box Least Squares (BLS)</Term> procura
+              quedas com duração de 1, 2, 4 ou 6 horas e períodos de 1 a 30
+              dias. A busca recebe somente tempos, fluxos, erros e máscara. O{" "}
+              <Term k="dr25">catálogo DR25</Term> fornece a órbita ilustrada e a
+              referência de comparação. A ilustração é esquemática.
+            </>,
+            <>
+              The <Term k="bls">Box Least Squares (BLS)</Term> algorithm looks
+              for dips lasting 1, 2, 4 or 6 hours, with periods from 1 to 30
+              days. The search receives only times, fluxes, errors and a mask.
+              The <Term k="dr25">DR25 catalog</Term> provides the illustrated
+              orbit and the reference for comparison. The illustration is
+              schematic.
+            </>,
+          )}
         </p>
-        <h3>03 / Interprete com cuidado</h3>
+        <h3>{t("03 / Interprete com cuidado", "03 / Interpret with care")}</h3>
         <p>
-          Diferenças entre trânsitos pares e ímpares ou um possível eclipse
-          secundário sugerem revisão. O ruído e a correção de tendências em
-          trechos curtos podem gerar esses alertas. Uma busca automática não
-          confirma um planeta.
+          {t(
+            "Diferenças entre trânsitos pares e ímpares ou um possível eclipse secundário sugerem revisão. O ruído e a correção de tendências em trechos curtos podem gerar esses alertas. Uma busca automática não confirma um planeta.",
+            "Differences between odd and even transits, or a possible secondary eclipse, call for review. Noise and trend correction in short segments can cause these alerts. An automatic search does not confirm a planet.",
+          )}
         </p>
-        <h3>Experimento opcional</h3>
+        <h3>{t("Experimento opcional", "Optional experiment")}</h3>
         <p>
-          Apenas ao ativar a simulação, um trânsito calculado é multiplicado
-          pelo fluxo da estrela selecionada. A busca tenta recuperar a injeção
-          entre os cinco picos, com ao menos três eventos e sinal/ruído de 7 ou
-          mais. A simulação nunca altera os arquivos originais.
+          {t(
+            "Apenas ao ativar a simulação, um trânsito calculado é multiplicado pelo fluxo da estrela selecionada. A busca tenta recuperar a injeção entre os cinco picos, com ao menos três eventos e sinal/ruído de 7 ou mais. A simulação nunca altera os arquivos originais.",
+            "Only when you turn on the simulation, a calculated transit is multiplied by the flux of the selected star. The search tries to recover the injection among the five peaks, with at least three events and a signal-to-noise ratio of 7 or more. The simulation never changes the original files.",
+          )}
         </p>
       </dialog>
     </header>
@@ -140,15 +167,21 @@ export function System({
   return (
     <section className="system">
       <div className="row">
-        <h2>{p.name ?? "Órbita simulada"}</h2>
+        <h2>{p.name ?? t("Órbita simulada", "Simulated orbit")}</h2>
         <button className="light" onClick={() => setFront(!front)}>
-          {front ? "Vista orbital" : "Ver de frente"} <ArrowUpRight />
+          {front
+            ? t("Vista orbital", "Orbital view")
+            : t("Ver de frente", "View from the front")}{" "}
+          <ArrowUpRight />
         </button>
       </div>
       <svg
         viewBox="0 0 430 316"
         role="img"
-        aria-label="Órbita esquemática sincronizada com a curva"
+        aria-label={t(
+          "Órbita esquemática sincronizada com a curva",
+          "Schematic orbit synchronized with the curve",
+        )}
       >
         <defs>
           <linearGradient id="cold" x2="0" y2="1">
@@ -237,16 +270,21 @@ export function System({
         {Math.cos(a) >= 0 && marker}
         {front && Math.abs(x) > 205 && (
           <text x="215" y="310" textAnchor="middle" fontSize="12">
-            Planeta fora do campo de visão
+            {t(
+              "Planeta fora do campo de visão",
+              "Planet outside the field of view",
+            )}
           </text>
         )}
       </svg>
       <div className="row mono">
         <span>
           {data.duration ? (
-            <Term k="duration">Duração do trânsito</Term>
+            <Term k="duration">
+              {t("Duração do trânsito", "Transit duration")}
+            </Term>
           ) : (
-            "Órbita sem trânsito"
+            t("Órbita sem trânsito", "Orbit without a transit")
           )}
         </span>
         <strong>
@@ -259,8 +297,16 @@ export function System({
         </strong>
       </div>
       <p>
-        {p.name ? "Órbita catalogada · DR25" : "Trânsito injetado"} · escala
-        visual ampliada
+        {t(
+          <>
+            {p.name ? "Órbita catalogada · DR25" : "Trânsito injetado"} · escala
+            visual ampliada
+          </>,
+          <>
+            {p.name ? "Cataloged orbit · DR25" : "Injected transit"} · enlarged
+            for display
+          </>,
+        )}
       </p>
     </section>
   );

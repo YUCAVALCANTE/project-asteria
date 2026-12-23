@@ -86,6 +86,14 @@ export function go(hash: string) {
   window.dispatchEvent(new HashChangeEvent("hashchange"));
 }
 
+/** Following a link also takes keyboard and screen reader users to the section. */
+function focus(id: string) {
+  const target = document.getElementById(id);
+  if (!target) return;
+  if (!target.hasAttribute("tabindex")) target.tabIndex = -1;
+  target.focus({ preventScroll: true });
+}
+
 /** Keep the target aligned while the panels above it finish loading. */
 function align(id: string) {
   const ctrl = new AbortController();
@@ -119,8 +127,10 @@ export function Router({ children }: { children: ReactNode }) {
       shown = next;
       // Sections listen to hashchange too, and must already be on screen.
       flushSync(() => set(next));
-      if (next.sections.includes(id)) stop = align(id);
-      else if (moved || !id || id === next.id || id === next.page)
+      if (next.sections.includes(id)) {
+        focus(id);
+        stop = align(id);
+      } else if (moved || !id || id === next.id || id === next.page)
         window.scrollTo({ top: 0, behavior: "instant" });
     }
     if (location.hash) follow();

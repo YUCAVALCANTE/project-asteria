@@ -1,3 +1,4 @@
+import { locale, say, t } from "./i18n";
 import type { MultiCase } from "./MultiSector";
 import { useEffect, useState } from "react";
 import { Download, Printer } from "lucide-react";
@@ -36,13 +37,13 @@ type Analysis = {
 };
 type File = { version: string; items: Record<string, Analysis> };
 const fmt = (n: number, d = 5) =>
-  n.toLocaleString("pt-BR", { maximumFractionDigits: d });
+  n.toLocaleString(locale, { maximumFractionDigits: d });
 const ppm = (n: number | null) =>
-  n === null ? "Sem dados" : fmt(n, 1) + " ppm";
+  n === null ? t("Sem dados", "No data") : fmt(n, 1) + " ppm";
 const title = (i: SignalItem) =>
   i.row.id.startsWith("TIC")
     ? i.row.id.split("-")[0].replace("TIC", "TIC ") +
-      " · Setor " +
+      t(" · Setor ", " · Sector ") +
       (i.row.info.sector ?? 1)
     : "KIC " + i.row.id + " · Q2";
 const reference = (i: SignalItem) =>
@@ -63,7 +64,10 @@ function Profile({
       <svg
         viewBox="0 0 480 205"
         role="img"
-        aria-label="Brilho corrigido ao redor da passagem. Pontos mais baixos indicam menos luz."
+        aria-label={t(
+          "Brilho corrigido ao redor da passagem. Pontos mais baixos indicam menos luz.",
+          "Corrected brightness around the passage. Lower points mean less light.",
+        )}
       >
         <rect x="217" width="100" height="178" fill="#ffbd3e" opacity=".38" />
         {[hi, lo].map((v) => (
@@ -104,9 +108,20 @@ function Profile({
         ))}
       </svg>
       <p>
-        <Term k="phase">Passagens sobrepostas</Term> ·{" "}
-        <Term k="ppm">Brilho em ppm</Term> · Horas em relação ao centro. A faixa
-        amarela marca a duração estimada. Intervalos vazios ficam sem ponto.
+        {t(
+          <>
+            <Term k="phase">Passagens sobrepostas</Term> ·{" "}
+            <Term k="ppm">Brilho em ppm</Term> · Horas em relação ao centro. A
+            faixa amarela marca a duração estimada. Intervalos vazios ficam sem
+            ponto.
+          </>,
+          <>
+            <Term k="phase">Overlaid passages</Term> ·{" "}
+            <Term k="ppm">Brightness in ppm</Term> · Hours from the center. The
+            yellow band marks the estimated duration. Empty intervals have no
+            point.
+          </>,
+        )}
       </p>
     </div>
   );
@@ -114,12 +129,17 @@ function Profile({
 function Events({ stats, unit }: { stats: Series; unit: string }) {
   return (
     <details>
-      <summary>Conferir as {stats.total} janelas previstas</summary>
+      <summary>
+        {t(
+          <>Conferir as {stats.total} janelas previstas</>,
+          <>Check the {stats.total} predicted windows</>,
+        )}
+      </summary>
       <div className="caseTable">
         <div>
-          <span>Centro ({unit})</span>
-          <span>Medições</span>
-          <span>Queda local</span>
+          <span>{t(<>Centro ({unit})</>, <>Center ({unit})</>)}</span>
+          <span>{t("Medições", "Measurements")}</span>
+          <span>{t("Queda local", "Local dip")}</span>
         </div>
         {stats.events.map((e) => (
           <div key={e.time}>
@@ -135,12 +155,24 @@ function Events({ stats, unit }: { stats: Series; unit: string }) {
 function reason(a: Analysis) {
   const p = a.primary;
   if (p.usable < 3)
-    return "Há menos de três passagens com cobertura suficiente. A repetição precisa de mais observações.";
+    return t(
+      "Há menos de três passagens com cobertura suficiente. A repetição precisa de mais observações.",
+      "Fewer than three passages have enough coverage. The repetition needs more observations.",
+    );
   if (p.median !== null && p.median <= 0)
-    return "Na passagem típica, o brilho não caiu em relação aos intervalos vizinhos.";
+    return t(
+      "Na passagem típica, o brilho não caiu em relação aos intervalos vizinhos.",
+      "In the typical passage, the brightness did not drop compared with the neighboring intervals.",
+    );
   if (p.withoutLargest !== null && p.withoutLargest <= 0)
-    return "Ao retirar a maior queda, a mediana deixa de indicar perda de luz. Inspecione esse evento isoladamente.";
-  return "A queda mediana persiste ao retirar a passagem mais profunda. Isso permite investigar a repetição, mas não identifica sua causa.";
+    return t(
+      "Ao retirar a maior queda, a mediana deixa de indicar perda de luz. Inspecione esse evento isoladamente.",
+      "Without the largest dip, the median no longer shows a loss of light. Inspect that event on its own.",
+    );
+  return t(
+    "A queda mediana persiste ao retirar a passagem mais profunda. Isso permite investigar a repetição, mas não identifica sua causa.",
+    "The median dip remains when the deepest passage is removed. This allows the repetition to be investigated, but does not identify its cause.",
+  );
 }
 export function Dossier({
   multi,
@@ -202,10 +234,18 @@ export function Dossier({
       .map((i) => i.row.id),
   );
   const filters: [string, string, (i: SignalItem) => boolean][] = [
-    ["different", "Períodos diferentes", (i) => different.has(i.row.id)],
-    ["high", "Prioridade alta", (i) => i.priority === 0],
-    ["alerts", "Alertas de eclipse", (i) => !!i.p.alerts.length],
-    ["all", "Todos", () => true],
+    [
+      "different",
+      t("Períodos diferentes", "Different periods"),
+      (i) => different.has(i.row.id),
+    ],
+    ["high", t("Prioridade alta", "High priority"), (i) => i.priority === 0],
+    [
+      "alerts",
+      t("Alertas de eclipse", "Eclipse alerts"),
+      (i) => !!i.p.alerts.length,
+    ],
+    ["all", t("Todos", "All"), () => true],
   ];
   const choices = filters.find((f) => f[0] === scope)!;
   const rows = all.filter(choices[2]);
@@ -218,13 +258,20 @@ export function Dossier({
   return (
     <section id="investigacao" className="casebook">
       <small>
-        <i className="spectrum" />
-        Etapa 07 · Investigação científica
+        {t(
+          <>
+            <i className="spectrum" />
+            Etapa 07 · Investigação científica
+          </>,
+          <>
+            <i className="spectrum" /> Stage 07 · Scientific investigation
+          </>,
+        )}
       </small>
-      <h2>Dossiês de sinais</h2>
+      <h2>{t("Dossiês de sinais", "Signal dossiers")}</h2>
       <div className="casefilters">
         <select
-          aria-label="Grupo de dossiês"
+          aria-label={t("Grupo de dossiês", "Dossier group")}
           value={scope}
           onChange={(e) => {
             filter(e.target.value);
@@ -239,7 +286,7 @@ export function Dossier({
           ))}
         </select>
         <select
-          aria-label="Dossiê do sinal"
+          aria-label={t("Dossiê do sinal", "Signal dossier")}
           disabled={!rows.length}
           value={item?.row.id ?? ""}
           onChange={(e) => focus(e.target.value)}
@@ -253,19 +300,29 @@ export function Dossier({
       </div>
       {failed ? (
         <button onClick={() => retry(attempt + 1)}>
-          Falha ao carregar dossiês. Tentar novamente
+          {t(
+            "Falha ao carregar dossiês. Tentar novamente",
+            "Could not load the dossiers. Try again",
+          )}
         </button>
       ) : !file ? (
-        <p>Carregando medições…</p>
+        <p>{t("Carregando medições…", "Loading measurements…")}</p>
       ) : !item ? (
-        <p>Nenhum sinal disponível nesta seleção. Confira o grupo Todos.</p>
+        <p>
+          {t(
+            "Nenhum sinal disponível nesta seleção. Confira o grupo Todos.",
+            "No signal available in this selection. Check the All group.",
+          )}
+        </p>
       ) : !a ||
         a.sha256 !== item.row.sha256 ||
         a.period !== item.p.period ||
         a.epoch !== item.p.epoch ? (
         <p>
-          O dossiê e a curva correspondem a versões diferentes. Reprocesse as
-          medições.
+          {t(
+            "O dossiê e a curva correspondem a versões diferentes. Reprocesse as medições.",
+            "The dossier and the curve come from different versions. Reprocess the measurements.",
+          )}
         </p>
       ) : (
         <Report
@@ -343,7 +400,7 @@ function Report({
         <div>
           <button onClick={download}>
             <Download />
-            Baixar dossiê
+            {t("Baixar dossiê", "Download dossier")}
           </button>
           <button
             onClick={() => {
@@ -356,94 +413,185 @@ function Report({
             }}
           >
             <Printer />
-            Imprimir
+            {t("Imprimir", "Print")}
           </button>
           <button className="primary" onClick={() => review(row.id)}>
-            Voltar à fila
+            {t("Voltar à fila", "Back to the queue")}
           </button>
         </div>
       </div>
       <div className="casesplit">
         <div>
           <small>
-            {categories[category]} · v1 · Prioridade {priorities[i.priority]}
+            {t(
+              <>
+                {categories[category]} · v1 · Prioridade{" "}
+                {priorities[i.priority]}
+              </>,
+              <>
+                {say(categories[category])} · v1 · {say(priorities[i.priority])}{" "}
+                priority
+              </>,
+            )}
           </small>
-          <h3>{fmt(p.period, 6)} dias</h3>
+          <h3>
+            {t(<>{fmt(p.period, 6)} dias</>, <>{fmt(p.period, 6)} days</>)}
+          </h3>
           <p>
-            <Term k="period">Período estimado</Term> ·{" "}
-            <Term k="duration">{fmt(p.duration * 24, 2)} h por passagem</Term> ·{" "}
-            <Term k="snr">S/R {fmt(p.snr, 1)}</Term>
+            <Term k="period">{t("Período estimado", "Estimated period")}</Term>{" "}
+            ·{" "}
+            <Term k="duration">
+              {t(
+                <>{fmt(p.duration * 24, 2)} h por passagem</>,
+                <>{fmt(p.duration * 24, 2)} h per passage</>,
+              )}
+            </Term>{" "}
+            ·{" "}
+            <Term k="snr">
+              {t("S/R", "S/N")} {fmt(p.snr, 1)}
+            </Term>
           </p>
           <p>{reason(a)}</p>
           <p>
-            <Term k="coverage">Cobertura</Term> em {stats.usable} de{" "}
-            {stats.total} janelas.{" "}
-            {stats.usable > 0 && (
+            {t(
               <>
-                Em {stats.positive} delas o brilho ficou abaixo do nível
-                vizinho. A <Term k="localDepth">queda mediana</Term> foi de{" "}
-                {ppm(stats.median)}.
-              </>
+                <Term k="coverage">Cobertura</Term> em {stats.usable} de{" "}
+                {stats.total} janelas.{" "}
+                {stats.usable > 0 && (
+                  <>
+                    Em {stats.positive} delas o brilho ficou abaixo do nível
+                    vizinho. A <Term k="localDepth">queda mediana</Term> foi de{" "}
+                    {ppm(stats.median)}.
+                  </>
+                )}
+              </>,
+              <>
+                <Term k="coverage">Coverage</Term> in {stats.usable} of{" "}
+                {stats.total} windows.{" "}
+                {stats.usable > 0 && (
+                  <>
+                    In {stats.positive} of them the brightness fell below the
+                    neighboring level. The{" "}
+                    <Term k="localDepth">median dip</Term> was{" "}
+                    {ppm(stats.median)}.
+                  </>
+                )}
+              </>,
             )}
           </p>
           {stats.withoutLargest !== null && (
-            <p>Sem a maior queda · {ppm(stats.withoutLargest)}</p>
+            <p>
+              {t(
+                <>Sem a maior queda · {ppm(stats.withoutLargest)}</>,
+                <>Without the largest dip · {ppm(stats.withoutLargest)}</>,
+              )}
+            </p>
           )}
           <Events stats={stats} unit={unit} />
         </div>
         <Profile values={a.profile} width={p.duration} />
       </div>
-      <h4>O que aparece nas outras observações?</h4>
+      <h4>
+        {t(
+          "O que aparece nas outras observações?",
+          "What shows up in the other observations?",
+        )}
+      </h4>
       {!a.others.length && (
         <p>
-          Há apenas uma curva desta estrela na amostra. Ainda não é possível
-          verificar a repetição em outro período de observação.
+          {t(
+            "Há apenas uma curva desta estrela na amostra. Ainda não é possível verificar a repetição em outro período de observação.",
+            "There is only one curve of this star in the sample. The repetition cannot be checked in another observing period yet.",
+          )}
         </p>
       )}
       {a.others.map((o) => (
         <div className="casecheck" key={o.id}>
           <div>
-            <small>TESS · Setor {o.sector}</small>
+            <small>
+              {t(<>TESS · Setor {o.sector}</>, <>TESS · Sector {o.sector}</>)}
+            </small>
             {o.matches.length ? (
               o.matches.map((m) => (
                 <p key={m.rank}>
-                  Pico {m.rank} · {fmt(m.period)} dias ·{" "}
-                  {m.factor === 1 ? (
-                    "período próximo"
-                  ) : (
-                    <Term k="harmonic">
-                      {m.factor > 1
-                        ? fmt(m.factor) + " vezes o período"
-                        : "período dividido por " + fmt(1 / m.factor)}
-                    </Term>
-                  )}{" "}
-                  · diferença de {fmt(100 * m.delta, 3)}%
+                  {t(
+                    <>
+                      Pico {m.rank} · {fmt(m.period)} dias ·{" "}
+                      {m.factor === 1 ? (
+                        "período próximo"
+                      ) : (
+                        <Term k="harmonic">
+                          {m.factor > 1
+                            ? fmt(m.factor) + " vezes o período"
+                            : "período dividido por " + fmt(1 / m.factor)}
+                        </Term>
+                      )}{" "}
+                      · diferença de {fmt(100 * m.delta, 3)}%
+                    </>,
+                    <>
+                      Peak {m.rank} · {fmt(m.period)} days ·{" "}
+                      {m.factor === 1 ? (
+                        "similar period"
+                      ) : (
+                        <Term k="harmonic">
+                          {m.factor > 1
+                            ? fmt(m.factor) + " times the period"
+                            : "period divided by " + fmt(1 / m.factor)}
+                        </Term>
+                      )}{" "}
+                      · difference of {fmt(100 * m.delta, 3)}%
+                    </>,
+                  )}
                 </p>
               ))
             ) : (
               <p>
-                Os cinco picos não mostram um período próximo, duplo, triplo,
-                quádruplo ou suas frações.
+                {t(
+                  "Os cinco picos não mostram um período próximo, duplo, triplo, quádruplo ou suas frações.",
+                  "None of the five peaks shows a similar, double, triple or quadruple period, or their fractions.",
+                )}
               </p>
             )}
             <a href={"#investigacao/" + o.id}>
-              Abrir dossiê do setor {o.sector} ↗
+              {t(
+                <>Abrir dossiê do setor {o.sector} ↗</>,
+                <>Open the sector {o.sector} dossier ↗</>,
+              )}
             </a>
           </div>
           <div>
-            <small>Teste em horários previstos</small>
+            <small>
+              {t("Teste em horários previstos", "Test at predicted times")}
+            </small>
             <p>
-              {o.projected.usable ? (
+              {t(
                 <>
-                  O brilho caiu em {o.projected.positive} de{" "}
-                  {o.projected.usable} janelas utilizáveis. Queda mediana de{" "}
-                  {ppm(o.projected.median)}.
-                </>
-              ) : (
-                "Nenhuma janela com cobertura suficiente."
-              )}{" "}
-              A projeção mantém o período e a época fixos. Pequenos erros se
-              acumulam entre setores.
+                  {o.projected.usable ? (
+                    <>
+                      O brilho caiu em {o.projected.positive} de{" "}
+                      {o.projected.usable} janelas utilizáveis. Queda mediana de{" "}
+                      {ppm(o.projected.median)}.
+                    </>
+                  ) : (
+                    "Nenhuma janela com cobertura suficiente."
+                  )}{" "}
+                  A projeção mantém o período e a época fixos. Pequenos erros se
+                  acumulam entre setores.
+                </>,
+                <>
+                  {o.projected.usable ? (
+                    <>
+                      The brightness dropped in {o.projected.positive} of{" "}
+                      {o.projected.usable} usable windows. Median dip of{" "}
+                      {ppm(o.projected.median)}.
+                    </>
+                  ) : (
+                    "No window with enough coverage."
+                  )}{" "}
+                  The projection keeps the period and epoch fixed. Small errors
+                  add up between sectors.
+                </>,
+              )}
             </p>
             <Events stats={o.projected} unit={unit} />
           </div>
@@ -452,74 +600,146 @@ function Report({
       {follow && (
         <div className="casefollow">
           <p>
-            <strong>Teste entre setores · {follow.test.verdict}</strong>
-            <br />
-            Com o período ajustado de {fmt(follow.fit.fixed.period, 6)} dias, o
-            brilho caiu em {follow.test.positive} de {follow.test.usable}{" "}
-            janelas reservadas.
+            {t(
+              <>
+                <strong>Teste entre setores · {follow.test.verdict}</strong>
+                <br />
+                Com o período ajustado de {fmt(follow.fit.fixed.period, 6)}{" "}
+                dias, o brilho caiu em {follow.test.positive} de{" "}
+                {follow.test.usable} janelas reservadas.
+              </>,
+              <>
+                <strong>
+                  Test across sectors · {say(follow.test.verdict)}
+                </strong>{" "}
+                <br /> With the period adjusted to{" "}
+                {fmt(follow.fit.fixed.period, 6)} days, the brightness dropped
+                in {follow.test.positive} of {follow.test.usable} reserved
+                windows.
+              </>,
+            )}
           </p>
           <a href={"#multissetorial/" + follow.tic}>
-            Conferir teste entre setores →
+            {t(
+              "Conferir teste entre setores →",
+              "See the test across sectors →",
+            )}
           </a>
         </div>
       )}
       <div className="casepair">
         <div>
-          <h4>Outras explicações para a queda</h4>
+          <h4>
+            {t(
+              "Outras explicações para a queda",
+              "Other explanations for the dip",
+            )}
+          </h4>
           <p>
-            <Term k="odd">Diferença par/ímpar</Term> ·{" "}
-            {p.odd_even == null ? "Sem dados" : ppm(p.odd_even * 1e6)} ·{" "}
-            {p.alerts.some((v) => v.includes("par/")) ? "Alerta" : "Sem alerta"}
+            <Term k="odd">
+              {t("Diferença par/ímpar", "Odd/even difference")}
+            </Term>{" "}
+            ·{" "}
+            {p.odd_even == null
+              ? t("Sem dados", "No data")
+              : ppm(p.odd_even * 1e6)}{" "}
+            ·{" "}
+            {p.alerts.some((v) => v.includes("par/"))
+              ? t("Alerta", "Alert")
+              : t("Sem alerta", "No alert")}
           </p>
           <p>
-            <Term k="secondary">Eclipse secundário</Term> ·{" "}
-            {p.alerts.some((v) => v.includes("secundário"))
-              ? "Alerta"
-              : "Sem alerta"}
-            . A meia volta, a queda local mediana foi de{" "}
-            {ppm(a.secondary.median)} em {a.secondary.usable} janelas.
+            {t(
+              <>
+                <Term k="secondary">Eclipse secundário</Term> ·{" "}
+                {p.alerts.some((v) => v.includes("secundário"))
+                  ? "Alerta"
+                  : "Sem alerta"}
+                . A meia volta, a queda local mediana foi de{" "}
+                {ppm(a.secondary.median)} em {a.secondary.usable} janelas.
+              </>,
+              <>
+                <Term k="secondary">Secondary eclipse</Term> ·{" "}
+                {p.alerts.some((v) => v.includes("secundário"))
+                  ? "Alert"
+                  : "No alert"}
+                . Half an orbit later, the median local dip was{" "}
+                {ppm(a.secondary.median)} in {a.secondary.usable} windows.
+              </>,
+            )}
           </p>
           <p>
-            Uma estrela dupla, a atividade da estrela ou falhas nas medições
-            podem imitar um trânsito. Os alertas do BLS orientam a revisão.
-            Mesmo sem alertas, a origem continua em aberto.
+            {t(
+              "Uma estrela dupla, a atividade da estrela ou falhas nas medições podem imitar um trânsito. Os alertas do BLS orientam a revisão. Mesmo sem alertas, a origem continua em aberto.",
+              "A double star, stellar activity or measurement faults can mimic a transit. The BLS alerts guide the review. Even without alerts, the origin remains open.",
+            )}
           </p>
         </div>
         <div>
-          <h4>Referência e procedência</h4>
+          <h4>{t("Referência e procedência", "Reference and provenance")}</h4>
           <p>
-            {reference(i) || "Sem referência associada"}
-            {row.group === "false" ? " · Falso positivo catalogado" : ""}.{" "}
+            {reference(i) ||
+              t("Sem referência associada", "No matching reference")}
+            {row.group === "false"
+              ? t(" · Falso positivo catalogado", " · Cataloged false positive")
+              : ""}
+            .{" "}
             {period > 0 && (
               <>
-                Período de referência de {fmt(period, 6)} dias. Diferença de{" "}
-                {fmt(Math.abs(p.period / period - 1) * 100, 3)}%. O período
-                sozinho não identifica o objeto.
+                {t(
+                  <>
+                    Período de referência de {fmt(period, 6)} dias. Diferença de{" "}
+                    {fmt(Math.abs(p.period / period - 1) * 100, 3)}%. O período
+                    sozinho não identifica o objeto.
+                  </>,
+                  <>
+                    Reference period of {fmt(period, 6)} days. Difference of{" "}
+                    {fmt(Math.abs(p.period / period - 1) * 100, 3)}%. The period
+                    alone does not identify the object.
+                  </>,
+                )}
               </>
             )}
           </p>
           <p>
-            <Term k="epoch">Época</Term> {fmt(p.epoch, 6)} {unit} ·{" "}
-            {row.info.usable} medições ·{" "}
-            <a href={row.info.url}>FITS no MAST ↗</a>
+            {t(
+              <>
+                <Term k="epoch">Época</Term> {fmt(p.epoch, 6)} {unit} ·{" "}
+                {row.info.usable} medições ·{" "}
+                <a href={row.info.url}>FITS no MAST ↗</a>
+              </>,
+              <>
+                <Term k="epoch">Epoch</Term> {fmt(p.epoch, 6)} {unit} ·{" "}
+                {row.info.usable} measurements ·{" "}
+                <a href={row.info.url}>FITS at MAST ↗</a>
+              </>,
+            )}
           </p>
           <p>
-            Protocolo {version} ·{" "}
-            <Term k="agreement">{i.votes} de 3 métodos</Term>. Análise
-            exploratória, sem confirmação planetária.
+            {t(
+              <>
+                Protocolo {version} ·{" "}
+                <Term k="agreement">{i.votes} de 3 métodos</Term>. Análise
+                exploratória, sem confirmação planetária.
+              </>,
+              <>
+                Protocol {version} ·{" "}
+                <Term k="agreement">{i.votes} of 3 methods</Term>. Exploratory
+                analysis, no planet confirmation.
+              </>,
+            )}
           </p>
         </div>
       </div>
       <details>
-        <summary>Como ler os resultados</summary>
+        <summary>
+          {t("Como ler os resultados", "How to read the results")}
+        </summary>
         <p>
-          Usamos o pico principal de cada curva. Uma janela só vale quando há ao
-          menos duas medições e metade da cobertura esperada no centro e em cada
-          trecho de referência. Valores positivos representam perda de luz. Uma
-          queda pequena também pode ser ruído. A comparação entre setores aceita
-          diferenças menores que 1% e não ajusta a fase. Os alertas vêm do BLS
-          original. Os cálculos locais usam medianas independentes dessas
-          pontuações.
+          {t(
+            "Usamos o pico principal de cada curva. Uma janela só vale quando há ao menos duas medições e metade da cobertura esperada no centro e em cada trecho de referência. Valores positivos representam perda de luz. Uma queda pequena também pode ser ruído. A comparação entre setores aceita diferenças menores que 1% e não ajusta a fase. Os alertas vêm do BLS original. Os cálculos locais usam medianas independentes dessas pontuações.",
+            "We use the main peak of each curve. A window counts only when it has at least two measurements and half of the expected coverage in the center and in each reference segment. Positive values mean a loss of light. A small dip can also be noise. The comparison across sectors accepts differences smaller than 1% and does not adjust the phase. The alerts come from the original BLS. The local calculations use medians that are independent of those scores.",
+          )}
         </p>
       </details>
     </article>

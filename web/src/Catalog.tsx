@@ -1,3 +1,4 @@
+import { locale, t } from "./i18n";
 import { SkyLink } from "./Universe";
 import type { Concept } from "./concepts";
 const methods: Record<string, Concept> = {
@@ -47,20 +48,32 @@ const kics: Record<string, string> = Object.fromEntries(
   Object.entries(targets).map(([id, name]) => [name, id]),
 );
 const labels: Record<string, string> = {
-  "Radial Velocity": "Velocidade radial",
-  Imaging: "Imagem direta",
-  Transit: "Trânsito",
-  Microlensing: "Microlente gravitacional",
-  "Eclipse Timing Variations": "Variação do instante de eclipse",
-  "Transit Timing Variations": "Variação do instante de trânsito",
-  Astrometry: "Astrometria",
-  "Disk Kinematics": "Cinemática do disco",
-  "Orbital Brightness Modulation": "Modulação do brilho orbital",
-  "Pulsation Timing Variations": "Variação do tempo de pulsação",
-  "Pulsar Timing": "Temporização de pulsar",
+  "Radial Velocity": t("Velocidade radial", "Radial velocity"),
+  Imaging: t("Imagem direta", "Direct imaging"),
+  Transit: t("Trânsito", "Transit"),
+  Microlensing: t("Microlente gravitacional", "Gravitational microlensing"),
+  "Eclipse Timing Variations": t(
+    "Variação do instante de eclipse",
+    "Eclipse timing variations",
+  ),
+  "Transit Timing Variations": t(
+    "Variação do instante de trânsito",
+    "Transit timing variations",
+  ),
+  Astrometry: t("Astrometria", "Astrometry"),
+  "Disk Kinematics": t("Cinemática do disco", "Disk kinematics"),
+  "Orbital Brightness Modulation": t(
+    "Modulação do brilho orbital",
+    "Orbital brightness modulation",
+  ),
+  "Pulsation Timing Variations": t(
+    "Variação do tempo de pulsação",
+    "Pulsation timing variations",
+  ),
+  "Pulsar Timing": t("Temporização de pulsar", "Pulsar timing"),
 };
 const num = (v: number) =>
-  v.toLocaleString("pt-BR", { maximumSignificantDigits: 9 });
+  v.toLocaleString(locale, { maximumSignificantDigits: 9 });
 const clean = (v: string) => v.toLowerCase().replace(/[\s-]/g, "");
 function measure(
   value: number | null,
@@ -100,7 +113,14 @@ function Card({
   return (
     <aside className="planet">
       <small>
-        <i className="spectrum" /> Catalogado · NASA
+        {t(
+          <>
+            <i className="spectrum" /> Catalogado · NASA
+          </>,
+          <>
+            <i className="spectrum" /> Cataloged · NASA
+          </>,
+        )}
       </small>
       <h3>{p.pl_name}</h3>
       <p>
@@ -111,7 +131,7 @@ function Card({
       <dl>
         <div>
           <dt>
-            <Term k="period">Período orbital</Term>
+            <Term k="period">{t("Período orbital", "Orbital period")}</Term>
           </dt>
           <dd>
             {measure(
@@ -125,7 +145,7 @@ function Card({
         </div>
         <div>
           <dt>
-            <Term k="radius">Raio</Term>
+            <Term k="radius">{t("Raio", "Radius")}</Term>
           </dt>
           <dd>
             {measure(
@@ -139,13 +159,13 @@ function Card({
         </div>
         <div>
           <dt>
-            <Term k="distance">Distância</Term>
+            <Term k="distance">{t("Distância", "Distance")}</Term>
           </dt>
           <dd>{p.sy_dist === null ? "—" : num(p.sy_dist) + " pc"}</dd>
         </div>
         <div>
           <dt>
-            <Term k="discovery">Descoberta</Term>
+            <Term k="discovery">{t("Descoberta", "Discovery")}</Term>
           </dt>
           <dd>
             {p.disc_year} ·{" "}
@@ -157,8 +177,8 @@ function Card({
         </div>
       </dl>
       <p>
-        <Term k="solution">Solução padrão</Term> ·{" "}
-        {p.pl_refname || "Referência não informada"}
+        <Term k="solution">{t("Solução padrão", "Default solution")}</Term> ·{" "}
+        {p.pl_refname || t("Referência não informada", "Reference not given")}
       </p>
       <a
         target="_blank"
@@ -168,18 +188,27 @@ function Card({
           encodeURIComponent(p.pl_name)
         }
       >
-        Ficha na NASA <ArrowUpRight size={15} />
+        {t("Ficha na NASA", "NASA page")} <ArrowUpRight size={15} />
       </a>
       {kic ? (
         <button disabled={busy} className="primary" onClick={() => choose(kic)}>
-          <Activity /> Abrir curva de {p.hostname}
+          <Activity />{" "}
+          {t(
+            <>Abrir curva de {p.hostname}</>,
+            <>Open the curve of {p.hostname}</>,
+          )}
         </button>
       ) : refId ? (
         <button className="primary" onClick={() => openResearch(refId)}>
-          Abrir na pesquisa
+          {t("Abrir na pesquisa", "Open in research")}
         </button>
       ) : (
-        <p>Sem curva local para esta estrela.</p>
+        <p>
+          {t(
+            "Sem curva local para esta estrela.",
+            "No local curve for this star.",
+          )}
+        </p>
       )}
       <SkyLink name={p.pl_name} />
     </aside>
@@ -255,28 +284,44 @@ export const Catalog = memo(function Catalog({
       <small>
         <i className="spectrum" /> NASA Exoplanet Archive
       </small>
-      <h2>Catálogo de exoplanetas</h2>
+      <h2>{t("Catálogo de exoplanetas", "Exoplanet catalog")}</h2>
       {error ? (
         <button onClick={() => retry(attempt + 1)}>
-          Catálogo indisponível · tentar novamente
+          {t(
+            "Catálogo indisponível · tentar novamente",
+            "Catalog unavailable · try again",
+          )}
         </button>
       ) : !catalog ? (
-        <p>Carregando catálogo…</p>
+        <p>{t("Carregando catálogo…", "Loading catalog…")}</p>
       ) : (
         <>
           <p>
-            {num(catalog.count)} planetas · {Object.keys(targets).length}{" "}
-            estrelas no laboratório · {Object.keys(research).length} ligações
-            com a pesquisa · Coleta em{" "}
-            {new Date(catalog.collected).toLocaleDateString("pt-BR")}
+            {t(
+              <>
+                {num(catalog.count)} planetas · {Object.keys(targets).length}{" "}
+                estrelas no laboratório · {Object.keys(research).length}{" "}
+                ligações com a pesquisa · Coleta em{" "}
+                {new Date(catalog.collected).toLocaleDateString(locale)}
+              </>,
+              <>
+                {num(catalog.count)} planets · {Object.keys(targets).length}{" "}
+                stars in the lab · {Object.keys(research).length} links to the
+                research · Collected on{" "}
+                {new Date(catalog.collected).toLocaleDateString(locale)}
+              </>,
+            )}
           </p>
           <div className="filters">
             <label>
               <Search size={18} />
               <input
                 type="search"
-                aria-label="Pesquisar no catálogo"
-                placeholder="Planeta, estrela, TIC ou KIC local"
+                aria-label={t("Pesquisar no catálogo", "Search the catalog")}
+                placeholder={t(
+                  "Planeta, estrela, TIC ou KIC local",
+                  "Planet, star, TIC or local KIC",
+                )}
                 value={term}
                 onChange={(e) => {
                   search(e.target.value);
@@ -285,14 +330,14 @@ export const Catalog = memo(function Catalog({
               />
             </label>
             <select
-              aria-label="Método de descoberta"
+              aria-label={t("Método de descoberta", "Discovery method")}
               value={method}
               onChange={(e) => {
                 filter(e.target.value);
                 select(0);
               }}
             >
-              <option value="">Todos os métodos</option>
+              <option value="">{t("Todos os métodos", "All methods")}</option>
               {methods.map((m) => (
                 <option key={m} value={m}>
                   {labels[m] ?? m}
@@ -300,18 +345,24 @@ export const Catalog = memo(function Catalog({
               ))}
             </select>
             <select
-              aria-label="Ordenar catálogo"
+              aria-label={t("Ordenar catálogo", "Sort catalog")}
               value={sort}
               onChange={(e) => {
                 order(e.target.value);
                 select(0);
               }}
             >
-              <option value="local">Curvas locais primeiro</option>
-              <option value="only">Só com curva local</option>
-              <option value="near">Mais próximos</option>
-              <option value="year">Mais recentes</option>
-              <option value="name">Ordem alfabética</option>
+              <option value="local">
+                {t("Curvas locais primeiro", "Local curves first")}
+              </option>
+              <option value="only">
+                {t("Só com curva local", "Only with a local curve")}
+              </option>
+              <option value="near">{t("Mais próximos", "Nearest")}</option>
+              <option value="year">{t("Mais recentes", "Most recent")}</option>
+              <option value="name">
+                {t("Ordem alfabética", "Alphabetical order")}
+              </option>
             </select>
           </div>
           {rows.length ? (
@@ -319,13 +370,15 @@ export const Catalog = memo(function Catalog({
               <div>
                 <div className="row headings">
                   <span>
-                    <Term k="planet">Planeta</Term>
+                    <Term k="planet">{t("Planeta", "Planet")}</Term>
                   </span>
                   <span>
-                    <Term k="distance">Distância (pc)</Term>
+                    <Term k="distance">
+                      {t("Distância (pc)", "Distance (pc)")}
+                    </Term>
                   </span>
                   <span>
-                    <Term k="discovery">Ano</Term>
+                    <Term k="discovery">{t("Ano", "Year")}</Term>
                   </span>
                 </div>
                 {rows.slice(first, first + size).map((p, i) => (
@@ -338,7 +391,9 @@ export const Catalog = memo(function Catalog({
                     <span>
                       {p.pl_name}
                       {(kics[p.hostname] || research[p.pl_name]) && (
-                        <Activity aria-label="Curva disponível" />
+                        <Activity
+                          aria-label={t("Curva disponível", "Curve available")}
+                        />
                       )}
                     </span>
                     <span>{p.sy_dist === null ? "—" : num(p.sy_dist)}</span>
@@ -347,18 +402,26 @@ export const Catalog = memo(function Catalog({
                 ))}
                 <div className="pager">
                   <span aria-live="polite">
-                    {first + 1}–{Math.min(first + size, rows.length)} de{" "}
-                    {num(rows.length)}
+                    {t(
+                      <>
+                        {first + 1}–{Math.min(first + size, rows.length)} de{" "}
+                        {num(rows.length)}
+                      </>,
+                      <>
+                        {first + 1}–{Math.min(first + size, rows.length)} of{" "}
+                        {num(rows.length)}
+                      </>,
+                    )}
                   </span>
                   <button
-                    aria-label="Página anterior"
+                    aria-label={t("Página anterior", "Previous page")}
                     disabled={!first}
                     onClick={() => select(first - size)}
                   >
                     <ChevronLeft />
                   </button>
                   <button
-                    aria-label="Próxima página"
+                    aria-label={t("Próxima página", "Next page")}
                     disabled={first + size >= rows.length}
                     onClick={() => select(first + size)}
                   >
@@ -371,8 +434,10 @@ export const Catalog = memo(function Catalog({
           ) : (
             <div role="status">
               <p>
-                Nenhum planeta encontrado. A busca por KIC cobre apenas as
-                estrelas locais.
+                {t(
+                  "Nenhum planeta encontrado. A busca por KIC cobre apenas as estrelas locais.",
+                  "No planet found. The KIC search covers only the local stars.",
+                )}
               </p>
               <button
                 onClick={() => {
@@ -382,14 +447,15 @@ export const Catalog = memo(function Catalog({
                   select(0);
                 }}
               >
-                Limpar filtros
+                {t("Limpar filtros", "Clear filters")}
               </button>
             </div>
           )}
           <p>
-            Os valores vêm da tabela PS. Campos sem medição aparecem com um
-            traço. A órbita no laboratório segue o catálogo KOI DR25, que pode
-            usar outra solução.
+            {t(
+              "Os valores vêm da tabela PS. Campos sem medição aparecem com um traço. A órbita no laboratório segue o catálogo KOI DR25, que pode usar outra solução.",
+              "The values come from the PS table. Fields with no measurement show a dash. The orbit in the lab follows the KOI DR25 catalog, which may use another solution.",
+            )}
           </p>
         </>
       )}

@@ -1,3 +1,4 @@
+import { locale, say, t as tr } from "./i18n";
 import { merge, useWatch } from "./Monitor";
 import { Discoveries } from "./Discoveries";
 import { go, Part } from "./routes";
@@ -77,28 +78,34 @@ type Curve = {
   sha256: string;
 };
 const groups: Record<string, string> = {
-  tess: "TESS · Setor 1",
-  watch: "TESS · Monitoramento",
-  planet: "Kepler · Confirmados",
-  false: "Kepler · Falsos positivos",
-  control: "Kepler · Controles",
+  tess: tr("TESS · Setor 1", "TESS · Sector 1"),
+  watch: tr("TESS · Monitoramento", "TESS · Monitoring"),
+  planet: tr("Kepler · Confirmados", "Kepler · Confirmed"),
+  false: tr("Kepler · Falsos positivos", "Kepler · False positives"),
+  control: tr("Kepler · Controles", "Kepler · Controls"),
 };
 const splits: Record<string, string> = {
-  train: "Treino",
-  validation: "Validação",
-  test: "Teste",
-  external: "Externo",
+  train: tr("Treino", "Training"),
+  validation: tr("Validação", "Validation"),
+  test: tr("Teste", "Test"),
+  external: tr("Externo", "External"),
 };
 const fmt = (n: number, d = 3) =>
-  n.toLocaleString("pt-BR", { maximumFractionDigits: d });
+  n.toLocaleString(locale, { maximumFractionDigits: d });
 const name = (r: Row) =>
   r.label.name ||
   r.label.kepler_name ||
   r.label.kepoi_name ||
-  (r.group === "watch" ? "Alvo monitorado" : "Controle");
+  (r.group === "watch"
+    ? tr("Alvo monitorado", "Monitored target")
+    : tr("Controle", "Control"));
 const ident = (r: Row) =>
   r.id.startsWith("TIC") ? r.id.replace("TIC", "TIC ") : "KIC " + r.id;
-const views = ["Série temporal", "Órbita completa", "Trânsito ampliado"];
+const views = [
+  tr("Série temporal", "Time series"),
+  tr("Órbita completa", "Full orbit"),
+  tr("Trânsito ampliado", "Transit close-up"),
+];
 
 function Signal({
   curve,
@@ -135,7 +142,11 @@ function Signal({
         })
         .filter(([x]) => x >= 0 && x <= 1);
       if (!points.length) {
-        g.fillText("Sem cobertura nesta janela", 10, 30);
+        g.fillText(
+          tr("Sem cobertura nesta janela", "No coverage in this window"),
+          10,
+          30,
+        );
         return;
       }
       const y = points.map((a) => a[1]),
@@ -180,7 +191,9 @@ function Signal({
   return (
     <canvas
       role="img"
-      aria-label={views[view] + " em partes por milhão"}
+      aria-label={
+        views[view] + tr(" em partes por milhão", " in parts per million")
+      }
       ref={ref}
     />
   );
@@ -188,28 +201,48 @@ function Signal({
 function Metrics({ report: r }: { report: Report }) {
   return (
     <details className="metrics">
-      <summary>Como os modelos se saíram no teste? · Versão 1</summary>
+      <summary>
+        {tr(
+          "Como os modelos se saíram no teste? · Versão 1",
+          "How did the models do in the test? · Version 1",
+        )}
+      </summary>
       <p>
-        Treino em {r.train_ids.length} <Term k="event">eventos</Term> e
-        validação em {r.validation.n}. O teste mede a classificação de{" "}
-        {r.test.n} <Term k="event">eventos</Term> associados ao catálogo por
-        período e época entre os cinco picos. Os <Term k="event">eventos</Term>{" "}
-        perdidos antes desta etapa ficam fora dessas métricas.
+        {tr(
+          <>
+            Treino em {r.train_ids.length} <Term k="event">eventos</Term> e
+            validação em {r.validation.n}. O teste mede a classificação de{" "}
+            {r.test.n} <Term k="event">eventos</Term> associados ao catálogo por
+            período e época entre os cinco picos. Os{" "}
+            <Term k="event">eventos</Term> perdidos antes desta etapa ficam fora
+            dessas métricas.
+          </>,
+          <>
+            Training on {r.train_ids.length} <Term k="event">events</Term> and
+            validation on {r.validation.n}. The test measures the classification
+            of {r.test.n} <Term k="event">events</Term> matched to the catalog
+            by period and epoch among the five peaks.{" "}
+            <Term k="event">Events</Term> lost before this step are left out of
+            these metrics.
+          </>,
+        )}
       </p>
       <table>
         <thead>
           <tr>
             <th>
-              <Term k="model">Modelo</Term>
+              <Term k="model">{tr("Modelo", "Model")}</Term>
             </th>
             <th>
-              <Term k="recovery">Acertos em planetas</Term>
+              <Term k="recovery">
+                {tr("Acertos em planetas", "Planets identified")}
+              </Term>
             </th>
             <th>
-              <Term k="alarm">Falsos alarmes</Term>
+              <Term k="alarm">{tr("Falsos alarmes", "False alarms")}</Term>
             </th>
             <th>
-              <Term k="precision">Precisão</Term>
+              <Term k="precision">{tr("Precisão", "Precision")}</Term>
             </th>
           </tr>
         </thead>
@@ -232,21 +265,44 @@ function Metrics({ report: r }: { report: Report }) {
         </tbody>
       </table>
       <p>
-        A rede convolucional (CNN) aceitou {r.test.CNN.fp} dos{" "}
-        {r.test.CNN.fp + r.test.CNN.tn} falsos positivos. A floresta aleatória
-        (RF) aceitou {r.test.RF.fp}. Os escores são experimentais e não
-        representam probabilidades. A avaliação usa apenas Kepler. Os controles
-        sem registro KOI e as curvas TESS ficam fora do treino supervisionado e
-        das métricas.
+        {tr(
+          <>
+            A rede convolucional (CNN) aceitou {r.test.CNN.fp} dos{" "}
+            {r.test.CNN.fp + r.test.CNN.tn} falsos positivos. A floresta
+            aleatória (RF) aceitou {r.test.RF.fp}. Os escores são experimentais
+            e não representam probabilidades. A avaliação usa apenas Kepler. Os
+            controles sem registro KOI e as curvas TESS ficam fora do treino
+            supervisionado e das métricas.
+          </>,
+          <>
+            The convolutional network (CNN) accepted {r.test.CNN.fp} of the{" "}
+            {r.test.CNN.fp + r.test.CNN.tn} false positives. The random forest
+            (RF) accepted {r.test.RF.fp}. The scores are experimental and are
+            not probabilities. The evaluation uses Kepler only. Controls with no
+            KOI record and TESS curves are left out of supervised training and
+            of the metrics.
+          </>,
+        )}
       </p>
       <p>
-        No lote completo, o BLS associou 67 dos 102 planetas à época e ao
-        período de referência. Em 8 dos 30 controles, o pico principal teve ao
-        menos três <Term k="event">eventos</Term> e sinal/ruído ≥ 7. Ainda não
-        sabemos a origem desses sinais.
+        {tr(
+          <>
+            No lote completo, o BLS associou 67 dos 102 planetas à época e ao
+            período de referência. Em 8 dos 30 controles, o pico principal teve
+            ao menos três <Term k="event">eventos</Term> e sinal/ruído ≥ 7.
+            Ainda não sabemos a origem desses sinais.
+          </>,
+          <>
+            In the full batch, BLS matched 67 of the 102 planets to the
+            reference epoch and period. In 8 of the 30 controls, the main peak
+            had at least three <Term k="event">events</Term> and a
+            signal-to-noise ratio ≥ 7. We do not know the origin of these
+            signals yet.
+          </>,
+        )}
       </p>
       <a href="./research/scores.json" download>
-        Baixar relatório completo
+        {tr("Baixar relatório completo", "Download full report")}
       </a>
     </details>
   );
@@ -294,7 +350,8 @@ export const Research = memo(function Research() {
         setData({ rows: [...t, ...k].filter((r) => r.info), peaks, report });
       })
       .catch(() => {
-        if (!ctrl.signal.aborted) fail("Falha ao carregar o lote.");
+        if (!ctrl.signal.aborted)
+          fail(tr("Falha ao carregar o lote.", "Could not load the batch."));
       });
     return () => ctrl.abort();
   }, [attempt]);
@@ -324,7 +381,13 @@ export const Research = memo(function Research() {
         setCurve(v);
       })
       .catch(() => {
-        if (!c.signal.aborted) fail("Curva indisponível ou versão divergente.");
+        if (!c.signal.aborted)
+          fail(
+            tr(
+              "Curva indisponível ou versão divergente.",
+              "Curve unavailable or version mismatch.",
+            ),
+          );
       });
     return () => c.abort();
   }, [id, row, attempt]);
@@ -358,30 +421,53 @@ export const Research = memo(function Research() {
       <Part of="pesquisa">
         <section id="pesquisa" className="research">
           <small>
-            <i className="spectrum" /> Pesquisa &nbsp; / &nbsp; Kepler + TESS
+            {tr(
+              <>
+                <i className="spectrum" /> Pesquisa &nbsp; / &nbsp; Kepler +
+                TESS
+              </>,
+              <>
+                <i className="spectrum" /> Research &nbsp; / &nbsp; Kepler +
+                TESS
+              </>,
+            )}
           </small>
           <div className="row" style={{ flexWrap: "wrap" }}>
-            <h2>Observatório de sinais</h2>
+            <h2>{tr("Observatório de sinais", "Signal observatory")}</h2>
           </div>
           {error && (
             <button onClick={() => retry(attempt + 1)}>
-              {error} Tentar novamente
+              {tr(<>{error} Tentar novamente</>, <>{error} Try again</>)}
             </button>
           )}
-          {!data && !error && <p>Carregando observações…</p>}
+          {!data && !error && (
+            <p>{tr("Carregando observações…", "Loading observations…")}</p>
+          )}
           {data && row && peak && score && (
             <>
               <p>
-                {data.rows.length} curvas ·{" "}
-                {fmt(
-                  data.rows.reduce((n, item) => n + item.info.usable, 0),
-                  0,
-                )}{" "}
-                exposições reais · Busca independente do catálogo
+                {tr(
+                  <>
+                    {data.rows.length} curvas ·{" "}
+                    {fmt(
+                      data.rows.reduce((n, item) => n + item.info.usable, 0),
+                      0,
+                    )}{" "}
+                    exposições reais · Busca independente do catálogo
+                  </>,
+                  <>
+                    {data.rows.length} curves ·{" "}
+                    {fmt(
+                      data.rows.reduce((n, item) => n + item.info.usable, 0),
+                      0,
+                    )}{" "}
+                    real exposures · Search independent of the catalog
+                  </>,
+                )}
               </p>
               <div className="row pick">
                 <select
-                  aria-label="Missão e grupo"
+                  aria-label={tr("Missão e grupo", "Mission and group")}
                   value={row.group}
                   onChange={(e) => {
                     select(
@@ -399,7 +485,7 @@ export const Research = memo(function Research() {
                     ))}
                 </select>
                 <select
-                  aria-label="Estrela de pesquisa"
+                  aria-label={tr("Estrela de pesquisa", "Research star")}
                   value={id}
                   onChange={(e) => {
                     select(e.target.value);
@@ -420,7 +506,7 @@ export const Research = memo(function Research() {
                   <div className="row">
                     <h3>{name(row)}</h3>
                     <select
-                      aria-label="Vista do sinal"
+                      aria-label={tr("Vista do sinal", "Signal view")}
                       value={view}
                       onChange={(e) => setView(Number(e.target.value))}
                     >
@@ -434,13 +520,29 @@ export const Research = memo(function Research() {
                   <p>
                     {view ? (
                       <>
-                        <Term k="corrected">Fluxo corrigido (ppm)</Term> ·{" "}
-                        <Term k="phase">Horas desde o centro estimado</Term>
+                        <Term k="corrected">
+                          {tr("Fluxo corrigido (ppm)", "Corrected flux (ppm)")}
+                        </Term>{" "}
+                        ·{" "}
+                        <Term k="phase">
+                          {tr(
+                            "Horas desde o centro estimado",
+                            "Hours from the estimated center",
+                          )}
+                        </Term>
                       </>
                     ) : (
                       <>
-                        <Term k="flux">Fluxo normalizado (ppm)</Term> · Dias
-                        desde a primeira exposição válida
+                        {tr(
+                          <>
+                            <Term k="flux">Fluxo normalizado (ppm)</Term> · Dias
+                            desde a primeira exposição válida
+                          </>,
+                          <>
+                            <Term k="flux">Normalized flux (ppm)</Term> · Days
+                            since the first valid exposure
+                          </>,
+                        )}
                       </>
                     )}
                   </p>
@@ -448,81 +550,152 @@ export const Research = memo(function Research() {
                     <Signal curve={curve} peak={peak} view={view} />
                   ) : (
                     <div className="waiting">
-                      {error ? "Sem dados" : "Preparando curva…"}
+                      {error
+                        ? tr("Sem dados", "No data")
+                        : tr("Preparando curva…", "Preparing curve…")}
                     </div>
                   )}
                   <p>
-                    {ident(row)} · {fmt(row.info.usable, 0)}{" "}
-                    <Term k="exposure">exposições</Term> ·{" "}
-                    <Term k="cadence">
-                      {fmt(row.info.TIMEDEL * 1440, 2)} min
-                    </Term>{" "}
-                    · <Term k="bjd">{tess ? "BTJD" : "BKJD"}</Term>{" "}
-                    {curve?.sha256 === row.sha256 ? fmt(curve.time[0], 5) : "…"}{" "}
-                    no dia zero
+                    {tr(
+                      <>
+                        {ident(row)} · {fmt(row.info.usable, 0)}{" "}
+                        <Term k="exposure">exposições</Term> ·{" "}
+                        <Term k="cadence">
+                          {fmt(row.info.TIMEDEL * 1440, 2)} min
+                        </Term>{" "}
+                        · <Term k="bjd">{tess ? "BTJD" : "BKJD"}</Term>{" "}
+                        {curve?.sha256 === row.sha256
+                          ? fmt(curve.time[0], 5)
+                          : "…"}{" "}
+                        no dia zero
+                      </>,
+                      <>
+                        {ident(row)} · {fmt(row.info.usable, 0)}{" "}
+                        <Term k="exposure">exposures</Term> ·{" "}
+                        <Term k="cadence">
+                          {fmt(row.info.TIMEDEL * 1440, 2)} min
+                        </Term>{" "}
+                        · <Term k="bjd">{tess ? "BTJD" : "BKJD"}</Term>{" "}
+                        {curve?.sha256 === row.sha256
+                          ? fmt(curve.time[0], 5)
+                          : "…"}{" "}
+                        on day zero
+                      </>,
+                    )}
                   </p>
                 </div>
                 <div className="score">
                   <small>
-                    <Term k="peak">Pico principal</Term> · v1 ·{" "}
-                    {splits[row.split]}
+                    <Term k="peak">{tr("Pico principal", "Main peak")}</Term> ·
+                    v1 · {splits[row.split]}
                   </small>
-                  <h3>{fmt(peak.period, 6)} dias</h3>
+                  <h3>
+                    {tr(
+                      <>{fmt(peak.period, 6)} dias</>,
+                      <>{fmt(peak.period, 6)} days</>,
+                    )}
+                  </h3>
                   <p>
-                    {peak.events} <Term k="event">eventos</Term> ·{" "}
-                    <Term k="snr">S/R</Term> {fmt(peak.snr, 1)}
+                    {peak.events}{" "}
+                    <Term k="event">{tr("eventos", "events")}</Term> ·{" "}
+                    <Term k="snr">{tr("S/R", "S/N")}</Term> {fmt(peak.snr, 1)}
                   </p>
                   <p>
                     {period
-                      ? "Período de referência de " + fmt(period, 6) + " dias. "
+                      ? tr(
+                          "Período de referência de ",
+                          "Reference period of ",
+                        ) +
+                        fmt(period, 6) +
+                        tr(" dias. ", " days. ")
                       : tess
-                        ? "Sem período de referência associado. "
-                        : "Controle sem registro no KOI DR25. "}
+                        ? tr(
+                            "Sem período de referência associado. ",
+                            "No matching reference period. ",
+                          )
+                        : tr(
+                            "Controle sem registro no KOI DR25. ",
+                            "Control with no record in KOI DR25. ",
+                          )}
                     {tess
-                      ? "Aplicação exploratória em outra missão."
+                      ? tr(
+                          "Aplicação exploratória em outra missão.",
+                          "Exploratory use on another mission.",
+                        )
                       : score.rank
-                        ? "Associação com o catálogo no pico " +
+                        ? tr(
+                            "Associação com o catálogo no pico ",
+                            "Matched to the catalog at peak ",
+                          ) +
                           score.rank +
                           "."
                         : row.group !== "control"
-                          ? "Sem associação entre os cinco picos."
+                          ? tr(
+                              "Sem associação entre os cinco picos.",
+                              "No match among the five peaks.",
+                            )
                           : ""}
                   </p>
                   <div className="row">
                     <span>
-                      <Term k="trees">Floresta aleatória</Term>
+                      <Term k="trees">
+                        {tr("Floresta aleatória", "Random forest")}
+                      </Term>
                     </span>
                     <strong>{fmt(score.score.RF)}</strong>
                   </div>
                   <div className="row">
                     <span>
-                      <Term k="cnn">Rede convolucional</Term>
+                      <Term k="cnn">
+                        {tr("Rede convolucional", "Convolutional network")}
+                      </Term>
                     </span>
                     <strong>{fmt(score.score.CNN)}</strong>
                   </div>
                   <p>
-                    Pontuações do primeiro pico, sem calibração.{" "}
-                    {peak.alerts.join(" · ")}
-                    {row.group === "false" &&
-                      row.label.koi_fpflag_ss === "1" && (
-                        <>
-                          <br />
-                          <Term k="dr25">Catálogo DR25</Term> ·{" "}
-                          <Term k="eclipse">Indício de eclipse estelar</Term>.
-                        </>
-                      )}
+                    {tr(
+                      <>
+                        Pontuações do primeiro pico, sem calibração.{" "}
+                        {peak.alerts.join(" · ")}
+                        {row.group === "false" &&
+                          row.label.koi_fpflag_ss === "1" && (
+                            <>
+                              <br />
+                              <Term k="dr25">Catálogo DR25</Term> ·{" "}
+                              <Term k="eclipse">
+                                Indício de eclipse estelar
+                              </Term>
+                              .
+                            </>
+                          )}
+                      </>,
+                      <>
+                        Scores for the first peak, not calibrated.{" "}
+                        {peak.alerts.map(say).join(" · ")}{" "}
+                        {row.group === "false" &&
+                          row.label.koi_fpflag_ss === "1" && (
+                            <>
+                              <br />
+                              <Term k="dr25">DR25 catalog</Term> ·{" "}
+                              <Term k="eclipse">Sign of a stellar eclipse</Term>
+                              .
+                            </>
+                          )}
+                      </>,
+                    )}
                   </p>
                 </div>
               </div>
               <div className="row links">
                 <a href={row.info.url}>
-                  FITS original · MAST <ArrowUpRight />
+                  {tr("FITS original · MAST", "Original FITS · MAST")}{" "}
+                  <ArrowUpRight />
                 </a>
                 <button
                   onClick={download}
                   disabled={curve?.sha256 !== row.sha256}
                 >
-                  <Download /> Baixar análise
+                  <Download /> {tr("Baixar análise", "Download analysis")}
                 </button>
               </div>
               <Metrics report={data.report} />
@@ -540,9 +713,11 @@ export const Research = memo(function Research() {
       ) : (
         <section className="discoveries">
           {error ? (
-            <button onClick={() => retry(attempt + 1)}>Recarregar fila</button>
+            <button onClick={() => retry(attempt + 1)}>
+              {tr("Recarregar fila", "Reload queue")}
+            </button>
           ) : (
-            "Preparando fila…"
+            tr("Preparando fila…", "Preparing queue…")
           )}
         </section>
       )}

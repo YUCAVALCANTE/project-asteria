@@ -1,3 +1,4 @@
+import { locale, say, t } from "./i18n";
 import { MultiSector, useMulti } from "./MultiSector";
 import { Dossier } from "./Dossier";
 import { Growth } from "./Growth";
@@ -28,12 +29,12 @@ import { Term } from "./Help";
 import "./discoveries.css";
 
 const fmt = (n: number, d = 3) =>
-  n.toLocaleString("pt-BR", { maximumFractionDigits: d });
+  n.toLocaleString(locale, { maximumFractionDigits: d });
 const splits: Record<string, string> = {
-  train: "Treino",
-  validation: "Validação",
-  test: "Teste",
-  external: "Externo",
+  train: t("Treino", "Training"),
+  validation: t("Validação", "Validation"),
+  test: t("Teste", "Test"),
+  external: t("Externo", "External"),
 };
 const ident = (i: SignalItem) =>
   i.row.id.startsWith("TIC")
@@ -43,11 +44,11 @@ const mission = (i: SignalItem) =>
   i.row.id.startsWith("TIC") ? "TESS" : "Kepler";
 const clean = (s: string) => s.toLowerCase().replace(/[\s-]/g, "");
 const reference: Record<string, string> = {
-  planet: "Planeta catalogado",
-  false: "Falso positivo",
-  control: "Controle",
-  tess: "Referência TESS",
-  watch: "Monitoramento",
+  planet: t("Planeta catalogado", "Cataloged planet"),
+  false: t("Falso positivo", "False positive"),
+  control: t("Controle", "Control"),
+  tess: t("Referência TESS", "TESS reference"),
+  watch: t("Monitoramento", "Monitoring"),
 };
 const size = 6;
 function load() {
@@ -160,10 +161,21 @@ export const Discoveries = memo(function Discoveries({
       update(entries);
       warn("");
       edit({ ...drafts, [i.key]: "" });
-      notify(ident(i) + " · " + next + " · Revisão salva neste navegador.");
+      notify(
+        ident(i) +
+          " · " +
+          next +
+          t(
+            " · Revisão salva neste navegador.",
+            " · Review saved in this browser.",
+          ),
+      );
     } catch {
       warn(
-        "Não foi possível salvar. Verifique o armazenamento do navegador. A nota continua no formulário.",
+        t(
+          "Não foi possível salvar. Verifique o armazenamento do navegador. A nota continua no formulário.",
+          "Could not save. Check the browser storage. The note is still in the form.",
+        ),
       );
     }
   }
@@ -206,7 +218,9 @@ export const Discoveries = memo(function Discoveries({
       >
         <option value="">{label}</option>
         {values.map((v) => (
-          <option key={v}>{v}</option>
+          <option key={v} value={v}>
+            {say(v)}
+          </option>
         ))}
       </select>
     );
@@ -216,10 +230,17 @@ export const Discoveries = memo(function Discoveries({
       <Part of="descobertas">
         <section id="descobertas" className="discoveries">
           <small>
-            <i className="spectrum" /> Etapa 05 · Observações reais
+            {t(
+              <>
+                <i className="spectrum" /> Etapa 05 · Observações reais
+              </>,
+              <>
+                <i className="spectrum" /> Stage 05 · Real observations
+              </>,
+            )}
           </small>
           <div className="row">
-            <h2>Central de descobertas</h2>
+            <h2>{t("Central de descobertas", "Discovery hub")}</h2>
             <button
               onClick={download}
               disabled={!watch || !log || all.length !== data.rows.length}
@@ -227,21 +248,39 @@ export const Discoveries = memo(function Discoveries({
               <Download />
               {!watch
                 ? failed
-                  ? "Monitor indisponível"
-                  : "Carregando fila completa…"
-                : "Exportar fila e histórico"}
+                  ? t("Monitor indisponível", "Monitor unavailable")
+                  : t("Carregando fila completa…", "Loading full queue…")
+                : t("Exportar fila e histórico", "Export queue and history")}
             </button>
           </div>
           <p>
-            <Term k="queue">Fila de sinais</Term> · {items.length} curvas · Um{" "}
-            <Term k="peak">pico principal</Term> por curva. A classificação
-            automática é experimental. Nenhum sinal desta fila constitui uma
-            nova confirmação.
+            {t(
+              <>
+                <Term k="queue">Fila de sinais</Term> · {items.length} curvas ·
+                Um <Term k="peak">pico principal</Term> por curva. A
+                classificação automática é experimental. Nenhum sinal desta fila
+                constitui uma nova confirmação.
+              </>,
+              <>
+                <Term k="queue">Signal queue</Term> · {items.length} curves ·
+                One <Term k="peak">main peak</Term> per curve. The automatic
+                classification is experimental. No signal in this queue is a new
+                confirmation.
+              </>,
+            )}
           </p>
           {all.length !== data.rows.length && (
             <p role="alert">
-              {data.rows.length - all.length} registros sem correspondência
-              entre curva, pico e pontuações foram omitidos.
+              {t(
+                <>
+                  {data.rows.length - all.length} registros sem correspondência
+                  entre curva, pico e pontuações foram omitidos.
+                </>,
+                <>
+                  {data.rows.length - all.length} records with no match between
+                  curve, peak and scores were left out.
+                </>,
+              )}
             </p>
           )}
           <div className="switches batches">
@@ -252,7 +291,7 @@ export const Discoveries = memo(function Discoveries({
                 clear();
               }}
             >
-              Lote inicial
+              {t("Lote inicial", "Initial batch")}
             </button>
             <button
               disabled={!watch}
@@ -262,7 +301,7 @@ export const Discoveries = memo(function Discoveries({
                 clear();
               }}
             >
-              Coletas TESS
+              {t("Coletas TESS", "TESS collections")}
             </button>
           </div>
           <div className="counts">
@@ -275,7 +314,7 @@ export const Discoveries = memo(function Discoveries({
                   reset();
                 }}
               >
-                <span>{v || "Todos"}</span>
+                <span>{v ? say(v) : t("Todos", "All")}</span>
                 <strong>
                   {v
                     ? log
@@ -289,49 +328,67 @@ export const Discoveries = memo(function Discoveries({
           <div className="qfilters">
             <input
               type="search"
-              placeholder="Nome, KIC ou TIC"
-              aria-label="Buscar sinal"
+              placeholder={t("Nome, KIC ou TIC", "Name, KIC or TIC")}
+              aria-label={t("Buscar sinal", "Search signal")}
               value={query}
               onChange={(e) => {
                 search(e.target.value);
                 reset();
               }}
             />
-            {select("Missão", scope, filter, ["Kepler", "TESS"])}
-            {select("Amostra", split, group, Object.values(splits))}
-            {select("Referência", source, refine, Object.values(reference))}
-            {select("Prioridade", priority, rank, priorities)}
-            {select("Classificação", kind, classify, categories)}
-            <button onClick={clear}>Redefinir filtros</button>
+            {select(t("Missão", "Mission"), scope, filter, ["Kepler", "TESS"])}
+            {select(
+              t("Amostra", "Sample"),
+              split,
+              group,
+              Object.values(splits),
+            )}
+            {select(
+              t("Referência", "Reference"),
+              source,
+              refine,
+              Object.values(reference),
+            )}
+            {select(t("Prioridade", "Priority"), priority, rank, priorities)}
+            {select(
+              t("Classificação", "Classification"),
+              kind,
+              classify,
+              categories,
+            )}
+            <button onClick={clear}>
+              {t("Redefinir filtros", "Reset filters")}
+            </button>
           </div>
           <details>
-            <summary>Como ordenamos os sinais?</summary>
+            <summary>
+              {t("Como ordenamos os sinais?", "How do we sort the signals?")}
+            </summary>
             <p>
-              O BLS, a floresta aleatória e a rede convolucional usam os limites
-              da validação v1. A prioridade alta exige três ou mais passagens,
-              três resultados acima ou iguais aos limites e nenhum alerta. A
-              média exige pelo menos três passagens e dois resultados favoráveis
-              nos demais casos. Os outros sinais recebem prioridade baixa.
+              {t(
+                "O BLS, a floresta aleatória e a rede convolucional usam os limites da validação v1. A prioridade alta exige três ou mais passagens, três resultados acima ou iguais aos limites e nenhum alerta. A média exige pelo menos três passagens e dois resultados favoráveis nos demais casos. Os outros sinais recebem prioridade baixa.",
+                "BLS, the random forest and the convolutional network use the v1 validation thresholds. High priority requires three or more passages, three results at or above the thresholds and no alerts. Medium requires at least three passages and two favorable results in the remaining cases. All other signals get low priority.",
+              )}
             </p>
             <p>
-              Primeiro verificamos se faltam passagens. Depois procuramos
-              alertas de eclipse. Sem alertas, separamos sinais com três, dois
-              ou menos resultados favoráveis. Desempatamos por concordância,
-              sinal sobre ruído e identificador. Catálogo e revisão humana ficam
-              fora do cálculo.
+              {t(
+                "Primeiro verificamos se faltam passagens. Depois procuramos alertas de eclipse. Sem alertas, separamos sinais com três, dois ou menos resultados favoráveis. Desempatamos por concordância, sinal sobre ruído e identificador. Catálogo e revisão humana ficam fora do cálculo.",
+                "First we check whether passages are missing. Then we look for eclipse alerts. Without alerts, we separate signals with three, two or fewer favorable results. We break ties by agreement, signal-to-noise and identifier. The catalog and human review are left out of the calculation.",
+              )}
             </p>
             <p>
-              O lote inclui estrelas já conhecidas. Use Amostra para separar
-              treino, validação, teste e TESS externo. Os controles mantêm a
-              divisão do lote e ficaram fora do treino supervisionado. A
-              aplicação no TESS é exploratória. A versão 2 tem avaliação
-              separada.
+              {t(
+                "O lote inclui estrelas já conhecidas. Use Amostra para separar treino, validação, teste e TESS externo. Os controles mantêm a divisão do lote e ficaram fora do treino supervisionado. A aplicação no TESS é exploratória. A versão 2 tem avaliação separada.",
+                "The batch includes known stars. Use Sample to separate training, validation, test and external TESS. Controls keep the batch split and were left out of supervised training. Use on TESS is exploratory. Version 2 has a separate evaluation.",
+              )}
             </p>
           </details>
           {log === null && (
             <p role="alert">
-              Histórico local inacessível. A gravação está bloqueada para
-              preservar os registros.
+              {t(
+                "Histórico local inacessível. A gravação está bloqueada para preservar os registros.",
+                "Local history unavailable. Saving is blocked to protect the records.",
+              )}
             </p>
           )}
           {warning && <p role="alert">{warning}</p>}
@@ -340,9 +397,9 @@ export const Discoveries = memo(function Discoveries({
             <div className="queuegrid">
               <div>
                 <div className="qrow qlabels">
-                  <Term k="ids">Identificador</Term>
-                  <Term k="period">Período</Term>
-                  <Term k="priority">Prioridade</Term>
+                  <Term k="ids">{t("Identificador", "Identifier")}</Term>
+                  <Term k="period">{t("Período", "Period")}</Term>
+                  <Term k="priority">{t("Prioridade", "Priority")}</Term>
                 </div>
                 {rows.map((i) => (
                   <button
@@ -362,21 +419,34 @@ export const Discoveries = memo(function Discoveries({
                       </small>
                     </span>
                     <span>
-                      {fmt(i.p.period)} d<small>{i.p.events} passagens</small>
+                      {fmt(i.p.period)} d
+                      <small>
+                        {t(
+                          <>{i.p.events} passagens</>,
+                          <>{i.p.events} passages</>,
+                        )}
+                      </small>
                     </span>
                     <span>
                       <i className={"qdot p" + i.priority} />
-                      {priorities[i.priority]}
-                      <small>{log ? state(i) : "—"}</small>
+                      {say(priorities[i.priority])}
+                      <small>{log ? say(state(i)) : "—"}</small>
                     </span>
                   </button>
                 ))}
                 <div className="qpager mono">
                   <span>
-                    {first + 1}–{first + rows.length} de {matches.length}
+                    {t(
+                      <>
+                        {first + 1}–{first + rows.length} de {matches.length}
+                      </>,
+                      <>
+                        {first + 1}–{first + rows.length} of {matches.length}
+                      </>,
+                    )}
                   </span>
                   <button
-                    aria-label="Sinais anteriores"
+                    aria-label={t("Sinais anteriores", "Previous signals")}
                     disabled={!first}
                     onClick={() => {
                       page(first - size);
@@ -386,7 +456,7 @@ export const Discoveries = memo(function Discoveries({
                     <ChevronLeft />
                   </button>
                   <button
-                    aria-label="Próximos sinais"
+                    aria-label={t("Próximos sinais", "Next signals")}
                     disabled={first + size >= matches.length}
                     onClick={() => {
                       page(first + size);
@@ -412,8 +482,13 @@ export const Discoveries = memo(function Discoveries({
             </div>
           ) : (
             <p>
-              Nenhum sinal corresponde a esses filtros.{" "}
-              <button onClick={clear}>Ver todos os sinais</button>
+              {t(
+                "Nenhum sinal corresponde a esses filtros.",
+                "No signal matches these filters.",
+              )}{" "}
+              <button onClick={clear}>
+                {t("Ver todos os sinais", "See all signals")}
+              </button>
             </p>
           )}
         </section>
@@ -467,46 +542,65 @@ function Review({
       <small>
         {ident(item)} · {mission(item)} · {splits[row.split]}
       </small>
-      <h3>{categories[category]}</h3>
+      <h3>{say(categories[category])}</h3>
       <p>
-        <Term k="catalog">Referência do alvo</Term> · {reference[row.group]}{" "}
-        {label ? "· " + label : ""}
+        <Term k="catalog">{t("Referência do alvo", "Target reference")}</Term> ·{" "}
+        {reference[row.group]} {label ? "· " + label : ""}
       </p>
       <p>
-        <Term k="agreement">Concordância</Term> de {votes} em 3 ·{" "}
-        <Term k="event">{p.events} passagens</Term> ·{" "}
-        <Term k="depth">{fmt(p.depth * 1e6, 1)} ppm</Term>
+        {t(
+          <>
+            <Term k="agreement">Concordância</Term> de {votes} em 3 ·{" "}
+            <Term k="event">{p.events} passagens</Term> ·{" "}
+            <Term k="depth">{fmt(p.depth * 1e6, 1)} ppm</Term>
+          </>,
+          <>
+            <Term k="agreement">Agreement</Term> of {votes} out of 3 ·{" "}
+            <Term k="event">{p.events} passages</Term> ·{" "}
+            <Term k="depth">{fmt(p.depth * 1e6, 1)} ppm</Term>
+          </>,
+        )}
       </p>
       {p.alerts.map((a) => (
         <p key={a}>
-          <Term k={a.includes("par/") ? "odd" : "secondary"}>{a}</Term>
+          <Term k={a.includes("par/") ? "odd" : "secondary"}>{say(a)}</Term>
         </p>
       ))}
       <details>
-        <summary>Evidências e referência · v1</summary>
+        <summary>
+          {t("Evidências e referência · v1", "Evidence and reference · v1")}
+        </summary>
         {methods.map((k, i) => (
           <p key={k}>
             <Term k={i === 0 ? "bls" : i === 1 ? "trees" : "cnn"}>{k}</Term>{" "}
-            {fmt(s[k], 5)} · <Term k="threshold">limiar</Term>{" "}
+            {fmt(s[k], 5)} ·{" "}
+            <Term k="threshold">{t("limiar", "threshold")}</Term>{" "}
             {fmt(thresholds[k], 5)} ·{" "}
             {s[k] >= thresholds[k] ? "atingido" : "abaixo"}
           </p>
         ))}
         <p>
-          <Term k="epoch">Época</Term> {fmt(p.epoch, 6)}{" "}
+          <Term k="epoch">{t("Época", "Epoch")}</Term> {fmt(p.epoch, 6)}{" "}
           <Term k="bjd">{mission(item) === "TESS" ? "BTJD" : "BKJD"}</Term> ·{" "}
-          <Term k="duration">Duração</Term> {fmt(p.duration * 24)} h
+          <Term k="duration">{t("Duração", "Duration")}</Term>{" "}
+          {fmt(p.duration * 24)} h
         </p>
         <p>
-          A referência pode corresponder a outro pico. Consulte a associação na
-          curva.
+          {t(
+            "A referência pode corresponder a outro pico. Consulte a associação na curva.",
+            "The reference may correspond to another peak. Check the match on the curve.",
+          )}
         </p>
-        <a href={row.info.url}>Fonte original · MAST</a>
+        <a href={row.info.url}>
+          {t("Fonte original · MAST", "Original source · MAST")}
+        </a>
       </details>
       <div className="caseactions">
-        <a href={"#investigacao/" + row.id}>Abrir dossiê</a>
+        <a href={"#investigacao/" + row.id}>
+          {t("Abrir dossiê", "Open dossier")}
+        </a>
         <button onClick={() => inspect(row.id)}>
-          Examinar curva <ArrowUpRight />
+          {t("Examinar curva", "Examine curve")} <ArrowUpRight />
         </button>
       </div>
       <form
@@ -515,22 +609,27 @@ function Review({
           save(next);
         }}
       >
-        <Term k="review">Revisão humana</Term>
+        <Term k="review">{t("Revisão humana", "Human review")}</Term>
         <textarea
-          aria-label="Nota de revisão"
+          aria-label={t("Nota de revisão", "Review note")}
           maxLength={1500}
-          placeholder="Registre o que observou…"
+          placeholder={t(
+            "Registre o que observou…",
+            "Write down what you saw…",
+          )}
           value={draft}
           onChange={(e) => change(e.target.value)}
         />
         <div className="row">
           <select
-            aria-label="Decisão de revisão"
+            aria-label={t("Decisão de revisão", "Review decision")}
             value={next}
             onChange={(e) => set(e.target.value as Stage)}
           >
             {stages.map((v) => (
-              <option key={v}>{v}</option>
+              <option key={v} value={v}>
+                {say(v)}
+              </option>
             ))}
           </select>
           <button
@@ -540,27 +639,42 @@ function Review({
               (!draft.trim() && next === (history[0]?.status ?? stages[0]))
             }
           >
-            Salvar revisão
+            {t("Salvar revisão", "Save review")}
           </button>
         </div>
       </form>
       <details>
-        <summary>Histórico deste sinal ({history?.length ?? "—"})</summary>
+        <summary>
+          {t(
+            <>Histórico deste sinal ({history?.length ?? "—"})</>,
+            <>History of this signal ({history?.length ?? "—"})</>,
+          )}
+        </summary>
         {history?.length ? (
           history.map((e) => (
             <p key={e.at}>
-              {new Date(e.at).toLocaleString("pt-BR")} · {e.status}
+              {new Date(e.at).toLocaleString(locale)} · {say(e.status)}
               <br />
               {e.note}
             </p>
           ))
         ) : (
-          <p>Nenhuma revisão registrada.</p>
+          <p>{t("Nenhuma revisão registrada.", "No reviews recorded.")}</p>
         )}
       </details>
       <p>
-        {draft ? "Nota ainda não salva." : "Histórico local neste navegador."}{" "}
-        Exporte para manter uma cópia.
+        {t(
+          <>
+            {draft
+              ? "Nota ainda não salva."
+              : "Histórico local neste navegador."}{" "}
+            Exporte para manter uma cópia.
+          </>,
+          <>
+            {draft ? "Note not saved yet." : "Local history in this browser."}{" "}
+            Export to keep a copy.
+          </>,
+        )}
       </p>
     </>
   );

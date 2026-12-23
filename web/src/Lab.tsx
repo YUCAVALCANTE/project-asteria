@@ -1,3 +1,4 @@
+import { locale, say, t } from "./i18n";
 import { useEffect, useRef, useState } from "react";
 import {
   Play,
@@ -50,7 +51,7 @@ type Truth = {
   orbit: Params;
 };
 const fmt = (n: number, d = 2) =>
-  n.toLocaleString("pt-BR", {
+  n.toLocaleString(locale, {
     maximumFractionDigits: d,
     minimumFractionDigits: d,
   });
@@ -63,7 +64,10 @@ async function api<T>(route: string, params: object): Promise<T> {
   });
   if (!r.ok)
     throw Error(
-      "Não foi possível processar esta tentativa. Verifique o servidor local.",
+      t(
+        "Não foi possível processar esta tentativa. Verifique o servidor local.",
+        "Could not process this attempt. Check the local server.",
+      ),
     );
   return r.json();
 }
@@ -161,13 +165,19 @@ function Plot({
     <div className="plot">
       <canvas
         ref={ref}
-        aria-label="Fluxo em partes por milhão por dia"
+        aria-label={t(
+          "Fluxo em partes por milhão por dia",
+          "Flux in parts per million by day",
+        )}
         role="slider"
         tabIndex={0}
         aria-valuemin={1}
         aria-valuemax={times.length}
         aria-valuenow={cursor + 1}
-        aria-valuetext={`Dia ${fmt(times[cursor], 4)}, ${fmt(values[cursor], 1)} partes por milhão. Medição ${cursor + 1} de ${times.length}.`}
+        aria-valuetext={t(
+          `Dia ${fmt(times[cursor], 4)}, ${fmt(values[cursor], 1)} partes por milhão. Medição ${cursor + 1} de ${times.length}.`,
+          `Day ${fmt(times[cursor], 4)}, ${fmt(values[cursor], 1)} parts per million. Measurement ${cursor + 1} of ${times.length}.`,
+        )}
         onFocus={() => {
           seek(times[cursor]);
           setHover(cursor);
@@ -201,7 +211,14 @@ function Plot({
             left: Math.max(0, Math.min(width - 162, x(times[hover]) - 70)),
           }}
         >
-          Dia {fmt(times[hover])} · {fmt(values[hover], 0)} ppm
+          {t(
+            <>
+              Dia {fmt(times[hover])} · {fmt(values[hover], 0)} ppm
+            </>,
+            <>
+              Day {fmt(times[hover])} · {fmt(values[hover], 0)} ppm
+            </>,
+          )}
         </output>
       )}
     </div>
@@ -370,18 +387,26 @@ export function Lab({
       <div id="observacoes" className="row title">
         <div>
           <small>
-            <i className="spectrum" /> MISSÃO KEPLER &nbsp; / &nbsp; TRIMESTRE
-            02
+            {t(
+              <>
+                <i className="spectrum" /> MISSÃO KEPLER &nbsp; / &nbsp;
+                TRIMESTRE 02
+              </>,
+              <>
+                <i className="spectrum" /> KEPLER MISSION &nbsp; / &nbsp;
+                QUARTER 02
+              </>,
+            )}
           </small>
           <h2>
             {p.inject
-              ? "Simulação em " + targets[p.target]
-              : "Observações de " + targets[p.target]}
+              ? t("Simulação em ", "Simulation on ") + targets[p.target]
+              : t("Observações de ", "Observations of ") + targets[p.target]}
           </h2>
         </div>
         <select
           disabled={busy}
-          aria-label="Alvo"
+          aria-label={t("Alvo", "Target")}
           value={p.target}
           onChange={(e) => {
             reset(e.target.value);
@@ -396,11 +421,23 @@ export function Lab({
       </div>
       {p.inject && (
         <p className="warning">
-          {import.meta.env.MODE === "pages" &&
-            loading &&
-            "Carregando o simulador científico no navegador. A primeira abertura pode levar alguns minutos. "}
-          Simulação ativa · Um planeta virtual foi adicionado às observações
-          reais. Sinais da estrela podem interferir na recuperação.
+          {t(
+            <>
+              {import.meta.env.MODE === "pages" &&
+                loading &&
+                "Carregando o simulador científico no navegador. A primeira abertura pode levar alguns minutos. "}
+              Simulação ativa · Um planeta virtual foi adicionado às observações
+              reais. Sinais da estrela podem interferir na recuperação.
+            </>,
+            <>
+              {import.meta.env.MODE === "pages" &&
+                loading &&
+                "Loading the scientific simulator in your browser. The first time can take a few minutes. "}{" "}
+              Simulation on · A virtual planet was added to the real
+              observations. Signals from the star can interfere with the
+              recovery.
+            </>,
+          )}
         </p>
       )}
       {error && <p role="alert">{error}</p>}
@@ -408,47 +445,64 @@ export function Lab({
         <section className="chart">
           <div className="row">
             <h2>
-              <Term k="curve">Curva de luz</Term>
+              <Term k="curve">{t("Curva de luz", "Light curve")}</Term>
             </h2>
             <select
-              aria-label="Camada"
+              aria-label={t("Camada", "Layer")}
               value={mode}
               onChange={(e) => setMode(e.target.value as Mode)}
             >
-              <option value="base">Original</option>
-              {p.inject && <option value="raw">Com injeção</option>}
+              <option value="base">{t("Original", "Original")}</option>
+              {p.inject && (
+                <option value="raw">
+                  {t("Com injeção", "With injection")}
+                </option>
+              )}
               <option value="corrected">
-                {p.inject ? "Injeção corrigida" : "Fluxo corrigido"}
+                {p.inject
+                  ? t("Injeção corrigida", "Corrected injection")
+                  : t("Fluxo corrigido", "Corrected flux")}
               </option>
             </select>
           </div>
           <div className="legend">
-            <span>●</span> <Term k="ppm">Fluxo (ppm)</Term>{" "}
+            <span>●</span> <Term k="ppm">{t("Fluxo (ppm)", "Flux (ppm)")}</Term>{" "}
             {p.inject && mode !== "base" && (
               <>
-                <em>━</em> Injetado
+                {t(
+                  <>
+                    <em>━</em> Injetado
+                  </>,
+                  <>
+                    <em>━</em> Injected
+                  </>,
+                )}
               </>
             )}
             <aside>
-              <Term k="time">Tempo (dias)</Term>
+              <Term k="time">{t("Tempo (dias)", "Time (days)")}</Term>
             </aside>
           </div>
           {data ? (
             <Plot {...{ data, time, mode, seek }} />
           ) : (
             <div className="waiting">
-              {error ? "Curva indisponível" : "Preparando curva…"}
+              {error
+                ? t("Curva indisponível", "Curve unavailable")
+                : t("Preparando curva…", "Preparing curve…")}
             </div>
           )}
           <div className="row player">
             <button
-              aria-label={playing ? "Pausar" : "Reproduzir"}
+              aria-label={
+                playing ? t("Pausar", "Pause") : t("Reproduzir", "Play")
+              }
               onClick={() => play(!playing)}
             >
               {playing ? <Pause /> : <Play />}
             </button>
             <input
-              aria-label="Tempo em dias"
+              aria-label={t("Tempo em dias", "Time in days")}
               type="range"
               min="0"
               max={end}
@@ -456,7 +510,7 @@ export function Lab({
               value={time}
               onChange={(e) => seek(+e.target.value)}
             />
-            <strong>Dia {fmt(time)}</strong>
+            <strong>{t(<>Dia {fmt(time)}</>, <>Day {fmt(time)}</>)}</strong>
           </div>
         </section>
         {data ? (
@@ -466,23 +520,33 @@ export function Lab({
             p={!p.inject && catalogView ? catalogView : p}
           />
         ) : (
-          <section className="waiting">Calculando órbita…</section>
+          <section className="waiting">
+            {t("Calculando órbita…", "Calculating orbit…")}
+          </section>
         )}
       </div>
       {!p.inject ? (
         <section className="observed row">
           <div>
             <h2>
-              <Term k="bls">Busca de trânsitos</Term>
+              <Term k="bls">{t("Busca de trânsitos", "Transit search")}</Term>
             </h2>
             <p>
-              <Term k="flux">Fluxo observado</Term> · Sem injeção · Períodos de
-              1 a 30 dias
+              {t(
+                <>
+                  <Term k="flux">Fluxo observado</Term> · Sem injeção · Períodos
+                  de 1 a 30 dias
+                </>,
+                <>
+                  <Term k="flux">Observed flux</Term> · No injection · Periods
+                  from 1 to 30 days
+                </>,
+              )}
             </p>
           </div>
           <div className="row">
             <button disabled={busy} onClick={() => reset(p.target, true)}>
-              Simular um planeta
+              {t("Simular um planeta", "Simulate a planet")}
             </button>
             <button
               className="primary"
@@ -491,17 +555,17 @@ export function Lab({
             >
               {result ? <Download /> : <ScanSearch />}
               {busy
-                ? "Analisando…"
+                ? t("Analisando…", "Analyzing…")
                 : result
-                  ? "Exportar JSON"
-                  : "Analisar sinal"}
+                  ? t("Exportar JSON", "Export JSON")
+                  : t("Analisar sinal", "Analyze signal")}
             </button>
           </div>
         </section>
       ) : (
         <section className="controls">
           <div className="row">
-            <h2>Criar um planeta</h2>
+            <h2>{t("Criar um planeta", "Create a planet")}</h2>
             <button
               className="light"
               disabled={busy}
@@ -510,15 +574,22 @@ export function Lab({
                 seek(2);
               }}
             >
-              <RotateCcw /> Restaurar
+              <RotateCcw /> {t("Restaurar", "Reset")}
             </button>
           </div>
           <fieldset disabled={busy}>
-            {slider("radius", "Raio", "R⊕", 0.5, 8, 0.1)}
-            {slider("period", "Período", "d", 1, 30, 0.1)}
-            {slider("inclination", "Inclinação", "°", 75, 90, 0.1)}
+            {slider("radius", t("Raio", "Radius"), "R⊕", 0.5, 8, 0.1)}
+            {slider("period", t("Período", "Period"), "d", 1, 30, 0.1)}
+            {slider(
+              "inclination",
+              t("Inclinação", "Inclination"),
+              "°",
+              75,
+              90,
+              0.1,
+            )}
             <button onClick={() => reset(p.target)}>
-              Voltar aos dados reais
+              {t("Voltar aos dados reais", "Back to the real data")}
             </button>
             <button
               className="primary"
@@ -527,12 +598,12 @@ export function Lab({
             >
               {truth ? <Download /> : <ScanSearch />}
               {busy
-                ? "Processando…"
+                ? t("Processando…", "Processing…")
                 : truth
-                  ? "Exportar JSON"
+                  ? t("Exportar JSON", "Export JSON")
                   : result
-                    ? "Revelar resposta"
-                    : "Iniciar busca cega"}
+                    ? t("Revelar resposta", "Reveal answer")
+                    : t("Iniciar busca cega", "Start blind search")}
             </button>
           </fieldset>
         </section>
@@ -542,52 +613,99 @@ export function Lab({
           <section className="report">
             <h2>
               <Telescope />
-              {truth?.status ?? "Sinal em análise"}
+              {truth
+                ? say(truth.status)
+                : t("Sinal em análise", "Signal under analysis")}
             </h2>
             {peak && (
               <p>
-                <Term k="period">Período estimado</Term>{" "}
+                <Term k="period">
+                  {t("Período estimado", "Estimated period")}
+                </Term>{" "}
                 <strong>{fmt(peak.period, 5)} d</strong> · {peak.events}{" "}
-                <Term k="event">eventos</Term> · <Term k="snr">S/R</Term>{" "}
-                {fmt(peak.snr)} ·{" "}
-                {peak.alerts.join(" · ") || "Sem alertas de binária"}
+                <Term k="event">{t("eventos", "events")}</Term> ·{" "}
+                <Term k="snr">{t("S/R", "S/N")}</Term> {fmt(peak.snr)} ·{" "}
+                {peak.alerts.map(say).join(" · ") ||
+                  t("Sem alertas de binária", "No binary-star alerts")}
               </p>
             )}
             {!p.inject && ref && peak && (
               <p>
-                {ref.kepoi_name} · <Term k="period">Período catalogado</Term> de{" "}
-                {fmt(period, 6)} d.{" "}
-                {period < 1
-                  ? "Esse período fica abaixo da faixa pesquisada. O pico detectado pode ser um harmônico."
-                  : "Diferença de " +
-                    fmt(Math.abs(peak.period - period), 6) +
-                    " d."}{" "}
-                O resultado automático exige revisão.
+                {t(
+                  <>
+                    {ref.kepoi_name} ·{" "}
+                    <Term k="period">Período catalogado</Term> de{" "}
+                    {fmt(period, 6)} d.{" "}
+                    {period < 1
+                      ? "Esse período fica abaixo da faixa pesquisada. O pico detectado pode ser um harmônico."
+                      : "Diferença de " +
+                        fmt(Math.abs(peak.period - period), 6) +
+                        " d."}{" "}
+                    O resultado automático exige revisão.
+                  </>,
+                  <>
+                    {ref.kepoi_name} · <Term k="period">Cataloged period</Term>{" "}
+                    of {fmt(period, 6)} d.{" "}
+                    {period < 1
+                      ? "This period is below the range we searched. The detected peak may be a harmonic."
+                      : "Difference of " +
+                        fmt(Math.abs(peak.period - period), 6) +
+                        " d."}{" "}
+                    The automatic result needs review.
+                  </>,
+                )}
               </p>
             )}
             {truth && (
               <p>
-                Injetado com período de {fmt(truth.orbit.period)} d ·{" "}
-                {truth.observed} passagens amostradas.{" "}
-                {truth.rank && peak
-                  ? "Diferença de " +
-                    fmt(Math.abs(peak.period - truth.orbit.period), 5) +
-                    " d. "
-                  : ""}
-                {truth.status === "Sinal perdido"
-                  ? "Experimente aumentar o raio."
-                  : truth.status === "Cobertura insuficiente"
-                    ? "Reduza o período para observar mais passagens."
-                    : ""}
+                {t(
+                  <>
+                    Injetado com período de {fmt(truth.orbit.period)} d ·{" "}
+                    {truth.observed} passagens amostradas.{" "}
+                    {truth.rank && peak
+                      ? "Diferença de " +
+                        fmt(Math.abs(peak.period - truth.orbit.period), 5) +
+                        " d. "
+                      : ""}
+                    {truth.status === "Sinal perdido"
+                      ? "Experimente aumentar o raio."
+                      : truth.status === "Cobertura insuficiente"
+                        ? "Reduza o período para observar mais passagens."
+                        : ""}
+                  </>,
+                  <>
+                    Injected with a period of {fmt(truth.orbit.period)} d ·{" "}
+                    {truth.observed} sampled passages.{" "}
+                    {truth.rank && peak
+                      ? "Difference of " +
+                        fmt(Math.abs(peak.period - truth.orbit.period), 5) +
+                        " d. "
+                      : ""}
+                    {truth.status === "Sinal perdido"
+                      ? "Try a larger radius."
+                      : truth.status === "Cobertura insuficiente"
+                        ? "Reduce the period to observe more passages."
+                        : ""}
+                  </>,
+                )}
               </p>
             )}
             <details>
-              <summary>Ver picos do BLS</summary>
+              <summary>{t("Ver picos do BLS", "See BLS peaks")}</summary>
               {result.peaks.map((v, i) => (
                 <p key={i}>
-                  {i + 1} · {fmt(v.period, 5)} d · {fmt(v.depth * 1e6, 0)} ppm ·{" "}
-                  {v.events} <Term k="event">eventos</Term> ·{" "}
-                  <Term k="snr">S/R</Term> {fmt(v.snr)}
+                  {t(
+                    <>
+                      {i + 1} · {fmt(v.period, 5)} d · {fmt(v.depth * 1e6, 0)}{" "}
+                      ppm · {v.events} <Term k="event">eventos</Term> ·{" "}
+                      <Term k="snr">{t("S/R", "S/N")}</Term> {fmt(v.snr)}
+                    </>,
+                    <>
+                      {i + 1} · {fmt(v.period, 5)} d · {fmt(v.depth * 1e6, 0)}{" "}
+                      ppm · {v.events} <Term k="event">events</Term> ·{" "}
+                      <Term k="snr">S/N</Term> {fmt(v.snr)}
+                    </>,
+                  )}
                 </p>
               ))}
             </details>
@@ -598,19 +716,23 @@ export function Lab({
       {data && (
         <details className="table">
           <summary>
-            <Table2 /> {data.time.length} exposições utilizáveis
+            <Table2 />{" "}
+            {t(
+              <>{data.time.length} exposições utilizáveis</>,
+              <>{data.time.length} usable exposures</>,
+            )}
           </summary>
           <table>
             <thead>
               <tr>
                 <th>
-                  <Term k="time">Dia</Term>
+                  <Term k="time">{t("Dia", "Day")}</Term>
                 </th>
                 <th>
-                  <Term k="ppm">Fluxo (ppm)</Term>
+                  <Term k="ppm">{t("Fluxo (ppm)", "Flux (ppm)")}</Term>
                 </th>
                 <th>
-                  <Term k="uncertainty">Erro (ppm)</Term>
+                  <Term k="uncertainty">{t("Erro (ppm)", "Error (ppm)")}</Term>
                 </th>
               </tr>
             </thead>
@@ -625,13 +747,13 @@ export function Lab({
             </tbody>
           </table>
           <button disabled={!page} onClick={() => setPage(page - 15)}>
-            Anterior
+            {t("Anterior", "Previous")}
           </button>{" "}
           <button
             disabled={page + 15 >= data.time.length}
             onClick={() => setPage(page + 15)}
           >
-            Próxima
+            {t("Próxima", "Next")}
           </button>
         </details>
       )}

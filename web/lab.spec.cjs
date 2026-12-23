@@ -50,16 +50,15 @@ test("Trocar estrela", async ({ page }) => {
 });
 test("Catálogo real e abertura da curva", async ({ page }) => {
   await page.goto("http://127.0.0.1:8765");
-  await page
-    .locator("nav")
-    .getByRole("button", { name: "Catálogo", exact: true })
-    .click();
+  await page.getByRole("link", { name: "Explorar", exact: true }).click();
+  await page.getByRole("link", { name: "Mapa e catálogo" }).click();
   const input = page.getByLabel("Pesquisar no catálogo");
   await input.fill("KIC 8191672");
   await expect(page.locator(".entry")).toHaveCount(1);
   await expect(page.locator(".planet h3")).toHaveText("Kepler-5 b");
   await page.getByText("Abrir curva de Kepler-5").click();
   await expect(page.getByText(/3734 exposições/)).toBeVisible();
+  await page.goBack();
   await input.fill("TIC 27916356");
   await expect(page.locator(".planet h3")).toHaveText("Kepler-6 b");
   await input.fill("inexistente-987654");
@@ -74,7 +73,7 @@ for (const width of [1366, 390]) {
   test("Curvas reais e métricas " + width, async ({ page }) => {
     await page.setViewportSize({ width, height: 900 });
     await page.goto("http://127.0.0.1:8765");
-    await page.getByRole("button", { name: "Pesquisa", exact: true }).click();
+    await page.getByRole("link", { name: "Investigar", exact: true }).click();
     const panel = page.locator("#pesquisa");
     await expect(panel.getByText(/BTJD/)).toBeVisible();
     await expect(panel.locator("canvas")).toBeVisible({ timeout: 15000 });
@@ -93,6 +92,7 @@ for (const width of [1366, 390]) {
     expect((await dl).suggestedFilename()).toContain("observado");
     await page.getByLabel("Missão e grupo").selectOption("control");
     await expect(panel.getByText(/Controle sem registro/)).toBeVisible();
+    await page.goto("http://127.0.0.1:8765/#catalogo");
     await page.getByLabel("Pesquisar no catálogo").fill("AU Mic b");
     await page.getByText("Abrir na pesquisa").click();
     await expect(
@@ -104,7 +104,7 @@ for (const width of [1366, 390]) {
   test("Validação da IA " + width, async ({ page }) => {
     await page.setViewportSize({ width, height: 920 });
     await page.goto("http://127.0.0.1:8765/#pesquisa");
-    await page.getByText(/Ver validação da IA/).click();
+    await page.getByRole("link", { name: "IA e rotina" }).click();
     const v = page.locator("#validacao");
     await expect(v.getByText("758", { exact: true })).toBeVisible();
     await v.screenshot({ path: "test-results/validacao-" + width + ".png" });
@@ -149,6 +149,7 @@ test.describe("Ajuda", () => {
     await page.keyboard.press("Tab");
     await expect(tip).toBeVisible();
     await page.setViewportSize({ width: 390, height: 800 });
+    await page.goto("http://127.0.0.1:8765/#catalogo");
     for (const key of ["period", "radius", "distance", "discovery"]) {
       const term = page.locator("#catalogo dt [data-concept=" + key + "]");
       await term.tap();
@@ -330,8 +331,10 @@ for (const width of [1366, 390]) {
     await expect(research.getByLabel("Estrela de pesquisa")).toHaveValue(id);
     await expect(research.locator("canvas")).toBeVisible({ timeout: 15000 });
     await expect(research.getByText("BTJD", { exact: true })).toBeVisible();
+    await page.getByRole("link", { name: "TESS", exact: true }).click();
     await m.getByText("Ver anterior").click();
     await expect(q.locator("button.qrow")).toHaveCount(1);
+    await page.getByRole("link", { name: "TESS", exact: true }).click();
     const dl = page.waitForEvent("download");
     await m.getByText("Baixar relatório").click();
     const doc = JSON.parse(
@@ -583,7 +586,6 @@ for (const width of [1366, 390]) {
     await page.goto("http://127.0.0.1:8765/#versao");
     const section = page.locator("#versao");
     await expect(section.locator("h2")).toBeInViewport();
-    await expect(page.locator(".orbitrow")).toHaveCount(5);
     const file = "**/research/gaia-check.json";
     await page.route(file, (r) => r.fulfill({ body: "{}" }));
     await section.locator("button").click();
@@ -913,5 +915,69 @@ for (const width of [1366, 390]) {
     expect(
       await page.evaluate(() => document.documentElement.scrollWidth),
     ).toBe(width);
+  });
+}
+
+for (const width of [1366, 390]) {
+  test("Páginas, funil e exemplo " + width, async ({ page }) => {
+    const errors = [];
+    page.on("pageerror", (e) => errors.push(e.message));
+    const read = (path) =>
+      JSON.parse(require("fs").readFileSync("public/" + path, "utf8"));
+    const { short, faint } = read("research/watch/wide.json").totals;
+    await page.setViewportSize({ width, height: 880 });
+    await page.goto("http://127.0.0.1:8765");
+    await expect(page.locator("#funil")).toContainText(
+      (short.stars + faint.stars).toLocaleString("pt-BR"),
+    );
+    await expect(page.locator("#exemplo")).toContainText("TOI-2798.01");
+    // Old links open the view that now holds the section.
+    for (const id of ["universo", "prova", "gaia", "casos", "redes"]) {
+      await page.evaluate((id) => (location.hash = id), id);
+      await expect(page.locator("#" + id)).toBeInViewport({ timeout: 15000 });
+      await expect(page.locator("#funil")).toBeHidden();
+      expect(
+        await page.evaluate(() => document.documentElement.scrollWidth),
+      ).toBe(width);
+    }
+    await page.goBack();
+    await expect(page.locator("#casos")).toBeInViewport({ timeout: 15000 });
+    expect(errors).toEqual([]);
+  });
+  test("Versão em inglês " + width, async ({ page }) => {
+    await page.setViewportSize({ width, height: 880 });
+    await page.goto("http://127.0.0.1:8765/#prova");
+    await page
+      .locator("header")
+      .getByRole("link", { name: "English", exact: true })
+      .click();
+    await expect(page).toHaveURL(/en\.html#prova$/);
+    await expect(page.locator("html")).toHaveAttribute("lang", "en");
+    await expect(page.locator("#prova h2")).toBeInViewport({ timeout: 15000 });
+    for (const id of [
+      "aprender",
+      "busca",
+      "ceu",
+      "sinais",
+      "tess",
+      "kepler",
+      "estranhos",
+      "bastidores",
+    ]) {
+      await page.evaluate((id) => (location.hash = id), id);
+      await page.waitForLoadState("networkidle");
+      const text = await page.locator("main").innerText();
+      // Accents outside names, and common words, point to missing translations.
+      expect(text).not.toMatch(
+        /\b(não|são|estrelas?|você|planetas|brilho|dias|sinais|período|queda|curva)\b/i,
+      );
+      expect(
+        await page.evaluate(() => document.documentElement.scrollWidth),
+      ).toBe(width);
+    }
+    await page.goto("http://127.0.0.1:8765/en.html?codigo=23");
+    await expect(page.locator("h2")).toHaveText(
+      "What if we looked at a thousand stars a day?",
+    );
   });
 }

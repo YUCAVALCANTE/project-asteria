@@ -1,5 +1,7 @@
 # Project Asteria
 
+O site tem três páginas: [Aprender](https://yucavalcante.com/project-asteria/), [Explorar](https://yucavalcante.com/project-asteria/#explorar) e [Investigar](https://yucavalcante.com/project-asteria/#investigar). Também existe [em inglês](https://yucavalcante.com/project-asteria/en.html) (English version). Cada texto da interface fica em `t(português, inglês)`. Rótulos que vêm dos dados são traduzidos por `say()` em `web/src/i18n.ts`.
+
 [Etapa 17 · Fora do padrão](https://yucavalcante.com/project-asteria/#anomalias) · [Código e método](https://yucavalcante.com/project-asteria/?codigo=17)
 
 O detector explora trechos de uma hora nas curvas do TESS, incluindo o acompanhamento histórico. Compare o brilho observado, a entrada limitada e a reconstrução do autoencoder. A fila é exploratória. Não identifica a causa física de uma variação e não modifica as decisões do monitor.
