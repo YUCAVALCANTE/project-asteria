@@ -1,6 +1,6 @@
 {
  "protocol": "19.1",
- "at": "2026-12-22T02:36:11.610732+00:00",
+ "at": "2026-12-23T02:57:01.683520+00:00",
  "source": "https://api.crossref.org/works",
  "limit": 30,
  "names": {
@@ -233,7 +233,7 @@
  },
  "queries": {
   "441420236:AU Mic": {
-   "at": "2026-12-22T01:40:24.931757+00:00",
+   "at": "2026-12-23T02:57:01.683520+00:00",
    "papers": [
     {
      "doi": "10.3847/2041-8213/ab65bb",
@@ -300,6 +300,15 @@
      ]
     },
     {
+     "doi": "10.3847/1538-4357/ae1691",
+     "title": "Far-ultraviolet Emission Line Investigation of Flares on AU Mic",
+     "year": 2025,
+     "name": "AU Mic",
+     "topics": [
+      "flare"
+     ]
+    },
+    {
      "doi": "10.1017/s0252921100034886",
      "title": "Post-flare Coronal Activity on AU Mic Detected by EUVE",
      "year": 1995,
@@ -307,15 +316,6 @@
      "topics": [
       "flare",
       "activity"
-     ]
-    },
-    {
-     "doi": "10.3847/1538-4357/ae1691",
-     "title": "Far-ultraviolet Emission Line Investigation of Flares on AU Mic",
-     "year": 2025,
-     "name": "AU Mic",
-     "topics": [
-      "flare"
      ]
     },
     {
@@ -328,9 +328,9 @@
      ]
     },
     {
-     "doi": "10.3847/1538-3881/aaa1a7",
-     "title": "Optical Coronagraphic Spectroscopy of AU Mic: Evidence of Time Variable Colors?",
-     "year": 2018,
+     "doi": "10.1051/0004-6361/202555371",
+     "title": "Six-year SPIRou monitoring of the young planet-host AU Mic",
+     "year": 2025,
      "name": "AU Mic",
      "topics": []
     },
@@ -351,9 +351,9 @@
      ]
     },
     {
-     "doi": "10.1051/0004-6361/202555371",
-     "title": "Six-year SPIRou monitoring of the young planet-host AU Mic",
-     "year": 2025,
+     "doi": "10.3847/1538-3881/aaa1a7",
+     "title": "Optical Coronagraphic Spectroscopy of AU Mic: Evidence of Time Variable Colors?",
+     "year": 2018,
      "name": "AU Mic",
      "topics": []
     },
@@ -427,12 +427,12 @@
    "pending": false
   },
   "441420236:TIC 441420236": {
-   "at": "2026-12-22T01:40:24.931757+00:00",
+   "at": "2026-12-23T02:57:01.683520+00:00",
    "papers": [],
    "pending": false
   },
   "441420236:10.1093/mnras/stag1463": {
-   "at": "2026-12-22T01:40:24.931757+00:00",
+   "at": "2026-12-23T02:57:01.683520+00:00",
    "papers": [
     {
      "doi": "10.1093/mnras/stag1463",
@@ -448,12 +448,12 @@
    "pending": false
   },
   "150428135:TIC 150428135": {
-   "at": "2026-12-22T01:36:28.649453+00:00",
+   "at": "2026-12-23T02:57:01.683520+00:00",
    "papers": [],
    "pending": false
   },
   "150428135:TOI-700": {
-   "at": "2026-12-22T01:36:28.649453+00:00",
+   "at": "2026-12-23T02:57:01.683520+00:00",
    "papers": [
     {
      "doi": "10.3847/2041-8213/ab982f",
@@ -515,17 +515,17 @@
    "pending": false
   },
   "234523599:HATS-71": {
-   "at": "2026-12-22T01:36:28.649453+00:00",
+   "at": "2026-12-23T02:57:01.683520+00:00",
    "papers": [],
    "pending": false
   },
   "234523599:TIC 234523599": {
-   "at": "2026-12-22T01:36:28.649453+00:00",
+   "at": "2026-12-23T02:57:01.683520+00:00",
    "papers": [],
    "pending": false
   },
   "260708537:GJ 238": {
-   "at": "2026-12-22T01:36:28.649453+00:00",
+   "at": "2026-12-23T02:57:01.683520+00:00",
    "papers": [
     {
      "doi": "10.3847/1538-3881/ad3df1",
@@ -538,12 +538,12 @@
    "pending": false
   },
   "260708537:TIC 260708537": {
-   "at": "2026-12-22T01:36:28.649453+00:00",
+   "at": "2026-12-23T02:57:01.683520+00:00",
    "papers": [],
    "pending": false
   },
   "261136679:HD 39091": {
-   "at": "2026-12-22T01:36:28.649453+00:00",
+   "at": "2026-12-23T02:57:01.683520+00:00",
    "papers": [
     {
      "doi": "10.1046/j.1365-8711.2002.05459.x",
@@ -556,12 +556,12 @@
    "pending": false
   },
   "261136679:TIC 261136679": {
-   "at": "2026-12-22T01:36:28.649453+00:00",
+   "at": "2026-12-23T02:57:01.683520+00:00",
    "papers": [],
    "pending": false
   },
   "266980320:HD 219666": {
-   "at": "2026-12-22T02:22:39.917914+00:00",
+   "at": "2026-12-23T02:57:01.683520+00:00",
    "papers": [
     {
      "doi": "10.1051/0004-6361/201834853",
@@ -581,12 +581,12 @@
    "pending": false
   },
   "266980320:TIC 266980320": {
-   "at": "2026-12-22T02:12:55.156929+00:00",
+   "at": "2026-12-23T02:57:01.683520+00:00",
    "papers": [],
    "pending": false
   },
   "267263253:HD 2685": {
-   "at": "2026-12-22T01:36:28.649453+00:00",
+   "at": "2026-12-23T02:57:01.683520+00:00",
    "papers": [
     {
      "doi": "10.1051/0004-6361/201834640",
@@ -606,32 +606,32 @@
    "pending": false
   },
   "267263253:TIC 267263253": {
-   "at": "2026-12-22T01:36:28.649453+00:00",
+   "at": "2026-12-23T02:57:01.683520+00:00",
    "papers": [],
    "pending": false
   },
   "279741379:GJ 143": {
-   "at": "2026-12-22T01:36:28.649453+00:00",
+   "at": "2026-12-23T02:57:01.683520+00:00",
    "papers": [],
    "pending": false
   },
   "279741379:TIC 279741379": {
-   "at": "2026-12-22T01:36:28.649453+00:00",
+   "at": "2026-12-23T02:57:01.683520+00:00",
    "papers": [],
    "pending": false
   },
   "281459670:HATS-30": {
-   "at": "2026-12-22T02:22:39.917914+00:00",
+   "at": "2026-12-23T02:57:01.683520+00:00",
    "papers": [],
    "pending": false
   },
   "281459670:TIC 281459670": {
-   "at": "2026-12-22T02:12:55.156929+00:00",
+   "at": "2026-12-23T02:57:01.683520+00:00",
    "papers": [],
    "pending": false
   },
   "281541555:HATS-46": {
-   "at": "2026-12-22T01:36:28.649453+00:00",
+   "at": "2026-12-23T02:57:01.683520+00:00",
    "papers": [
     {
      "doi": "10.1093/mnras/stad779",
@@ -644,37 +644,37 @@
    "pending": false
   },
   "281541555:TIC 281541555": {
-   "at": "2026-12-22T01:36:28.649453+00:00",
+   "at": "2026-12-23T02:57:01.683520+00:00",
    "papers": [],
    "pending": false
   },
   "290131778:HD 202772 A": {
-   "at": "2026-12-22T01:36:28.649453+00:00",
+   "at": "2026-12-23T02:57:01.683520+00:00",
    "papers": [],
    "pending": false
   },
   "290131778:TIC 290131778": {
-   "at": "2026-12-22T01:36:28.649453+00:00",
+   "at": "2026-12-23T02:57:01.683520+00:00",
    "papers": [],
    "pending": false
   },
   "29344935:HATS-14": {
-   "at": "2026-12-22T02:22:39.917914+00:00",
+   "at": "2026-12-23T02:57:01.683520+00:00",
    "papers": [],
    "pending": false
   },
   "29344935:TIC 29344935": {
-   "at": "2026-12-22T02:12:55.156929+00:00",
+   "at": "2026-12-23T02:57:01.683520+00:00",
    "papers": [],
    "pending": false
   },
   "299799658:TIC 299799658": {
-   "at": "2026-12-22T01:40:24.931757+00:00",
+   "at": "2026-12-23T02:57:01.683520+00:00",
    "papers": [],
    "pending": false
   },
   "299799658:TOI-1062": {
-   "at": "2026-12-22T01:40:24.931757+00:00",
+   "at": "2026-12-23T02:57:01.683520+00:00",
    "papers": [
     {
      "doi": "10.1051/0004-6361/202040247",
@@ -687,304 +687,304 @@
    "pending": false
   },
   "317060587:TIC 317060587": {
-   "at": "2026-12-22T01:40:24.931757+00:00",
+   "at": "2026-12-23T02:57:01.683520+00:00",
    "papers": [],
    "pending": false
   },
   "317060587:TOI-1052": {
-   "at": "2026-12-22T01:40:24.931757+00:00",
+   "at": "2026-12-23T02:57:01.683520+00:00",
    "papers": [],
    "pending": false
   },
   "403224672:HD 213885": {
-   "at": "2026-12-22T01:40:24.931757+00:00",
+   "at": "2026-12-23T02:57:01.683520+00:00",
    "papers": [],
    "pending": false
   },
   "403224672:TIC 403224672": {
-   "at": "2026-12-22T01:40:24.931757+00:00",
+   "at": "2026-12-23T02:57:01.683520+00:00",
    "papers": [],
    "pending": false
   },
   "410214986:DS Tuc A": {
-   "at": "2026-12-22T01:40:24.931757+00:00",
+   "at": "2026-12-23T02:57:01.683520+00:00",
    "papers": [],
    "pending": false
   },
   "410214986:TIC 410214986": {
-   "at": "2026-12-22T01:40:24.931757+00:00",
+   "at": "2026-12-23T02:57:01.683520+00:00",
    "papers": [],
    "pending": false
   },
   "10000436051:TIC 10000436051": {
-   "at": "2026-12-22T02:12:55.156929+00:00",
+   "at": "2026-12-23T02:57:01.683520+00:00",
    "papers": [],
    "pending": false
   },
   "123320241:TIC 123320241": {
-   "at": "2026-12-22T01:36:28.649453+00:00",
+   "at": "2026-12-23T02:57:01.683520+00:00",
    "papers": [],
    "pending": false
   },
   "12377881:TIC 12377881": {
-   "at": "2026-12-22T02:12:55.156929+00:00",
+   "at": "2026-12-23T02:57:01.683520+00:00",
    "papers": [],
    "pending": false
   },
   "12420894:TIC 12420894": {
-   "at": "2026-12-22T02:12:55.156929+00:00",
+   "at": "2026-12-23T02:57:01.683520+00:00",
    "papers": [],
    "pending": false
   },
   "129887847:TIC 129887847": {
-   "at": "2026-12-22T01:36:28.649453+00:00",
+   "at": "2026-12-23T02:57:01.683520+00:00",
    "papers": [],
    "pending": false
   },
   "141653007:TIC 141653007": {
-   "at": "2026-12-22T02:12:55.156929+00:00",
+   "at": "2026-12-23T02:57:01.683520+00:00",
    "papers": [],
    "pending": false
   },
   "143476054:TIC 143476054": {
-   "at": "2026-12-22T01:36:28.649453+00:00",
+   "at": "2026-12-23T02:57:01.683520+00:00",
    "papers": [],
    "pending": false
   },
   "144002497:TIC 144002497": {
-   "at": "2026-12-22T02:12:55.156929+00:00",
+   "at": "2026-12-23T02:57:01.683520+00:00",
    "papers": [],
    "pending": false
   },
   "144361392:TIC 144361392": {
-   "at": "2026-12-22T01:36:28.649453+00:00",
+   "at": "2026-12-23T02:57:01.683520+00:00",
    "papers": [],
    "pending": false
   },
   "144632795:TIC 144632795": {
-   "at": "2026-12-22T02:12:55.156929+00:00",
+   "at": "2026-12-23T02:57:01.683520+00:00",
    "papers": [],
    "pending": false
   },
   "149212278:TIC 149212278": {
-   "at": "2026-12-22T02:12:55.156929+00:00",
+   "at": "2026-12-23T02:57:01.683520+00:00",
    "papers": [],
    "pending": false
   },
   "160347548:TIC 160347548": {
-   "at": "2026-12-22T02:12:55.156929+00:00",
+   "at": "2026-12-23T02:57:01.683520+00:00",
    "papers": [],
    "pending": false
   },
   "173755791:TIC 173755791": {
-   "at": "2026-12-22T02:12:55.156929+00:00",
+   "at": "2026-12-23T02:57:01.683520+00:00",
    "papers": [],
    "pending": false
   },
   "178774924:TIC 178774924": {
-   "at": "2026-12-22T01:36:28.649453+00:00",
+   "at": "2026-12-23T02:57:01.683520+00:00",
    "papers": [],
    "pending": false
   },
   "181164356:TIC 181164356": {
-   "at": "2026-12-22T01:36:28.649453+00:00",
+   "at": "2026-12-23T02:57:01.683520+00:00",
    "papers": [],
    "pending": false
   },
   "183582165:TIC 183582165": {
-   "at": "2026-12-22T01:36:28.649453+00:00",
+   "at": "2026-12-23T02:57:01.683520+00:00",
    "papers": [],
    "pending": false
   },
   "185742441:TIC 185742441": {
-   "at": "2026-12-22T02:12:55.156929+00:00",
+   "at": "2026-12-23T02:57:01.683520+00:00",
    "papers": [],
    "pending": false
   },
   "220432563:TIC 220432563": {
-   "at": "2026-12-22T02:12:55.156929+00:00",
+   "at": "2026-12-23T02:57:01.683520+00:00",
    "papers": [],
    "pending": false
   },
   "22217266:TIC 22217266": {
-   "at": "2026-12-22T02:12:55.156929+00:00",
+   "at": "2026-12-23T02:57:01.683520+00:00",
    "papers": [],
    "pending": false
   },
   "241734596:TIC 241734596": {
-   "at": "2026-12-22T02:12:55.156929+00:00",
+   "at": "2026-12-23T02:57:01.683520+00:00",
    "papers": [],
    "pending": false
   },
   "242120692:TIC 242120692": {
-   "at": "2026-12-22T02:12:55.156929+00:00",
+   "at": "2026-12-23T02:57:01.683520+00:00",
    "papers": [],
    "pending": false
   },
   "25078597:TIC 25078597": {
-   "at": "2026-12-22T02:12:55.156929+00:00",
+   "at": "2026-12-23T02:57:01.683520+00:00",
    "papers": [],
    "pending": false
   },
   "259717418:TIC 259717418": {
-   "at": "2026-12-22T02:12:55.156929+00:00",
+   "at": "2026-12-23T02:57:01.683520+00:00",
    "papers": [],
    "pending": false
   },
   "269762836:TIC 269762836": {
-   "at": "2026-12-22T01:36:28.649453+00:00",
+   "at": "2026-12-23T02:57:01.683520+00:00",
    "papers": [],
    "pending": false
   },
   "298122610:TIC 298122610": {
-   "at": "2026-12-22T02:12:55.156929+00:00",
+   "at": "2026-12-23T02:57:01.683520+00:00",
    "papers": [],
    "pending": false
   },
   "300290733:TIC 300290733": {
-   "at": "2026-12-22T01:40:24.931757+00:00",
+   "at": "2026-12-23T02:57:01.683520+00:00",
    "papers": [],
    "pending": false
   },
   "300866979:TIC 300866979": {
-   "at": "2026-12-22T01:40:24.931757+00:00",
+   "at": "2026-12-23T02:57:01.683520+00:00",
    "papers": [],
    "pending": false
   },
   "301685185:TIC 301685185": {
-   "at": "2026-12-22T02:12:55.156929+00:00",
+   "at": "2026-12-23T02:57:01.683520+00:00",
    "papers": [],
    "pending": false
   },
   "317416547:TIC 317416547": {
-   "at": "2026-12-22T01:40:24.931757+00:00",
+   "at": "2026-12-23T02:57:01.683520+00:00",
    "papers": [],
    "pending": false
   },
   "327918216:TIC 327918216": {
-   "at": "2026-12-22T01:40:24.931757+00:00",
+   "at": "2026-12-23T02:57:01.683520+00:00",
    "papers": [],
    "pending": false
   },
   "33834502:TIC 33834502": {
-   "at": "2026-12-22T02:12:55.156929+00:00",
+   "at": "2026-12-23T02:57:01.683520+00:00",
    "papers": [],
    "pending": false
   },
   "341193607:TIC 341193607": {
    "at": "2026-12-22T01:40:24.931757+00:00",
    "papers": [],
-   "pending": false
+   "pending": true
   },
   "34162266:TIC 34162266": {
    "at": "2026-12-22T01:40:24.931757+00:00",
    "papers": [],
-   "pending": false
+   "pending": true
   },
   "34187770:TIC 34187770": {
    "at": "2026-12-22T01:40:24.931757+00:00",
    "papers": [],
-   "pending": false
+   "pending": true
   },
   "349832481:TIC 349832481": {
    "at": "2026-12-22T01:40:24.931757+00:00",
    "papers": [],
-   "pending": false
+   "pending": true
   },
   "381084725:TIC 381084725": {
    "at": "2026-12-22T02:12:55.156929+00:00",
    "papers": [],
-   "pending": false
+   "pending": true
   },
   "407576351:TIC 407576351": {
    "at": "2026-12-22T02:12:55.156929+00:00",
    "papers": [],
-   "pending": false
+   "pending": true
   },
   "40802388:TIC 40802388": {
    "at": "2026-12-22T01:40:24.931757+00:00",
    "papers": [],
-   "pending": false
+   "pending": true
   },
   "410447919:TIC 410447919": {
    "at": "2026-12-22T02:12:55.156929+00:00",
    "papers": [],
-   "pending": false
+   "pending": true
   },
   "419635604:TIC 419635604": {
    "at": "2026-12-22T01:40:24.931757+00:00",
    "papers": [],
-   "pending": false
+   "pending": true
   },
   "423765019:TIC 423765019": {
    "at": "2026-12-22T02:12:55.156929+00:00",
    "papers": [],
-   "pending": false
+   "pending": true
   },
   "426024328:TIC 426024328": {
    "at": "2026-12-22T02:12:55.156929+00:00",
    "papers": [],
-   "pending": false
+   "pending": true
   },
   "426976719:TIC 426976719": {
    "at": "2026-12-22T02:12:55.156929+00:00",
    "papers": [],
-   "pending": false
+   "pending": true
   },
   "444949878:TIC 444949878": {
    "at": "2026-12-22T01:40:24.931757+00:00",
    "papers": [],
-   "pending": false
+   "pending": true
   },
   "453099618:TIC 453099618": {
    "at": "2026-12-22T02:12:55.156929+00:00",
    "papers": [],
-   "pending": false
+   "pending": true
   },
   "469849622:TIC 469849622": {
    "at": "2026-12-22T02:12:55.156929+00:00",
    "papers": [],
-   "pending": false
+   "pending": true
   },
   "56130597:TIC 56130597": {
    "at": "2026-12-22T02:12:55.156929+00:00",
    "papers": [],
-   "pending": false
+   "pending": true
   },
   "610083800:TIC 610083800": {
    "at": "2026-12-22T02:12:55.156929+00:00",
    "papers": [],
-   "pending": false
+   "pending": true
   },
   "632069246:TIC 632069246": {
    "at": "2026-12-22T01:40:24.931757+00:00",
    "papers": [],
-   "pending": false
+   "pending": true
   },
   "63428034:TIC 63428034": {
    "at": "2026-12-22T02:12:55.156929+00:00",
    "papers": [],
-   "pending": false
+   "pending": true
   },
   "65414277:TIC 65414277": {
    "at": "2026-12-22T02:12:55.156929+00:00",
    "papers": [],
-   "pending": false
+   "pending": true
   },
   "93167315:TIC 93167315": {
    "at": "2026-12-22T01:40:24.931757+00:00",
    "papers": [],
-   "pending": false
+   "pending": true
   },
   "93709814:TIC 93709814": {
    "at": "2026-12-22T02:22:39.917914+00:00",
    "papers": [],
-   "pending": false
+   "pending": true
   },
   "97484036:TIC 97484036": {
    "at": "2026-12-22T02:22:39.917914+00:00",
    "papers": [],
-   "pending": false
+   "pending": true
   }
  },
  "context": {
@@ -998,197 +998,197 @@
  },
  "links": {
   "12377881-down": {
-   "fingerprint": "e954e7d7b0e2c227e3102032095cc1dd08a3ac1d588659f0f76abb183cd6ffbc",
+   "fingerprint": "ee3eacc1602e43c2b4f981a94ab3e5ad1affac7d5fae9c8be46274ca85729731",
    "pending": 0,
    "papers": []
   },
   "12377881-up": {
-   "fingerprint": "9d6fc14995e18757ad608e39495201ddf9d3ef55ea14b7d9156e50166cb714c4",
+   "fingerprint": "8e9a8c420a83bc9ff85b6c32bda105666e8baf6fe3e383057f921608ebc05ea5",
    "pending": 0,
    "papers": []
   },
   "12420894-up": {
-   "fingerprint": "8172973da108e7980e6b0217c258383903dc4dcbbb5ecd7f2916473ac6193cf0",
+   "fingerprint": "08ccad8676d49b497b04f4425987049f2fb9552df45ff6ea32c18203ba43bb96",
    "pending": 0,
    "papers": []
   },
   "22217266-up": {
-   "fingerprint": "d08263a2470c9b341d4a90361d51b61380d98fb514d81b8d49e90dcfaf2d05cc",
+   "fingerprint": "01413b21cb2836a6453ee1a0cecec44a1f717375c1422c9bc1ab56506570c201",
    "pending": 0,
    "papers": []
   },
   "25078597-down": {
-   "fingerprint": "a354a753543d77ae60a176e88704670c0990bba4ed71997f31390243279bd4cb",
+   "fingerprint": "7a184f7d12ad87290c0d96dfcb57f69f613ee6589697b807924b782a32a1ed56",
    "pending": 0,
    "papers": []
   },
   "25078597-up": {
-   "fingerprint": "1aa292bda978a55382ee30a3413bab9747641c3d5489c0725d30b97503e26f8d",
+   "fingerprint": "b8154e3f017d122b4cf7515365b67ef9e69c647f9ee0fb41e2e674fd0520db41",
    "pending": 0,
    "papers": []
   },
   "29344935-down": {
-   "fingerprint": "2bd5fe7d660f35ebbaab73faac4edeccf8990d53a706cfc2b6cbdf43df5ea1d2",
+   "fingerprint": "3ea3bdf55c8c900b0853e61959de278ea3086f8c5885864780cd540da945a7a3",
    "pending": 0,
    "papers": []
   },
   "29344935-up": {
-   "fingerprint": "cb3ed1417bd0e80f25266ddbd1e678e2e6d6c85ccc162f489612df1169370400",
+   "fingerprint": "5fc102f851ebd59ec1bdd573c3e82b02394d820e9f0b9e7b27633d99d4d84878",
    "pending": 0,
    "papers": []
   },
   "33834502-down": {
-   "fingerprint": "b71ad72ccb0b117a9800795d7a6380cc4882bd5b95240e2d67fa006f7841bc59",
+   "fingerprint": "aa419ad4d25f81300195218b60493e789ad4e3cb9ffc0f84d5b19c2aba3a5b1a",
    "pending": 0,
    "papers": []
   },
   "33834502-up": {
-   "fingerprint": "db3d9753f8d8778dadc597cd492ac30579a921fe37d9cbd5341632399b0279e4",
+   "fingerprint": "d2bf5cd1ccaf55d148f5d731d07493055b8151390dbcdf2a25af90f35625f4a2",
    "pending": 0,
    "papers": []
   },
   "34162266-down": {
-   "fingerprint": "671fc2f42a26d35c98d65eeb41faa833cc5bbf47b4655bb141d8890c4b618f57",
-   "pending": 0,
+   "fingerprint": "47a6cdaa83cdda638bc25b986de1f3f951266ed3abc90fc3ba5f40bb0edba338",
+   "pending": 1,
    "papers": []
   },
   "34162266-up": {
-   "fingerprint": "51b918c96649943ab008d3d3c12eb9b68191cb11d52e1f16fa205fb3d4e42f9f",
-   "pending": 0,
+   "fingerprint": "605a3a4d51a7f0ca67b9d03d98f76c3c1eafe6af8c2f0e29d3ff02a5480eab2e",
+   "pending": 1,
    "papers": []
   },
   "34187770-down": {
-   "fingerprint": "89cceafc15a7031fe2179dd3496c2a04eefea2e10bf6de109163b286c8d95871",
-   "pending": 0,
+   "fingerprint": "9e5fcb68593bff954b2e2cb15f2cae4dc499034727071c06fddd0dcb98cc8365",
+   "pending": 1,
    "papers": []
   },
   "34187770-up": {
-   "fingerprint": "4b2ea3a8284d62e4cf9125c92642c9fdaf4ceafface93923f74ccd59bdb59dae",
-   "pending": 0,
+   "fingerprint": "523c2dfeafe387e3a665912bb9f7965b072cdac6aba0321b4cc2cc31608508f2",
+   "pending": 1,
    "papers": []
   },
   "40802388-down": {
-   "fingerprint": "7f7ed015a413212c1a32687a489f85f3418e829b31383708cbe175db46f9cd83",
-   "pending": 0,
+   "fingerprint": "ca633b041c00b54a2a22952acc15c6e1602d928047665f908522115743368299",
+   "pending": 1,
    "papers": []
   },
   "40802388-up": {
-   "fingerprint": "3ca4fca1d71cfaa7a2f72560b34c53473c58580876622c759cf3caec94ccef86",
-   "pending": 0,
+   "fingerprint": "bd7f9c73352ae7134c9660f7a6c0425c75b3a4dca899de8de789084411778897",
+   "pending": 1,
    "papers": []
   },
   "56130597-down": {
-   "fingerprint": "315dc776d825d035b22100a7dab8ff68c00ba5df55f99ad862085764abccc4cd",
-   "pending": 0,
+   "fingerprint": "ca0bfdb95e50cc9456bf4c396ae2e8ce69d30adf585017252c9cc8df56cb0f3f",
+   "pending": 1,
    "papers": []
   },
   "63428034-down": {
-   "fingerprint": "691e9bad502d8df4c31e299cb3c0ae326334054c46b988e14d2630fc51729300",
-   "pending": 0,
+   "fingerprint": "25e76d2a4d76eaad606876a35a4c7e59acf9c09d898504c277192a0d4061d4e2",
+   "pending": 1,
    "papers": []
   },
   "63428034-up": {
-   "fingerprint": "33f05c1d3a01242513418e6bdf7faa8956bd0235d95cfe71c06cebd15053e661",
-   "pending": 0,
+   "fingerprint": "16d02fdb3f510c7bde9c6c916f5db92b67d3057af6fd0991cab1fb8842c1fc57",
+   "pending": 1,
    "papers": []
   },
   "65414277-down": {
-   "fingerprint": "1874bba9afa74216717259e76f3afb57e5691439b94f843b8073af29c346ebab",
-   "pending": 0,
+   "fingerprint": "e53e44375e7aad747f099e39fecd8c444a5f59a33ee460712d0c29a7a4ed38af",
+   "pending": 1,
    "papers": []
   },
   "65414277-up": {
-   "fingerprint": "ed511c030fd0e04e2db9c836b4a6189c1f8a5352ff566f4c8a47d037bf34e630",
-   "pending": 0,
+   "fingerprint": "dd1515876ef43027edcf3323ac61325c5ebad20228c576713b2d4e099b7dcc97",
+   "pending": 1,
    "papers": []
   },
   "93167315-up": {
-   "fingerprint": "5db16c3e5fcfa62f4067a431c7dd221ce751fdd18228b309c92716a02c38b39f",
-   "pending": 0,
+   "fingerprint": "90516e9fa0d7fe14b9e5bfecef87223bcaf6997fcbbf73337bff9a3749883d8a",
+   "pending": 1,
    "papers": []
   },
   "93709814-up": {
-   "fingerprint": "a51e586d332763ef8452dba4b4523ecd1f022d34247d22392f97696a5ea1520f",
-   "pending": 0,
+   "fingerprint": "403cb822175f9f9e59b9f1e5bacf5c3cb6b034d662d83cc021afac49503b7d1a",
+   "pending": 1,
    "papers": []
   },
   "97484036-down": {
-   "fingerprint": "c4f4f1a0f57565ecc66f680261ed044d4185b88b8b18add162a391f9126b368c",
-   "pending": 0,
+   "fingerprint": "cf9fbb31e144eb19a420f1b8435f8bbf539b03e2294f3b13d2af744a2c14eb0c",
+   "pending": 1,
    "papers": []
   },
   "97484036-up": {
-   "fingerprint": "5b3d97608c8e0e0b64d9ddee6a204c9030498760cc80fcf38fc912de63e73de3",
-   "pending": 0,
+   "fingerprint": "5a751b9e31f1b51431c4bc798c698259e418bd7bc0c9b186c09bba2496f5e24e",
+   "pending": 1,
    "papers": []
   },
   "123320241-down": {
-   "fingerprint": "0ba83ac9b76b24eb4a0820583d58094a09eba78e852b2b8c512799a812cfdb81",
+   "fingerprint": "58904e16ae06e4444fa92301ef59b3ed27246d6180cf422ce9c7e3cf9aefd915",
    "pending": 0,
    "papers": []
   },
   "123320241-up": {
-   "fingerprint": "9b06f06a7275d36e9bf65e046b357ba20ad92837f00dc2ddf2d82ad1d5ff0178",
+   "fingerprint": "b2ac82cfe1d3a5b962b749822180b450aa54e630140fc2fcfc01a571cd9e9cc3",
    "pending": 0,
    "papers": []
   },
   "129887847-up": {
-   "fingerprint": "bf716d5f3bcd3b63294813f17810fdd1d925adfed751f26b04edbf1f81e014ac",
+   "fingerprint": "df10b50e227186d4e2a3f6f564d221b0affc51f40fde387ad7bb761c45da1ea3",
    "pending": 0,
    "papers": []
   },
   "141653007-down": {
-   "fingerprint": "f59a33789bbbeb30b4eea59577addadb07637277b0b18f1f9829fa411b253f97",
+   "fingerprint": "3efe736bf1e0430d33437fc17594c82ca9421c89a25ebac295d4d37a291f76a9",
    "pending": 0,
    "papers": []
   },
   "141653007-up": {
-   "fingerprint": "3cf5b89f73ab34f187ebaacf60fbf8903e5f26d7e0911f639d12d8a50a0d0ccc",
+   "fingerprint": "1949205dd96c1f8b5810f144b355a975ecaced5b800ac60065e0aabc323fcb3c",
    "pending": 0,
    "papers": []
   },
   "143476054-down": {
-   "fingerprint": "8badc3736ba803e9a681d2112a9cf7ca37dcfce8207f6b424447eba88ca03d12",
+   "fingerprint": "1214130dec098f37c6a3da74a6532a03e5ab4849ce457cbf27431a868ac04613",
    "pending": 0,
    "papers": []
   },
   "144002497-down": {
-   "fingerprint": "9f4aa61d6c4dfc3f0121d089166d01cc291bfbb6d54c48e5ccd13b33c4a196e9",
+   "fingerprint": "4d09e8f7280232b841af616b461f2d04fc340ffa3d757339242ab77c49a6ecc3",
    "pending": 0,
    "papers": []
   },
   "144002497-up": {
-   "fingerprint": "7d82ae23286f3a4bd8c3c35e8335aa72ad75a812fab0399eadb5742f71c1c541",
+   "fingerprint": "e3b78db6e54e5a3ca3e6c8cc90f722ac47a135b5754dacc7b33801ce566ebed1",
    "pending": 0,
    "papers": []
   },
   "144361392-down": {
-   "fingerprint": "d4476fde6f6c0599d24acf8d7e3cb1355a3aa96b07b4640f4af1f62411d8a864",
+   "fingerprint": "eae8a7e6377f68e0e28baa91252019216c7ddfb29afbafd07c623ea109f14438",
    "pending": 0,
    "papers": []
   },
   "144361392-up": {
-   "fingerprint": "c4f708ae4266747274083b94cff21b41d7773fe0150d28c3dca8c8262f47e103",
+   "fingerprint": "1f83b1b63e79bfaec9cd08249c17b31974de028cd80490c89e6df90b089e90a5",
    "pending": 0,
    "papers": []
   },
   "144632795-down": {
-   "fingerprint": "5d903aaeff80b43b96c876c834c1c3e793d94e98f3e80bd5957797db37bdf1b4",
+   "fingerprint": "1edec01f5d1ab0e357c9545a70d202f5e6943295a555fb439bd7e78884db6a33",
    "pending": 0,
    "papers": []
   },
   "149212278-down": {
-   "fingerprint": "4476233a5811a33b503dc700f517043ef55eb11521efbee896d4c98b20e00ce0",
+   "fingerprint": "fcc3382605854968d5688d9237067caf2d17d11d7a2802b241cb3e87b0303933",
    "pending": 0,
    "papers": []
   },
   "149212278-up": {
-   "fingerprint": "957179d381a186c2048f399ef492d2f3a9d4943bb148f6619345b1871ad9000b",
+   "fingerprint": "55f12333c182246cdcd2c04ee9128fba472771f1cdac631a6ade75ccd5ab8062",
    "pending": 0,
    "papers": []
   },
   "150428135-up": {
-   "fingerprint": "b16e95670f28e545e01607630d0790c27074a9d85b3d270de4784c7d8ac72fe2",
+   "fingerprint": "7651cf71d2551dde6f255d4937958685f142bb78dcd5b41f2d44b63cf64419f6",
    "pending": 0,
    "papers": [
     {
@@ -1266,92 +1266,92 @@
    ]
   },
   "160347548-down": {
-   "fingerprint": "be1491f03fee52a7e46c354699e7cafafd8d56058cdb79cc728c096f71e13ec6",
+   "fingerprint": "1b03a1b5a0faff07195ebc870064f24f2fe391daaa611257617f5eecf468976d",
    "pending": 0,
    "papers": []
   },
   "160347548-up": {
-   "fingerprint": "51451671a3de87ddb1ed16a9d11597117bdef624580e88cd78b593f5f5c0610d",
+   "fingerprint": "df987e244e1e2f3b1dea74db977f1bb2ceebd3707db8689f21c4ff6e3f6080b3",
    "pending": 0,
    "papers": []
   },
   "173755791-down": {
-   "fingerprint": "f0d455628038b37d7e5a1623f2d822137d5815191db534ed11d8d8ce255d4a86",
+   "fingerprint": "633f7fa92528caaeb5412429a37e897f21770dbd3db2c57ad2bd86e96d7c5075",
    "pending": 0,
    "papers": []
   },
   "173755791-up": {
-   "fingerprint": "ac502497f3ec0fb533faa0855fd4f36f82a194b0ed2bc35eabe9ec256634a925",
+   "fingerprint": "ab5939c43e2757d5d4c007ecff6982c184fb0818e0bbef84b02b83ba9ca60c6a",
    "pending": 0,
    "papers": []
   },
   "178774924-down": {
-   "fingerprint": "726d415af339aede01d12b0929e770e394a7a8cb7b2670830875ed38b4507774",
+   "fingerprint": "9a16baa54c295dcd6d7275d4aa14a1f7e5b5b731ab89de43ec67e55e26026b7a",
    "pending": 0,
    "papers": []
   },
   "178774924-up": {
-   "fingerprint": "fc3ab71c2c423b8986df2c9b680e4c93a599d61adf46715b7b5d0914b1835643",
+   "fingerprint": "193510a8343200d7d9dd04d0019842e3ac526db58ec08a7d54077650876dba86",
    "pending": 0,
    "papers": []
   },
   "181164356-up": {
-   "fingerprint": "09cfcb92edb2c7f43f9e68ea9276d478677d763bae4515be5267463784bbbe86",
+   "fingerprint": "e5f29bdd303eeef5ce2d3829231793c4cfe879dc239f78e24a352089e07e3e1d",
    "pending": 0,
    "papers": []
   },
   "183582165-up": {
-   "fingerprint": "e008fa41ad524d1d00e52b3f39c278da78365893e2c4a1fc4b542224488e0cd2",
+   "fingerprint": "09a429c5112c433fc32a9ab4283d3a26f1f724535cd36b4ccc768b570034342e",
    "pending": 0,
    "papers": []
   },
   "185742441-down": {
-   "fingerprint": "61d8399c7af630899ca1aeda0db8473cb3d4cc212373fd362a66b351dac8c6b9",
+   "fingerprint": "c89dc5ba1ad7a6885acacab6b719a1d201c6110cad2054a91fb707f38c8da80e",
    "pending": 0,
    "papers": []
   },
   "185742441-up": {
-   "fingerprint": "3d49be97cefce8604fe7d6b8de47ceb77d9712adf9889f142262779e5ee6019c",
+   "fingerprint": "633148a52864e5e1b658194e02192187c3ad622e33f96b8186fa61e611d6bb99",
    "pending": 0,
    "papers": []
   },
   "220432563-up": {
-   "fingerprint": "464b8b9f73f4ef318d49d64a5eeec6fbd7570954d937305a4c86df98f84f9026",
+   "fingerprint": "69a70fd6619ceb5dafd414ae05fce5b55aa065b7314d01426ca37e8867d6e2c0",
    "pending": 0,
    "papers": []
   },
   "234523599-up": {
-   "fingerprint": "6b5ace3ab12d99fccc9a106599067db5e8262ef2edc56462c26073bf32bb7100",
+   "fingerprint": "0e1c44764ba591c9cb0514591f3e5ce363dc365e6e29cd61543e6bbd080199b0",
    "pending": 0,
    "papers": []
   },
   "241734596-down": {
-   "fingerprint": "b200d2f399e6eab58ea8fe0b2fa64c6888af6619cce0f25b6531561f6ad35f76",
+   "fingerprint": "75bbae4c564198ed30751105b2e9303151957cedbe9ef83acf47bb509c5cba69",
    "pending": 0,
    "papers": []
   },
   "241734596-up": {
-   "fingerprint": "8425085dbac41d4c71915ddfde740a0b05c858afcd58d6426e813f870f81ce1b",
+   "fingerprint": "df14d11741d507164f5a9631d49b4632c1e9578a8e4fa29a9e5f5602d1afac98",
    "pending": 0,
    "papers": []
   },
   "242120692-up": {
-   "fingerprint": "5110a24ce975f08cbc253d0bb086cd679b4ebdced51a40eacbbd9bae1bde6306",
+   "fingerprint": "c96b4858995ab20fb7060aecdaa5d4d887210c26f873ebbca777716164ae2084",
    "pending": 0,
    "papers": []
   },
   "259717418-down": {
-   "fingerprint": "73e9b71caa8189ace4be0dd8b152d55734a3a5313d76531517d07faca9fa5976",
+   "fingerprint": "efea9494896be5b2cb2b70012f56147636fd93abd425bec083ea8f7805873b5e",
    "pending": 0,
    "papers": []
   },
   "259717418-up": {
-   "fingerprint": "d7c91f3e177994af9bd06f403253028c3793eb71c210a3459641f8979cf6b6c4",
+   "fingerprint": "60b9f85ee4fa4e5a460b0edf1d53d174d6a37455302bde7b16a0ea62c381f189",
    "pending": 0,
    "papers": []
   },
   "260708537-down": {
-   "fingerprint": "9af970e7b9377800109c0274a6562a0de4ba09fe7742ddbb5fffaa5bc8fa70e2",
+   "fingerprint": "0655de869e588ead4a1c06d7cc8813c7a9ee3e3721e085e96aae87e917993771",
    "pending": 0,
    "papers": [
     {
@@ -1366,7 +1366,7 @@
    ]
   },
   "260708537-up": {
-   "fingerprint": "f61fe3a9f6650c5868923bb6195a27921b2d1d24053c33c35d28844fe7b8f6d6",
+   "fingerprint": "54b323af79f6cb9ac58b17015abeab55e3d1ba506ed6c8acfbc04659c6682240",
    "pending": 0,
    "papers": [
     {
@@ -1381,7 +1381,7 @@
    ]
   },
   "261136679-down": {
-   "fingerprint": "becf2bd68712a6d1e19a36b230a83145a43d1eb2ab9e6ceb6561af0f5a42481a",
+   "fingerprint": "16d4e766cb981f82d38e7854cf60331b17f5577a4706ebbf19cd67ec20de68db",
    "pending": 0,
    "papers": [
     {
@@ -1396,7 +1396,7 @@
    ]
   },
   "261136679-up": {
-   "fingerprint": "98da4c027820c70c548d0b3db85f2b2a613ed1f0348ffe0c645eb9709ba6be8b",
+   "fingerprint": "c25bc123e33d5fc62f6e01921a8acaa0739b22aafa8af93babb3e6374ceba1bc",
    "pending": 0,
    "papers": [
     {
@@ -1411,7 +1411,7 @@
    ]
   },
   "266980320-down": {
-   "fingerprint": "3d073594f7029066dcd9c31718307a4d6d1266b22de3c2ecdf59165eb92d495b",
+   "fingerprint": "17c6cf6c3c073e88e2687c62e09a0b4ca648a6039d38848a53296011fa90ad5e",
    "pending": 0,
    "papers": [
     {
@@ -1435,7 +1435,7 @@
    ]
   },
   "266980320-up": {
-   "fingerprint": "cbf04c68fd3a5e8ddfcadaeba3b931b7eee74ec31fa6a5697e4f436ed8b5d4c3",
+   "fingerprint": "6fb48b01540127c819aaaedd036aae2730c866eb948430f3a4bcf79e5b2e3bdf",
    "pending": 0,
    "papers": [
     {
@@ -1459,7 +1459,7 @@
    ]
   },
   "267263253-down": {
-   "fingerprint": "62824ee2baa9d3540daf44f97e36f70386363636bc498f235dae8aa6f8e93c33",
+   "fingerprint": "438bfa6a1eda2dd94840b5e24a248df69f2d4439fe07200605c1940eaea6e843",
    "pending": 0,
    "papers": [
     {
@@ -1483,7 +1483,7 @@
    ]
   },
   "267263253-up": {
-   "fingerprint": "d7b91cb5e46038d7f61a3e0809889f5e88424964f9ac2f2a63a25af33e885e38",
+   "fingerprint": "973fd758b3eb0189f969a44282eddce49fe9edf238757f44f4d906f7b0e68003",
    "pending": 0,
    "papers": [
     {
@@ -1507,32 +1507,32 @@
    ]
   },
   "269762836-down": {
-   "fingerprint": "d0270f8835b58a2a8f30ddc3c8d612b5a3e9aba768ed0246d8e237a55c4c8343",
+   "fingerprint": "8a83d3eb1f540cc6ab498e8fc150b46d3dad593892ca6a443a2aafcb322b80d8",
    "pending": 0,
    "papers": []
   },
   "269762836-up": {
-   "fingerprint": "5ba4d45406907ccd69937702bb0828b81dfec3cc55bdad157adafe33fe2cc363",
+   "fingerprint": "9e1fb70111292f6cfbab4311f9cb7a3ebec7ac2c21aa3cef3a3fb6caee431a2b",
    "pending": 0,
    "papers": []
   },
   "279741379-down": {
-   "fingerprint": "8b0616db7f988769a47f32ffdefe02c8f785688b005dd67c4d005b13b3a3dd5d",
+   "fingerprint": "9e9eb8620c75a9682caaa1fed2b734293597293577ecf81aaa06beb037587eb9",
    "pending": 0,
    "papers": []
   },
   "281459670-down": {
-   "fingerprint": "8eac82fa73aa991251d49cfa97775064cad308091113f7de7dd4055ed89d214f",
+   "fingerprint": "870246bdb28df7e2e56206baf763e115ca4c76b91a3bbc5568ee4820a23f4336",
    "pending": 0,
    "papers": []
   },
   "281459670-up": {
-   "fingerprint": "e3661960187b11d8f2c383af7c7bba1335c994c503e3b1389d82dd13c72d8a6d",
+   "fingerprint": "72cf5ebd85e1d10c314b7a4a2ca1a3e31471bf55f5cdce6b26be6bec276f4e1d",
    "pending": 0,
    "papers": []
   },
   "281541555-down": {
-   "fingerprint": "e7099ae394a9bce0215a5e03478d2e12b08247e78bd4720c72ca3d59ae673d20",
+   "fingerprint": "34cbd73d71dc8c5a11aef292ad6f077bec8640f98b47b2cf9e9bdebde2207569",
    "pending": 0,
    "papers": [
     {
@@ -1547,7 +1547,7 @@
    ]
   },
   "281541555-up": {
-   "fingerprint": "fedf247f11f2296aa3a79ebf1b3c5ccee52a06efb53bf20af10e4aa25531a6e9",
+   "fingerprint": "3445d3a4e55b3909e4af6f88a2399ca448164eeb21e3c1f081de2752ffaea173",
    "pending": 0,
    "papers": [
     {
@@ -1562,22 +1562,22 @@
    ]
   },
   "290131778-down": {
-   "fingerprint": "7ea53e166e892dbc8c4c92a93326e6fc7a53cfddb8d7ea268a7bafc4f2b0ea4b",
+   "fingerprint": "8cd4108dd352720b2549540bc5c94f2db9e704d88ca684b5a0db68fa4b00ba20",
    "pending": 0,
    "papers": []
   },
   "298122610-down": {
-   "fingerprint": "26b90f85404e76c9c078bbdf54d170d7703aeb5eb1e5043c5c631f68ed96cad7",
+   "fingerprint": "d740c3b7cbe0e66200da551a3271a057a06f9e3493bb7c7644343e2581a33f06",
    "pending": 0,
    "papers": []
   },
   "298122610-up": {
-   "fingerprint": "e07446dda220813cc98b642fa3966df58ea7efc0ad00c93ef1c4cee07571054c",
+   "fingerprint": "db675604e2a39e85390f6b068ec5ec4eec4e96086dd83d9e08c7f6267c1022b2",
    "pending": 0,
    "papers": []
   },
   "299799658-down": {
-   "fingerprint": "98ac4ac37b217e68b797685e17696c3f819e531c483cc42ab8b9a0e62ca40b53",
+   "fingerprint": "da7cc1b890fae174498decf10c829ef34688d16cc919b83f099baef5259cd51a",
    "pending": 0,
    "papers": [
     {
@@ -1592,7 +1592,7 @@
    ]
   },
   "299799658-up": {
-   "fingerprint": "6ae06380e5e7fdba5edfe908b68071d912ab9392150b3e4cd577486f84ebedb9",
+   "fingerprint": "55e23bdea0342c11c89650f7662f9792b71144ba0cbb509752a7c2c3f13462d3",
    "pending": 0,
    "papers": [
     {
@@ -1607,162 +1607,162 @@
    ]
   },
   "300290733-down": {
-   "fingerprint": "ff07cea953d5f351ffdaa90e1adbea762ade0807791a8923405438a2f58af9fa",
+   "fingerprint": "d6a7f8eeb86791751ae1996df629849bcab9542b39e8902e726cd90ece9fa07a",
    "pending": 0,
    "papers": []
   },
   "300290733-up": {
-   "fingerprint": "60119bc6c9d95123126c613b88961a0b7908c44afccb6facb1c030f751bfb314",
+   "fingerprint": "f897bef342c55fefe8ca6d37bf520e9e7ea8c5b5473ca8985e7d5397965fce5d",
    "pending": 0,
    "papers": []
   },
   "300866979-up": {
-   "fingerprint": "be92e0f5226c2ad779f2941f2c98047378b62e95d86b1321706fff0f2dc63b03",
+   "fingerprint": "30dbae5bacc393adc37599a749c80938820444a3b27024f2b5dcd3c40ada6995",
    "pending": 0,
    "papers": []
   },
   "301685185-down": {
-   "fingerprint": "64ebfe874c6ad42b2f7584066b812af12bde42efe1f879bc60c12b006297a767",
+   "fingerprint": "1a4584e27f79a110f13b23357c654af6f5aa78c3e778b745b0e0b7c8a423253c",
    "pending": 0,
    "papers": []
   },
   "301685185-up": {
-   "fingerprint": "f07ca0df4c3eb5674127f56f2dca34da42dd29a0d35f717b47699f3798630c34",
+   "fingerprint": "9bf39930f969bad11a00a45d52a87dac55fa4342a97d220cbe6c74be9c70e8e8",
    "pending": 0,
    "papers": []
   },
   "317060587-down": {
-   "fingerprint": "017f4ee0abf47914c7c8976d348cdfbb9d4be183b2b67b58a3ac028acb69c577",
+   "fingerprint": "a67f9d373ddae807f6c2314948eee388e50edae79dc0bffa22aaf5967a05a644",
    "pending": 0,
    "papers": []
   },
   "317060587-up": {
-   "fingerprint": "642f0ebe2bc32eb988dca3e24ebf50db8c91cab945d392e771ac7ca0236abb7a",
+   "fingerprint": "5bd470148390d673cd01a9ba491e889862633eb549475c97a351f0e7e5922589",
    "pending": 0,
    "papers": []
   },
   "317416547-down": {
-   "fingerprint": "8164532d45be227f2336b9b961aad84d29d04a796559ef269485c806d786b490",
+   "fingerprint": "7bbaebb02c4da5b1d92432166c9888399e6f6268f6a0b841706693c30903fade",
    "pending": 0,
    "papers": []
   },
   "317416547-up": {
-   "fingerprint": "90271018be5c3a4e99336b203d706123f83d51aa792d1e19a235a3d2c8a88176",
+   "fingerprint": "d8113926177c4e8c5732d399eaa374e890178563899a4cf94d7c943df145ff36",
    "pending": 0,
    "papers": []
   },
   "327918216-down": {
-   "fingerprint": "ad4af57142ee28897c5cc2852ad04f6c9be31f785bd4cda52d0be39b2692a024",
+   "fingerprint": "23b79aa513705dedd031d1c4b3fe037bf007c3bc0a71c68ad8de3ae78db5e619",
    "pending": 0,
    "papers": []
   },
   "327918216-up": {
-   "fingerprint": "ab7e39cb2702deaf43119754209c2e37f2bda0897dfc5d72ae0c07b45529a286",
+   "fingerprint": "ca27a828b7e1ad5aa508b18c5bab061cdbe02764ba1bc89a202ff7da2cee0ee4",
    "pending": 0,
    "papers": []
   },
   "341193607-down": {
-   "fingerprint": "d857dc1cbf6da12c5f37f8f4c388b98c5d362f759b08e493b94fd8c450bca5af",
-   "pending": 0,
+   "fingerprint": "23dbb74bee593e44c06bd2364fbb2e320036c55e8736088af175b4e90f58093c",
+   "pending": 1,
    "papers": []
   },
   "341193607-up": {
-   "fingerprint": "fead8adf89a79e228b09a0275384458e848edeb70713c94fe94eaabcf8d7a82a",
-   "pending": 0,
+   "fingerprint": "62912616c388d2e5153186d770151f2a2dbc9e66dbe1aebf32fb2c34a2a31bf2",
+   "pending": 1,
    "papers": []
   },
   "349832481-down": {
-   "fingerprint": "6ba06fca07486de79744613dd8fb230719fdacb9bff12d9b2113adbe42c13959",
-   "pending": 0,
+   "fingerprint": "1ba43cd0275604be3a5f66941558e58863e3874fa5f351121a51b732351c712d",
+   "pending": 1,
    "papers": []
   },
   "349832481-up": {
-   "fingerprint": "70a1bd03c60bc5841d4ccce453ff267f85f2e12d7b892bc61a1911976639b1b8",
-   "pending": 0,
+   "fingerprint": "f9ff4a50d6c5f8789ced873314ceb2ba3e019eb518f41426c6baffc46d17c162",
+   "pending": 1,
    "papers": []
   },
   "381084725-down": {
-   "fingerprint": "1e8e103c67c6420e6cf37a0e6c86e511769ee2ed2f7af4b9c45b6ae9d9727e15",
-   "pending": 0,
+   "fingerprint": "2c41a027b844f67f7cd019ee68d05fa197b2f806490ac24c3016383d354a9af8",
+   "pending": 1,
    "papers": []
   },
   "381084725-up": {
-   "fingerprint": "31c6310f142139a55cac2f7101a8a436f374ccf8e7354bc8eb2ef5efec775434",
-   "pending": 0,
+   "fingerprint": "5f2338c96e842350f661e3b5b4c4b8cbb8038c9123b1ecbb5e24c2551f99b981",
+   "pending": 1,
    "papers": []
   },
   "403224672-down": {
-   "fingerprint": "4dbb23d614de67a5f2abc4c81ad36e0c563ba71d685cb8a730e60cc4dfde98e3",
+   "fingerprint": "053da7de57c497f4ddbf4a51342e77a170dcc92a2e9c65251abd04aba654b427",
    "pending": 0,
    "papers": []
   },
   "403224672-up": {
-   "fingerprint": "f085ac4c338255d5b7b6150f558826ea227f2a0d138e09227e9bd91b424d2270",
+   "fingerprint": "2605675ca15f5203e87ce86d1cfc7d977850b24b657b359ee727b4e24761599d",
    "pending": 0,
    "papers": []
   },
   "407576351-down": {
-   "fingerprint": "797e8fbea85b885a9087a917ebed71bfa31bed5fb8838baf91a0556066753e18",
-   "pending": 0,
+   "fingerprint": "ede936b4ae458e0799d3b890fa2f3dbbf579eae7cac5cdb89fbcddd7271d0323",
+   "pending": 1,
    "papers": []
   },
   "407576351-up": {
-   "fingerprint": "71eea1b5d52db1b0c9b2bfacb69a96d07ff91dd2aec170867268f8d8cbdbe592",
-   "pending": 0,
+   "fingerprint": "d1ea7e23a88991cc276d8c0415492b470223c5d8cbfe301808e36ca3a7b53b23",
+   "pending": 1,
    "papers": []
   },
   "410214986-up": {
-   "fingerprint": "30a347bf1b22b69745bb158b0870dfad68c8835bbe878a13a4472334f50912ec",
+   "fingerprint": "787d9b4c98fce762959cd434ec74e1c34ff768798cd4102c3727e379ac3de6fe",
    "pending": 0,
    "papers": []
   },
   "410447919-down": {
-   "fingerprint": "6514c26048e85a37573e9738a77c632340906d912e329ac20a7e5727edaab73d",
-   "pending": 0,
+   "fingerprint": "f94ab2de04800b057e602d9396bc1b25b3c3e0999f5986af878eb7c6fd050569",
+   "pending": 1,
    "papers": []
   },
   "410447919-up": {
-   "fingerprint": "e48f0865b2590850a9c7703170efd781ff5b30d42f4735b3d837d63ff633832e",
-   "pending": 0,
+   "fingerprint": "32a842c690203fbe357bacacce3b4a9fe9dd57486adae0bbc54f114e2eea4092",
+   "pending": 1,
    "papers": []
   },
   "419635604-down": {
-   "fingerprint": "0d5ad779f8080c2c733a2e38acbdc63c7f59220b61b8cf21418c1317b2b05851",
-   "pending": 0,
+   "fingerprint": "b5a94e4660f96da79fbcb8bd0749dea46c495f3747569e1c6e61e2ec8740e675",
+   "pending": 1,
    "papers": []
   },
   "419635604-up": {
-   "fingerprint": "556efdf9fb0c3b0970531dbb730819d38c842efd53b29c34574cda26293058d9",
-   "pending": 0,
+   "fingerprint": "df0386c379f6f6035c510b01a8d45f573c883f015588f1cfb38b267693bb257b",
+   "pending": 1,
    "papers": []
   },
   "423765019-down": {
-   "fingerprint": "972b219ba57316684aca67645d673c93585954109263d871d72a92e86be3cdd1",
-   "pending": 0,
+   "fingerprint": "244ba8cd0288ccc73dda3d31301b96a3da786925ac95fcf6ca4c0866204d80cf",
+   "pending": 1,
    "papers": []
   },
   "423765019-up": {
-   "fingerprint": "a3cdefa7994c45c06d4bca6e051e5cdb7ff5f266c28a9739cde490eba6ab366b",
-   "pending": 0,
+   "fingerprint": "b9db3c6d1906b5a9f5e8b20904a0bef563fe364d6b996a2faf0ba901490ecdba",
+   "pending": 1,
    "papers": []
   },
   "426024328-down": {
-   "fingerprint": "7711fe1b7981a5d02fe58cffbebaaee9d9a14152a6c7b8377ead26302e367778",
-   "pending": 0,
+   "fingerprint": "0d8a62c38c0e3ed51e65f6792de610a78e7cf24b9a5c6d169c0553010a8d85bc",
+   "pending": 1,
    "papers": []
   },
   "426024328-up": {
-   "fingerprint": "7191457dca6d41e0106a1367e7b8415b900eb282c3f7b01864d23d4ff337542e",
-   "pending": 0,
+   "fingerprint": "233c641d29f25daf77d298c541919290b0b31aba17f3d607f5eed6ae82eff149",
+   "pending": 1,
    "papers": []
   },
   "426976719-up": {
-   "fingerprint": "f68d0c1e1683bd0e464bf28787c6952a569fb3ff89e93bf2877b3dcb17cf3feb",
-   "pending": 0,
+   "fingerprint": "ec4c64f6fefc73f368d01dc3a048f92b1dd1b1b671c5d7a243658a1a0524ce2c",
+   "pending": 1,
    "papers": []
   },
   "441420236-down": {
-   "fingerprint": "663681e752b5a87f9faf2266b125f4f773ee2f6aaf5cd3e0e7d9e999e91be028",
+   "fingerprint": "2b921796f36e5cf880c0e31bc29f7ce16ecbdc8163fe158d27e6fc344ee8a1a2",
    "pending": 0,
    "papers": [
     {
@@ -2022,7 +2022,7 @@
    ]
   },
   "441420236-up": {
-   "fingerprint": "1f6e1f5617be0f1d88f6d5cd70b2fa833a963c8f8a61affbd52b0e7d14e157af",
+   "fingerprint": "a6b3a673355cda965b26cb97e87f933916d27ae02a0056c0fc1490323721ccf9",
    "pending": 0,
    "papers": [
     {
@@ -2297,57 +2297,57 @@
    ]
   },
   "444949878-down": {
-   "fingerprint": "4d13c312d9e7e8f83ba780478c8fe6e24a2ce38714bf257d5109174e11fc406f",
-   "pending": 0,
+   "fingerprint": "fc0b8594bb77fe1b381cabbcffcf1e8ba560a1485dc1575c50b2988692b808bc",
+   "pending": 1,
    "papers": []
   },
   "444949878-up": {
-   "fingerprint": "f45991a2c32acb9b88edb15da263c84075ac767d886fc1d2988636089d395e8b",
-   "pending": 0,
+   "fingerprint": "aa6a7e972949e75e9308295060f48b41af5710181301b9d7fb48b92b960934c0",
+   "pending": 1,
    "papers": []
   },
   "453099618-down": {
-   "fingerprint": "65fec97d36330f604b0fc470ef46bb7c601acde01d836f3c2f7349a75dcf0505",
-   "pending": 0,
+   "fingerprint": "7b40b6e54975e9934289a6959eb1db3265647bcf79c7705fd2a891985eab1aa3",
+   "pending": 1,
    "papers": []
   },
   "469849622-down": {
-   "fingerprint": "8cb77d7ed28d85ebf177f14cc63aa4ec8c18a92cedcf49d5a4ccd5a4366287ef",
-   "pending": 0,
+   "fingerprint": "1a208d16f417fb561ad4b25b8d2fd34523e77ff6ac678ec925539d377f451469",
+   "pending": 1,
    "papers": []
   },
   "469849622-up": {
-   "fingerprint": "8befbd1e57b4f1d342af8e3f373fa70e737f0f316eb28a28fc59575eea5ba770",
-   "pending": 0,
+   "fingerprint": "cab4ce8f3d68ec51df3bf75a5df6e70dd643580c691ba986dfb889a763f27fa8",
+   "pending": 1,
    "papers": []
   },
   "610083800-down": {
-   "fingerprint": "80595f046f6efcd45777638d22a93be161740aae3ba7d3d7b4cd462509fd5cea",
-   "pending": 0,
+   "fingerprint": "691b999962062d26138978bd40307cf7587025b6dfbe84c075838e7078f21e4b",
+   "pending": 1,
    "papers": []
   },
   "610083800-up": {
-   "fingerprint": "173b103dbfa379881e2ca1b96d86e58a673a7dff8bf63590ebd28d83791ec8f8",
-   "pending": 0,
+   "fingerprint": "ff9870ac961676a11c70154a49fa66adcc6276f4444164354d252879b7a0185b",
+   "pending": 1,
    "papers": []
   },
   "632069246-down": {
-   "fingerprint": "fc90c514bf41942015e93a8a701b970c0af1062cd89f6120e356ce4915d8bd71",
-   "pending": 0,
+   "fingerprint": "16d2ffdc94deae99a69552576c729669032f66a9cddf91e5757ac1ea2575faa8",
+   "pending": 1,
    "papers": []
   },
   "632069246-up": {
-   "fingerprint": "15dc94eaa43fb9d11830fc2d583ec136ad043ea5daf519f016ee003f7aa39cd6",
-   "pending": 0,
+   "fingerprint": "1e4af3ecafbf1c6f33eb6ef571b9ba9c56913084662b84f283cfe137422023ba",
+   "pending": 1,
    "papers": []
   },
   "10000436051-down": {
-   "fingerprint": "57313b8579bf6171ecd51304a13fbd32361b12a9124b3c8a3cc306af37f56733",
+   "fingerprint": "383c2245de5dbf57c6fded5fcc31e02255997afdcd94a9c93e8b0cc764da8d09",
    "pending": 0,
    "papers": []
   },
   "10000436051-up": {
-   "fingerprint": "a346ccfc0b7db1e07d2a7186287dab55759bfb0823fc202d8923d0369d32ffa7",
+   "fingerprint": "a588c75ba3fbe938f7ae7ac6db3148b5df3a8e1625eb61cdfed4f9db6316e599",
    "pending": 0,
    "papers": []
   }

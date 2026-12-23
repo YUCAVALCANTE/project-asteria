@@ -15002,6 +15002,19 @@
    "backfill": true,
    "finished": "2026-12-22T02:16:30.341372+00:00",
    "events": []
+  },
+  {
+   "at": "2026-12-23T02:56:21.256943+00:00",
+   "excluded": [],
+   "added": [],
+   "failures": [],
+   "sectors": [],
+   "latest": 109,
+   "protocol": "20.1",
+   "limit": 24,
+   "backfill": false,
+   "finished": "2026-12-23T02:56:21.837466+00:00",
+   "events": []
   }
  ],
  "version": "kepler-v1",
