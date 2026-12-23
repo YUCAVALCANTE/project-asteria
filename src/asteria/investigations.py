@@ -67,10 +67,12 @@ def investigate(report, index, orbits, previous, reviews, stamp):
     cases = {}
     by_sector = defaultdict(list)
     observed = defaultdict(set)
+    products = defaultdict(dict)
     groups = defaultdict(list)
     for item in report["items"]:
         tic = item["tic"]
         observed[tic].add(item["sector"])
+        products[tic][item["id"]] = item["sha256"]
         rec = records.get(item["id"])
         if rec and rec["row"]["sha256"] != item["sha256"]:
             raise ValueError("Curva do monitor divergente")
@@ -129,7 +131,15 @@ def investigate(report, index, orbits, previous, reviews, stamp):
             "limit": report["limit"],
             "protocol": VERSION,
         }
-        fingerprint = sha256(json.dumps(case, sort_keys=True).encode()).hexdigest()
+        # Só medições e setores fortes. As previsões da rede variam a cada treino
+        # e reabririam casos já revisados sem nenhuma observação nova.
+        evidence = {
+            "id": uid,
+            "products": products[tic],
+            "strong": strong,
+            "protocol": VERSION,
+        }
+        fingerprint = sha256(json.dumps(evidence, sort_keys=True).encode()).hexdigest()
         review = reviews.get(uid)
         if review and review["fingerprint"] == fingerprint:
             if (

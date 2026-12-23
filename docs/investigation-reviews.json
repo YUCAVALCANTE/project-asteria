@@ -1,1 +1,14 @@
-{}
+{
+  "220432563-up": {
+    "fingerprint": "d8755a64e717c79837b513656016962c671d69350053cd5add2d42f109c95c11",
+    "status": "Explicada",
+    "reason": "Atividade da própria estrela. O brilho varia a cada 2,28 dias nos sete setores, como em uma estrela com manchas em rotação. Sobre essa variação há aumentos de até 59% com subida rápida e queda lenta, o formato típico de uma erupção. Um planeta em trânsito causaria queda de brilho. A leitura vem das curvas do TESS e não inclui espectro.",
+    "source": "https://arxiv.org/abs/1901.00443"
+  },
+  "407576351-up": {
+    "fingerprint": "ac90a4e3eac1d1b4958e1ea751c9ac7c8ce70f1d6e985512006f6801b47c8113",
+    "status": "Explicada",
+    "reason": "Estrela que provavelmente pulsa. O brilho oscila 19,438 vezes por dia, uma vez a cada 74 minutos, com a mesma frequência nos quatro setores observados. A frequência está na faixa das estrelas Delta Scuti. Um planeta em trânsito causaria queda de brilho e não essa oscilação contínua. A leitura vem das curvas do TESS e não inclui espectro.",
+    "source": "https://arxiv.org/abs/1909.12018"
+  }
+}

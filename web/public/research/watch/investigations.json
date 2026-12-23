@@ -1,6 +1,6 @@
 {
  "protocol": "18.1",
- "at": "2026-12-23T02:57:01.617551+00:00",
+ "at": "2026-12-23T03:20:32.706981+00:00",
  "dataAt": "2026-12-23T02:56:28.029065+00:00",
  "cases": {
   "12377881-down": {
@@ -269,7 +269,7 @@
    "protocol": "18.1",
    "status": "Inconclusiva",
    "active": true,
-   "fingerprint": "ee3eacc1602e43c2b4f981a94ab3e5ad1affac7d5fae9c8be46274ca85729731",
+   "fingerprint": "0b6942550c82dedc6b7bbff60569570b963e73b7d9cd7d7699f1691991f74cd9",
    "history": [
     {
      "at": "2026-12-22T02:25:53.721193+00:00",
@@ -293,6 +293,19 @@
       107
      ],
      "fingerprint": "ee3eacc1602e43c2b4f981a94ab3e5ad1affac7d5fae9c8be46274ca85729731",
+     "count": 2,
+     "score": 1.075078010559082,
+     "review": null
+    },
+    {
+     "at": "2026-12-23T03:20:31.467049+00:00",
+     "status": "Inconclusiva",
+     "active": true,
+     "strong": [],
+     "observed": [
+      107
+     ],
+     "fingerprint": "0b6942550c82dedc6b7bbff60569570b963e73b7d9cd7d7699f1691991f74cd9",
      "count": 2,
      "score": 1.075078010559082,
      "review": null
@@ -434,7 +447,7 @@
    "protocol": "18.1",
    "status": "Detectada",
    "active": true,
-   "fingerprint": "8e9a8c420a83bc9ff85b6c32bda105666e8baf6fe3e383057f921608ebc05ea5",
+   "fingerprint": "d8714cb612d3e078e56d503dfd1c3a537c41088ee0e1a37830d94bd0239dcaa8",
    "history": [
     {
      "at": "2026-12-22T02:25:53.721193+00:00",
@@ -458,6 +471,19 @@
       107
      ],
      "fingerprint": "8e9a8c420a83bc9ff85b6c32bda105666e8baf6fe3e383057f921608ebc05ea5",
+     "count": 1,
+     "score": 1.1337264776229858,
+     "review": null
+    },
+    {
+     "at": "2026-12-23T03:20:31.467049+00:00",
+     "status": "Detectada",
+     "active": true,
+     "strong": [],
+     "observed": [
+      107
+     ],
+     "fingerprint": "d8714cb612d3e078e56d503dfd1c3a537c41088ee0e1a37830d94bd0239dcaa8",
      "count": 1,
      "score": 1.1337264776229858,
      "review": null
@@ -841,7 +867,7 @@
    "protocol": "18.1",
    "status": "Inconclusiva",
    "active": true,
-   "fingerprint": "08ccad8676d49b497b04f4425987049f2fb9552df45ff6ea32c18203ba43bb96",
+   "fingerprint": "ddd7ad86cd3eae636f2f653f396d2ce067bb6fd866d3854fef24bc366e6f32db",
    "history": [
     {
      "at": "2026-12-22T02:25:53.721193+00:00",
@@ -865,6 +891,19 @@
       107
      ],
      "fingerprint": "08ccad8676d49b497b04f4425987049f2fb9552df45ff6ea32c18203ba43bb96",
+     "count": 3,
+     "score": 1.134963035583496,
+     "review": null
+    },
+    {
+     "at": "2026-12-23T03:20:31.467049+00:00",
+     "status": "Inconclusiva",
+     "active": true,
+     "strong": [],
+     "observed": [
+      107
+     ],
+     "fingerprint": "ddd7ad86cd3eae636f2f653f396d2ce067bb6fd866d3854fef24bc366e6f32db",
      "count": 3,
      "score": 1.134963035583496,
      "review": null
@@ -1248,7 +1287,7 @@
    "protocol": "18.1",
    "status": "Inconclusiva",
    "active": true,
-   "fingerprint": "01413b21cb2836a6453ee1a0cecec44a1f717375c1422c9bc1ab56506570c201",
+   "fingerprint": "1c5c22491617a848ace5835c665a745ca929c89094eb36f946c389149bf240db",
    "history": [
     {
      "at": "2026-12-22T02:25:53.721193+00:00",
@@ -1272,6 +1311,19 @@
       101
      ],
      "fingerprint": "01413b21cb2836a6453ee1a0cecec44a1f717375c1422c9bc1ab56506570c201",
+     "count": 3,
+     "score": 1.7936131954193115,
+     "review": null
+    },
+    {
+     "at": "2026-12-23T03:20:31.467049+00:00",
+     "status": "Inconclusiva",
+     "active": true,
+     "strong": [],
+     "observed": [
+      101
+     ],
+     "fingerprint": "1c5c22491617a848ace5835c665a745ca929c89094eb36f946c389149bf240db",
      "count": 3,
      "score": 1.7936131954193115,
      "review": null
@@ -2268,7 +2320,7 @@
    "protocol": "18.1",
    "status": "Inconclusiva",
    "active": true,
-   "fingerprint": "7a184f7d12ad87290c0d96dfcb57f69f613ee6589697b807924b782a32a1ed56",
+   "fingerprint": "a4339b26661389b537d36656007a360d51bf9192cd0cd9a0f84e8576b71cd4b4",
    "history": [
     {
      "at": "2026-12-22T02:25:53.721193+00:00",
@@ -2298,6 +2350,22 @@
       95
      ],
      "fingerprint": "7a184f7d12ad87290c0d96dfcb57f69f613ee6589697b807924b782a32a1ed56",
+     "count": 8,
+     "score": 1.1310731172561646,
+     "review": null
+    },
+    {
+     "at": "2026-12-23T03:20:31.467049+00:00",
+     "status": "Inconclusiva",
+     "active": true,
+     "strong": [],
+     "observed": [
+      27,
+      28,
+      94,
+      95
+     ],
+     "fingerprint": "a4339b26661389b537d36656007a360d51bf9192cd0cd9a0f84e8576b71cd4b4",
      "count": 8,
      "score": 1.1310731172561646,
      "review": null
@@ -2807,7 +2875,7 @@
    "protocol": "18.1",
    "status": "Inconclusiva",
    "active": true,
-   "fingerprint": "b8154e3f017d122b4cf7515365b67ef9e69c647f9ee0fb41e2e674fd0520db41",
+   "fingerprint": "d1fd77940d475fb5b278f89773229a8d29e2a4c7dc93f5bc39807c88d7494601",
    "history": [
     {
      "at": "2026-12-22T02:25:53.721193+00:00",
@@ -2837,6 +2905,22 @@
       95
      ],
      "fingerprint": "b8154e3f017d122b4cf7515365b67ef9e69c647f9ee0fb41e2e674fd0520db41",
+     "count": 4,
+     "score": 1.1377577781677246,
+     "review": null
+    },
+    {
+     "at": "2026-12-23T03:20:31.467049+00:00",
+     "status": "Inconclusiva",
+     "active": true,
+     "strong": [],
+     "observed": [
+      27,
+      28,
+      94,
+      95
+     ],
+     "fingerprint": "d1fd77940d475fb5b278f89773229a8d29e2a4c7dc93f5bc39807c88d7494601",
      "count": 4,
      "score": 1.1377577781677246,
      "review": null
@@ -2983,7 +3067,7 @@
    "protocol": "18.1",
    "status": "Detectada",
    "active": true,
-   "fingerprint": "3ea3bdf55c8c900b0853e61959de278ea3086f8c5885864780cd540da945a7a3",
+   "fingerprint": "514318b876df2802633ede3d4efd24d1a23d240e800296fd75bf0ed2dd548ea7",
    "history": [
     {
      "at": "2026-12-22T02:25:53.721193+00:00",
@@ -3007,6 +3091,19 @@
       95
      ],
      "fingerprint": "3ea3bdf55c8c900b0853e61959de278ea3086f8c5885864780cd540da945a7a3",
+     "count": 1,
+     "score": 1.003033995628357,
+     "review": null
+    },
+    {
+     "at": "2026-12-23T03:20:31.467049+00:00",
+     "status": "Detectada",
+     "active": true,
+     "strong": [],
+     "observed": [
+      95
+     ],
+     "fingerprint": "514318b876df2802633ede3d4efd24d1a23d240e800296fd75bf0ed2dd548ea7",
      "count": 1,
      "score": 1.003033995628357,
      "review": null
@@ -3148,7 +3245,7 @@
    "protocol": "18.1",
    "status": "Detectada",
    "active": true,
-   "fingerprint": "5fc102f851ebd59ec1bdd573c3e82b02394d820e9f0b9e7b27633d99d4d84878",
+   "fingerprint": "73b4b3c038336df441dc1e3027c5c037285ed85c05a6130ce7473e27d80bc84a",
    "history": [
     {
      "at": "2026-12-22T02:25:53.721193+00:00",
@@ -3172,6 +3269,19 @@
       95
      ],
      "fingerprint": "5fc102f851ebd59ec1bdd573c3e82b02394d820e9f0b9e7b27633d99d4d84878",
+     "count": 1,
+     "score": 1.0205602645874023,
+     "review": null
+    },
+    {
+     "at": "2026-12-23T03:20:31.467049+00:00",
+     "status": "Detectada",
+     "active": true,
+     "strong": [],
+     "observed": [
+      95
+     ],
+     "fingerprint": "73b4b3c038336df441dc1e3027c5c037285ed85c05a6130ce7473e27d80bc84a",
      "count": 1,
      "score": 1.0205602645874023,
      "review": null
@@ -3567,7 +3677,7 @@
    "protocol": "18.1",
    "status": "Detectada",
    "active": true,
-   "fingerprint": "aa419ad4d25f81300195218b60493e789ad4e3cb9ffc0f84d5b19c2aba3a5b1a",
+   "fingerprint": "a1a898f25c8c15beb9367e2d28879fa1845b63fc2d0b74d843182cfdb6da75e3",
    "history": [
     {
      "at": "2026-12-22T02:25:53.721193+00:00",
@@ -3595,6 +3705,21 @@
       95
      ],
      "fingerprint": "aa419ad4d25f81300195218b60493e789ad4e3cb9ffc0f84d5b19c2aba3a5b1a",
+     "count": 3,
+     "score": 1.2301639318466187,
+     "review": null
+    },
+    {
+     "at": "2026-12-23T03:20:31.467049+00:00",
+     "status": "Detectada",
+     "active": true,
+     "strong": [],
+     "observed": [
+      13,
+      94,
+      95
+     ],
+     "fingerprint": "a1a898f25c8c15beb9367e2d28879fa1845b63fc2d0b74d843182cfdb6da75e3",
      "count": 3,
      "score": 1.2301639318466187,
      "review": null
@@ -4343,7 +4468,7 @@
    "protocol": "18.1",
    "status": "Inconclusiva",
    "active": true,
-   "fingerprint": "d2bf5cd1ccaf55d148f5d731d07493055b8151390dbcdf2a25af90f35625f4a2",
+   "fingerprint": "359f52a01020c55a314368b37bd5227583c9f81361a6ddad2755144e335cfef9",
    "history": [
     {
      "at": "2026-12-22T02:25:53.721193+00:00",
@@ -4371,6 +4496,21 @@
       95
      ],
      "fingerprint": "d2bf5cd1ccaf55d148f5d731d07493055b8151390dbcdf2a25af90f35625f4a2",
+     "count": 6,
+     "score": 1.1692672967910767,
+     "review": null
+    },
+    {
+     "at": "2026-12-23T03:20:31.467049+00:00",
+     "status": "Inconclusiva",
+     "active": true,
+     "strong": [],
+     "observed": [
+      13,
+      94,
+      95
+     ],
+     "fingerprint": "359f52a01020c55a314368b37bd5227583c9f81361a6ddad2755144e335cfef9",
      "count": 6,
      "score": 1.1692672967910767,
      "review": null
@@ -4519,7 +4659,7 @@
    "protocol": "18.1",
    "status": "Inconclusiva",
    "active": true,
-   "fingerprint": "47a6cdaa83cdda638bc25b986de1f3f951266ed3abc90fc3ba5f40bb0edba338",
+   "fingerprint": "34a8b7838d96a53f5caf1f29ab543527f68ce8247e2820adb5faeb2ee0ff4f7a",
    "history": [
     {
      "at": "2026-12-22T01:15:46.007661+00:00",
@@ -4556,6 +4696,19 @@
       109
      ],
      "fingerprint": "47a6cdaa83cdda638bc25b986de1f3f951266ed3abc90fc3ba5f40bb0edba338",
+     "count": 1,
+     "score": 1.1349165439605713,
+     "review": null
+    },
+    {
+     "at": "2026-12-23T03:20:31.467049+00:00",
+     "status": "Inconclusiva",
+     "active": true,
+     "strong": [],
+     "observed": [
+      109
+     ],
+     "fingerprint": "34a8b7838d96a53f5caf1f29ab543527f68ce8247e2820adb5faeb2ee0ff4f7a",
      "count": 1,
      "score": 1.1349165439605713,
      "review": null
@@ -4818,7 +4971,7 @@
    "protocol": "18.1",
    "status": "Detectada",
    "active": true,
-   "fingerprint": "605a3a4d51a7f0ca67b9d03d98f76c3c1eafe6af8c2f0e29d3ff02a5480eab2e",
+   "fingerprint": "3ca906c145479516ea073ddd6575d22c20de5e2020ed2b354e356612e2c45979",
    "history": [
     {
      "at": "2026-12-22T01:15:46.007661+00:00",
@@ -4855,6 +5008,19 @@
       109
      ],
      "fingerprint": "605a3a4d51a7f0ca67b9d03d98f76c3c1eafe6af8c2f0e29d3ff02a5480eab2e",
+     "count": 2,
+     "score": 1.1872857809066772,
+     "review": null
+    },
+    {
+     "at": "2026-12-23T03:20:31.467049+00:00",
+     "status": "Detectada",
+     "active": true,
+     "strong": [],
+     "observed": [
+      109
+     ],
+     "fingerprint": "3ca906c145479516ea073ddd6575d22c20de5e2020ed2b354e356612e2c45979",
      "count": 2,
      "score": 1.1872857809066772,
      "review": null
@@ -5128,7 +5294,7 @@
    "protocol": "18.1",
    "status": "Inconclusiva",
    "active": true,
-   "fingerprint": "9e5fcb68593bff954b2e2cb15f2cae4dc499034727071c06fddd0dcb98cc8365",
+   "fingerprint": "bd585f252959dbdf38c66ee8aa6627974f5d9a72ed975262da59bbafbfe1226e",
    "history": [
     {
      "at": "2026-12-22T01:15:46.007661+00:00",
@@ -5168,6 +5334,20 @@
       109
      ],
      "fingerprint": "9e5fcb68593bff954b2e2cb15f2cae4dc499034727071c06fddd0dcb98cc8365",
+     "count": 2,
+     "score": 1.1240723133087158,
+     "review": null
+    },
+    {
+     "at": "2026-12-23T03:20:31.467049+00:00",
+     "status": "Inconclusiva",
+     "active": true,
+     "strong": [],
+     "observed": [
+      108,
+      109
+     ],
+     "fingerprint": "bd585f252959dbdf38c66ee8aa6627974f5d9a72ed975262da59bbafbfe1226e",
      "count": 2,
      "score": 1.1240723133087158,
      "review": null
@@ -5673,7 +5853,7 @@
    "protocol": "18.1",
    "status": "Detectada",
    "active": true,
-   "fingerprint": "523c2dfeafe387e3a665912bb9f7965b072cdac6aba0321b4cc2cc31608508f2",
+   "fingerprint": "e3d07e0926a0d44891c14c509595bb9ff52973c787526cd8d911c902b0fa024e",
    "history": [
     {
      "at": "2026-12-22T01:15:46.007661+00:00",
@@ -5713,6 +5893,20 @@
       109
      ],
      "fingerprint": "523c2dfeafe387e3a665912bb9f7965b072cdac6aba0321b4cc2cc31608508f2",
+     "count": 4,
+     "score": 1.1522223949432373,
+     "review": null
+    },
+    {
+     "at": "2026-12-23T03:20:31.467049+00:00",
+     "status": "Detectada",
+     "active": true,
+     "strong": [],
+     "observed": [
+      108,
+      109
+     ],
+     "fingerprint": "e3d07e0926a0d44891c14c509595bb9ff52973c787526cd8d911c902b0fa024e",
      "count": 4,
      "score": 1.1522223949432373,
      "review": null
@@ -5979,7 +6173,7 @@
    "protocol": "18.1",
    "status": "Inconclusiva",
    "active": true,
-   "fingerprint": "ca633b041c00b54a2a22952acc15c6e1602d928047665f908522115743368299",
+   "fingerprint": "130f0786bf9145f8100f98d36880803148803901603f3f46a4090f02f9d059ca",
    "history": [
     {
      "at": "2026-12-22T02:25:53.721193+00:00",
@@ -6011,6 +6205,23 @@
       95
      ],
      "fingerprint": "ca633b041c00b54a2a22952acc15c6e1602d928047665f908522115743368299",
+     "count": 2,
+     "score": 1.0279860496520996,
+     "review": null
+    },
+    {
+     "at": "2026-12-23T03:20:31.467049+00:00",
+     "status": "Inconclusiva",
+     "active": true,
+     "strong": [],
+     "observed": [
+      13,
+      27,
+      28,
+      94,
+      95
+     ],
+     "fingerprint": "130f0786bf9145f8100f98d36880803148803901603f3f46a4090f02f9d059ca",
      "count": 2,
      "score": 1.0279860496520996,
      "review": null
@@ -7245,7 +7456,7 @@
    "protocol": "18.1",
    "status": "Inconclusiva",
    "active": true,
-   "fingerprint": "bd7f9c73352ae7134c9660f7a6c0425c75b3a4dca899de8de789084411778897",
+   "fingerprint": "eb35f09da2d4627c5e8d5dac5c52df89bdc2558ca799bf712670302e2cbae0f1",
    "history": [
     {
      "at": "2026-12-22T01:15:46.007661+00:00",
@@ -7294,6 +7505,23 @@
       95
      ],
      "fingerprint": "bd7f9c73352ae7134c9660f7a6c0425c75b3a4dca899de8de789084411778897",
+     "count": 10,
+     "score": 1.1495180130004883,
+     "review": null
+    },
+    {
+     "at": "2026-12-23T03:20:31.467049+00:00",
+     "status": "Inconclusiva",
+     "active": true,
+     "strong": [],
+     "observed": [
+      13,
+      27,
+      28,
+      94,
+      95
+     ],
+     "fingerprint": "eb35f09da2d4627c5e8d5dac5c52df89bdc2558ca799bf712670302e2cbae0f1",
      "count": 10,
      "score": 1.1495180130004883,
      "review": null
@@ -7692,7 +7920,7 @@
    "protocol": "18.1",
    "status": "Detectada",
    "active": true,
-   "fingerprint": "ca0bfdb95e50cc9456bf4c396ae2e8ce69d30adf585017252c9cc8df56cb0f3f",
+   "fingerprint": "dbbe523816dbcaf64ede38840adab66927b943584a86f9d72ca5567cebbbaedd",
    "history": [
     {
      "at": "2026-12-22T02:25:53.721193+00:00",
@@ -7716,6 +7944,19 @@
       109
      ],
      "fingerprint": "ca0bfdb95e50cc9456bf4c396ae2e8ce69d30adf585017252c9cc8df56cb0f3f",
+     "count": 3,
+     "score": 1.0783106088638306,
+     "review": null
+    },
+    {
+     "at": "2026-12-23T03:20:31.467049+00:00",
+     "status": "Detectada",
+     "active": true,
+     "strong": [],
+     "observed": [
+      109
+     ],
+     "fingerprint": "dbbe523816dbcaf64ede38840adab66927b943584a86f9d72ca5567cebbbaedd",
      "count": 3,
      "score": 1.0783106088638306,
      "review": null
@@ -7865,7 +8106,7 @@
    "protocol": "18.1",
    "status": "Detectada",
    "active": true,
-   "fingerprint": "25e76d2a4d76eaad606876a35a4c7e59acf9c09d898504c277192a0d4061d4e2",
+   "fingerprint": "8c4120a4294294edd181db51597a51de2abc942c7282abfb2ec2cd6753b43b45",
    "history": [
     {
      "at": "2026-12-22T02:25:53.721193+00:00",
@@ -7889,6 +8130,19 @@
       109
      ],
      "fingerprint": "25e76d2a4d76eaad606876a35a4c7e59acf9c09d898504c277192a0d4061d4e2",
+     "count": 1,
+     "score": 1.1428755521774292,
+     "review": null
+    },
+    {
+     "at": "2026-12-23T03:20:31.467049+00:00",
+     "status": "Detectada",
+     "active": true,
+     "strong": [],
+     "observed": [
+      109
+     ],
+     "fingerprint": "8c4120a4294294edd181db51597a51de2abc942c7282abfb2ec2cd6753b43b45",
      "count": 1,
      "score": 1.1428755521774292,
      "review": null
@@ -8151,7 +8405,7 @@
    "protocol": "18.1",
    "status": "Detectada",
    "active": true,
-   "fingerprint": "16d02fdb3f510c7bde9c6c916f5db92b67d3057af6fd0991cab1fb8842c1fc57",
+   "fingerprint": "f2c2b8d07ec4d4eb419d10e9cbfcafc5dbfd852c00d86d64efbc36774b794b6c",
    "history": [
     {
      "at": "2026-12-22T02:25:53.721193+00:00",
@@ -8175,6 +8429,19 @@
       109
      ],
      "fingerprint": "16d02fdb3f510c7bde9c6c916f5db92b67d3057af6fd0991cab1fb8842c1fc57",
+     "count": 2,
+     "score": 1.0242438316345215,
+     "review": null
+    },
+    {
+     "at": "2026-12-23T03:20:31.467049+00:00",
+     "status": "Detectada",
+     "active": true,
+     "strong": [],
+     "observed": [
+      109
+     ],
+     "fingerprint": "f2c2b8d07ec4d4eb419d10e9cbfcafc5dbfd852c00d86d64efbc36774b794b6c",
      "count": 2,
      "score": 1.0242438316345215,
      "review": null
@@ -8321,7 +8588,7 @@
    "protocol": "18.1",
    "status": "Detectada",
    "active": true,
-   "fingerprint": "e53e44375e7aad747f099e39fecd8c444a5f59a33ee460712d0c29a7a4ed38af",
+   "fingerprint": "8730d0a2ea771f7b4b75b1fc8798e8195649a82ee4e0033b8111e25e857a98aa",
    "history": [
     {
      "at": "2026-12-22T02:25:53.721193+00:00",
@@ -8345,6 +8612,19 @@
       108
      ],
      "fingerprint": "e53e44375e7aad747f099e39fecd8c444a5f59a33ee460712d0c29a7a4ed38af",
+     "count": 1,
+     "score": 1.008384108543396,
+     "review": null
+    },
+    {
+     "at": "2026-12-23T03:20:31.467049+00:00",
+     "status": "Detectada",
+     "active": true,
+     "strong": [],
+     "observed": [
+      108
+     ],
+     "fingerprint": "8730d0a2ea771f7b4b75b1fc8798e8195649a82ee4e0033b8111e25e857a98aa",
      "count": 1,
      "score": 1.008384108543396,
      "review": null
@@ -8607,7 +8887,7 @@
    "protocol": "18.1",
    "status": "Inconclusiva",
    "active": true,
-   "fingerprint": "dd1515876ef43027edcf3323ac61325c5ebad20228c576713b2d4e099b7dcc97",
+   "fingerprint": "22f20ef55801c87dc55d8bdcba703d1a2f61f5ea89c5a717be082f134b3af837",
    "history": [
     {
      "at": "2026-12-22T02:25:53.721193+00:00",
@@ -8631,6 +8911,19 @@
       108
      ],
      "fingerprint": "dd1515876ef43027edcf3323ac61325c5ebad20228c576713b2d4e099b7dcc97",
+     "count": 2,
+     "score": 1.1173447370529175,
+     "review": null
+    },
+    {
+     "at": "2026-12-23T03:20:31.467049+00:00",
+     "status": "Inconclusiva",
+     "active": true,
+     "strong": [],
+     "observed": [
+      108
+     ],
+     "fingerprint": "22f20ef55801c87dc55d8bdcba703d1a2f61f5ea89c5a717be082f134b3af837",
      "count": 2,
      "score": 1.1173447370529175,
      "review": null
@@ -9014,7 +9307,7 @@
    "protocol": "18.1",
    "status": "Inconclusiva",
    "active": true,
-   "fingerprint": "90516e9fa0d7fe14b9e5bfecef87223bcaf6997fcbbf73337bff9a3749883d8a",
+   "fingerprint": "807067f605065e718e7d87727e0a8a9bf7844da9ea7dff135a9779214e842564",
    "history": [
     {
      "at": "2026-12-22T01:15:46.007661+00:00",
@@ -9051,6 +9344,19 @@
       108
      ],
      "fingerprint": "90516e9fa0d7fe14b9e5bfecef87223bcaf6997fcbbf73337bff9a3749883d8a",
+     "count": 3,
+     "score": 1.1353294849395752,
+     "review": null
+    },
+    {
+     "at": "2026-12-23T03:20:31.467049+00:00",
+     "status": "Inconclusiva",
+     "active": true,
+     "strong": [],
+     "observed": [
+      108
+     ],
+     "fingerprint": "807067f605065e718e7d87727e0a8a9bf7844da9ea7dff135a9779214e842564",
      "count": 3,
      "score": 1.1353294849395752,
      "review": null
@@ -9436,7 +9742,7 @@
    "protocol": "18.1",
    "status": "Inconclusiva",
    "active": true,
-   "fingerprint": "403cb822175f9f9e59b9f1e5bacf5c3cb6b034d662d83cc021afac49503b7d1a",
+   "fingerprint": "a4fc2d6a9c4339fc0505c96f0b6a7e72d447cae810c3a4c33448b71ff367b48a",
    "history": [
     {
      "at": "2026-12-22T02:25:53.721193+00:00",
@@ -9460,6 +9766,19 @@
       101
      ],
      "fingerprint": "403cb822175f9f9e59b9f1e5bacf5c3cb6b034d662d83cc021afac49503b7d1a",
+     "count": 3,
+     "score": 1.1109338998794556,
+     "review": null
+    },
+    {
+     "at": "2026-12-23T03:20:31.467049+00:00",
+     "status": "Inconclusiva",
+     "active": true,
+     "strong": [],
+     "observed": [
+      101
+     ],
+     "fingerprint": "a4fc2d6a9c4339fc0505c96f0b6a7e72d447cae810c3a4c33448b71ff367b48a",
      "count": 3,
      "score": 1.1109338998794556,
      "review": null
@@ -9606,7 +9925,7 @@
    "protocol": "18.1",
    "status": "Detectada",
    "active": true,
-   "fingerprint": "cf9fbb31e144eb19a420f1b8435f8bbf539b03e2294f3b13d2af744a2c14eb0c",
+   "fingerprint": "01f956462c881ff21c310c6150a6164ed9a2235605af8f1aa0ccb52eb61b552c",
    "history": [
     {
      "at": "2026-12-22T02:25:53.721193+00:00",
@@ -9630,6 +9949,19 @@
       107
      ],
      "fingerprint": "cf9fbb31e144eb19a420f1b8435f8bbf539b03e2294f3b13d2af744a2c14eb0c",
+     "count": 1,
+     "score": 1.0400136709213257,
+     "review": null
+    },
+    {
+     "at": "2026-12-23T03:20:31.467049+00:00",
+     "status": "Detectada",
+     "active": true,
+     "strong": [],
+     "observed": [
+      107
+     ],
+     "fingerprint": "01f956462c881ff21c310c6150a6164ed9a2235605af8f1aa0ccb52eb61b552c",
      "count": 1,
      "score": 1.0400136709213257,
      "review": null
@@ -9892,7 +10224,7 @@
    "protocol": "18.1",
    "status": "Inconclusiva",
    "active": true,
-   "fingerprint": "5a751b9e31f1b51431c4bc798c698259e418bd7bc0c9b186c09bba2496f5e24e",
+   "fingerprint": "299ca06315e66026000455bf43619950939fb00d072f4d02c18ae60ac9cd1e0b",
    "history": [
     {
      "at": "2026-12-22T02:25:53.721193+00:00",
@@ -9916,6 +10248,19 @@
       107
      ],
      "fingerprint": "5a751b9e31f1b51431c4bc798c698259e418bd7bc0c9b186c09bba2496f5e24e",
+     "count": 2,
+     "score": 1.058241367340088,
+     "review": null
+    },
+    {
+     "at": "2026-12-23T03:20:31.467049+00:00",
+     "status": "Inconclusiva",
+     "active": true,
+     "strong": [],
+     "observed": [
+      107
+     ],
+     "fingerprint": "299ca06315e66026000455bf43619950939fb00d072f4d02c18ae60ac9cd1e0b",
      "count": 2,
      "score": 1.058241367340088,
      "review": null
@@ -10188,7 +10533,7 @@
    "protocol": "18.1",
    "status": "Detectada",
    "active": true,
-   "fingerprint": "58904e16ae06e4444fa92301ef59b3ed27246d6180cf422ce9c7e3cf9aefd915",
+   "fingerprint": "fc304e46e876cd2ba7db0afe85389a55e5ff5fc3416d2b2c90b3148fd5e99aa1",
    "history": [
     {
      "at": "2026-12-22T01:15:46.007661+00:00",
@@ -10225,6 +10570,19 @@
       107
      ],
      "fingerprint": "58904e16ae06e4444fa92301ef59b3ed27246d6180cf422ce9c7e3cf9aefd915",
+     "count": 2,
+     "score": 1.0430654287338257,
+     "review": null
+    },
+    {
+     "at": "2026-12-23T03:20:31.467049+00:00",
+     "status": "Detectada",
+     "active": true,
+     "strong": [],
+     "observed": [
+      107
+     ],
+     "fingerprint": "fc304e46e876cd2ba7db0afe85389a55e5ff5fc3416d2b2c90b3148fd5e99aa1",
      "count": 2,
      "score": 1.0430654287338257,
      "review": null
@@ -10366,7 +10724,7 @@
    "protocol": "18.1",
    "status": "Detectada",
    "active": true,
-   "fingerprint": "b2ac82cfe1d3a5b962b749822180b450aa54e630140fc2fcfc01a571cd9e9cc3",
+   "fingerprint": "9b5b5f443abf3851a3297ba5be2a2a9fcd32baa200c6951dac3ef610c6338d8c",
    "history": [
     {
      "at": "2026-12-22T01:15:46.007661+00:00",
@@ -10403,6 +10761,19 @@
       107
      ],
      "fingerprint": "b2ac82cfe1d3a5b962b749822180b450aa54e630140fc2fcfc01a571cd9e9cc3",
+     "count": 1,
+     "score": 1.0696128606796265,
+     "review": null
+    },
+    {
+     "at": "2026-12-23T03:20:31.467049+00:00",
+     "status": "Detectada",
+     "active": true,
+     "strong": [],
+     "observed": [
+      107
+     ],
+     "fingerprint": "9b5b5f443abf3851a3297ba5be2a2a9fcd32baa200c6951dac3ef610c6338d8c",
      "count": 1,
      "score": 1.0696128606796265,
      "review": null
@@ -10786,7 +11157,7 @@
    "protocol": "18.1",
    "status": "Inconclusiva",
    "active": true,
-   "fingerprint": "df10b50e227186d4e2a3f6f564d221b0affc51f40fde387ad7bb761c45da1ea3",
+   "fingerprint": "96762913d43ba6ee0883cb987e61a91ae6a17cc56708ee5d9dc91c7c22821cb7",
    "history": [
     {
      "at": "2026-12-22T01:15:46.007661+00:00",
@@ -10823,6 +11194,19 @@
       107
      ],
      "fingerprint": "df10b50e227186d4e2a3f6f564d221b0affc51f40fde387ad7bb761c45da1ea3",
+     "count": 3,
+     "score": 1.19230055809021,
+     "review": null
+    },
+    {
+     "at": "2026-12-23T03:20:31.467049+00:00",
+     "status": "Inconclusiva",
+     "active": true,
+     "strong": [],
+     "observed": [
+      107
+     ],
+     "fingerprint": "96762913d43ba6ee0883cb987e61a91ae6a17cc56708ee5d9dc91c7c22821cb7",
      "count": 3,
      "score": 1.19230055809021,
      "review": null
@@ -10970,7 +11354,7 @@
    "protocol": "18.1",
    "status": "Detectada",
    "active": true,
-   "fingerprint": "3efe736bf1e0430d33437fc17594c82ca9421c89a25ebac295d4d37a291f76a9",
+   "fingerprint": "3c210733153b6168207be972da709eb3b9c3df5a3fd47e236e5683bee9e7a717",
    "history": [
     {
      "at": "2026-12-22T02:25:53.721193+00:00",
@@ -10996,6 +11380,20 @@
       109
      ],
      "fingerprint": "3efe736bf1e0430d33437fc17594c82ca9421c89a25ebac295d4d37a291f76a9",
+     "count": 1,
+     "score": 1.111141562461853,
+     "review": null
+    },
+    {
+     "at": "2026-12-23T03:20:31.467049+00:00",
+     "status": "Detectada",
+     "active": true,
+     "strong": [],
+     "observed": [
+      108,
+      109
+     ],
+     "fingerprint": "3c210733153b6168207be972da709eb3b9c3df5a3fd47e236e5683bee9e7a717",
      "count": 1,
      "score": 1.111141562461853,
      "review": null
@@ -11380,7 +11778,7 @@
    "protocol": "18.1",
    "status": "Detectada",
    "active": true,
-   "fingerprint": "1949205dd96c1f8b5810f144b355a975ecaced5b800ac60065e0aabc323fcb3c",
+   "fingerprint": "b70ac9e65c67a129d0bdec1ec9ff446141cb0d1f0e2695814009cede2d8f16f1",
    "history": [
     {
      "at": "2026-12-22T02:25:53.721193+00:00",
@@ -11406,6 +11804,20 @@
       109
      ],
      "fingerprint": "1949205dd96c1f8b5810f144b355a975ecaced5b800ac60065e0aabc323fcb3c",
+     "count": 3,
+     "score": 1.1837468147277832,
+     "review": null
+    },
+    {
+     "at": "2026-12-23T03:20:31.467049+00:00",
+     "status": "Detectada",
+     "active": true,
+     "strong": [],
+     "observed": [
+      108,
+      109
+     ],
+     "fingerprint": "b70ac9e65c67a129d0bdec1ec9ff446141cb0d1f0e2695814009cede2d8f16f1",
      "count": 3,
      "score": 1.1837468147277832,
      "review": null
@@ -11804,7 +12216,7 @@
    "protocol": "18.1",
    "status": "Detectada",
    "active": true,
-   "fingerprint": "1214130dec098f37c6a3da74a6532a03e5ab4849ce457cbf27431a868ac04613",
+   "fingerprint": "4ed02c40f8113bd4da516e72cd1f6eafa4d678933132d35da1446a9e4c93c7f5",
    "history": [
     {
      "at": "2026-12-22T01:15:46.007661+00:00",
@@ -11841,6 +12253,19 @@
       109
      ],
      "fingerprint": "1214130dec098f37c6a3da74a6532a03e5ab4849ce457cbf27431a868ac04613",
+     "count": 3,
+     "score": 1.1441636085510254,
+     "review": null
+    },
+    {
+     "at": "2026-12-23T03:20:31.467049+00:00",
+     "status": "Detectada",
+     "active": true,
+     "strong": [],
+     "observed": [
+      109
+     ],
+     "fingerprint": "4ed02c40f8113bd4da516e72cd1f6eafa4d678933132d35da1446a9e4c93c7f5",
      "count": 3,
      "score": 1.1441636085510254,
      "review": null
@@ -12234,7 +12659,7 @@
    "protocol": "18.1",
    "status": "Detectada",
    "active": true,
-   "fingerprint": "4d09e8f7280232b841af616b461f2d04fc340ffa3d757339242ab77c49a6ecc3",
+   "fingerprint": "8c9084240ab8675769546c68a96de439ea9b1716981642eb4928e229c13c731d",
    "history": [
     {
      "at": "2026-12-22T02:25:53.721193+00:00",
@@ -12264,6 +12689,22 @@
       102
      ],
      "fingerprint": "4d09e8f7280232b841af616b461f2d04fc340ffa3d757339242ab77c49a6ecc3",
+     "count": 3,
+     "score": 1.0930774211883545,
+     "review": null
+    },
+    {
+     "at": "2026-12-23T03:20:31.467049+00:00",
+     "status": "Detectada",
+     "active": true,
+     "strong": [],
+     "observed": [
+      28,
+      68,
+      95,
+      102
+     ],
+     "fingerprint": "8c9084240ab8675769546c68a96de439ea9b1716981642eb4928e229c13c731d",
      "count": 3,
      "score": 1.0930774211883545,
      "review": null
@@ -12771,7 +13212,7 @@
    "protocol": "18.1",
    "status": "Detectada",
    "active": true,
-   "fingerprint": "e3b78db6e54e5a3ca3e6c8cc90f722ac47a135b5754dacc7b33801ce566ebed1",
+   "fingerprint": "6b413e2c46158800e4214ad063d8af57751fc8a973c4565924500b072f8eb4e5",
    "history": [
     {
      "at": "2026-12-22T02:25:53.721193+00:00",
@@ -12801,6 +13242,22 @@
       102
      ],
      "fingerprint": "e3b78db6e54e5a3ca3e6c8cc90f722ac47a135b5754dacc7b33801ce566ebed1",
+     "count": 4,
+     "score": 1.1145392656326294,
+     "review": null
+    },
+    {
+     "at": "2026-12-23T03:20:31.467049+00:00",
+     "status": "Detectada",
+     "active": true,
+     "strong": [],
+     "observed": [
+      28,
+      68,
+      95,
+      102
+     ],
+     "fingerprint": "6b413e2c46158800e4214ad063d8af57751fc8a973c4565924500b072f8eb4e5",
      "count": 4,
      "score": 1.1145392656326294,
      "review": null
@@ -13206,7 +13663,7 @@
    "protocol": "18.1",
    "status": "Inconclusiva",
    "active": true,
-   "fingerprint": "eae8a7e6377f68e0e28baa91252019216c7ddfb29afbafd07c623ea109f14438",
+   "fingerprint": "7fec85ea953a4fdc63a5187651880f9a2ba25ac44a2a7da6afdb91eacd93d0cd",
    "history": [
     {
      "at": "2026-12-22T01:15:46.007661+00:00",
@@ -13245,6 +13702,20 @@
       109
      ],
      "fingerprint": "eae8a7e6377f68e0e28baa91252019216c7ddfb29afbafd07c623ea109f14438",
+     "count": 3,
+     "score": 1.2875657081604004,
+     "review": null
+    },
+    {
+     "at": "2026-12-23T03:20:31.467049+00:00",
+     "status": "Inconclusiva",
+     "active": true,
+     "strong": [],
+     "observed": [
+      108,
+      109
+     ],
+     "fingerprint": "7fec85ea953a4fdc63a5187651880f9a2ba25ac44a2a7da6afdb91eacd93d0cd",
      "count": 3,
      "score": 1.2875657081604004,
      "review": null
@@ -13629,7 +14100,7 @@
    "protocol": "18.1",
    "status": "Inconclusiva",
    "active": true,
-   "fingerprint": "1f83b1b63e79bfaec9cd08249c17b31974de028cd80490c89e6df90b089e90a5",
+   "fingerprint": "7af978a52e8d0ec850025d6b9185fa8444cd4cb879294de789f6ad68a77c0047",
    "history": [
     {
      "at": "2026-12-22T02:25:53.721193+00:00",
@@ -13655,6 +14126,20 @@
       109
      ],
      "fingerprint": "1f83b1b63e79bfaec9cd08249c17b31974de028cd80490c89e6df90b089e90a5",
+     "count": 3,
+     "score": 1.3533999919891357,
+     "review": null
+    },
+    {
+     "at": "2026-12-23T03:20:31.467049+00:00",
+     "status": "Inconclusiva",
+     "active": true,
+     "strong": [],
+     "observed": [
+      108,
+      109
+     ],
+     "fingerprint": "7af978a52e8d0ec850025d6b9185fa8444cd4cb879294de789f6ad68a77c0047",
      "count": 3,
      "score": 1.3533999919891357,
      "review": null
@@ -14059,7 +14544,7 @@
    "protocol": "18.1",
    "status": "Inconclusiva",
    "active": true,
-   "fingerprint": "1edec01f5d1ab0e357c9545a70d202f5e6943295a555fb439bd7e78884db6a33",
+   "fingerprint": "ce168289fc538a541aef0ed66b060434e96beed941f247004ce7810b5d93e0e4",
    "history": [
     {
      "at": "2026-12-22T02:25:53.721193+00:00",
@@ -14083,6 +14568,19 @@
       109
      ],
      "fingerprint": "1edec01f5d1ab0e357c9545a70d202f5e6943295a555fb439bd7e78884db6a33",
+     "count": 3,
+     "score": 1.2414849996566772,
+     "review": null
+    },
+    {
+     "at": "2026-12-23T03:20:31.467049+00:00",
+     "status": "Inconclusiva",
+     "active": true,
+     "strong": [],
+     "observed": [
+      109
+     ],
+     "fingerprint": "ce168289fc538a541aef0ed66b060434e96beed941f247004ce7810b5d93e0e4",
      "count": 3,
      "score": 1.2414849996566772,
      "review": null
@@ -14484,7 +14982,7 @@
    "protocol": "18.1",
    "status": "Detectada",
    "active": true,
-   "fingerprint": "fcc3382605854968d5688d9237067caf2d17d11d7a2802b241cb3e87b0303933",
+   "fingerprint": "e34bcc545576c7a932af2d7cc5f0fe9bbcfafb5d663ce837effbeb47f81e7539",
    "history": [
     {
      "at": "2026-12-22T02:25:53.721193+00:00",
@@ -14510,6 +15008,20 @@
       109
      ],
      "fingerprint": "fcc3382605854968d5688d9237067caf2d17d11d7a2802b241cb3e87b0303933",
+     "count": 3,
+     "score": 1.0854030847549438,
+     "review": null
+    },
+    {
+     "at": "2026-12-23T03:20:31.467049+00:00",
+     "status": "Detectada",
+     "active": true,
+     "strong": [],
+     "observed": [
+      108,
+      109
+     ],
+     "fingerprint": "e34bcc545576c7a932af2d7cc5f0fe9bbcfafb5d663ce837effbeb47f81e7539",
      "count": 3,
      "score": 1.0854030847549438,
      "review": null
@@ -14894,7 +15406,7 @@
    "protocol": "18.1",
    "status": "Detectada",
    "active": true,
-   "fingerprint": "55f12333c182246cdcd2c04ee9128fba472771f1cdac631a6ade75ccd5ab8062",
+   "fingerprint": "777af3b5b9cff0d38bcb2e3e8d25ff9e1e51d0305c1f958b742bbe4a4cd2d299",
    "history": [
     {
      "at": "2026-12-22T02:25:53.721193+00:00",
@@ -14920,6 +15432,20 @@
       109
      ],
      "fingerprint": "55f12333c182246cdcd2c04ee9128fba472771f1cdac631a6ade75ccd5ab8062",
+     "count": 3,
+     "score": 1.164926528930664,
+     "review": null
+    },
+    {
+     "at": "2026-12-23T03:20:31.467049+00:00",
+     "status": "Detectada",
+     "active": true,
+     "strong": [],
+     "observed": [
+      108,
+      109
+     ],
+     "fingerprint": "777af3b5b9cff0d38bcb2e3e8d25ff9e1e51d0305c1f958b742bbe4a4cd2d299",
      "count": 3,
      "score": 1.164926528930664,
      "review": null
@@ -15303,7 +15829,7 @@
    "protocol": "18.1",
    "status": "Detectada",
    "active": true,
-   "fingerprint": "7651cf71d2551dde6f255d4937958685f142bb78dcd5b41f2d44b63cf64419f6",
+   "fingerprint": "0d1e37d258953b67649c7f83ab1a01540eb6ef5d2c6f39e8a5b934269fdd33c4",
    "history": [
     {
      "at": "2026-12-22T01:15:46.007661+00:00",
@@ -15340,6 +15866,19 @@
       95
      ],
      "fingerprint": "7651cf71d2551dde6f255d4937958685f142bb78dcd5b41f2d44b63cf64419f6",
+     "count": 3,
+     "score": 1.1819674968719482,
+     "review": null
+    },
+    {
+     "at": "2026-12-23T03:20:31.467049+00:00",
+     "status": "Detectada",
+     "active": true,
+     "strong": [],
+     "observed": [
+      95
+     ],
+     "fingerprint": "0d1e37d258953b67649c7f83ab1a01540eb6ef5d2c6f39e8a5b934269fdd33c4",
      "count": 3,
      "score": 1.1819674968719482,
      "review": null
@@ -15871,7 +16410,7 @@
    "protocol": "18.1",
    "status": "Inconclusiva",
    "active": true,
-   "fingerprint": "1b03a1b5a0faff07195ebc870064f24f2fe391daaa611257617f5eecf468976d",
+   "fingerprint": "94444d36d640801cf4387c469aa946de5e9d38dbfb3b92dae0f4366159e85952",
    "history": [
     {
      "at": "2026-12-22T02:25:53.721193+00:00",
@@ -15897,6 +16436,20 @@
       109
      ],
      "fingerprint": "1b03a1b5a0faff07195ebc870064f24f2fe391daaa611257617f5eecf468976d",
+     "count": 4,
+     "score": 1.1014585494995117,
+     "review": null
+    },
+    {
+     "at": "2026-12-23T03:20:31.467049+00:00",
+     "status": "Inconclusiva",
+     "active": true,
+     "strong": [],
+     "observed": [
+      108,
+      109
+     ],
+     "fingerprint": "94444d36d640801cf4387c469aa946de5e9d38dbfb3b92dae0f4366159e85952",
      "count": 4,
      "score": 1.1014585494995117,
      "review": null
@@ -16039,7 +16592,7 @@
    "protocol": "18.1",
    "status": "Inconclusiva",
    "active": true,
-   "fingerprint": "df987e244e1e2f3b1dea74db977f1bb2ceebd3707db8689f21c4ff6e3f6080b3",
+   "fingerprint": "d77566ce8769982744e6270758ff1373b01153648652eddc87046545216f0b2b",
    "history": [
     {
      "at": "2026-12-22T02:25:53.721193+00:00",
@@ -16065,6 +16618,20 @@
       109
      ],
      "fingerprint": "df987e244e1e2f3b1dea74db977f1bb2ceebd3707db8689f21c4ff6e3f6080b3",
+     "count": 1,
+     "score": 1.1118906736373901,
+     "review": null
+    },
+    {
+     "at": "2026-12-23T03:20:31.467049+00:00",
+     "status": "Inconclusiva",
+     "active": true,
+     "strong": [],
+     "observed": [
+      108,
+      109
+     ],
+     "fingerprint": "d77566ce8769982744e6270758ff1373b01153648652eddc87046545216f0b2b",
      "count": 1,
      "score": 1.1118906736373901,
      "review": null
@@ -16337,7 +16904,7 @@
    "protocol": "18.1",
    "status": "Detectada",
    "active": true,
-   "fingerprint": "633f7fa92528caaeb5412429a37e897f21770dbd3db2c57ad2bd86e96d7c5075",
+   "fingerprint": "ee2e3bed207af291836e291fa1608c3e2dbd72430e2b24098d1ee2387812b033",
    "history": [
     {
      "at": "2026-12-22T02:25:53.721193+00:00",
@@ -16361,6 +16928,19 @@
       109
      ],
      "fingerprint": "633f7fa92528caaeb5412429a37e897f21770dbd3db2c57ad2bd86e96d7c5075",
+     "count": 2,
+     "score": 1.127341389656067,
+     "review": null
+    },
+    {
+     "at": "2026-12-23T03:20:31.467049+00:00",
+     "status": "Detectada",
+     "active": true,
+     "strong": [],
+     "observed": [
+      109
+     ],
+     "fingerprint": "ee2e3bed207af291836e291fa1608c3e2dbd72430e2b24098d1ee2387812b033",
      "count": 2,
      "score": 1.127341389656067,
      "review": null
@@ -16502,7 +17082,7 @@
    "protocol": "18.1",
    "status": "Detectada",
    "active": true,
-   "fingerprint": "ab5939c43e2757d5d4c007ecff6982c184fb0818e0bbef84b02b83ba9ca60c6a",
+   "fingerprint": "eca84b763877c564aede85ff3e7eb5dea974dc3923292cbc869e8bb8f45966cd",
    "history": [
     {
      "at": "2026-12-22T02:25:53.721193+00:00",
@@ -16526,6 +17106,19 @@
       109
      ],
      "fingerprint": "ab5939c43e2757d5d4c007ecff6982c184fb0818e0bbef84b02b83ba9ca60c6a",
+     "count": 1,
+     "score": 1.075085997581482,
+     "review": null
+    },
+    {
+     "at": "2026-12-23T03:20:31.467049+00:00",
+     "status": "Detectada",
+     "active": true,
+     "strong": [],
+     "observed": [
+      109
+     ],
+     "fingerprint": "eca84b763877c564aede85ff3e7eb5dea974dc3923292cbc869e8bb8f45966cd",
      "count": 1,
      "score": 1.075085997581482,
      "review": null
@@ -16675,7 +17268,7 @@
    "protocol": "18.1",
    "status": "Detectada",
    "active": true,
-   "fingerprint": "9a16baa54c295dcd6d7275d4aa14a1f7e5b5b731ab89de43ec67e55e26026b7a",
+   "fingerprint": "c023e671780bf9a1bef7ad3f3425874c49228a29fb7642e89729462f5659ace3",
    "history": [
     {
      "at": "2026-12-22T02:25:53.721193+00:00",
@@ -16701,6 +17294,20 @@
       108
      ],
      "fingerprint": "9a16baa54c295dcd6d7275d4aa14a1f7e5b5b731ab89de43ec67e55e26026b7a",
+     "count": 1,
+     "score": 1.0367345809936523,
+     "review": null
+    },
+    {
+     "at": "2026-12-23T03:20:31.467049+00:00",
+     "status": "Detectada",
+     "active": true,
+     "strong": [],
+     "observed": [
+      107,
+      108
+     ],
+     "fingerprint": "c023e671780bf9a1bef7ad3f3425874c49228a29fb7642e89729462f5659ace3",
      "count": 1,
      "score": 1.0367345809936523,
      "review": null
@@ -17327,7 +17934,7 @@
    "protocol": "18.1",
    "status": "Inconclusiva",
    "active": true,
-   "fingerprint": "193510a8343200d7d9dd04d0019842e3ac526db58ec08a7d54077650876dba86",
+   "fingerprint": "803d3b7ee87395d5e98605afd1f7d17127a386711d7bdf48b32ff7c0bab705f6",
    "history": [
     {
      "at": "2026-12-22T01:15:46.007661+00:00",
@@ -17366,6 +17973,20 @@
       108
      ],
      "fingerprint": "193510a8343200d7d9dd04d0019842e3ac526db58ec08a7d54077650876dba86",
+     "count": 5,
+     "score": 1.0970373153686523,
+     "review": null
+    },
+    {
+     "at": "2026-12-23T03:20:31.467049+00:00",
+     "status": "Inconclusiva",
+     "active": true,
+     "strong": [],
+     "observed": [
+      107,
+      108
+     ],
+     "fingerprint": "803d3b7ee87395d5e98605afd1f7d17127a386711d7bdf48b32ff7c0bab705f6",
      "count": 5,
      "score": 1.0970373153686523,
      "review": null
@@ -17749,7 +18370,7 @@
    "protocol": "18.1",
    "status": "Inconclusiva",
    "active": true,
-   "fingerprint": "e5f29bdd303eeef5ce2d3829231793c4cfe879dc239f78e24a352089e07e3e1d",
+   "fingerprint": "de367151dbec95fea888875342cfbae9acef8dc7953fd03757ecd5c8d6b5f779",
    "history": [
     {
      "at": "2026-12-22T01:15:46.007661+00:00",
@@ -17786,6 +18407,19 @@
       107
      ],
      "fingerprint": "e5f29bdd303eeef5ce2d3829231793c4cfe879dc239f78e24a352089e07e3e1d",
+     "count": 3,
+     "score": 1.1885513067245483,
+     "review": null
+    },
+    {
+     "at": "2026-12-23T03:20:31.467049+00:00",
+     "status": "Inconclusiva",
+     "active": true,
+     "strong": [],
+     "observed": [
+      107
+     ],
+     "fingerprint": "de367151dbec95fea888875342cfbae9acef8dc7953fd03757ecd5c8d6b5f779",
      "count": 3,
      "score": 1.1885513067245483,
      "review": null
@@ -18169,7 +18803,7 @@
    "protocol": "18.1",
    "status": "Inconclusiva",
    "active": true,
-   "fingerprint": "09a429c5112c433fc32a9ab4283d3a26f1f724535cd36b4ccc768b570034342e",
+   "fingerprint": "d01e064e0a4e6269a454b8ca19fa206653a587a0a440391a2abde183fb170fcb",
    "history": [
     {
      "at": "2026-12-22T01:15:46.007661+00:00",
@@ -18206,6 +18840,19 @@
       107
      ],
      "fingerprint": "09a429c5112c433fc32a9ab4283d3a26f1f724535cd36b4ccc768b570034342e",
+     "count": 3,
+     "score": 1.0596445798873901,
+     "review": null
+    },
+    {
+     "at": "2026-12-23T03:20:31.467049+00:00",
+     "status": "Inconclusiva",
+     "active": true,
+     "strong": [],
+     "observed": [
+      107
+     ],
+     "fingerprint": "d01e064e0a4e6269a454b8ca19fa206653a587a0a440391a2abde183fb170fcb",
      "count": 3,
      "score": 1.0596445798873901,
      "review": null
@@ -18484,7 +19131,7 @@
    "protocol": "18.1",
    "status": "Inconclusiva",
    "active": true,
-   "fingerprint": "c89dc5ba1ad7a6885acacab6b719a1d201c6110cad2054a91fb707f38c8da80e",
+   "fingerprint": "1cc469d85a13e4f44b1b38c05ef78040d9323b031e3fe6d8e7b0122edbf6843c",
    "history": [
     {
      "at": "2026-12-22T02:25:53.721193+00:00",
@@ -18508,6 +19155,19 @@
       109
      ],
      "fingerprint": "c89dc5ba1ad7a6885acacab6b719a1d201c6110cad2054a91fb707f38c8da80e",
+     "count": 2,
+     "score": 1.0544438362121582,
+     "review": null
+    },
+    {
+     "at": "2026-12-23T03:20:31.467049+00:00",
+     "status": "Inconclusiva",
+     "active": true,
+     "strong": [],
+     "observed": [
+      109
+     ],
+     "fingerprint": "1cc469d85a13e4f44b1b38c05ef78040d9323b031e3fe6d8e7b0122edbf6843c",
      "count": 2,
      "score": 1.0544438362121582,
      "review": null
@@ -18649,7 +19309,7 @@
    "protocol": "18.1",
    "status": "Detectada",
    "active": true,
-   "fingerprint": "633148a52864e5e1b658194e02192187c3ad622e33f96b8186fa61e611d6bb99",
+   "fingerprint": "b984aa6462f17540bf93ddf5549076c8653fd68957b750911734963bd84d6ad7",
    "history": [
     {
      "at": "2026-12-22T02:25:53.721193+00:00",
@@ -18673,6 +19333,19 @@
       109
      ],
      "fingerprint": "633148a52864e5e1b658194e02192187c3ad622e33f96b8186fa61e611d6bb99",
+     "count": 1,
+     "score": 1.0860785245895386,
+     "review": null
+    },
+    {
+     "at": "2026-12-23T03:20:31.467049+00:00",
+     "status": "Detectada",
+     "active": true,
+     "strong": [],
+     "observed": [
+      109
+     ],
+     "fingerprint": "b984aa6462f17540bf93ddf5549076c8653fd68957b750911734963bd84d6ad7",
      "count": 1,
      "score": 1.0860785245895386,
      "review": null
@@ -21246,9 +21919,15 @@
    ],
    "limit": 12.0,
    "protocol": "18.1",
-   "status": "Priorit\u00e1ria",
+   "review": {
+    "fingerprint": "d8755a64e717c79837b513656016962c671d69350053cd5add2d42f109c95c11",
+    "status": "Explicada",
+    "reason": "Atividade da pr\u00f3pria estrela. O brilho varia a cada 2,28 dias nos sete setores, como em uma estrela com manchas em rota\u00e7\u00e3o. Sobre essa varia\u00e7\u00e3o h\u00e1 aumentos de at\u00e9 59% com subida r\u00e1pida e queda lenta, o formato t\u00edpico de uma erup\u00e7\u00e3o. Um planeta em tr\u00e2nsito causaria queda de brilho. A leitura vem das curvas do TESS e n\u00e3o inclui espectro.",
+    "source": "https://arxiv.org/abs/1901.00443"
+   },
+   "status": "Explicada",
    "active": true,
-   "fingerprint": "69a70fd6619ceb5dafd414ae05fce5b55aa065b7314d01426ca37e8867d6e2c0",
+   "fingerprint": "d8755a64e717c79837b513656016962c671d69350053cd5add2d42f109c95c11",
    "history": [
     {
      "at": "2026-12-22T02:25:53.721193+00:00",
@@ -21303,6 +21982,65 @@
      "count": 21,
      "score": 5.436282157897949,
      "review": null
+    },
+    {
+     "at": "2026-12-23T03:20:31.467049+00:00",
+     "status": "Priorit\u00e1ria",
+     "active": true,
+     "strong": [
+      13,
+      27,
+      28,
+      67,
+      68,
+      94,
+      95
+     ],
+     "observed": [
+      13,
+      27,
+      28,
+      67,
+      68,
+      94,
+      95
+     ],
+     "fingerprint": "d8755a64e717c79837b513656016962c671d69350053cd5add2d42f109c95c11",
+     "count": 21,
+     "score": 5.436282157897949,
+     "review": null
+    },
+    {
+     "at": "2026-12-23T03:20:32.706981+00:00",
+     "status": "Explicada",
+     "active": true,
+     "strong": [
+      13,
+      27,
+      28,
+      67,
+      68,
+      94,
+      95
+     ],
+     "observed": [
+      13,
+      27,
+      28,
+      67,
+      68,
+      94,
+      95
+     ],
+     "fingerprint": "d8755a64e717c79837b513656016962c671d69350053cd5add2d42f109c95c11",
+     "count": 21,
+     "score": 5.436282157897949,
+     "review": {
+      "fingerprint": "d8755a64e717c79837b513656016962c671d69350053cd5add2d42f109c95c11",
+      "status": "Explicada",
+      "reason": "Atividade da pr\u00f3pria estrela. O brilho varia a cada 2,28 dias nos sete setores, como em uma estrela com manchas em rota\u00e7\u00e3o. Sobre essa varia\u00e7\u00e3o h\u00e1 aumentos de at\u00e9 59% com subida r\u00e1pida e queda lenta, o formato t\u00edpico de uma erup\u00e7\u00e3o. Um planeta em tr\u00e2nsito causaria queda de brilho. A leitura vem das curvas do TESS e n\u00e3o inclui espectro.",
+      "source": "https://arxiv.org/abs/1901.00443"
+     }
     }
    ]
   },
@@ -21562,7 +22300,7 @@
    "protocol": "18.1",
    "status": "Detectada",
    "active": true,
-   "fingerprint": "0e1c44764ba591c9cb0514591f3e5ce363dc365e6e29cd61543e6bbd080199b0",
+   "fingerprint": "79fe9830b55f1d15bb8cf11a06f7387ec6ffecaf0f0b79a77a84bf1e611b794b",
    "history": [
     {
      "at": "2026-12-22T01:15:46.007661+00:00",
@@ -21599,6 +22337,19 @@
       95
      ],
      "fingerprint": "0e1c44764ba591c9cb0514591f3e5ce363dc365e6e29cd61543e6bbd080199b0",
+     "count": 2,
+     "score": 1.0121777057647705,
+     "review": null
+    },
+    {
+     "at": "2026-12-23T03:20:31.467049+00:00",
+     "status": "Detectada",
+     "active": true,
+     "strong": [],
+     "observed": [
+      95
+     ],
+     "fingerprint": "79fe9830b55f1d15bb8cf11a06f7387ec6ffecaf0f0b79a77a84bf1e611b794b",
      "count": 2,
      "score": 1.0121777057647705,
      "review": null
@@ -21862,7 +22613,7 @@
    "protocol": "18.1",
    "status": "Inconclusiva",
    "active": true,
-   "fingerprint": "75bbae4c564198ed30751105b2e9303151957cedbe9ef83acf47bb509c5cba69",
+   "fingerprint": "efd2b90209a97e837af8aacf828f2a68b3bb397e98af6f84207f89f0753b9a33",
    "history": [
     {
      "at": "2026-12-22T02:25:53.721193+00:00",
@@ -21888,6 +22639,20 @@
       102
      ],
      "fingerprint": "75bbae4c564198ed30751105b2e9303151957cedbe9ef83acf47bb509c5cba69",
+     "count": 2,
+     "score": 1.184220314025879,
+     "review": null
+    },
+    {
+     "at": "2026-12-23T03:20:31.467049+00:00",
+     "status": "Inconclusiva",
+     "active": true,
+     "strong": [],
+     "observed": [
+      101,
+      102
+     ],
+     "fingerprint": "efd2b90209a97e837af8aacf828f2a68b3bb397e98af6f84207f89f0753b9a33",
      "count": 2,
      "score": 1.184220314025879,
      "review": null
@@ -22393,7 +23158,7 @@
    "protocol": "18.1",
    "status": "Inconclusiva",
    "active": true,
-   "fingerprint": "df14d11741d507164f5a9631d49b4632c1e9578a8e4fa29a9e5f5602d1afac98",
+   "fingerprint": "bde338d5650efa605a4bf75db51d212099f9d9827154de53dec29803c5f24048",
    "history": [
     {
      "at": "2026-12-22T02:25:53.721193+00:00",
@@ -22419,6 +23184,20 @@
       102
      ],
      "fingerprint": "df14d11741d507164f5a9631d49b4632c1e9578a8e4fa29a9e5f5602d1afac98",
+     "count": 4,
+     "score": 1.211470603942871,
+     "review": null
+    },
+    {
+     "at": "2026-12-23T03:20:31.467049+00:00",
+     "status": "Inconclusiva",
+     "active": true,
+     "strong": [],
+     "observed": [
+      101,
+      102
+     ],
+     "fingerprint": "bde338d5650efa605a4bf75db51d212099f9d9827154de53dec29803c5f24048",
      "count": 4,
      "score": 1.211470603942871,
      "review": null
@@ -22682,7 +23461,7 @@
    "protocol": "18.1",
    "status": "Em investiga\u00e7\u00e3o",
    "active": true,
-   "fingerprint": "c96b4858995ab20fb7060aecdaa5d4d887210c26f873ebbca777716164ae2084",
+   "fingerprint": "3c41fbda50e7259499ff6cef5707f0ef1223e65eeb68acea604e7eb695dd3a95",
    "history": [
     {
      "at": "2026-12-22T02:25:53.721193+00:00",
@@ -22708,6 +23487,20 @@
       102
      ],
      "fingerprint": "c96b4858995ab20fb7060aecdaa5d4d887210c26f873ebbca777716164ae2084",
+     "count": 2,
+     "score": 1.1145235300064087,
+     "review": null
+    },
+    {
+     "at": "2026-12-23T03:20:31.467049+00:00",
+     "status": "Em investiga\u00e7\u00e3o",
+     "active": true,
+     "strong": [],
+     "observed": [
+      101,
+      102
+     ],
+     "fingerprint": "3c41fbda50e7259499ff6cef5707f0ef1223e65eeb68acea604e7eb695dd3a95",
      "count": 2,
      "score": 1.1145235300064087,
      "review": null
@@ -23594,7 +24387,7 @@
    "protocol": "18.1",
    "status": "Inconclusiva",
    "active": true,
-   "fingerprint": "efea9494896be5b2cb2b70012f56147636fd93abd425bec083ea8f7805873b5e",
+   "fingerprint": "b88bae9a77d2e5fa958027ae82622317813f2c5d34de6a1d455b5164b38f6842",
    "history": [
     {
      "at": "2026-12-22T02:25:53.721193+00:00",
@@ -23628,6 +24421,24 @@
       103
      ],
      "fingerprint": "efea9494896be5b2cb2b70012f56147636fd93abd425bec083ea8f7805873b5e",
+     "count": 7,
+     "score": 1.3448963165283203,
+     "review": null
+    },
+    {
+     "at": "2026-12-23T03:20:31.467049+00:00",
+     "status": "Inconclusiva",
+     "active": true,
+     "strong": [],
+     "observed": [
+      67,
+      94,
+      95,
+      101,
+      102,
+      103
+     ],
+     "fingerprint": "b88bae9a77d2e5fa958027ae82622317813f2c5d34de6a1d455b5164b38f6842",
      "count": 7,
      "score": 1.3448963165283203,
      "review": null
@@ -24984,7 +25795,7 @@
    "protocol": "18.1",
    "status": "Inconclusiva",
    "active": true,
-   "fingerprint": "60b9f85ee4fa4e5a460b0edf1d53d174d6a37455302bde7b16a0ea62c381f189",
+   "fingerprint": "b18b404ed1d903d9f8eea2d1a415f14749379c5424d3f38ea38fa68100f65b5f",
    "history": [
     {
      "at": "2026-12-22T02:25:53.721193+00:00",
@@ -25018,6 +25829,24 @@
       103
      ],
      "fingerprint": "60b9f85ee4fa4e5a460b0edf1d53d174d6a37455302bde7b16a0ea62c381f189",
+     "count": 11,
+     "score": 1.2426897287368774,
+     "review": null
+    },
+    {
+     "at": "2026-12-23T03:20:31.467049+00:00",
+     "status": "Inconclusiva",
+     "active": true,
+     "strong": [],
+     "observed": [
+      67,
+      94,
+      95,
+      101,
+      102,
+      103
+     ],
+     "fingerprint": "b18b404ed1d903d9f8eea2d1a415f14749379c5424d3f38ea38fa68100f65b5f",
      "count": 11,
      "score": 1.2426897287368774,
      "review": null
@@ -25166,7 +25995,7 @@
    "protocol": "18.1",
    "status": "Detectada",
    "active": true,
-   "fingerprint": "0655de869e588ead4a1c06d7cc8813c7a9ee3e3721e085e96aae87e917993771",
+   "fingerprint": "3c1716d1e8bcc1a16a697aff05d5d32eb91aff41b91ecdb5b8e998a3dfe6dcd4",
    "history": [
     {
      "at": "2026-12-22T01:15:46.007661+00:00",
@@ -25203,6 +26032,19 @@
       95
      ],
      "fingerprint": "0655de869e588ead4a1c06d7cc8813c7a9ee3e3721e085e96aae87e917993771",
+     "count": 1,
+     "score": 1.0926357507705688,
+     "review": null
+    },
+    {
+     "at": "2026-12-23T03:20:31.467049+00:00",
+     "status": "Detectada",
+     "active": true,
+     "strong": [],
+     "observed": [
+      95
+     ],
+     "fingerprint": "3c1716d1e8bcc1a16a697aff05d5d32eb91aff41b91ecdb5b8e998a3dfe6dcd4",
      "count": 1,
      "score": 1.0926357507705688,
      "review": null
@@ -25465,7 +26307,7 @@
    "protocol": "18.1",
    "status": "Inconclusiva",
    "active": true,
-   "fingerprint": "54b323af79f6cb9ac58b17015abeab55e3d1ba506ed6c8acfbc04659c6682240",
+   "fingerprint": "3dbd7bc505613458bb2a2dd14a2169b0989d5679ef7136719af85159c17fb800",
    "history": [
     {
      "at": "2026-12-22T01:15:46.007661+00:00",
@@ -25502,6 +26344,19 @@
       95
      ],
      "fingerprint": "54b323af79f6cb9ac58b17015abeab55e3d1ba506ed6c8acfbc04659c6682240",
+     "count": 2,
+     "score": 1.0631330013275146,
+     "review": null
+    },
+    {
+     "at": "2026-12-23T03:20:31.467049+00:00",
+     "status": "Inconclusiva",
+     "active": true,
+     "strong": [],
+     "observed": [
+      95
+     ],
+     "fingerprint": "3dbd7bc505613458bb2a2dd14a2169b0989d5679ef7136719af85159c17fb800",
      "count": 2,
      "score": 1.0631330013275146,
      "review": null
@@ -25774,7 +26629,7 @@
    "protocol": "18.1",
    "status": "Inconclusiva",
    "active": true,
-   "fingerprint": "16d4e766cb981f82d38e7854cf60331b17f5577a4706ebbf19cd67ec20de68db",
+   "fingerprint": "065598edbbc6e3787b5b111861a567da0d7cb4a2e7c9219a96b55503bc6d0bc0",
    "history": [
     {
      "at": "2026-12-22T01:15:46.007661+00:00",
@@ -25811,6 +26666,19 @@
       95
      ],
      "fingerprint": "16d4e766cb981f82d38e7854cf60331b17f5577a4706ebbf19cd67ec20de68db",
+     "count": 2,
+     "score": 1.3679625988006592,
+     "review": null
+    },
+    {
+     "at": "2026-12-23T03:20:31.467049+00:00",
+     "status": "Inconclusiva",
+     "active": true,
+     "strong": [],
+     "observed": [
+      95
+     ],
+     "fingerprint": "065598edbbc6e3787b5b111861a567da0d7cb4a2e7c9219a96b55503bc6d0bc0",
      "count": 2,
      "score": 1.3679625988006592,
      "review": null
@@ -25954,7 +26822,7 @@
    "protocol": "18.1",
    "status": "Inconclusiva",
    "active": true,
-   "fingerprint": "c25bc123e33d5fc62f6e01921a8acaa0739b22aafa8af93babb3e6374ceba1bc",
+   "fingerprint": "56b5ff970de8a8a3ddbc00cb9f83b6cff2e80c9e0938e50d2d97e1577917fe8a",
    "history": [
     {
      "at": "2026-12-22T01:15:46.007661+00:00",
@@ -25991,6 +26859,19 @@
       95
      ],
      "fingerprint": "c25bc123e33d5fc62f6e01921a8acaa0739b22aafa8af93babb3e6374ceba1bc",
+     "count": 1,
+     "score": 1.148078203201294,
+     "review": null
+    },
+    {
+     "at": "2026-12-23T03:20:31.467049+00:00",
+     "status": "Inconclusiva",
+     "active": true,
+     "strong": [],
+     "observed": [
+      95
+     ],
+     "fingerprint": "56b5ff970de8a8a3ddbc00cb9f83b6cff2e80c9e0938e50d2d97e1577917fe8a",
      "count": 1,
      "score": 1.148078203201294,
      "review": null
@@ -26263,7 +27144,7 @@
    "protocol": "18.1",
    "status": "Detectada",
    "active": true,
-   "fingerprint": "17c6cf6c3c073e88e2687c62e09a0b4ca648a6039d38848a53296011fa90ad5e",
+   "fingerprint": "b5d7eead0a19d5be6a57b48d1eb3454cfb4aea11b1b4c7faf428328d21a6132e",
    "history": [
     {
      "at": "2026-12-22T02:25:53.721193+00:00",
@@ -26287,6 +27168,19 @@
       95
      ],
      "fingerprint": "17c6cf6c3c073e88e2687c62e09a0b4ca648a6039d38848a53296011fa90ad5e",
+     "count": 2,
+     "score": 1.041142225265503,
+     "review": null
+    },
+    {
+     "at": "2026-12-23T03:20:31.467049+00:00",
+     "status": "Detectada",
+     "active": true,
+     "strong": [],
+     "observed": [
+      95
+     ],
+     "fingerprint": "b5d7eead0a19d5be6a57b48d1eb3454cfb4aea11b1b4c7faf428328d21a6132e",
      "count": 2,
      "score": 1.041142225265503,
      "review": null
@@ -26428,7 +27322,7 @@
    "protocol": "18.1",
    "status": "Inconclusiva",
    "active": true,
-   "fingerprint": "6fb48b01540127c819aaaedd036aae2730c866eb948430f3a4bcf79e5b2e3bdf",
+   "fingerprint": "4bc2a09d0d7a812b33bca1e23269ebfd79135bbae8e22353ab5f043fe2e37ac1",
    "history": [
     {
      "at": "2026-12-22T02:25:53.721193+00:00",
@@ -26452,6 +27346,19 @@
       95
      ],
      "fingerprint": "6fb48b01540127c819aaaedd036aae2730c866eb948430f3a4bcf79e5b2e3bdf",
+     "count": 1,
+     "score": 1.054814100265503,
+     "review": null
+    },
+    {
+     "at": "2026-12-23T03:20:31.467049+00:00",
+     "status": "Inconclusiva",
+     "active": true,
+     "strong": [],
+     "observed": [
+      95
+     ],
+     "fingerprint": "4bc2a09d0d7a812b33bca1e23269ebfd79135bbae8e22353ab5f043fe2e37ac1",
      "count": 1,
      "score": 1.054814100265503,
      "review": null
@@ -26601,7 +27508,7 @@
    "protocol": "18.1",
    "status": "Em investiga\u00e7\u00e3o",
    "active": true,
-   "fingerprint": "438bfa6a1eda2dd94840b5e24a248df69f2d4439fe07200605c1940eaea6e843",
+   "fingerprint": "ab82dcadc3230c7d4d34b46372ed6d54f551dfb000d684760436e9cbe9c1863e",
    "history": [
     {
      "at": "2026-12-22T01:15:46.007661+00:00",
@@ -26640,6 +27547,19 @@
       95
      ],
      "fingerprint": "438bfa6a1eda2dd94840b5e24a248df69f2d4439fe07200605c1940eaea6e843",
+     "count": 1,
+     "score": 2.2374391555786133,
+     "review": null
+    },
+    {
+     "at": "2026-12-23T03:20:31.467049+00:00",
+     "status": "Em investiga\u00e7\u00e3o",
+     "active": true,
+     "strong": [],
+     "observed": [
+      95
+     ],
+     "fingerprint": "ab82dcadc3230c7d4d34b46372ed6d54f551dfb000d684760436e9cbe9c1863e",
      "count": 1,
      "score": 2.2374391555786133,
      "review": null
@@ -26904,7 +27824,7 @@
    "protocol": "18.1",
    "status": "Promissora",
    "active": true,
-   "fingerprint": "973fd758b3eb0189f969a44282eddce49fe9edf238757f44f4d906f7b0e68003",
+   "fingerprint": "5060c9bfa9f95b0f7714486c0fb741933d8a30996b1eb6cdf3f6035d6d256262",
    "history": [
     {
      "at": "2026-12-22T02:25:53.721193+00:00",
@@ -26932,6 +27852,21 @@
       95
      ],
      "fingerprint": "973fd758b3eb0189f969a44282eddce49fe9edf238757f44f4d906f7b0e68003",
+     "count": 2,
+     "score": 2.2731263637542725,
+     "review": null
+    },
+    {
+     "at": "2026-12-23T03:20:31.467049+00:00",
+     "status": "Promissora",
+     "active": true,
+     "strong": [
+      95
+     ],
+     "observed": [
+      95
+     ],
+     "fingerprint": "5060c9bfa9f95b0f7714486c0fb741933d8a30996b1eb6cdf3f6035d6d256262",
      "count": 2,
      "score": 2.2731263637542725,
      "review": null
@@ -27562,7 +28497,7 @@
    "protocol": "18.1",
    "status": "Inconclusiva",
    "active": true,
-   "fingerprint": "8a83d3eb1f540cc6ab498e8fc150b46d3dad593892ca6a443a2aafcb322b80d8",
+   "fingerprint": "50a33c38bc853ab0371b8bae9857a122a62c8ae1b1aa3bb92e805b7c4c08f4b9",
    "history": [
     {
      "at": "2026-12-22T01:15:46.007661+00:00",
@@ -27614,6 +28549,24 @@
       95
      ],
      "fingerprint": "8a83d3eb1f540cc6ab498e8fc150b46d3dad593892ca6a443a2aafcb322b80d8",
+     "count": 5,
+     "score": 1.1419774293899536,
+     "review": null
+    },
+    {
+     "at": "2026-12-23T03:20:31.467049+00:00",
+     "status": "Inconclusiva",
+     "active": true,
+     "strong": [],
+     "observed": [
+      13,
+      27,
+      28,
+      67,
+      94,
+      95
+     ],
+     "fingerprint": "50a33c38bc853ab0371b8bae9857a122a62c8ae1b1aa3bb92e805b7c4c08f4b9",
      "count": 5,
      "score": 1.1419774293899536,
      "review": null
@@ -28123,7 +29076,7 @@
    "protocol": "18.1",
    "status": "Inconclusiva",
    "active": true,
-   "fingerprint": "9e1fb70111292f6cfbab4311f9cb7a3ebec7ac2c21aa3cef3a3fb6caee431a2b",
+   "fingerprint": "85baa1a8601444335055ae925f775eed8f7bd024741d501c96a19c50411f8f46",
    "history": [
     {
      "at": "2026-12-22T01:15:46.007661+00:00",
@@ -28175,6 +29128,24 @@
       95
      ],
      "fingerprint": "9e1fb70111292f6cfbab4311f9cb7a3ebec7ac2c21aa3cef3a3fb6caee431a2b",
+     "count": 4,
+     "score": 1.1752612590789795,
+     "review": null
+    },
+    {
+     "at": "2026-12-23T03:20:31.467049+00:00",
+     "status": "Inconclusiva",
+     "active": true,
+     "strong": [],
+     "observed": [
+      13,
+      27,
+      28,
+      67,
+      94,
+      95
+     ],
+     "fingerprint": "85baa1a8601444335055ae925f775eed8f7bd024741d501c96a19c50411f8f46",
      "count": 4,
      "score": 1.1752612590789795,
      "review": null
@@ -28579,7 +29550,7 @@
    "protocol": "18.1",
    "status": "Inconclusiva",
    "active": true,
-   "fingerprint": "9e9eb8620c75a9682caaa1fed2b734293597293577ecf81aaa06beb037587eb9",
+   "fingerprint": "29e62351a835b08d39dc9a4cd9f8b9d5cc53ab4d80a66ff83ffae804add6c2b3",
    "history": [
     {
      "at": "2026-12-22T01:15:46.007661+00:00",
@@ -28616,6 +29587,19 @@
       95
      ],
      "fingerprint": "9e9eb8620c75a9682caaa1fed2b734293597293577ecf81aaa06beb037587eb9",
+     "count": 3,
+     "score": 1.155877709388733,
+     "review": null
+    },
+    {
+     "at": "2026-12-23T03:20:31.467049+00:00",
+     "status": "Inconclusiva",
+     "active": true,
+     "strong": [],
+     "observed": [
+      95
+     ],
+     "fingerprint": "29e62351a835b08d39dc9a4cd9f8b9d5cc53ab4d80a66ff83ffae804add6c2b3",
      "count": 3,
      "score": 1.155877709388733,
      "review": null
@@ -28762,7 +29746,7 @@
    "protocol": "18.1",
    "status": "Detectada",
    "active": true,
-   "fingerprint": "870246bdb28df7e2e56206baf763e115ca4c76b91a3bbc5568ee4820a23f4336",
+   "fingerprint": "c97f3ccb0439319c1a6a131c1eefaf99e16d1f23e244ea10c68d876e4be90c97",
    "history": [
     {
      "at": "2026-12-22T02:25:53.721193+00:00",
@@ -28786,6 +29770,19 @@
       95
      ],
      "fingerprint": "870246bdb28df7e2e56206baf763e115ca4c76b91a3bbc5568ee4820a23f4336",
+     "count": 1,
+     "score": 1.0720564126968384,
+     "review": null
+    },
+    {
+     "at": "2026-12-23T03:20:31.467049+00:00",
+     "status": "Detectada",
+     "active": true,
+     "strong": [],
+     "observed": [
+      95
+     ],
+     "fingerprint": "c97f3ccb0439319c1a6a131c1eefaf99e16d1f23e244ea10c68d876e4be90c97",
      "count": 1,
      "score": 1.0720564126968384,
      "review": null
@@ -29048,7 +30045,7 @@
    "protocol": "18.1",
    "status": "Detectada",
    "active": true,
-   "fingerprint": "72cf5ebd85e1d10c314b7a4a2ca1a3e31471bf55f5cdce6b26be6bec276f4e1d",
+   "fingerprint": "3b21837d9b2327ab520d3a8dab0b44a991e6296b2f2d0f36b805d136fdb77485",
    "history": [
     {
      "at": "2026-12-22T02:25:53.721193+00:00",
@@ -29072,6 +30069,19 @@
       95
      ],
      "fingerprint": "72cf5ebd85e1d10c314b7a4a2ca1a3e31471bf55f5cdce6b26be6bec276f4e1d",
+     "count": 2,
+     "score": 1.0901154279708862,
+     "review": null
+    },
+    {
+     "at": "2026-12-23T03:20:31.467049+00:00",
+     "status": "Detectada",
+     "active": true,
+     "strong": [],
+     "observed": [
+      95
+     ],
+     "fingerprint": "3b21837d9b2327ab520d3a8dab0b44a991e6296b2f2d0f36b805d136fdb77485",
      "count": 2,
      "score": 1.0901154279708862,
      "review": null
@@ -29348,7 +30358,7 @@
    "protocol": "18.1",
    "status": "Detectada",
    "active": true,
-   "fingerprint": "34cbd73d71dc8c5a11aef292ad6f077bec8640f98b47b2cf9e9bdebde2207569",
+   "fingerprint": "9eff291fe4e32d38dd20222b6e3193b0d23acaff9b72f1dd7d48740cf8d403fd",
    "history": [
     {
      "at": "2026-12-22T01:15:46.007661+00:00",
@@ -29385,6 +30395,19 @@
       95
      ],
      "fingerprint": "34cbd73d71dc8c5a11aef292ad6f077bec8640f98b47b2cf9e9bdebde2207569",
+     "count": 2,
+     "score": 1.125137448310852,
+     "review": null
+    },
+    {
+     "at": "2026-12-23T03:20:31.467049+00:00",
+     "status": "Detectada",
+     "active": true,
+     "strong": [],
+     "observed": [
+      95
+     ],
+     "fingerprint": "9eff291fe4e32d38dd20222b6e3193b0d23acaff9b72f1dd7d48740cf8d403fd",
      "count": 2,
      "score": 1.125137448310852,
      "review": null
@@ -29526,7 +30549,7 @@
    "protocol": "18.1",
    "status": "Detectada",
    "active": true,
-   "fingerprint": "3445d3a4e55b3909e4af6f88a2399ca448164eeb21e3c1f081de2752ffaea173",
+   "fingerprint": "680d7516edc6d9c5ef8b9960429118814c8db181fcf7c68b56dbfb7185f5eda1",
    "history": [
     {
      "at": "2026-12-22T01:15:46.007661+00:00",
@@ -29563,6 +30586,19 @@
       95
      ],
      "fingerprint": "3445d3a4e55b3909e4af6f88a2399ca448164eeb21e3c1f081de2752ffaea173",
+     "count": 1,
+     "score": 1.204933762550354,
+     "review": null
+    },
+    {
+     "at": "2026-12-23T03:20:31.467049+00:00",
+     "status": "Detectada",
+     "active": true,
+     "strong": [],
+     "observed": [
+      95
+     ],
+     "fingerprint": "680d7516edc6d9c5ef8b9960429118814c8db181fcf7c68b56dbfb7185f5eda1",
      "count": 1,
      "score": 1.204933762550354,
      "review": null
@@ -29970,7 +31006,7 @@
    "protocol": "18.1",
    "status": "Em investiga\u00e7\u00e3o",
    "active": true,
-   "fingerprint": "8cd4108dd352720b2549540bc5c94f2db9e704d88ca684b5a0db68fa4b00ba20",
+   "fingerprint": "948e063167a8bb92e609cda71fa85450506638b4310a2a04decd327ae58df407",
    "history": [
     {
      "at": "2026-12-22T01:15:46.007661+00:00",
@@ -30009,6 +31045,19 @@
       95
      ],
      "fingerprint": "8cd4108dd352720b2549540bc5c94f2db9e704d88ca684b5a0db68fa4b00ba20",
+     "count": 3,
+     "score": 1.4857877492904663,
+     "review": null
+    },
+    {
+     "at": "2026-12-23T03:20:31.467049+00:00",
+     "status": "Em investiga\u00e7\u00e3o",
+     "active": true,
+     "strong": [],
+     "observed": [
+      95
+     ],
+     "fingerprint": "948e063167a8bb92e609cda71fa85450506638b4310a2a04decd327ae58df407",
      "count": 3,
      "score": 1.4857877492904663,
      "review": null
@@ -30157,7 +31206,7 @@
    "protocol": "18.1",
    "status": "Detectada",
    "active": true,
-   "fingerprint": "d740c3b7cbe0e66200da551a3271a057a06f9e3493bb7c7644343e2581a33f06",
+   "fingerprint": "602e544e18932711799de27e7825af3e4a11526211466e42d85cb7b119d38e36",
    "history": [
     {
      "at": "2026-12-22T02:25:53.721193+00:00",
@@ -30181,6 +31230,19 @@
       101
      ],
      "fingerprint": "d740c3b7cbe0e66200da551a3271a057a06f9e3493bb7c7644343e2581a33f06",
+     "count": 1,
+     "score": 1.1088025569915771,
+     "review": null
+    },
+    {
+     "at": "2026-12-23T03:20:31.467049+00:00",
+     "status": "Detectada",
+     "active": true,
+     "strong": [],
+     "observed": [
+      101
+     ],
+     "fingerprint": "602e544e18932711799de27e7825af3e4a11526211466e42d85cb7b119d38e36",
      "count": 1,
      "score": 1.1088025569915771,
      "review": null
@@ -30443,7 +31505,7 @@
    "protocol": "18.1",
    "status": "Inconclusiva",
    "active": true,
-   "fingerprint": "db675604e2a39e85390f6b068ec5ec4eec4e96086dd83d9e08c7f6267c1022b2",
+   "fingerprint": "7d77066f11d69e19a40047aabd7f3a5999003eab94334df826739dcdd3b05c8b",
    "history": [
     {
      "at": "2026-12-22T02:25:53.721193+00:00",
@@ -30467,6 +31529,19 @@
       101
      ],
      "fingerprint": "db675604e2a39e85390f6b068ec5ec4eec4e96086dd83d9e08c7f6267c1022b2",
+     "count": 2,
+     "score": 1.0892555713653564,
+     "review": null
+    },
+    {
+     "at": "2026-12-23T03:20:31.467049+00:00",
+     "status": "Inconclusiva",
+     "active": true,
+     "strong": [],
+     "observed": [
+      101
+     ],
+     "fingerprint": "7d77066f11d69e19a40047aabd7f3a5999003eab94334df826739dcdd3b05c8b",
      "count": 2,
      "score": 1.0892555713653564,
      "review": null
@@ -30615,7 +31690,7 @@
    "protocol": "18.1",
    "status": "Detectada",
    "active": true,
-   "fingerprint": "da7cc1b890fae174498decf10c829ef34688d16cc919b83f099baef5259cd51a",
+   "fingerprint": "272bb62ae277d97de4940a247ee131e6aaabe530c5bbf09c5bc9fb7944d31533",
    "history": [
     {
      "at": "2026-12-22T01:15:46.007661+00:00",
@@ -30652,6 +31727,19 @@
       95
      ],
      "fingerprint": "da7cc1b890fae174498decf10c829ef34688d16cc919b83f099baef5259cd51a",
+     "count": 1,
+     "score": 1.1114368438720703,
+     "review": null
+    },
+    {
+     "at": "2026-12-23T03:20:31.467049+00:00",
+     "status": "Detectada",
+     "active": true,
+     "strong": [],
+     "observed": [
+      95
+     ],
+     "fingerprint": "272bb62ae277d97de4940a247ee131e6aaabe530c5bbf09c5bc9fb7944d31533",
      "count": 1,
      "score": 1.1114368438720703,
      "review": null
@@ -30914,7 +32002,7 @@
    "protocol": "18.1",
    "status": "Inconclusiva",
    "active": true,
-   "fingerprint": "55e23bdea0342c11c89650f7662f9792b71144ba0cbb509752a7c2c3f13462d3",
+   "fingerprint": "0207b2aec848cd6130c0007f825ed1e4720253988800bcb953a8e2d932279b89",
    "history": [
     {
      "at": "2026-12-22T01:15:46.007661+00:00",
@@ -30951,6 +32039,19 @@
       95
      ],
      "fingerprint": "55e23bdea0342c11c89650f7662f9792b71144ba0cbb509752a7c2c3f13462d3",
+     "count": 2,
+     "score": 1.1359806060791016,
+     "review": null
+    },
+    {
+     "at": "2026-12-23T03:20:31.467049+00:00",
+     "status": "Inconclusiva",
+     "active": true,
+     "strong": [],
+     "observed": [
+      95
+     ],
+     "fingerprint": "0207b2aec848cd6130c0007f825ed1e4720253988800bcb953a8e2d932279b89",
      "count": 2,
      "score": 1.1359806060791016,
      "review": null
@@ -31219,7 +32320,7 @@
    "protocol": "18.1",
    "status": "Detectada",
    "active": true,
-   "fingerprint": "d6a7f8eeb86791751ae1996df629849bcab9542b39e8902e726cd90ece9fa07a",
+   "fingerprint": "3c3e1602f92dcf6a814f1e7c3be106c78790d349f5eb2a9e4b390bbb8e6c9889",
    "history": [
     {
      "at": "2026-12-22T01:15:46.007661+00:00",
@@ -31274,6 +32375,25 @@
       95
      ],
      "fingerprint": "d6a7f8eeb86791751ae1996df629849bcab9542b39e8902e726cd90ece9fa07a",
+     "count": 2,
+     "score": 1.1429582834243774,
+     "review": null
+    },
+    {
+     "at": "2026-12-23T03:20:31.467049+00:00",
+     "status": "Detectada",
+     "active": true,
+     "strong": [],
+     "observed": [
+      13,
+      27,
+      28,
+      67,
+      68,
+      94,
+      95
+     ],
+     "fingerprint": "3c3e1602f92dcf6a814f1e7c3be106c78790d349f5eb2a9e4b390bbb8e6c9889",
      "count": 2,
      "score": 1.1429582834243774,
      "review": null
@@ -33603,7 +34723,7 @@
    "protocol": "18.1",
    "status": "Promissora",
    "active": true,
-   "fingerprint": "f897bef342c55fefe8ca6d37bf520e9e7ea8c5b5473ca8985e7d5397965fce5d",
+   "fingerprint": "6aa3819bba42d01e97a4d068bf06f560fd9011823240ad00e0779b06ee23f72f",
    "history": [
     {
      "at": "2026-12-22T01:15:46.007661+00:00",
@@ -33664,6 +34784,27 @@
       95
      ],
      "fingerprint": "f897bef342c55fefe8ca6d37bf520e9e7ea8c5b5473ca8985e7d5397965fce5d",
+     "count": 19,
+     "score": 2.421130657196045,
+     "review": null
+    },
+    {
+     "at": "2026-12-23T03:20:31.467049+00:00",
+     "status": "Promissora",
+     "active": true,
+     "strong": [
+      67
+     ],
+     "observed": [
+      13,
+      27,
+      28,
+      67,
+      68,
+      94,
+      95
+     ],
+     "fingerprint": "6aa3819bba42d01e97a4d068bf06f560fd9011823240ad00e0779b06ee23f72f",
      "count": 19,
      "score": 2.421130657196045,
      "review": null
@@ -33807,7 +34948,7 @@
    "protocol": "18.1",
    "status": "Inconclusiva",
    "active": true,
-   "fingerprint": "30dbae5bacc393adc37599a749c80938820444a3b27024f2b5dcd3c40ada6995",
+   "fingerprint": "d385fed12e0361dd498e165c166385987f34f843cbcc55bbc5001c3b67f9aaf6",
    "history": [
     {
      "at": "2026-12-22T01:15:46.007661+00:00",
@@ -33850,6 +34991,21 @@
       95
      ],
      "fingerprint": "30dbae5bacc393adc37599a749c80938820444a3b27024f2b5dcd3c40ada6995",
+     "count": 1,
+     "score": 1.0043833255767822,
+     "review": null
+    },
+    {
+     "at": "2026-12-23T03:20:31.467049+00:00",
+     "status": "Inconclusiva",
+     "active": true,
+     "strong": [],
+     "observed": [
+      13,
+      94,
+      95
+     ],
+     "fingerprint": "d385fed12e0361dd498e165c166385987f34f843cbcc55bbc5001c3b67f9aaf6",
      "count": 1,
      "score": 1.0043833255767822,
      "review": null
@@ -33997,7 +35153,7 @@
    "protocol": "18.1",
    "status": "Inconclusiva",
    "active": true,
-   "fingerprint": "1a4584e27f79a110f13b23357c654af6f5aa78c3e778b745b0e0b7c8a423253c",
+   "fingerprint": "37948f7a774d9502829b89c5ceadcccf31197d64c835d1fbe7e55d71586736c6",
    "history": [
     {
      "at": "2026-12-22T02:25:53.721193+00:00",
@@ -34023,6 +35179,20 @@
       103
      ],
      "fingerprint": "1a4584e27f79a110f13b23357c654af6f5aa78c3e778b745b0e0b7c8a423253c",
+     "count": 1,
+     "score": 1.1070733070373535,
+     "review": null
+    },
+    {
+     "at": "2026-12-23T03:20:31.467049+00:00",
+     "status": "Inconclusiva",
+     "active": true,
+     "strong": [],
+     "observed": [
+      101,
+      103
+     ],
+     "fingerprint": "37948f7a774d9502829b89c5ceadcccf31197d64c835d1fbe7e55d71586736c6",
      "count": 1,
      "score": 1.1070733070373535,
      "review": null
@@ -34407,7 +35577,7 @@
    "protocol": "18.1",
    "status": "Detectada",
    "active": true,
-   "fingerprint": "9bf39930f969bad11a00a45d52a87dac55fa4342a97d220cbe6c74be9c70e8e8",
+   "fingerprint": "e8c4a7fa143ed5c0acfedf61a2987f6f01c2900196be9ba7c6dd7c476835a3cb",
    "history": [
     {
      "at": "2026-12-22T02:25:53.721193+00:00",
@@ -34433,6 +35603,20 @@
       103
      ],
      "fingerprint": "9bf39930f969bad11a00a45d52a87dac55fa4342a97d220cbe6c74be9c70e8e8",
+     "count": 3,
+     "score": 1.0241442918777466,
+     "review": null
+    },
+    {
+     "at": "2026-12-23T03:20:31.467049+00:00",
+     "status": "Detectada",
+     "active": true,
+     "strong": [],
+     "observed": [
+      101,
+      103
+     ],
+     "fingerprint": "e8c4a7fa143ed5c0acfedf61a2987f6f01c2900196be9ba7c6dd7c476835a3cb",
      "count": 3,
      "score": 1.0241442918777466,
      "review": null
@@ -34710,7 +35894,7 @@
    "protocol": "18.1",
    "status": "Inconclusiva",
    "active": true,
-   "fingerprint": "a67f9d373ddae807f6c2314948eee388e50edae79dc0bffa22aaf5967a05a644",
+   "fingerprint": "e6b71f1b77b879d518df1d093e9a769b4fb75c6bb405a267920b638ee8ceb912",
    "history": [
     {
      "at": "2026-12-22T01:15:46.007661+00:00",
@@ -34749,6 +35933,20 @@
       101
      ],
      "fingerprint": "a67f9d373ddae807f6c2314948eee388e50edae79dc0bffa22aaf5967a05a644",
+     "count": 2,
+     "score": 1.1877620220184326,
+     "review": null
+    },
+    {
+     "at": "2026-12-23T03:20:31.467049+00:00",
+     "status": "Inconclusiva",
+     "active": true,
+     "strong": [],
+     "observed": [
+      95,
+      101
+     ],
+     "fingerprint": "e6b71f1b77b879d518df1d093e9a769b4fb75c6bb405a267920b638ee8ceb912",
      "count": 2,
      "score": 1.1877620220184326,
      "review": null
@@ -35254,7 +36452,7 @@
    "protocol": "18.1",
    "status": "Inconclusiva",
    "active": true,
-   "fingerprint": "5bd470148390d673cd01a9ba491e889862633eb549475c97a351f0e7e5922589",
+   "fingerprint": "68ab425c09bcffad1df6cdd98f5e36b2863e7c883ddd6eaf565b986d3621c03d",
    "history": [
     {
      "at": "2026-12-22T01:15:46.007661+00:00",
@@ -35293,6 +36491,20 @@
       101
      ],
      "fingerprint": "5bd470148390d673cd01a9ba491e889862633eb549475c97a351f0e7e5922589",
+     "count": 4,
+     "score": 1.1273854970932007,
+     "review": null
+    },
+    {
+     "at": "2026-12-23T03:20:31.467049+00:00",
+     "status": "Inconclusiva",
+     "active": true,
+     "strong": [],
+     "observed": [
+      95,
+      101
+     ],
+     "fingerprint": "68ab425c09bcffad1df6cdd98f5e36b2863e7c883ddd6eaf565b986d3621c03d",
      "count": 4,
      "score": 1.1273854970932007,
      "review": null
@@ -35439,7 +36651,7 @@
    "protocol": "18.1",
    "status": "Detectada",
    "active": true,
-   "fingerprint": "7bbaebb02c4da5b1d92432166c9888399e6f6268f6a0b841706693c30903fade",
+   "fingerprint": "e958f224ea79a14dcdb1c14aecf2c930b106f5f4c9a7352a19c923c7ecf21b88",
    "history": [
     {
      "at": "2026-12-22T01:15:46.007661+00:00",
@@ -35476,6 +36688,19 @@
       107
      ],
      "fingerprint": "7bbaebb02c4da5b1d92432166c9888399e6f6268f6a0b841706693c30903fade",
+     "count": 1,
+     "score": 1.1207525730133057,
+     "review": null
+    },
+    {
+     "at": "2026-12-23T03:20:31.467049+00:00",
+     "status": "Detectada",
+     "active": true,
+     "strong": [],
+     "observed": [
+      107
+     ],
+     "fingerprint": "e958f224ea79a14dcdb1c14aecf2c930b106f5f4c9a7352a19c923c7ecf21b88",
      "count": 1,
      "score": 1.1207525730133057,
      "review": null
@@ -35738,7 +36963,7 @@
    "protocol": "18.1",
    "status": "Inconclusiva",
    "active": true,
-   "fingerprint": "d8113926177c4e8c5732d399eaa374e890178563899a4cf94d7c943df145ff36",
+   "fingerprint": "24c65eefc4300e59ca51591b292d2aaebf95abc2ed6ad9d1e46f871a441157d7",
    "history": [
     {
      "at": "2026-12-22T01:15:46.007661+00:00",
@@ -35775,6 +37000,19 @@
       107
      ],
      "fingerprint": "d8113926177c4e8c5732d399eaa374e890178563899a4cf94d7c943df145ff36",
+     "count": 2,
+     "score": 1.151425838470459,
+     "review": null
+    },
+    {
+     "at": "2026-12-23T03:20:31.467049+00:00",
+     "status": "Inconclusiva",
+     "active": true,
+     "strong": [],
+     "observed": [
+      107
+     ],
+     "fingerprint": "24c65eefc4300e59ca51591b292d2aaebf95abc2ed6ad9d1e46f871a441157d7",
      "count": 2,
      "score": 1.151425838470459,
      "review": null
@@ -36420,7 +37658,7 @@
    "protocol": "18.1",
    "status": "Inconclusiva",
    "active": true,
-   "fingerprint": "23b79aa513705dedd031d1c4b3fe037bf007c3bc0a71c68ad8de3ae78db5e619",
+   "fingerprint": "029147caa2b1ed4f4f28463dfd2f270ee7e4109285529e9afa829b943200b480",
    "history": [
     {
      "at": "2026-12-22T01:15:46.007661+00:00",
@@ -36472,6 +37710,24 @@
       103
      ],
      "fingerprint": "23b79aa513705dedd031d1c4b3fe037bf007c3bc0a71c68ad8de3ae78db5e619",
+     "count": 5,
+     "score": 1.3988956212997437,
+     "review": null
+    },
+    {
+     "at": "2026-12-23T03:20:31.467049+00:00",
+     "status": "Inconclusiva",
+     "active": true,
+     "strong": [],
+     "observed": [
+      27,
+      28,
+      68,
+      95,
+      102,
+      103
+     ],
+     "fingerprint": "029147caa2b1ed4f4f28463dfd2f270ee7e4109285529e9afa829b943200b480",
      "count": 5,
      "score": 1.3988956212997437,
      "review": null
@@ -38070,7 +39326,7 @@
    "protocol": "18.1",
    "status": "Inconclusiva",
    "active": true,
-   "fingerprint": "ca27a828b7e1ad5aa508b18c5bab061cdbe02764ba1bc89a202ff7da2cee0ee4",
+   "fingerprint": "254b6e789ec54e7ce7f7f236f013412ededd283a2ba31d1fb05e2f9d98e78c4c",
    "history": [
     {
      "at": "2026-12-22T01:15:46.007661+00:00",
@@ -38122,6 +39378,24 @@
       103
      ],
      "fingerprint": "ca27a828b7e1ad5aa508b18c5bab061cdbe02764ba1bc89a202ff7da2cee0ee4",
+     "count": 13,
+     "score": 1.284824013710022,
+     "review": null
+    },
+    {
+     "at": "2026-12-23T03:20:31.467049+00:00",
+     "status": "Inconclusiva",
+     "active": true,
+     "strong": [],
+     "observed": [
+      27,
+      28,
+      68,
+      95,
+      102,
+      103
+     ],
+     "fingerprint": "254b6e789ec54e7ce7f7f236f013412ededd283a2ba31d1fb05e2f9d98e78c4c",
      "count": 13,
      "score": 1.284824013710022,
      "review": null
@@ -38634,7 +39908,7 @@
    "protocol": "18.1",
    "status": "Inconclusiva",
    "active": true,
-   "fingerprint": "23dbb74bee593e44c06bd2364fbb2e320036c55e8736088af175b4e90f58093c",
+   "fingerprint": "c22c72b1ee7f5b02e44e6e069807a8e55d959682f1301324d9d444c5cc57b57f",
    "history": [
     {
      "at": "2026-12-22T01:15:46.007661+00:00",
@@ -38674,6 +39948,20 @@
       95
      ],
      "fingerprint": "23dbb74bee593e44c06bd2364fbb2e320036c55e8736088af175b4e90f58093c",
+     "count": 4,
+     "score": 1.3097113370895386,
+     "review": null
+    },
+    {
+     "at": "2026-12-23T03:20:31.467049+00:00",
+     "status": "Inconclusiva",
+     "active": true,
+     "strong": [],
+     "observed": [
+      27,
+      95
+     ],
+     "fingerprint": "c22c72b1ee7f5b02e44e6e069807a8e55d959682f1301324d9d444c5cc57b57f",
      "count": 4,
      "score": 1.3097113370895386,
      "review": null
@@ -38937,7 +40225,7 @@
    "protocol": "18.1",
    "status": "Inconclusiva",
    "active": true,
-   "fingerprint": "62912616c388d2e5153186d770151f2a2dbc9e66dbe1aebf32fb2c34a2a31bf2",
+   "fingerprint": "11d669d35d9c84f5ae39d5541e9928b83e3407faf7c38001f15576598afff687",
    "history": [
     {
      "at": "2026-12-22T01:15:46.007661+00:00",
@@ -38977,6 +40265,20 @@
       95
      ],
      "fingerprint": "62912616c388d2e5153186d770151f2a2dbc9e66dbe1aebf32fb2c34a2a31bf2",
+     "count": 2,
+     "score": 1.3460159301757812,
+     "review": null
+    },
+    {
+     "at": "2026-12-23T03:20:31.467049+00:00",
+     "status": "Inconclusiva",
+     "active": true,
+     "strong": [],
+     "observed": [
+      27,
+      95
+     ],
+     "fingerprint": "11d669d35d9c84f5ae39d5541e9928b83e3407faf7c38001f15576598afff687",
      "count": 2,
      "score": 1.3460159301757812,
      "review": null
@@ -39245,7 +40547,7 @@
    "protocol": "18.1",
    "status": "Detectada",
    "active": true,
-   "fingerprint": "1ba43cd0275604be3a5f66941558e58863e3874fa5f351121a51b732351c712d",
+   "fingerprint": "9c4c643b6bebbe61852ceba7b37f95295f85a080b9102fd889b11aad0dcb4fb8",
    "history": [
     {
      "at": "2026-12-22T02:25:53.721193+00:00",
@@ -39271,6 +40573,20 @@
       95
      ],
      "fingerprint": "1ba43cd0275604be3a5f66941558e58863e3874fa5f351121a51b732351c712d",
+     "count": 2,
+     "score": 1.0457488298416138,
+     "review": null
+    },
+    {
+     "at": "2026-12-23T03:20:31.467049+00:00",
+     "status": "Detectada",
+     "active": true,
+     "strong": [],
+     "observed": [
+      94,
+      95
+     ],
+     "fingerprint": "9c4c643b6bebbe61852ceba7b37f95295f85a080b9102fd889b11aad0dcb4fb8",
      "count": 2,
      "score": 1.0457488298416138,
      "review": null
@@ -39534,7 +40850,7 @@
    "protocol": "18.1",
    "status": "Inconclusiva",
    "active": true,
-   "fingerprint": "f9ff4a50d6c5f8789ced873314ceb2ba3e019eb518f41426c6baffc46d17c162",
+   "fingerprint": "02c96b4bde10dbcca2a90ce4a6405583f4e410d3cb3ead24070c491d42c3d333",
    "history": [
     {
      "at": "2026-12-22T01:15:46.007661+00:00",
@@ -39574,6 +40890,20 @@
       95
      ],
      "fingerprint": "f9ff4a50d6c5f8789ced873314ceb2ba3e019eb518f41426c6baffc46d17c162",
+     "count": 2,
+     "score": 1.3576672077178955,
+     "review": null
+    },
+    {
+     "at": "2026-12-23T03:20:31.467049+00:00",
+     "status": "Inconclusiva",
+     "active": true,
+     "strong": [],
+     "observed": [
+      94,
+      95
+     ],
+     "fingerprint": "02c96b4bde10dbcca2a90ce4a6405583f4e410d3cb3ead24070c491d42c3d333",
      "count": 2,
      "score": 1.3576672077178955,
      "review": null
@@ -39837,7 +41167,7 @@
    "protocol": "18.1",
    "status": "Detectada",
    "active": true,
-   "fingerprint": "2c41a027b844f67f7cd019ee68d05fa197b2f806490ac24c3016383d354a9af8",
+   "fingerprint": "e26c5673df3fe2036c0878209708a307391d4c57aeb1e3fa8ba17a3496d7cfa7",
    "history": [
     {
      "at": "2026-12-22T02:25:53.721193+00:00",
@@ -39863,6 +41193,20 @@
       102
      ],
      "fingerprint": "2c41a027b844f67f7cd019ee68d05fa197b2f806490ac24c3016383d354a9af8",
+     "count": 2,
+     "score": 1.149505615234375,
+     "review": null
+    },
+    {
+     "at": "2026-12-23T03:20:31.467049+00:00",
+     "status": "Detectada",
+     "active": true,
+     "strong": [],
+     "observed": [
+      101,
+      102
+     ],
+     "fingerprint": "e26c5673df3fe2036c0878209708a307391d4c57aeb1e3fa8ba17a3496d7cfa7",
      "count": 2,
      "score": 1.149505615234375,
      "review": null
@@ -40126,7 +41470,7 @@
    "protocol": "18.1",
    "status": "Detectada",
    "active": true,
-   "fingerprint": "5f2338c96e842350f661e3b5b4c4b8cbb8038c9123b1ecbb5e24c2551f99b981",
+   "fingerprint": "10b5c7923c526ea3471adbc2804ef2518292216b1a6c0bdc8c795faec82f7002",
    "history": [
     {
      "at": "2026-12-22T02:25:53.721193+00:00",
@@ -40152,6 +41496,20 @@
       102
      ],
      "fingerprint": "5f2338c96e842350f661e3b5b4c4b8cbb8038c9123b1ecbb5e24c2551f99b981",
+     "count": 2,
+     "score": 1.107001781463623,
+     "review": null
+    },
+    {
+     "at": "2026-12-23T03:20:31.467049+00:00",
+     "status": "Detectada",
+     "active": true,
+     "strong": [],
+     "observed": [
+      101,
+      102
+     ],
+     "fingerprint": "10b5c7923c526ea3471adbc2804ef2518292216b1a6c0bdc8c795faec82f7002",
      "count": 2,
      "score": 1.107001781463623,
      "review": null
@@ -40424,7 +41782,7 @@
    "protocol": "18.1",
    "status": "Inconclusiva",
    "active": true,
-   "fingerprint": "053da7de57c497f4ddbf4a51342e77a170dcc92a2e9c65251abd04aba654b427",
+   "fingerprint": "1cd45f27fa3f13a3cc8cf55965db543742fe3488f669051cb971b30dd1474f15",
    "history": [
     {
      "at": "2026-12-22T01:15:46.007661+00:00",
@@ -40461,6 +41819,19 @@
       95
      ],
      "fingerprint": "053da7de57c497f4ddbf4a51342e77a170dcc92a2e9c65251abd04aba654b427",
+     "count": 2,
+     "score": 1.1885662078857422,
+     "review": null
+    },
+    {
+     "at": "2026-12-23T03:20:31.467049+00:00",
+     "status": "Inconclusiva",
+     "active": true,
+     "strong": [],
+     "observed": [
+      95
+     ],
+     "fingerprint": "1cd45f27fa3f13a3cc8cf55965db543742fe3488f669051cb971b30dd1474f15",
      "count": 2,
      "score": 1.1885662078857422,
      "review": null
@@ -40602,7 +41973,7 @@
    "protocol": "18.1",
    "status": "Detectada",
    "active": true,
-   "fingerprint": "2605675ca15f5203e87ce86d1cfc7d977850b24b657b359ee727b4e24761599d",
+   "fingerprint": "3a50609ea485560cbd881bafe8754f48e220907f32fc49097f8f6d434683b160",
    "history": [
     {
      "at": "2026-12-22T01:15:46.007661+00:00",
@@ -40639,6 +42010,19 @@
       95
      ],
      "fingerprint": "2605675ca15f5203e87ce86d1cfc7d977850b24b657b359ee727b4e24761599d",
+     "count": 1,
+     "score": 1.1651151180267334,
+     "review": null
+    },
+    {
+     "at": "2026-12-23T03:20:31.467049+00:00",
+     "status": "Detectada",
+     "active": true,
+     "strong": [],
+     "observed": [
+      95
+     ],
+     "fingerprint": "3a50609ea485560cbd881bafe8754f48e220907f32fc49097f8f6d434683b160",
      "count": 1,
      "score": 1.1651151180267334,
      "review": null
@@ -41156,7 +42540,7 @@
    "protocol": "18.1",
    "status": "Promissora",
    "active": true,
-   "fingerprint": "ede936b4ae458e0799d3b890fa2f3dbbf579eae7cac5cdb89fbcddd7271d0323",
+   "fingerprint": "38542adc42b45156ae61914ddae83856b453cf380aba88cefc903620e907d6c0",
    "history": [
     {
      "at": "2026-12-22T02:25:53.721193+00:00",
@@ -41190,6 +42574,24 @@
       103
      ],
      "fingerprint": "ede936b4ae458e0799d3b890fa2f3dbbf579eae7cac5cdb89fbcddd7271d0323",
+     "count": 4,
+     "score": 2.8365838527679443,
+     "review": null
+    },
+    {
+     "at": "2026-12-23T03:20:31.467049+00:00",
+     "status": "Promissora",
+     "active": true,
+     "strong": [
+      102
+     ],
+     "observed": [
+      13,
+      101,
+      102,
+      103
+     ],
+     "fingerprint": "38542adc42b45156ae61914ddae83856b453cf380aba88cefc903620e907d6c0",
      "count": 4,
      "score": 2.8365838527679443,
      "review": null
@@ -42183,9 +43585,15 @@
    ],
    "limit": 12.0,
    "protocol": "18.1",
-   "status": "Priorit\u00e1ria",
+   "review": {
+    "fingerprint": "ac90a4e3eac1d1b4958e1ea751c9ac7c8ce70f1d6e985512006f6801b47c8113",
+    "status": "Explicada",
+    "reason": "Estrela que provavelmente pulsa. O brilho oscila 19,438 vezes por dia, uma vez a cada 74 minutos, com a mesma frequ\u00eancia nos quatro setores observados. A frequ\u00eancia est\u00e1 na faixa das estrelas Delta Scuti. Um planeta em tr\u00e2nsito causaria queda de brilho e n\u00e3o essa oscila\u00e7\u00e3o cont\u00ednua. A leitura vem das curvas do TESS e n\u00e3o inclui espectro.",
+    "source": "https://arxiv.org/abs/1909.12018"
+   },
+   "status": "Explicada",
    "active": true,
-   "fingerprint": "d1ea7e23a88991cc276d8c0415492b470223c5d8cbfe301808e36ca3a7b53b23",
+   "fingerprint": "ac90a4e3eac1d1b4958e1ea751c9ac7c8ce70f1d6e985512006f6801b47c8113",
    "history": [
     {
      "at": "2026-12-22T02:25:53.721193+00:00",
@@ -42226,6 +43634,51 @@
      "count": 8,
      "score": 3.393371820449829,
      "review": null
+    },
+    {
+     "at": "2026-12-23T03:20:31.467049+00:00",
+     "status": "Priorit\u00e1ria",
+     "active": true,
+     "strong": [
+      13,
+      101,
+      103
+     ],
+     "observed": [
+      13,
+      101,
+      102,
+      103
+     ],
+     "fingerprint": "ac90a4e3eac1d1b4958e1ea751c9ac7c8ce70f1d6e985512006f6801b47c8113",
+     "count": 8,
+     "score": 3.393371820449829,
+     "review": null
+    },
+    {
+     "at": "2026-12-23T03:20:32.706981+00:00",
+     "status": "Explicada",
+     "active": true,
+     "strong": [
+      13,
+      101,
+      103
+     ],
+     "observed": [
+      13,
+      101,
+      102,
+      103
+     ],
+     "fingerprint": "ac90a4e3eac1d1b4958e1ea751c9ac7c8ce70f1d6e985512006f6801b47c8113",
+     "count": 8,
+     "score": 3.393371820449829,
+     "review": {
+      "fingerprint": "ac90a4e3eac1d1b4958e1ea751c9ac7c8ce70f1d6e985512006f6801b47c8113",
+      "status": "Explicada",
+      "reason": "Estrela que provavelmente pulsa. O brilho oscila 19,438 vezes por dia, uma vez a cada 74 minutos, com a mesma frequ\u00eancia nos quatro setores observados. A frequ\u00eancia est\u00e1 na faixa das estrelas Delta Scuti. Um planeta em tr\u00e2nsito causaria queda de brilho e n\u00e3o essa oscila\u00e7\u00e3o cont\u00ednua. A leitura vem das curvas do TESS e n\u00e3o inclui espectro.",
+      "source": "https://arxiv.org/abs/1909.12018"
+     }
     }
    ]
   },
@@ -42608,7 +44061,7 @@
    "protocol": "18.1",
    "status": "Promissora",
    "active": true,
-   "fingerprint": "787d9b4c98fce762959cd434ec74e1c34ff768798cd4102c3727e379ac3de6fe",
+   "fingerprint": "b9e4f39f1a690549937060c677638cec1f79380d2e6bc2a24e534e57b1c89617",
    "history": [
     {
      "at": "2026-12-22T01:15:46.007661+00:00",
@@ -42651,6 +44104,21 @@
       95
      ],
      "fingerprint": "787d9b4c98fce762959cd434ec74e1c34ff768798cd4102c3727e379ac3de6fe",
+     "count": 3,
+     "score": 3.3291728496551514,
+     "review": null
+    },
+    {
+     "at": "2026-12-23T03:20:31.467049+00:00",
+     "status": "Promissora",
+     "active": true,
+     "strong": [
+      95
+     ],
+     "observed": [
+      95
+     ],
+     "fingerprint": "b9e4f39f1a690549937060c677638cec1f79380d2e6bc2a24e534e57b1c89617",
      "count": 3,
      "score": 3.3291728496551514,
      "review": null
@@ -42797,7 +44265,7 @@
    "protocol": "18.1",
    "status": "Detectada",
    "active": true,
-   "fingerprint": "f94ab2de04800b057e602d9396bc1b25b3c3e0999f5986af878eb7c6fd050569",
+   "fingerprint": "66a19212f7cc5e5dddba37002150c199046a8f41ee69a0a54d68db44de0b4610",
    "history": [
     {
      "at": "2026-12-22T02:25:53.721193+00:00",
@@ -42831,6 +44299,24 @@
       95
      ],
      "fingerprint": "f94ab2de04800b057e602d9396bc1b25b3c3e0999f5986af878eb7c6fd050569",
+     "count": 1,
+     "score": 1.2291502952575684,
+     "review": null
+    },
+    {
+     "at": "2026-12-23T03:20:31.467049+00:00",
+     "status": "Detectada",
+     "active": true,
+     "strong": [],
+     "observed": [
+      13,
+      27,
+      28,
+      67,
+      68,
+      95
+     ],
+     "fingerprint": "66a19212f7cc5e5dddba37002150c199046a8f41ee69a0a54d68db44de0b4610",
      "count": 1,
      "score": 1.2291502952575684,
      "review": null
@@ -44913,7 +46399,7 @@
    "protocol": "18.1",
    "status": "Inconclusiva",
    "active": true,
-   "fingerprint": "32a842c690203fbe357bacacce3b4a9fe9dd57486adae0bbc54f114e2eea4092",
+   "fingerprint": "8ca5ec29701feef6b21bcea11826e6635eee0f02f145a55c0001e64a9bb4449a",
    "history": [
     {
      "at": "2026-12-22T02:25:53.721193+00:00",
@@ -44947,6 +46433,24 @@
       95
      ],
      "fingerprint": "32a842c690203fbe357bacacce3b4a9fe9dd57486adae0bbc54f114e2eea4092",
+     "count": 17,
+     "score": 1.2867225408554077,
+     "review": null
+    },
+    {
+     "at": "2026-12-23T03:20:31.467049+00:00",
+     "status": "Inconclusiva",
+     "active": true,
+     "strong": [],
+     "observed": [
+      13,
+      27,
+      28,
+      67,
+      68,
+      95
+     ],
+     "fingerprint": "8ca5ec29701feef6b21bcea11826e6635eee0f02f145a55c0001e64a9bb4449a",
      "count": 17,
      "score": 1.2867225408554077,
      "review": null
@@ -46093,7 +47597,7 @@
    "protocol": "18.1",
    "status": "Inconclusiva",
    "active": true,
-   "fingerprint": "b5a94e4660f96da79fbcb8bd0749dea46c495f3747569e1c6e61e2ec8740e675",
+   "fingerprint": "f7ece024933e61dc9a07be223a01ca3c36183fcdfc4d6ab4ec638a34ef51fedf",
    "history": [
     {
      "at": "2026-12-22T01:15:46.007661+00:00",
@@ -46144,6 +47648,24 @@
       102
      ],
      "fingerprint": "b5a94e4660f96da79fbcb8bd0749dea46c495f3747569e1c6e61e2ec8740e675",
+     "count": 9,
+     "score": 1.688612699508667,
+     "review": null
+    },
+    {
+     "at": "2026-12-23T03:20:31.467049+00:00",
+     "status": "Inconclusiva",
+     "active": true,
+     "strong": [],
+     "observed": [
+      27,
+      67,
+      94,
+      95,
+      101,
+      102
+     ],
+     "fingerprint": "f7ece024933e61dc9a07be223a01ca3c36183fcdfc4d6ab4ec638a34ef51fedf",
      "count": 9,
      "score": 1.688612699508667,
      "review": null
@@ -47258,7 +48780,7 @@
    "protocol": "18.1",
    "status": "Inconclusiva",
    "active": true,
-   "fingerprint": "df0386c379f6f6035c510b01a8d45f573c883f015588f1cfb38b267693bb257b",
+   "fingerprint": "8003c7449c91f477828f1b61e36bcd963aae18facd343a1da59b76ed7d7c3443",
    "history": [
     {
      "at": "2026-12-22T01:15:46.007661+00:00",
@@ -47309,6 +48831,24 @@
       102
      ],
      "fingerprint": "df0386c379f6f6035c510b01a8d45f573c883f015588f1cfb38b267693bb257b",
+     "count": 9,
+     "score": 1.4146029949188232,
+     "review": null
+    },
+    {
+     "at": "2026-12-23T03:20:31.467049+00:00",
+     "status": "Inconclusiva",
+     "active": true,
+     "strong": [],
+     "observed": [
+      27,
+      67,
+      94,
+      95,
+      101,
+      102
+     ],
+     "fingerprint": "8003c7449c91f477828f1b61e36bcd963aae18facd343a1da59b76ed7d7c3443",
      "count": 9,
      "score": 1.4146029949188232,
      "review": null
@@ -47455,7 +48995,7 @@
    "protocol": "18.1",
    "status": "Detectada",
    "active": true,
-   "fingerprint": "244ba8cd0288ccc73dda3d31301b96a3da786925ac95fcf6ca4c0866204d80cf",
+   "fingerprint": "0b5512f5e9ea382e548595c2102a098530786b6a2c1c8a7e0e96fa5db3b40522",
    "history": [
     {
      "at": "2026-12-22T02:25:53.721193+00:00",
@@ -47479,6 +49019,19 @@
       107
      ],
      "fingerprint": "244ba8cd0288ccc73dda3d31301b96a3da786925ac95fcf6ca4c0866204d80cf",
+     "count": 1,
+     "score": 1.0069559812545776,
+     "review": null
+    },
+    {
+     "at": "2026-12-23T03:20:31.467049+00:00",
+     "status": "Detectada",
+     "active": true,
+     "strong": [],
+     "observed": [
+      107
+     ],
+     "fingerprint": "0b5512f5e9ea382e548595c2102a098530786b6a2c1c8a7e0e96fa5db3b40522",
      "count": 1,
      "score": 1.0069559812545776,
      "review": null
@@ -47620,7 +49173,7 @@
    "protocol": "18.1",
    "status": "Detectada",
    "active": true,
-   "fingerprint": "b9db3c6d1906b5a9f5e8b20904a0bef563fe364d6b996a2faf0ba901490ecdba",
+   "fingerprint": "629dd9e1cece8ca43877d7ab0a0081cfddd47bd3b33c3e56ad4df07b2cf104b2",
    "history": [
     {
      "at": "2026-12-22T02:25:53.721193+00:00",
@@ -47644,6 +49197,19 @@
       107
      ],
      "fingerprint": "b9db3c6d1906b5a9f5e8b20904a0bef563fe364d6b996a2faf0ba901490ecdba",
+     "count": 1,
+     "score": 1.1159100532531738,
+     "review": null
+    },
+    {
+     "at": "2026-12-23T03:20:31.467049+00:00",
+     "status": "Detectada",
+     "active": true,
+     "strong": [],
+     "observed": [
+      107
+     ],
+     "fingerprint": "629dd9e1cece8ca43877d7ab0a0081cfddd47bd3b33c3e56ad4df07b2cf104b2",
      "count": 1,
      "score": 1.1159100532531738,
      "review": null
@@ -48044,7 +49610,7 @@
    "protocol": "18.1",
    "status": "Promissora",
    "active": true,
-   "fingerprint": "0d8a62c38c0e3ed51e65f6792de610a78e7cf24b9a5c6d169c0553010a8d85bc",
+   "fingerprint": "04e0cfea6612d3c22e3c65971e06dac5f6f1db7db6393e6f4ad2f999999fa454",
    "history": [
     {
      "at": "2026-12-22T02:25:53.721193+00:00",
@@ -48074,6 +49640,22 @@
       102
      ],
      "fingerprint": "0d8a62c38c0e3ed51e65f6792de610a78e7cf24b9a5c6d169c0553010a8d85bc",
+     "count": 3,
+     "score": 2.5465259552001953,
+     "review": null
+    },
+    {
+     "at": "2026-12-23T03:20:31.467049+00:00",
+     "status": "Promissora",
+     "active": true,
+     "strong": [
+      101
+     ],
+     "observed": [
+      101,
+      102
+     ],
+     "fingerprint": "04e0cfea6612d3c22e3c65971e06dac5f6f1db7db6393e6f4ad2f999999fa454",
      "count": 3,
      "score": 2.5465259552001953,
      "review": null
@@ -48460,7 +50042,7 @@
    "protocol": "18.1",
    "status": "Promissora",
    "active": true,
-   "fingerprint": "233c641d29f25daf77d298c541919290b0b31aba17f3d607f5eed6ae82eff149",
+   "fingerprint": "c074c3bac1a76e6c6391514ea00d5541cfa7c4f6925d06eea4940169301cfce9",
    "history": [
     {
      "at": "2026-12-22T02:25:53.721193+00:00",
@@ -48490,6 +50072,22 @@
       102
      ],
      "fingerprint": "233c641d29f25daf77d298c541919290b0b31aba17f3d607f5eed6ae82eff149",
+     "count": 3,
+     "score": 2.5804896354675293,
+     "review": null
+    },
+    {
+     "at": "2026-12-23T03:20:31.467049+00:00",
+     "status": "Promissora",
+     "active": true,
+     "strong": [
+      102
+     ],
+     "observed": [
+      101,
+      102
+     ],
+     "fingerprint": "c074c3bac1a76e6c6391514ea00d5541cfa7c4f6925d06eea4940169301cfce9",
      "count": 3,
      "score": 2.5804896354675293,
      "review": null
@@ -49237,7 +50835,7 @@
    "protocol": "18.1",
    "status": "Inconclusiva",
    "active": true,
-   "fingerprint": "ec4c64f6fefc73f368d01dc3a048f92b1dd1b1b671c5d7a243658a1a0524ce2c",
+   "fingerprint": "67491079236cf0106715a13b1fcd688ca6513d54fcc90fd27170124f2977f57e",
    "history": [
     {
      "at": "2026-12-22T02:25:53.721193+00:00",
@@ -49263,6 +50861,20 @@
       102
      ],
      "fingerprint": "ec4c64f6fefc73f368d01dc3a048f92b1dd1b1b671c5d7a243658a1a0524ce2c",
+     "count": 6,
+     "score": 1.1486122608184814,
+     "review": null
+    },
+    {
+     "at": "2026-12-23T03:20:31.467049+00:00",
+     "status": "Inconclusiva",
+     "active": true,
+     "strong": [],
+     "observed": [
+      101,
+      102
+     ],
+     "fingerprint": "67491079236cf0106715a13b1fcd688ca6513d54fcc90fd27170124f2977f57e",
      "count": 6,
      "score": 1.1486122608184814,
      "review": null
@@ -49413,7 +51025,7 @@
    "protocol": "18.1",
    "status": "Promissora",
    "active": true,
-   "fingerprint": "2b921796f36e5cf880c0e31bc29f7ce16ecbdc8163fe158d27e6fc344ee8a1a2",
+   "fingerprint": "516e06cc6b75a4e1675e73408434da683e7c9a300b901a44fed121f4270b8550",
    "history": [
     {
      "at": "2026-12-22T02:25:53.721193+00:00",
@@ -49441,6 +51053,21 @@
       95
      ],
      "fingerprint": "2b921796f36e5cf880c0e31bc29f7ce16ecbdc8163fe158d27e6fc344ee8a1a2",
+     "count": 1,
+     "score": 5.77996301651001,
+     "review": null
+    },
+    {
+     "at": "2026-12-23T03:20:31.467049+00:00",
+     "status": "Promissora",
+     "active": true,
+     "strong": [
+      95
+     ],
+     "observed": [
+      95
+     ],
+     "fingerprint": "516e06cc6b75a4e1675e73408434da683e7c9a300b901a44fed121f4270b8550",
      "count": 1,
      "score": 5.77996301651001,
      "review": null
@@ -49703,7 +51330,7 @@
    "protocol": "18.1",
    "status": "Em investiga\u00e7\u00e3o",
    "active": true,
-   "fingerprint": "a6b3a673355cda965b26cb97e87f933916d27ae02a0056c0fc1490323721ccf9",
+   "fingerprint": "d010ad81f800bb7119608e3aa14e6377ad288dad9c7778a630f373ea20b6ab1c",
    "history": [
     {
      "at": "2026-12-22T01:15:46.007661+00:00",
@@ -49742,6 +51369,19 @@
       95
      ],
      "fingerprint": "a6b3a673355cda965b26cb97e87f933916d27ae02a0056c0fc1490323721ccf9",
+     "count": 2,
+     "score": 4.330515384674072,
+     "review": null
+    },
+    {
+     "at": "2026-12-23T03:20:31.467049+00:00",
+     "status": "Em investiga\u00e7\u00e3o",
+     "active": true,
+     "strong": [],
+     "observed": [
+      95
+     ],
+     "fingerprint": "d010ad81f800bb7119608e3aa14e6377ad288dad9c7778a630f373ea20b6ab1c",
      "count": 2,
      "score": 4.330515384674072,
      "review": null
@@ -49890,7 +51530,7 @@
    "protocol": "18.1",
    "status": "Detectada",
    "active": true,
-   "fingerprint": "fc0b8594bb77fe1b381cabbcffcf1e8ba560a1485dc1575c50b2988692b808bc",
+   "fingerprint": "a5003e33bda56c9aca417a1bb82339c8ab6be87b9afaa527b98a8dfdc64d2f1a",
    "history": [
     {
      "at": "2026-12-22T01:15:46.007661+00:00",
@@ -49927,6 +51567,19 @@
       107
      ],
      "fingerprint": "fc0b8594bb77fe1b381cabbcffcf1e8ba560a1485dc1575c50b2988692b808bc",
+     "count": 1,
+     "score": 1.0789397954940796,
+     "review": null
+    },
+    {
+     "at": "2026-12-23T03:20:31.467049+00:00",
+     "status": "Detectada",
+     "active": true,
+     "strong": [],
+     "observed": [
+      107
+     ],
+     "fingerprint": "a5003e33bda56c9aca417a1bb82339c8ab6be87b9afaa527b98a8dfdc64d2f1a",
      "count": 1,
      "score": 1.0789397954940796,
      "review": null
@@ -50189,7 +51842,7 @@
    "protocol": "18.1",
    "status": "Detectada",
    "active": true,
-   "fingerprint": "aa6a7e972949e75e9308295060f48b41af5710181301b9d7fb48b92b960934c0",
+   "fingerprint": "07a5dac11f5343717d7e6f18e9ee49c42e7cecf6a0135f184457301057b4251b",
    "history": [
     {
      "at": "2026-12-22T01:15:46.007661+00:00",
@@ -50226,6 +51879,19 @@
       107
      ],
      "fingerprint": "aa6a7e972949e75e9308295060f48b41af5710181301b9d7fb48b92b960934c0",
+     "count": 2,
+     "score": 1.0407227277755737,
+     "review": null
+    },
+    {
+     "at": "2026-12-23T03:20:31.467049+00:00",
+     "status": "Detectada",
+     "active": true,
+     "strong": [],
+     "observed": [
+      107
+     ],
+     "fingerprint": "07a5dac11f5343717d7e6f18e9ee49c42e7cecf6a0135f184457301057b4251b",
      "count": 2,
      "score": 1.0407227277755737,
      "review": null
@@ -50373,7 +52039,7 @@
    "protocol": "18.1",
    "status": "Inconclusiva",
    "active": true,
-   "fingerprint": "7b40b6e54975e9934289a6959eb1db3265647bcf79c7705fd2a891985eab1aa3",
+   "fingerprint": "d295981ca15c9bd91649edcbf839336fc35f79550b66b0f027d675e25ce03ab1",
    "history": [
     {
      "at": "2026-12-22T02:25:53.721193+00:00",
@@ -50409,6 +52075,25 @@
       95
      ],
      "fingerprint": "7b40b6e54975e9934289a6959eb1db3265647bcf79c7705fd2a891985eab1aa3",
+     "count": 1,
+     "score": 1.1490979194641113,
+     "review": null
+    },
+    {
+     "at": "2026-12-23T03:20:31.467049+00:00",
+     "status": "Inconclusiva",
+     "active": true,
+     "strong": [],
+     "observed": [
+      13,
+      27,
+      28,
+      67,
+      68,
+      94,
+      95
+     ],
+     "fingerprint": "d295981ca15c9bd91649edcbf839336fc35f79550b66b0f027d675e25ce03ab1",
      "count": 1,
      "score": 1.1490979194641113,
      "review": null
@@ -51037,7 +52722,7 @@
    "protocol": "18.1",
    "status": "Detectada",
    "active": true,
-   "fingerprint": "1a208d16f417fb561ad4b25b8d2fd34523e77ff6ac678ec925539d377f451469",
+   "fingerprint": "546d7f45dc6deda319b40b1a40c58ad9e765ebf4f26d6931cd264d7541e93996",
    "history": [
     {
      "at": "2026-12-22T02:25:53.721193+00:00",
@@ -51067,6 +52752,22 @@
       95
      ],
      "fingerprint": "1a208d16f417fb561ad4b25b8d2fd34523e77ff6ac678ec925539d377f451469",
+     "count": 5,
+     "score": 1.221726417541504,
+     "review": null
+    },
+    {
+     "at": "2026-12-23T03:20:31.467049+00:00",
+     "status": "Detectada",
+     "active": true,
+     "strong": [],
+     "observed": [
+      27,
+      67,
+      94,
+      95
+     ],
+     "fingerprint": "546d7f45dc6deda319b40b1a40c58ad9e765ebf4f26d6931cd264d7541e93996",
      "count": 5,
      "score": 1.221726417541504,
      "review": null
@@ -51937,7 +53638,7 @@
    "protocol": "18.1",
    "status": "Inconclusiva",
    "active": true,
-   "fingerprint": "cab4ce8f3d68ec51df3bf75a5df6e70dd643580c691ba986dfb889a763f27fa8",
+   "fingerprint": "c436ac8521fa71641dd33289a4b1e1b22c03d912f0fe7c5451803e5e4859747c",
    "history": [
     {
      "at": "2026-12-22T02:25:53.721193+00:00",
@@ -51967,6 +53668,22 @@
       95
      ],
      "fingerprint": "cab4ce8f3d68ec51df3bf75a5df6e70dd643580c691ba986dfb889a763f27fa8",
+     "count": 7,
+     "score": 1.323697805404663,
+     "review": null
+    },
+    {
+     "at": "2026-12-23T03:20:31.467049+00:00",
+     "status": "Inconclusiva",
+     "active": true,
+     "strong": [],
+     "observed": [
+      27,
+      67,
+      94,
+      95
+     ],
+     "fingerprint": "c436ac8521fa71641dd33289a4b1e1b22c03d912f0fe7c5451803e5e4859747c",
      "count": 7,
      "score": 1.323697805404663,
      "review": null
@@ -52113,7 +53830,7 @@
    "protocol": "18.1",
    "status": "Detectada",
    "active": true,
-   "fingerprint": "691b999962062d26138978bd40307cf7587025b6dfbe84c075838e7078f21e4b",
+   "fingerprint": "d4a21d59c50af30e263f2aca8820a16af87b66daed3a5f2d695e1113ee0733dc",
    "history": [
     {
      "at": "2026-12-22T02:25:53.721193+00:00",
@@ -52137,6 +53854,19 @@
       107
      ],
      "fingerprint": "691b999962062d26138978bd40307cf7587025b6dfbe84c075838e7078f21e4b",
+     "count": 1,
+     "score": 1.029613971710205,
+     "review": null
+    },
+    {
+     "at": "2026-12-23T03:20:31.467049+00:00",
+     "status": "Detectada",
+     "active": true,
+     "strong": [],
+     "observed": [
+      107
+     ],
+     "fingerprint": "d4a21d59c50af30e263f2aca8820a16af87b66daed3a5f2d695e1113ee0733dc",
      "count": 1,
      "score": 1.029613971710205,
      "review": null
@@ -52278,7 +54008,7 @@
    "protocol": "18.1",
    "status": "Detectada",
    "active": true,
-   "fingerprint": "ff9870ac961676a11c70154a49fa66adcc6276f4444164354d252879b7a0185b",
+   "fingerprint": "1c014fd2990dc9b81dd3b393610d15b5d5cce2f232b0eb048efecd5d05e66e50",
    "history": [
     {
      "at": "2026-12-22T02:25:53.721193+00:00",
@@ -52302,6 +54032,19 @@
       107
      ],
      "fingerprint": "ff9870ac961676a11c70154a49fa66adcc6276f4444164354d252879b7a0185b",
+     "count": 1,
+     "score": 1.017966628074646,
+     "review": null
+    },
+    {
+     "at": "2026-12-23T03:20:31.467049+00:00",
+     "status": "Detectada",
+     "active": true,
+     "strong": [],
+     "observed": [
+      107
+     ],
+     "fingerprint": "1c014fd2990dc9b81dd3b393610d15b5d5cce2f232b0eb048efecd5d05e66e50",
      "count": 1,
      "score": 1.017966628074646,
      "review": null
@@ -52448,7 +54191,7 @@
    "protocol": "18.1",
    "status": "Detectada",
    "active": true,
-   "fingerprint": "16d2ffdc94deae99a69552576c729669032f66a9cddf91e5757ac1ea2575faa8",
+   "fingerprint": "6ae88726be8b685b101c0c9c0beb1986ff6413742e7e0a70583fbf999b9059bf",
    "history": [
     {
      "at": "2026-12-22T01:15:46.007661+00:00",
@@ -52485,6 +54228,19 @@
       107
      ],
      "fingerprint": "16d2ffdc94deae99a69552576c729669032f66a9cddf91e5757ac1ea2575faa8",
+     "count": 1,
+     "score": 1.007596492767334,
+     "review": null
+    },
+    {
+     "at": "2026-12-23T03:20:31.467049+00:00",
+     "status": "Detectada",
+     "active": true,
+     "strong": [],
+     "observed": [
+      107
+     ],
+     "fingerprint": "6ae88726be8b685b101c0c9c0beb1986ff6413742e7e0a70583fbf999b9059bf",
      "count": 1,
      "score": 1.007596492767334,
      "review": null
@@ -52747,7 +54503,7 @@
    "protocol": "18.1",
    "status": "Detectada",
    "active": true,
-   "fingerprint": "1e4af3ecafbf1c6f33eb6ef571b9ba9c56913084662b84f283cfe137422023ba",
+   "fingerprint": "10d3759dc23c675d2c8cb2fc32a598381810fd37755c5518ee3862b6e7f4da27",
    "history": [
     {
      "at": "2026-12-22T01:15:46.007661+00:00",
@@ -52784,6 +54540,19 @@
       107
      ],
      "fingerprint": "1e4af3ecafbf1c6f33eb6ef571b9ba9c56913084662b84f283cfe137422023ba",
+     "count": 2,
+     "score": 1.1293851137161255,
+     "review": null
+    },
+    {
+     "at": "2026-12-23T03:20:31.467049+00:00",
+     "status": "Detectada",
+     "active": true,
+     "strong": [],
+     "observed": [
+      107
+     ],
+     "fingerprint": "10d3759dc23c675d2c8cb2fc32a598381810fd37755c5518ee3862b6e7f4da27",
      "count": 2,
      "score": 1.1293851137161255,
      "review": null
@@ -53057,7 +54826,7 @@
    "protocol": "18.1",
    "status": "Inconclusiva",
    "active": true,
-   "fingerprint": "383c2245de5dbf57c6fded5fcc31e02255997afdcd94a9c93e8b0cc764da8d09",
+   "fingerprint": "b93dbd660a5205c51c88577c87111091f1a5f899323136a070919f2d8ce5759d",
    "history": [
     {
      "at": "2026-12-22T02:25:53.721193+00:00",
@@ -53083,6 +54852,20 @@
       109
      ],
      "fingerprint": "383c2245de5dbf57c6fded5fcc31e02255997afdcd94a9c93e8b0cc764da8d09",
+     "count": 2,
+     "score": 1.0223582983016968,
+     "review": null
+    },
+    {
+     "at": "2026-12-23T03:20:31.467049+00:00",
+     "status": "Inconclusiva",
+     "active": true,
+     "strong": [],
+     "observed": [
+      108,
+      109
+     ],
+     "fingerprint": "b93dbd660a5205c51c88577c87111091f1a5f899323136a070919f2d8ce5759d",
      "count": 2,
      "score": 1.0223582983016968,
      "review": null
@@ -53225,7 +55008,7 @@
    "protocol": "18.1",
    "status": "Detectada",
    "active": true,
-   "fingerprint": "a588c75ba3fbe938f7ae7ac6db3148b5df3a8e1625eb61cdfed4f9db6316e599",
+   "fingerprint": "6a4141682b6c666530fee844a7565b1f79549b5ca123bea99901c84850998af8",
    "history": [
     {
      "at": "2026-12-22T02:25:53.721193+00:00",
@@ -53251,6 +55034,20 @@
       109
      ],
      "fingerprint": "a588c75ba3fbe938f7ae7ac6db3148b5df3a8e1625eb61cdfed4f9db6316e599",
+     "count": 1,
+     "score": 1.0042718648910522,
+     "review": null
+    },
+    {
+     "at": "2026-12-23T03:20:31.467049+00:00",
+     "status": "Detectada",
+     "active": true,
+     "strong": [],
+     "observed": [
+      108,
+      109
+     ],
+     "fingerprint": "6a4141682b6c666530fee844a7565b1f79549b5ca123bea99901c84850998af8",
      "count": 1,
      "score": 1.0042718648910522,
      "review": null

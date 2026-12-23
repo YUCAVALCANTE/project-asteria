@@ -56,6 +56,11 @@ def test_case_history_and_reopening():
     }
     closed = run(items, first, review)
     assert closed["cases"][key]["status"] == "Explicada"
+    retrained = deepcopy(items)
+    retrained[0]["events"][0]["score"] += 1e-6
+    kept = run(retrained, closed, review)["cases"][key]
+    assert kept["status"] == "Explicada"
+    assert kept["fingerprint"] == c["fingerprint"]
     items.append(curve(2))
     reopened = run(items, closed, review)
     case = reopened["cases"][key]
