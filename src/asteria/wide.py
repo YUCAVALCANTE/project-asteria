@@ -33,6 +33,7 @@ FIRST_SHORT = 107
 # Largest known planets are close to twice the size of Jupiter.
 GIANT = 22
 SHOWN = 10
+STELLAR = ("magnitude", "radius", "teff", "logg", "position")
 CADENCE = {
     "short": "SPOC, 2-minute cadence",
     "faint": "TESS-SPOC, full-frame images, 200-second cadence",
@@ -151,6 +152,10 @@ def load(source, tic, files):
         level = np.median(f)
         if level > 0:
             rows.append((info, (t, f / level, e / level, m), extra))
+    # Old files repeat an old catalogue, which misses the size of some stars.
+    newest = max((r[0] for r in rows), key=lambda i: i["sector"], default={})
+    for info, *_ in rows:
+        info |= {k: newest.get(k) for k in STELLAR}
     return rows
 
 

@@ -34,7 +34,7 @@ jobs:
         run: .venv/bin/python -m asteria.evidence
       - name: Medir as checagens nos pixels, no tamanho e na chance de engano
         run: .venv/bin/python -m asteria.trials
-      - run: uv pip install --require-hashes -r .github/stack.txt
+      - run: uv pip install --no-deps --require-hashes -r .github/stack.txt
       - name: Medir o ganho da soma de setores
         run: .venv/bin/python -m asteria.gain
       - run: .venv/bin/python -m pytest -q
