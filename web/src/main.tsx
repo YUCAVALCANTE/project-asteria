@@ -16,6 +16,7 @@ import { Submission } from "./Submission";
 import { Pixels } from "./Pixels";
 import { Wide } from "./Wide";
 import { Proof } from "./Proof";
+import { Stack } from "./Stack";
 import { Universe } from "./Universe";
 import { Catalog } from "./Catalog";
 import { Research } from "./Research";
@@ -56,6 +57,7 @@ function App() {
         </Part>
         <Part of="ampla">
           <Wide />
+          <Stack />
           <Pixels />
           <Submission />
           <Proof />

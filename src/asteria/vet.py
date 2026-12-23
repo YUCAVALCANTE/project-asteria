@@ -65,6 +65,13 @@ def passages(item):
             "depth": row["depth"] / 1e6,
         }
         return {i["sector"]: shared for i in item["infos"]}
+    if level == "stack":
+        row = found["slow"]
+        shared = {k: row[k] for k in ("period", "epoch")} | {
+            "duration": row["hours"] / 24,
+            "depth": row["depth"] / 1e6,
+        }
+        return {i["sector"]: shared for i in item["infos"]}
     return {
         row["sector"]: {
             "period": None,
@@ -161,7 +168,9 @@ def examine(item, rows):
     signals = passages(item)
     infos = {r[0]["sector"]: r[0] for r in rows}
     first = next(iter(infos.values()))
-    seen = [look(infos[n], s) for n, s in signals.items() if n in infos]
+    # With many sectors, only the clearest ones pay for the download of the pixels.
+    chosen = item.get("closest") or infos
+    seen = [look(infos[n], s) for n, s in signals.items() if n in infos and n in chosen]
     seen = [s for s in seen if s]
     result = {
         "pixels": pixels.judge(seen, first["magnitude"]),

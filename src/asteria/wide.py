@@ -282,6 +282,20 @@ def gates(item, nearby, result, listed=False):
             ),
             *proof["checks"],
         ]
+    if item["level"] == "stack":
+        fitted = result and result["fit"]
+        rows += [
+            (
+                "Tamanho compatível com um planeta",
+                radius is not None
+                and planetary(found["slow"]["depth"], radius)
+                and (not fitted or fitted["radius"] <= GIANT),
+            ),
+            (
+                "Queda presente nas duas metades dos dados",
+                min(found["slow"]["halves"]) >= 5,
+            ),
+        ]
     return rows
 
 
@@ -324,7 +338,18 @@ def note(item, source, checks, marked, tested=None):
             vet=tested,
         )
         return level, "\n".join(facts) + text
-    if item["level"] == "slow":
+    if item["level"] == "stack":
+        row = found["slow"]
+        years = (row["times"][-1] - row["times"][0]) / 365.25
+        lines = [
+            f"Período {refined(row, tested)} dias, somando {len(row['times'])} passagens de {len(infos)} setores em {years:.1f} anos".replace(
+                ".", ","
+            ),
+            f"Uma passagem prevista perto do meio dos dados (BJD, TDB): {2457000 + row['epoch']:.4f}",
+            "Cada queda sozinha é fraca. O sinal só aparece na soma.",
+        ]
+        english = f"a shallow dip that repeats every {refined(row, tested)} days, seen by adding {len(row['times'])} passages from {len(infos)} sectors"
+    elif item["level"] == "slow":
         row = found["slow"]
         lines = [
             f"Período {refined(row, tested)} dias, com {len(row['times'])} quedas em setores vizinhos",
@@ -355,13 +380,18 @@ def note(item, source, checks, marked, tested=None):
         *([*tested["facts"], ""] if tested else ["Pixels não examinados.", ""]),
         "Links",
         f"Ficha da estrela: https://exofop.ipac.caltech.edu/tess/target.php?id={item['tic']}",
-        *(i["url"] for i in item["infos"]),
+        *(
+            i["url"]
+            for i in item["infos"]
+            if not item.get("closest") or i["sector"] in item["closest"]
+        ),
         "",
     ]
     if not all(ok for _, ok in checks):
         # The texts would invite sending a signal that already failed.
         text.append("Falhou em pelo menos uma checagem. Não envie ainda.")
         return REVIEW, "\n".join(text)
+    stacked = item["level"] == "stack"
     text += [
         "Olhe as imagens anexas. Uma queda com fundo plano, lados parecidos e o X sobre o círculo da estrela merece ser enviada.",
         "",
@@ -369,12 +399,14 @@ def note(item, source, checks, marked, tested=None):
         "",
         *letters(
             item["tic"],
-            f"Possible long-period transit on TIC {item['tic']}",
+            f"Possible {'shallow' if stacked else 'long-period'} transit on TIC {item['tic']}",
             english,
             [
                 f"Depth: {depth:.0f} ppm",
                 f"Duration: {row['hours']} hours",
-                "Times (BJD, TDB): "
+                f"Transit epoch (BJD, TDB): {2457000 + row['epoch']:.4f}"
+                if stacked
+                else "Times (BJD, TDB): "
                 + ", ".join(
                     f"{2457000 + t:.4f}"
                     for t in row.get("times") or [r["time"] for r in found["lone"]]
@@ -386,7 +418,46 @@ def note(item, source, checks, marked, tested=None):
             bool(tested and tested.get("dossier")),
         ),
     ]
-    return RARE, "\n".join(text)
+    # Many passages in independent years are as good as the pair of sectors.
+    return STRONG if stacked else RARE, "\n".join(text)
+
+
+def overview(item, rows):
+    """Every passage of a stacked signal: the average dip and its strength in time."""
+    import matplotlib as mpl
+
+    mpl.use("Agg")
+    from matplotlib import pyplot as plt
+
+    row = item["found"]["slow"]
+    parts = [prepare(*c)[:2] for _, c, _ in rows if usable(c)]
+    t, y = (np.concatenate(v) for v in zip(*parts, strict=True))
+    x = phase(t, row["period"], row["epoch"]) * 24
+    near = abs(x) < 3 * row["hours"]
+    figure, axes = plt.subplots(3, 1, figsize=(9, 9), layout="constrained")
+    centers, light = dossier.average(x[near], y[near], row["hours"] / 8)
+    axes[0].plot(centers, light, "o", ms=4, color="#06365f")
+    axes[0].set_title(
+        f"TIC {item['tic']} · média de {len(row['times'])} passagens", loc="left"
+    )
+    axes[0].set_xlabel("Horas a partir do centro")
+    turn = phase(t, row["period"], row["epoch"]) / row["period"]
+    centers, light = dossier.average(turn, y, row["hours"] / 24 / row["period"] / 2)
+    axes[1].plot(centers, light, ".", ms=4, color="#06365f")
+    axes[1].set_title("A volta inteira", loc="left")
+    axes[1].set_xlabel("Fração da órbita")
+    axes[2].axhline(0, color="#777", lw=1)
+    axes[2].plot(row["times"], row["ratios"], "o", ms=4, color="#d1495b")
+    axes[2].set_title("Força de cada passagem ao longo do tempo", loc="left")
+    axes[2].set_xlabel("Tempo (BTJD, dias)")
+    axes[2].set_ylabel("Sinal/ruído")
+    for axis in axes[:2]:
+        axis.set_ylabel("Brilho relativo")
+        axis.ticklabel_format(useOffset=False)
+    file = io.BytesIO()
+    figure.savefig(file, format="png", dpi=110)
+    plt.close(figure)
+    return base64.b64encode(file.getvalue()).decode()
 
 
 def picture(item, rows):
@@ -396,6 +467,8 @@ def picture(item, rows):
     mpl.use("Agg")
     from matplotlib import pyplot as plt
 
+    if item["level"] == "stack":
+        return overview(item, rows)
     found = item["found"]
     series = [
         (i["sector"], *dips.grid(*prepare(*c)[:2])) for i, c, _ in rows if usable(c)
@@ -462,7 +535,7 @@ def trial(items, source, files):
 
 def deliver(items, source, files, folder):
     """Private text and images. The caller removes the folder with the machine."""
-    rank = {"strong": 0, "slow": 1, "lone": 2, "review": 3}
+    rank = {"strong": 0, "stack": 0, "slow": 1, "lone": 2, "review": 3}
     items = sorted(
         items,
         key=lambda i: (

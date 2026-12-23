@@ -188,6 +188,12 @@ Cada sinal enviado no e-mail privado leva um [dossiê em PDF](https://yucavalcan
 
 O site mostra um exemplo com um planeta conhecido. Para refazê-lo, instale `.github/plots.txt`, defina `ASTERIA_ODDS` e execute `python -m asteria.dossier`. O método está em [decisões](docs/decisions.md) e no [código da etapa](https://yucavalcante.com/project-asteria/?codigo=25).
 
+## Etapa 26 · Soma de setores
+
+A [soma de setores](https://yucavalcante.com/project-asteria/#soma) junta todas as observações da mesma estrela desde 2018. Quedas pequenas demais para um setor aparecem quando dezenas de passagens se somam na órbita certa. A fila diária examina até 800 estrelas com pelo menos oito setores e órbitas de 2 a 100 dias.
+
+Para repetir, instale `.github/plots.txt` e `.github/stack.txt`, defina `ASTERIA_PRIVATE` e execute `python -m asteria.stack`. O comando `python -m asteria.gain` mede o ganho com planetas conhecidos e simulados. O método está em [decisões](docs/decisions.md) e no [código da etapa](https://yucavalcante.com/project-asteria/?codigo=26).
+
 ## Licença
 
 O código está sob a [licença Apache 2.0](LICENSE). Os dados da NASA, do MAST, do Gaia e das demais fontes seguem os termos e créditos de cada arquivo, descritos em [Dados e créditos](DATA_SOURCES.md).

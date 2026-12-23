@@ -4,6 +4,7 @@ import { en, t } from "./i18n";
 import "./book.css";
 
 import buildConfig from "../vite.config.mts?raw";
+import wfStack from "../../.github/workflows/stack.yml?raw";
 import wfAlerts from "../../.github/workflows/alerts.yml?raw";
 import wf0 from "../../.github/workflows/audit.yml?raw";
 import wf1 from "../../.github/workflows/ci.yml?raw";
@@ -29,6 +30,7 @@ const sources: Record<string, string> = {
     import: "default",
     eager: true,
   }),
+  "../../.github/workflows/stack.yml": wfStack,
   "../../.github/workflows/audit.yml": wf0,
   "../../.github/workflows/ci.yml": wf1,
   "../../.github/workflows/monitor.yml": wf2,
@@ -539,6 +541,24 @@ const steps = [
     t("A cada sinal · protocolo 25.1", "For each signal · protocol 25.1"),
     "dossie",
     "dossier.py transit.py alerts.py vet.py Submission.tsx",
+  ],
+  [
+    t("Somar os setores", "Add up the sectors"),
+    t(
+      "Como ver uma queda menor que o ruído?",
+      "How do you see a dip smaller than the noise?",
+    ),
+    t(
+      "O TESS voltou às mesmas estrelas várias vezes desde 2018. Medimos a queda e o erro em cada trecho de cada setor e sobrepomos tudo em centenas de milhares de órbitas possíveis. As passagens de um planeta só se somam na órbita certa.",
+      "TESS has returned to the same stars many times since 2018. We measure the dip and its error in every stretch of every sector and fold everything on hundreds of thousands of possible orbits. The passages of a planet add up only on the right orbit.",
+    ),
+    t(
+      "O sinal precisa aparecer nas duas metades dos dados e em uma só parte da órbita. Medimos o ganho com planetas conhecidos e simulados, e os avisos falsos com as curvas invertidas.",
+      "The signal has to appear in both halves of the data and in only one part of the orbit. We measure the gain with known and simulated planets, and the false alarms with the curves inverted.",
+    ),
+    t("Todo dia · protocolo 26.1", "Every day · protocol 26.1"),
+    "soma",
+    "stack.py gain.py wide.py vet.py Stack.tsx stack.yml",
   ],
   [
     t("Atualizar o site", "Update the site"),

@@ -928,6 +928,36 @@ for (const width of [1366, 390]) {
     await s.getByText("Código da etapa 25").click();
     await expect(page.locator("pre code")).toContainText("One PDF in English");
   });
+  test("Soma de setores " + width, async ({ page }) => {
+    const read = (name) =>
+      JSON.parse(
+        require("fs").readFileSync(
+          "public/research/watch/" + name + ".json",
+          "utf8",
+        ),
+      );
+    const gain = read("gain"),
+      runs = read("stack").batches;
+    await page.setViewportSize({ width, height: 880 });
+    await page.goto("http://127.0.0.1:8765/#soma");
+    const s = page.locator("#soma");
+    await expect(s.locator("h2")).toBeInViewport({ timeout: 15000 });
+    await expect(s.locator(".skPanels figure")).toHaveCount(3);
+    await expect(s.locator(".pfTable").first().locator("tbody tr")).toHaveCount(
+      gain.known.groups.length + 1,
+    );
+    if (runs.length)
+      await expect(s.locator(".pfKnown strong").first()).toHaveText(
+        runs.reduce((all, b) => all + b.stars, 0).toLocaleString("pt-BR"),
+      );
+    else await expect(s).toContainText("primeira rodada");
+    await s.getByText("Simulados por tamanho e órbita").click();
+    expect(
+      await page.evaluate(() => document.documentElement.scrollWidth),
+    ).toBe(width);
+    await s.getByText("Código da etapa 26").click();
+    await expect(page.locator("pre code")).toContainText("Add up every sector");
+  });
   test("Busca ampla " + width, async ({ page }) => {
     const file = "public/research/watch/wide.json";
     const report = JSON.parse(require("fs").readFileSync(file, "utf8"));

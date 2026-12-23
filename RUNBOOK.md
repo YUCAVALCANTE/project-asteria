@@ -172,3 +172,9 @@ Para atualizar as versões, gere de novo a lista com `uv pip compile --python-ve
 ## Dossiê da etapa 25
 
 O arquivo `TIC-…-dossier.pdf` só existe em `ASTERIA_PRIVATE` e no e-mail. Não o anexe a uma issue nem ao repositório. Para mudar o formato, edite `src/asteria/dossier.py`, rode os testes e refaça o exemplo com `python -m asteria.dossier`. Uma checagem nova precisa da tradução na lista `CHECKS`.
+
+## Soma de setores da etapa 26
+
+O fluxo `stack.yml` roda todo dia às 5h37 UTC, com as mesmas regras de sigilo da busca ampla, e grava apenas contagens em `stack.json`. O campo `cursor` guarda o ponto do sorteio onde a rodada parou. Ele não identifica estrelas com sinal. Para recomeçar a lista, deixe o campo vazio.
+
+A soma usa o numba, instalado à parte por `.github/stack.txt`. Sem ele, o código funciona, porém muito devagar, o que serve só para os testes. Para atualizar a versão, gere o arquivo de novo com `uv pip compile --python-version 3.13 --generate-hashes`. A medida mensal roda em `proof.yml` e grava `gain.json`.

@@ -15,7 +15,7 @@ class Orbit:
     def __post_init__(self):
         if not (
             0 < self.radius <= 12
-            and 1 <= self.period <= 30
+            and 1 <= self.period <= 100
             and 0 <= self.inclination <= 90
             and np.isfinite(self.epoch)
             and 0.1 <= self.mass_star <= 10

@@ -46,6 +46,8 @@ def simulate(
         cadence, exposure = info["TIMEDEL"], info["exposure_s"] / 86400
         noise = None
         source.update(mission="Kepler", origin_bkjd=float(start), product=info)
+    if inject and period > 30:
+        raise ValueError("Parâmetros fora do domínio")
     if target == "demo":
         if not inject:
             raise ValueError("Selecione uma estrela real")

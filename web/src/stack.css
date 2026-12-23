@@ -1,0 +1,35 @@
+.skPanels {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 24px;
+  margin: 26px 0 12px;
+}
+.skPanels figure {
+  margin: 0;
+}
+.skPanels figcaption {
+  font-size: 14px;
+  padding-bottom: 8px;
+}
+.skPanels svg {
+  display: block;
+  width: 100%;
+  font:
+    11px "IBM Plex Mono",
+    monospace;
+}
+.skPanels circle {
+  fill: var(--ink);
+}
+.skPanels .skDip {
+  fill: #e4572e;
+  opacity: 0.12;
+}
+.skPanels line {
+  stroke: var(--edge);
+}
+@media (max-width: 700px) {
+  .skPanels {
+    grid-template-columns: 1fr;
+  }
+}

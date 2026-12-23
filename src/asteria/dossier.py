@@ -31,6 +31,7 @@ CHECKS = (
     ("Nota da IA", "Classifier score in the range of confirmed planets"),
     ("Nos pixels", "Difference-image centroid on the target star"),
     ("Queda única também", "Single dip in the uncorrected light as well"),
+    ("Queda presente nas duas metades", "Dip present in both halves of the data"),
     ("Pixels examinados", "Pixels examined"),
     ("Chance de falso positivo", "TRICERATOPS false positive probability below 50%"),
 )
@@ -42,6 +43,13 @@ def translate(name):
 
 def ephemeris(item, rows, result, signals):
     """Refined period and epoch. None when a single passage was seen."""
+    if item["level"] == "stack":
+        # One passage is too faint to be measured, so the errors come from the sum.
+        row = item["found"]["slow"]
+        return {k: row[k] for k in ("period", "periodError", "epoch", "epochError")} | {
+            "passages": len(row["times"]),
+            "sectors": sorted(signals),
+        }
     if not result["fit"]:
         return None
     parts = {}
@@ -68,6 +76,12 @@ def number(value, digits, error=None):
 
 def small(value):
     return "< 0.001" if value < 0.001 else f"{value:.3f}"
+
+
+def sectors(numbers):
+    if len(numbers) > 6:
+        return f"{len(numbers)} sectors from {numbers[0]} to {numbers[-1]}"
+    return "sectors " + ", ".join(map(str, numbers))
 
 
 def digits(error):
@@ -102,7 +116,7 @@ def parameters(info, signals, found, result, chance):
             ),
             (
                 "Passages used",
-                f"{found['passages']}, sectors {', '.join(map(str, found['sectors']))}",
+                f"{found['passages']}, {sectors(found['sectors'])}",
             ),
         ]
     elif signal["period"]:
@@ -209,21 +223,26 @@ def average(x, y, width):
     return (values + 0.5) * width, np.array([y[index == i].mean() for i in values])
 
 
-def curves_page(plt, rows, signals, fit, teff):
+def curves_page(plt, rows, signals, fit, teff, shown=None):
     """Whole curves, then the dips with the model, by parity and half an orbit away."""
     figure = plt.figure(figsize=PAPER, layout="constrained")
     figure.get_layout_engine().set(rect=(0.06, 0.04, 0.88, 0.92), hspace=0.03)
-    count = len(rows)
+    # A star with dozens of sectors shows a few of them, but folds them all.
+    plain = {r[0]["sector"] for r in rows} if not shown else set(shown[:3])
+    count = len(plain)
     grid = figure.add_gridspec(count + 2, 2, height_ratios=[1] * count + [1.7, 1.2])
     series = []
-    for i, (info, curve, _) in enumerate(rows):
-        t, y = dips.grid(*prepare(*curve)[:2])
-        axis = figure.add_subplot(grid[i, :])
-        axis.plot(t, y, ".", ms=1.6, color=BLUE, rasterized=True)
+    for info, curve, _ in rows:
+        own = prepare(*curve)
         signal = signals.get(info["sector"])
         if signal:
-            own = prepare(*curve)
             series.append((info["sector"], own[0], own[1], signal))
+        if info["sector"] not in plain:
+            continue
+        t, y = dips.grid(*own[:2])
+        axis = figure.add_subplot(grid[len(figure.axes), :])
+        axis.plot(t, y, ".", ms=1.6, color=BLUE, rasterized=True)
+        if signal:
             low = np.nanmin(y)
             for c in marks(signal, t):
                 axis.plot(c, low, "^", ms=4, color=RED)
@@ -248,7 +267,12 @@ def curves_page(plt, rows, signals, fit, teff):
     axis = figure.add_subplot(grid[count, :])
     x, y = fold()
     axis.plot(x, y, ".", ms=2, color=MUTED, alpha=0.35, rasterized=True)
-    axis.plot(*average(x, y, hours / 8), "o", ms=4, color=BLUE, label="Average")
+    middle = average(x, y, hours / 8)
+    axis.plot(*middle, "o", ms=4, color=BLUE, label="Average")
+    if shown:
+        # A small planet would vanish on the scale of the individual points.
+        room = 4 * signal["depth"]
+        axis.set_ylim(1 - room, 1 + room / 2)
     if fit:
         fine = np.linspace(-reach, reach, 400) / 24
         k, b, orbit, middle = fit["best"]
@@ -257,8 +281,8 @@ def curves_page(plt, rows, signals, fit, teff):
         )
         axis.plot(fine * 24, model, color=RED, lw=1.6, label="Transit model")
     axis.legend(fontsize=8, frameon=False)
-    names = ", ".join(str(s[0]) for s in series)
-    style(axis, f"All dips together, sectors {names}", "Hours from the center")
+    names = sectors([s[0] for s in series])
+    style(axis, f"All dips together, {names}", "Hours from the center")
     if signal["period"]:
         left, right = (figure.add_subplot(grid[count + 1, i]) for i in (0, 1))
         for parity, color, name in ((0, BLUE, "Even"), (1, RED, "Odd")):
@@ -325,7 +349,11 @@ def last_page(plt, seen, urls):
         "Data and method",
         [
             "Light curves (public, MAST):",
-            *(u.rsplit("/", 1)[-1] for u in urls),
+            *(
+                [f"{len(urls)} files, 2-minute cadence, all from this star at MAST."]
+                if len(urls) > 6
+                else (u.rsplit("/", 1)[-1] for u in urls)
+            ),
             "Vetting tool: TRICERATOPS 1.1.0 (Giacalone et al. 2021). Stellar parameters: TESS Input Catalog.",
         ],
         y,
@@ -354,7 +382,9 @@ def build(item, rows, result, chance, checks, example=None, previews=None):
         tag = "Format demonstration with a planet that is already known. Nothing to submit."
     pages = [
         first_page(plt, title, tag, tables, checks),
-        curves_page(plt, rows, signals, result["fit"], info.get("teff")),
+        curves_page(
+            plt, rows, signals, result["fit"], info.get("teff"), item.get("closest")
+        ),
         last_page(plt, result["images"], [r[0]["url"] for r in rows]),
     ]
     file = io.BytesIO()

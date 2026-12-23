@@ -28,7 +28,7 @@ export const views: View[] = [
     id: "busca",
     page: "explorar",
     label: t("A busca", "The search"),
-    sections: ["ampla", "pixels", "dossie", "prova"],
+    sections: ["ampla", "soma", "pixels", "dossie", "prova"],
   },
   {
     id: "ceu",
