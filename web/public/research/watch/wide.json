@@ -1,25 +1,53 @@
 {
- "batches": [],
- "protocol": "23.1",
- "at": "2026-12-23T12:00:00+00:00",
- "totals": {
-  "short": {
-   "sectors": 0,
-   "stars": 0,
-   "curves": 0,
-   "review": 0,
-   "strong": 0,
-   "slow": 0,
-   "lone": 0,
-   "mirror": {
-    "review": 0,
+ "batches": [
+  {
+   "at": "2026-12-23T12:09:35.404686+00:00",
+   "source": "short",
+   "sector": 109,
+   "pass": 1,
+   "able": 8343,
+   "minutes": 15.4,
+   "magnitude": 13.4,
+   "counts": {
+    "stars": 999,
+    "curves": 2719,
+    "review": 19,
     "strong": 0,
     "slow": 0,
     "lone": 0
    },
+   "mirror": {
+    "review": 19,
+    "strong": 0,
+    "slow": 0,
+    "lone": 6
+   },
    "controls": [
-    0,
-    0
+    34,
+    40
+   ]
+  }
+ ],
+ "protocol": "23.1",
+ "at": "2026-12-23T12:09:35.404686+00:00",
+ "totals": {
+  "short": {
+   "sectors": 1,
+   "stars": 999,
+   "curves": 2719,
+   "review": 19,
+   "strong": 0,
+   "slow": 0,
+   "lone": 0,
+   "mirror": {
+    "review": 19,
+    "strong": 0,
+    "slow": 0,
+    "lone": 6
+   },
+   "controls": [
+    34,
+    40
    ]
   },
   "faint": {
@@ -41,5 +69,6 @@
     0
    ]
   }
- }
+ },
+ "model": "tess-2026-12-23"
 }
