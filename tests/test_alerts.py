@@ -70,6 +70,8 @@ def test_transit():
     assert "TIC 42" in alerts.headline(strong)
     # The refined orbit goes to both texts, and the public one has a warning.
     assert body.count("3.0001234 ± 0.0000021 days") == 2
+    assert body.count(alerts.ABOUT) == body.count(alerts.CODE) == 2
+    assert body.count(alerts.SITE + "en.html") == 2
     assert "Dear Dr. Latham" in body and "@researchers" in body
     assert "qualquer pessoa passa a ver" in body and "Anexe o dossiê" in body
 

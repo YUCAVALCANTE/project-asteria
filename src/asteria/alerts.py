@@ -12,7 +12,19 @@ import urllib.request
 from pathlib import Path
 
 SITE = "https://yucavalcante.com/project-asteria/"
+CODE = "https://github.com/YUCAVALCANTE/project-asteria"
 WATCH = "research/watch/"
+# Nobody who receives a text knows the project, so each one introduces it.
+ABOUT = (
+    "Asteria is an independent, open-source program that I develop to search for transiting planets. "
+    "Every day it downloads public TESS light curves from MAST, looks for dips in stars that are not in the "
+    "TOI or CTOI lists, and tries to rule each one out with difference images, a transit fit and TRICERATOPS. "
+    "It runs on GitHub, and its performance on known and simulated planets is published on the site."
+)
+WHERE = (
+    f"Website, in English: {SITE}en.html",
+    f"Source code: {CODE}",
+)
 EXAMPLE = Path("web/public/" + WATCH + "dossier-example.pdf")
 STRONG = "SINAL FORTE · "
 REVIEW = "Queda para revisar · "
@@ -113,9 +125,16 @@ def letters(tic, subject, finding, measures, tests, attached):
         "Dear Dr. Latham,",
         "",
         (
-            f"I run Asteria, an open-source search of public TESS light curves. On TIC {tic} it found {finding}, "
-            "which I could not find in the TOI or CTOI lists. I would appreciate your opinion on whether it deserves follow-up."
+            f"My name is [seu nome], and I am writing about a possible transit signal on TIC {tic}. It was found by Asteria, "
+            "a program that I develop, and I would appreciate your opinion on whether it deserves follow-up."
         ),
+        "",
+        "About Asteria",
+        ABOUT,
+        *WHERE,
+        "",
+        "The signal",
+        f"On TIC {tic}, Asteria found {finding}. I could not find it in the TOI or CTOI lists.",
         "",
         *measures,
         "",
@@ -129,7 +148,6 @@ def letters(tic, subject, finding, measures, tests, attached):
             if attached
             else []
         ),
-        f"Method: {SITE}",
         "",
         "Best regards,",
         "[seu nome]",
@@ -138,9 +156,12 @@ def letters(tic, subject, finding, measures, tests, attached):
         "Atenção: ao publicar, qualquer pessoa passa a ver qual é a estrela.",
         "",
         (
-            f"@researchers My open-source search of public TESS light curves (Asteria, {SITE}) found {finding} "
-            f"on TIC {tic}. I could not find it in the TOI or CTOI lists. Could you take a look?"
+            f"@researchers Hello! I found {finding} on TIC {tic}, and I could not find it in the TOI or CTOI lists. "
+            "Could you take a look?"
         ),
+        "",
+        ABOUT,
+        *WHERE,
         "",
         *measures,
         "",

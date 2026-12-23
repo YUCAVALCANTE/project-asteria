@@ -11,12 +11,13 @@ import textwrap
 import numpy as np
 
 from . import dips, transit
-from .alerts import SITE
+from .alerts import ABOUT, SITE, WHERE
 from .search import phase, prepare
 
 INK, MUTED, BLUE, RED = "#121823", "#5b6472", "#2f6f9f", "#d1495b"
 # TOI-2384 b, a confirmed planet that the search finds without help.
 EXAMPLE = "382602147"
+HOME = "yucavalcante.com"
 PAPER = (8.27, 11.69)
 # Beginning of each check in Portuguese and its reading for the astronomers.
 CHECKS = (
@@ -181,6 +182,12 @@ def first_page(plt, title, tag, tables, checks):
             weight="normal" if ok else "bold",
         )
         figure.text(0.15, y, translate(name), size=9.5, color=INK)
+    y -= 0.036
+    heading("About Asteria")
+    text = ABOUT.replace("that I develop", f"developed by the author of {HOME}")
+    for part in [*textwrap.wrap(text, 100), *WHERE]:
+        y -= 0.018
+        figure.text(0.09, y, part, size=9, color=INK)
     figure.text(
         0.09, 0.04, f"Asteria · open-source search · {SITE}", size=8, color=MUTED
     )
@@ -319,7 +326,6 @@ def last_page(plt, seen, urls):
         [
             "Light curves (public, MAST):",
             *(u.rsplit("/", 1)[-1] for u in urls),
-            f"Method, code and measured performance: {SITE}",
             "Vetting tool: TRICERATOPS 1.1.0 (Giacalone et al. 2021). Stellar parameters: TESS Input Catalog.",
         ],
         y,
