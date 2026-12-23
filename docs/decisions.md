@@ -231,3 +231,23 @@ O modelo é uma floresta aleatória de 200 árvores com 14 medidas do sinal. Os 
 Uma vez por mês treinamos de novo com os rótulos atuais. O modelo novo substitui o anterior somente se o limite inferior de 95% do ganho em precisão média, com reamostragem de estrelas, for maior que zero no teste. O teste é consultado todo mês, portanto uma sequência longa de comparações reduz a sua independência. O modelo não vê os pixels e não distingue uma estrela vizinha em eclipse.
 
 Estas regras substituem as condições de quedas periódicas das seções Alertas privados e 21.1. A classificação v1 e os seus limites continuam publicados como referência histórica.
+
+## 23 · Busca ampla
+
+### 23.1 · Amostra, busca e sigilo
+
+Uma rodada diária examina até 1.000 estrelas de um setor. A fila começa pelas curvas de 2 minutos, do setor mais novo até o 107, e segue pelas curvas TESS-SPOC de 200 segundos, do setor mais novo até o 56. Depois da primeira passagem por todos os setores, a fila volta para mais 1.000 estrelas de cada um. Um setor inédito passa na frente. A ordem das estrelas vem do SHA-256 do setor e do identificador. Entram somente estrelas com pelo menos dois setores, fora das listas TOI e CTOI e do catálogo de planetas. Os arquivos vêm da cópia pública do MAST na AWS, mantida pelo STScI.
+
+Para cada estrela usamos o setor sorteado e os dois mais próximos. São três procuras:
+
+- Quedas repetidas, com a busca e as regras 22.3.
+- Períodos de 10 a 40 dias em setores vizinhos unidos, até metade do intervalo observado. Exigimos três quedas, cada uma com quatro vezes o ruído da curva, dez vezes no conjunto, profundidades entre si de até o dobro e nenhuma outra queda com 60% dessa força.
+- Quedas únicas com 12 vezes o ruído, lados parecidos e nenhuma outra queda com 60% dessa força. Uma mudança simultânea no fundo ou na posição da luz reprova o evento.
+
+O ruído de cada janela vem da dispersão da própria curva, não do erro formal. A profundidade máxima das quedas longas e únicas é de 2,5%. Objetos acima de 22 raios da Terra saem da conta, com o raio da estrela no catálogo do TESS. Sem esse raio, o sinal não pode ser forte. O sinal forte exige ainda uma única fonte Gaia a até um segundo de arco e nenhuma órbita dupla registrada.
+
+Toda curva também é examinada de cabeça para baixo. Como nenhum planeta aumenta o brilho, os achados medem os avisos falsos, embora erupções e pulsações possam torná-los diferentes dos falsos reais. Até 40 planetas conhecidos do mesmo setor entram como controle e contam como reencontrados se um dos cinco picos tiver o período publicado a menos de 1%.
+
+Quedas repetidas que falham em alguma checagem só entram na contagem, porque nas curvas invertidas elas aparecem na mesma proporção. O e-mail traz os sinais fortes, os períodos longos e as quedas únicas, no máximo dez por rodada.
+
+O repositório, os logs e os artefatos públicos guardam apenas contagens. Os dados da estrela seguem somente no e-mail, enviado pela mesma máquina da busca. Se o envio falhar, a rodada para antes de registrar e o setor é examinado de novo. O sigilo evita anunciar um sinal antes da revisão, mas não impede que outra pessoa repita a busca, pois o código e os dados são públicos. A mesma regra passa a valer para sinais do monitor semanal sem registro TOI ou CTOI, que ficam em `evidence.json` só como contagem.

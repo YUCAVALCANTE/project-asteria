@@ -1,0 +1,45 @@
+{
+ "batches": [],
+ "protocol": "23.1",
+ "at": "2026-12-23T12:00:00+00:00",
+ "totals": {
+  "short": {
+   "sectors": 0,
+   "stars": 0,
+   "curves": 0,
+   "review": 0,
+   "strong": 0,
+   "slow": 0,
+   "lone": 0,
+   "mirror": {
+    "review": 0,
+    "strong": 0,
+    "slow": 0,
+    "lone": 0
+   },
+   "controls": [
+    0,
+    0
+   ]
+  },
+  "faint": {
+   "sectors": 0,
+   "stars": 0,
+   "curves": 0,
+   "review": 0,
+   "strong": 0,
+   "slow": 0,
+   "lone": 0,
+   "mirror": {
+    "review": 0,
+    "strong": 0,
+    "slow": 0,
+    "lone": 0
+   },
+   "controls": [
+    0,
+    0
+   ]
+  }
+ }
+}

@@ -1,0 +1,70 @@
+name: Busca ampla em 1.000 estrelas
+on:
+  workflow_dispatch:
+  schedule:
+    # Todo dia, um setor. Setor novo do TESS passa na frente.
+    - cron: '7 3 * * *'
+permissions:
+  contents: read
+concurrency:
+  group: asteria-wide
+  cancel-in-progress: false
+jobs:
+  search:
+    if: github.ref == 'refs/heads/main'
+    runs-on: ubuntu-24.04
+    timeout-minutes: 120
+    env:
+      OMP_NUM_THREADS: '1'
+      ASTERIA_PRIVATE: ${{ github.workspace }}/../private
+    steps:
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
+        with:
+          persist-credentials: false
+      - run: pipx install uv==0.14.0
+      - run: uv sync --frozen --python 3.13
+      - run: uv pip install --require-hashes -r .github/plots.txt
+      - run: mkdir -p "$ASTERIA_PRIVATE"
+      - name: Procurar quedas em um setor
+        run: .venv/bin/python -m asteria.wide
+      - name: Enviar os sinais reservados só por e-mail
+        env:
+          RESEND_API_KEY: ${{ secrets.RESEND_API_KEY }}
+          ASTERIA_ALERT_TO: ${{ secrets.ASTERIA_ALERT_TO }}
+          ASTERIA_FROM: ${{ secrets.ASTERIA_FROM }}
+        run: python3 -I src/asteria/alerts.py private "$ASTERIA_PRIVATE"
+      # Só contagens. O nome de uma estrela com sinal inédito nunca entra aqui.
+      - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        with:
+          name: wide
+          path: web/public/research/watch/wide.json
+          if-no-files-found: error
+  record:
+    needs: search
+    runs-on: ubuntu-24.04
+    permissions:
+      contents: write
+    outputs:
+      revision: ${{ steps.save.outputs.revision }}
+    steps:
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
+      - uses: actions/download-artifact@634f93cb2916e3fdff6788551b99b062d0335ce0
+        with:
+          name: wide
+          path: web/public/research/watch
+      - id: save
+        run: |
+          git add -- web/public/research/watch/wide.json
+          git -c user.name="github-actions[bot]" -c user.email="41898282+github-actions[bot]@users.noreply.github.com" commit -m "Registra a busca ampla"
+          git push origin HEAD:main
+          echo "revision=$(git rev-parse HEAD)" >> "$GITHUB_OUTPUT"
+  publish:
+    needs: record
+    permissions:
+      contents: read
+      deployments: read
+      pages: write
+      id-token: write
+    uses: ./.github/workflows/pages.yml
+    with:
+      revision: ${{ needs.record.outputs.revision }}

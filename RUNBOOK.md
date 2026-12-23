@@ -158,3 +158,7 @@ A rotina semanal e o monitor local executam essa etapa dentro de asteria.pipelin
 A ação “Medir a busca e treinar com exemplos confirmados” roda no dia 3 de cada mês e pode ser iniciada manualmente. Ela depende do NASA Exoplanet Archive e do MAST. Se mais da metade das coletas falhar, a execução para sem alterar os dados. O treino registra uma linha por mês UTC. Para repetir no mesmo mês, execute `python -m asteria.learning --force` em uma cópia local e revise o resultado antes de publicar.
 
 O modelo em uso está em experiments/tess-model.json, em texto simples. Para voltar a uma versão anterior, restaure esse arquivo pelo histórico do Git, execute `python -m asteria.evidence` e publique em um commit revisado.
+
+## Busca ampla
+
+O fluxo `wide.yml` roda todo dia às 3h07 UTC e aceita disparo manual em main. Ele envia o e-mail antes de guardar o artefato, e o artefato contém só `wide.json`. Nunca imprima o conteúdo de `ASTERIA_PRIVATE`, que tem os nomes das estrelas. Se a etapa de envio falhar, confira os segredos do Resend e repita a rodada. Nenhum resultado é registrado nesse caso.

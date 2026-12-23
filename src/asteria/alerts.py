@@ -14,10 +14,22 @@ SITE = "https://yucavalcante.com/project-asteria/"
 WATCH = "research/watch/"
 STRONG = "SINAL FORTE · "
 REVIEW = "Queda para revisar · "
+RARE = "Trânsito raro · "
 FACTORS = (1, 2, 3, 4, 1 / 2, 1 / 3, 1 / 4)
 
 
-def snapshot(previous=False):
+CONTACTS = (
+    "PARA QUEM ENVIAR",
+    "1. Fórum do Planet Hunters TESS. Aceita sinais de voluntários. Marque @researchers.",
+    "https://www.zooniverse.org/projects/nora-dot-eisner/planet-hunters-tess/talk",
+    "2. David Latham, diretor de ciência do TESS: dlatham [at] cfa.harvard.edu",
+    "Contato oficial para dúvidas científicas: https://tess.mit.edu/contact/",
+    "3. ExoFOP, o registro oficial. Hoje exige artigo revisado por pares.",
+    "https://exofop.ipac.caltech.edu/tess/help.php",
+)
+
+
+def snapshot(previous=False, reserved=None):
     revision = os.getenv("ASTERIA_BASELINE") or "HEAD^"
     if revision != "HEAD^" and not re.fullmatch("[0-9a-f]{40}", revision):
         raise ValueError("Invalid publication revision")
@@ -58,7 +70,7 @@ def snapshot(previous=False):
         read("catalog")["rows"],
         cases,
         optional("candidates").get("targets"),
-        optional("evidence").get("found"),
+        optional("evidence").get("found") if reserved is None else reserved,
     )
 
 
@@ -71,8 +83,9 @@ def related(period, listed):
     )
 
 
-def package(info, peak, depth, other, gaia, checks, uid):
+def package(info, peak, depth, other, gaia, checks, uid=None):
     """Everything needed to review a signal and tell someone else about it."""
+    page = f"#investigacao/{uid}" if uid else ""
     tic = info["tic"]
     strong = all(ok for _, ok in checks)
     ra, dec = gaia["position"]
@@ -88,7 +101,7 @@ def package(info, peak, depth, other, gaia, checks, uid):
         *(("[ok] " if ok else "[falta] ") + name for name, ok in checks),
         "",
         "Links",
-        f"Dossiê: {SITE}#investigacao/{uid}",
+        *([f"Dossiê: {SITE}{page}"] if uid else []),
         f"Ficha da estrela: https://exofop.ipac.caltech.edu/tess/target.php?id={tic}",
         info["url"],
         other["url"],
@@ -102,15 +115,9 @@ def package(info, peak, depth, other, gaia, checks, uid):
             "ANTES DE ENVIAR, confira",
             "1. Nos pixels do TESS, se a queda vem desta estrela e não de uma vizinha.",
             "2. Na ficha da estrela, se alguém registrou o sinal depois da última coleta.",
-            "3. No dossiê, se as quedas têm o mesmo formato.",
+            f"3. {'No dossiê' if uid else 'Na imagem anexa'}, se as quedas têm o mesmo formato.",
             "",
-            "PARA QUEM ENVIAR",
-            "1. Fórum do Planet Hunters TESS. Aceita sinais de voluntários. Marque @researchers.",
-            "https://www.zooniverse.org/projects/nora-dot-eisner/planet-hunters-tess/talk",
-            "2. David Latham, diretor de ciência do TESS: dlatham [at] cfa.harvard.edu",
-            "Contato oficial para dúvidas científicas: https://tess.mit.edu/contact/",
-            "3. ExoFOP, o registro oficial. Hoje exige artigo revisado por pares.",
-            "https://exofop.ipac.caltech.edu/tess/help.php",
+            *CONTACTS,
             "",
             "TEXTO PRONTO (em inglês, revise antes de enviar)",
             f"Subject: Possible transit signal on TIC {tic}, not listed as a TOI or CTOI",
@@ -126,7 +133,7 @@ def package(info, peak, depth, other, gaia, checks, uid):
             f"Transit epoch: {epoch:.5f} BJD (TDB)",
             f"Duration: {peak['duration'] * 24:.1f} hours",
             f"Depth: {depth:.0f} ppm",
-            f"Sectors: {info['sector']} and {other['sector']} (SPOC, 2-minute cadence)",
+            f"Sectors: {info['sector']} and {other['sector']} ({info.get('cadence') or 'SPOC, 2-minute cadence'})",
             f"Coordinates: RA {ra:.6f}, Dec {dec:.6f} (deg)",
             "",
             (
@@ -136,7 +143,7 @@ def package(info, peak, depth, other, gaia, checks, uid):
             ),
             "Not done yet: pixel-level centroid analysis and a false positive probability. This is a candidate signal, not a confirmed planet.",
             "",
-            f"Data and method: {SITE}#investigacao/{uid}",
+            f"Data and method: {SITE}{page}",
             "",
             "Best regards,",
             "[seu nome]",
@@ -219,6 +226,11 @@ SECTIONS = [
         "Repetem em dois setores, mas falharam em alguma checagem. Não envie ainda.",
     ),
     (
+        RARE,
+        "TRÂNSITOS RAROS PARA REVISAR",
+        "Períodos longos ou uma única queda. A busca comum não vê esses sinais, e cada um precisa da sua revisão.",
+    ),
+    (
         "TIC ",
         "OUTRAS VARIAÇÕES DE BRILHO",
         "Não são candidatos a planeta. Aumentos podem vir da atividade da estrela ou do instrumento.",
@@ -251,6 +263,8 @@ def headline(keys):
         return "SINAL FORTE de possível planeta · " + ", ".join(strong)
     if any(k.startswith(REVIEW) for k in keys):
         return "Quedas para revisar"
+    if any(k.startswith(RARE) for k in keys):
+        return "Trânsito raro para revisar"
     return "Variações de brilho (não são planetas)"
 
 
@@ -259,7 +273,7 @@ class NoRedirect(urllib.request.HTTPRedirectHandler):
         return None
 
 
-def send(body, subject):
+def send(body, subject, files=()):
     token = os.environ["RESEND_API_KEY"].strip()
     address = os.environ["ASTERIA_ALERT_TO"].strip()
     sender = os.getenv("ASTERIA_FROM", "").strip() or "Asteria <onboarding@resend.dev>"
@@ -270,6 +284,7 @@ def send(body, subject):
             to=[address],
             subject="Asteria · " + subject,
             text=body,
+            **({"attachments": list(files)} if files else {}),
             **{"from": sender},
         ),
         sort_keys=True,
@@ -289,7 +304,31 @@ def send(body, subject):
             raise ValueError("Missing receipt")
 
 
-def main(mode):
+def private(folder):
+    """Signals kept out of the repository, the logs and the public artifacts."""
+    folder = Path(folder)
+    found, files = {}, []
+    if (path := folder / "wide.json").exists():
+        saved = json.loads(path.read_text(encoding="utf8"))
+        found, files = saved["found"], saved["files"]
+    if (path := folder / "evidence.json").exists():
+        found |= {
+            k: v
+            for k, v in snapshot(reserved=json.loads(path.read_text())).items()
+            if k.startswith((STRONG, REVIEW))
+        }
+    if not found:
+        print("Nenhum sinal reservado.")
+        return
+    # Without delivery the job stops here, and the batch is searched again later.
+    send(digest(found, {}), headline(found), files)
+    print("Sinais reservados enviados.")
+
+
+def main(mode, folder=None):
+    if mode == "private":
+        private(folder)
+        return
     if mode == "simulate":
         snapshot()
         print("Triagem concluída sem envio.")
@@ -313,9 +352,9 @@ def main(mode):
     print("Verificação concluída.")
 
 
-def cli(mode):
+def cli(mode, folder=None):
     try:
-        main(mode)
+        main(mode, folder)
     except Exception:  # noqa: BLE001 - never expose provider responses in CI
         sys.exit(
             "Falha na verificação privada. Confira dados, domínio, destinatário e painel do Resend."
@@ -323,4 +362,4 @@ def cli(mode):
 
 
 if __name__ == "__main__":
-    cli(sys.argv[1])
+    cli(*sys.argv[1:])

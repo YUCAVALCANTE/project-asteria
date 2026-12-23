@@ -168,6 +168,12 @@ A [prova da busca](https://yucavalcante.com/project-asteria/#prova) mostra quant
 
 No dia 3 de cada mês, o GitHub inclui estrelas novas com classificação confirmada, treina o modelo e compara com o que está em uso em estrelas separadas. A troca só acontece se o novo for melhor. Para repetir as etapas, execute `python -m asteria.benchmark`, `python -m asteria.learning`, `python -m asteria.recovery` e `python -m asteria.evidence`, nesta ordem e com o extra ml. O método está em [decisões](docs/decisions.md) e no [código da etapa](https://yucavalcante.com/project-asteria/?codigo=22).
 
+## Etapa 23 · Busca ampla
+
+A [busca ampla](https://yucavalcante.com/project-asteria/#ampla) examina até 1.000 estrelas de um setor por dia, fora das listas TOI e CTOI. Ela usa as curvas de 2 minutos dos setores novos e as curvas TESS-SPOC, que incluem estrelas mais fracas. Também une setores vizinhos para alcançar períodos acima de 13 dias e procura quedas únicas.
+
+O repositório guarda somente contagens. A estrela de um sinal inédito segue apenas no e-mail privado, com imagem, medidas, destinos e texto pronto. Para repetir a busca, instale também `.github/plots.txt`, defina `ASTERIA_PRIVATE` com uma pasta fora do repositório e execute `python -m asteria.wide`. O método está em [decisões](docs/decisions.md) e no [código da etapa](https://yucavalcante.com/project-asteria/?codigo=23).
+
 ## Licença
 
 O código está sob a [licença Apache 2.0](LICENSE). Os dados da NASA, do MAST, do Gaia e das demais fontes seguem os termos e créditos de cada arquivo, descritos em [Dados e créditos](DATA_SOURCES.md).

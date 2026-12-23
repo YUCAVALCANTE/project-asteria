@@ -5,6 +5,7 @@ of a star using only those measurements, so tests, monitor and alert agree.
 """
 
 import json
+import os
 from collections import defaultdict
 from pathlib import Path
 
@@ -232,9 +233,31 @@ def verdict(items, model):
     return best
 
 
+def reserve(found, state, lists, previous, version):
+    """Split what everybody already knows from what only the owner should read.
+
+    A signal is delivered once: when one of its curves is new or when another
+    model starts to judge it. The names never enter the public report or the log.
+    """
+    from .alerts import related
+
+    periods = {i["row"]["id"]: i["peaks"][0]["period"] for i in state["records"]}
+    added = set(state["reports"][-1]["added"]) if state.get("reports") else set()
+    known, private, fresh = {}, {}, {}
+    for tic, proof in found.items():
+        if related(periods[proof["id"]], lists.get(tic) or []):
+            known[tic] = proof
+            continue
+        private[tic] = proof
+        if previous.get("model") != version or added & {proof["id"], proof["other"]}:
+            fresh[tic] = proof
+    return known, private, fresh
+
+
 def run(out, state):
     """Evidence for every monitored star, written next to the monitor index."""
     from .batch import write
+    from .monitor import read
     from .research import load_curve
 
     model = restore()
@@ -244,14 +267,25 @@ def run(out, state):
         curve = load_curve(row["id"], row["sha256"], out)
         stars[row["info"]["tic"]].append(describe(row, curve, item["peaks"]))
     found = {str(t): verdict(v, model) for t, v in sorted(stars.items())}
+    path, listed = out / "evidence.json", out / "candidates.json"
+    known, private, fresh = reserve(
+        {t: v for t, v in found.items() if v},
+        state,
+        read(listed)["targets"] if listed.exists() else {},
+        read(path) if path.exists() else {},
+        model["version"],
+    )
+    if fresh and (folder := os.getenv("ASTERIA_PRIVATE")):
+        write(Path(folder) / "evidence.json", fresh)
     report = {
         "protocol": PROTOCOL,
         "model": model["version"],
         "stars": len(found),
         "pairs": sum(len(v) > 1 for v in stars.values()),
-        "found": {t: v for t, v in found.items() if v},
+        "found": known,
+        "reserved": len(private),
     }
-    write(out / "evidence.json", report)
+    write(path, report)
     return report
 
 
@@ -259,4 +293,4 @@ if __name__ == "__main__":
     from .monitor import OUT, read
 
     report = run(OUT, read(OUT / "index.json"))
-    print(report["model"], report["pairs"], report["found"])
+    print(report["model"], report["pairs"], report["reserved"])

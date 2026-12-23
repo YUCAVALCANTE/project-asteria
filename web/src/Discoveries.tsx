@@ -6,6 +6,7 @@ import { MultiSector, useMulti } from "./MultiSector";
 import { Dossier } from "./Dossier";
 import { Growth } from "./Growth";
 import { Proof } from "./Proof";
+import { Wide } from "./Wide";
 import { Coverage } from "./Coverage";
 import { Monitor, type Watch } from "./Monitor";
 import { memo, useEffect, useMemo, useRef, useState } from "react";
@@ -270,6 +271,9 @@ export const Discoveries = memo(function Discoveries({
         <a className="studyjump" href="#prova">
           O que a busca acha ↓
         </a>
+        <a className="studyjump" href="#ampla">
+          Busca em milhares de estrelas ↓
+        </a>
         <a className="studyjump" href="#ampliacao">
           Mapa de cobertura ↓
         </a>
@@ -454,6 +458,7 @@ export const Discoveries = memo(function Discoveries({
         <Growth watch={watch} growth={watch.growth} open={open} />
       )}
       <Proof />
+      <Wide />
       <Dossier
         all={all}
         data={data}

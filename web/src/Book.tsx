@@ -14,12 +14,14 @@ import wf6 from "../../.github/workflows/refresh.yml?raw";
 import wf8 from "../../.github/workflows/deep.yml?raw";
 import wf9 from "../../.github/workflows/candidates.yml?raw";
 import wf10 from "../../.github/workflows/proof.yml?raw";
+import wf11 from "../../.github/workflows/wide.yml?raw";
 import wf7 from "../../.github/workflows/train.yml?raw";
 const sources: Record<string, string> = {
   "../../.github/workflows/alerts.yml": wfAlerts,
   "../../.github/workflows/deep.yml": wf8,
   "../../.github/workflows/candidates.yml": wf9,
   "../../.github/workflows/proof.yml": wf10,
+  "../../.github/workflows/wide.yml": wf11,
   "./vite.config.mts": buildConfig,
   ...import.meta.glob<string>(["../../src/asteria/*.py", "./*.tsx", "./*.ts"], {
     query: "?raw",
@@ -242,6 +244,15 @@ const steps = [
     "Todo mês · protocolos 22.1 a 22.3",
     "prova",
     "recovery.py benchmark.py evidence.py learning.py alerts.py Proof.tsx proof.yml",
+  ],
+  [
+    "Ampliar a busca",
+    "E se olharmos mil estrelas por dia?",
+    "Sorteamos estrelas com pelo menos dois setores, fora das listas de candidatos. Cada curva passa pela mesma busca da prova. Depois unimos setores vizinhos para achar períodos longos e procuramos quedas únicas.",
+    "A mesma busca roda com as curvas invertidas, onde nenhum planeta pode aparecer. Isso mede os avisos falsos. O nome de uma estrela com sinal inédito não entra no site nem no repositório.",
+    "Todo dia · protocolo 23.1",
+    "ampla",
+    "wide.py dips.py sky.py evidence.py alerts.py Wide.tsx wide.yml",
   ],
   [
     "Atualizar o site",

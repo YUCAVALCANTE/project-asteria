@@ -1,0 +1,535 @@
+"""Search 1,000 stars of one sector at a time and keep only what deserves review.
+
+The public report has counts. The name of a star with an unlisted signal goes
+only to the private message, never to the repository, the log or an artifact.
+"""
+
+import base64
+import hashlib
+import io
+import os
+import time
+import warnings
+from collections import Counter
+from concurrent.futures import ProcessPoolExecutor, ThreadPoolExecutor
+from pathlib import Path
+
+import numpy as np
+
+from . import dips, sky
+from .alerts import CONTACTS, RARE, REVIEW, SITE, STRONG, package
+from .batch import ROOT, write
+from .evidence import describe, restore, sustained, verdict
+from .monitor import now, read
+from .search import phase, prepare, search
+
+PROTOCOL = "23.1"
+PATH = ROOT / "watch" / "wide.json"
+LIMIT = 1000
+CONTROLS = 40
+SECTORS = 3
+# The 2-minute search starts in the newest sectors and follows the mission.
+FIRST_SHORT = 107
+# Largest known planets are close to twice the size of Jupiter.
+GIANT = 22
+SHOWN = 10
+CADENCE = {
+    "short": "SPOC, 2-minute cadence",
+    "faint": "TESS-SPOC, full-frame images, 200-second cadence",
+}
+COUNTS = ("stars", "curves", "review", "strong", "slow", "lone")
+
+
+def order(sector, tic):
+    return hashlib.sha256(f"23:{sector}:{tic}".encode()).digest()
+
+
+def queue(available, done):
+    """Next sector: every source gets a first pass, newest first, then a second."""
+    options = [
+        (done.get(f"{source}-{n}", 0), source != "short", -n)
+        for source, numbers in available.items()
+        for n in numbers
+        if source == "faint" or n >= FIRST_SHORT
+    ]
+    passes, faint, sector = min(options)
+    return ("faint" if faint else "short"), -sector, passes
+
+
+def nearest(seen, sector):
+    """The sector of the draw and the closest others where the star appears."""
+    return sorted(sorted(seen, key=lambda n: (abs(n - sector), -n))[:SECTORS])
+
+
+def pick(stars, sector, passes, excluded):
+    """Fixed draw among stars with a second sector, the only ones we can confirm."""
+    able = [t for t, seen in stars.items() if len(seen) > 1 and t not in excluded]
+    able.sort(key=lambda t: order(sector, t))
+    return able[passes * LIMIT : (passes + 1) * LIMIT], len(able)
+
+
+def survey(source, sector, numbers):
+    """Star -> sectors, only for the stars of the chosen sector."""
+    if source == "short":
+        with ThreadPoolExecutor(4) as pool:
+            lists = dict(zip(numbers, pool.map(sky.curves, numbers), strict=True))
+        return {
+            t: {n: lists[n][t] for n in numbers if t in lists[n]} for t in lists[sector]
+        }
+    chosen = sky.targets(sector)
+    stars = {int(t): {} for t in chosen}
+    for n in numbers:
+        for t in np.intersect1d(chosen, sky.targets(n), assume_unique=True):
+            stars[int(t)][n] = sky.faint(int(t), n)
+    return stars
+
+
+def flip(curve):
+    """The same curve upside down. Any dip found in it is a false alarm."""
+    t, y, e = prepare(*curve)
+    return t, 2 - y, e, np.ones(len(t), dtype=bool)
+
+
+def inspect(rows, model):
+    """Every search on one star. `rows` has info, curve and the camera series."""
+    items, parts, lone = [], [], []
+    for info, curve, extra in rows:
+        try:
+            t, y, _ = prepare(*curve)
+            peaks = search(*curve)
+        except ValueError as exc:
+            if str(exc) != "Fluxo inválido":
+                raise
+            continue
+        name = {"id": str(info["sector"]), "sha256": info["raw_sha256"], "info": info}
+        items.append(describe(name, curve, peaks))
+        parts.append((t, y))
+        if len(t) == len(extra[0]):
+            event = dips.isolated(dips.lonely((t, y), extra))
+            if event:
+                lone.append({"sector": info["sector"], **event})
+    joined = [dips.slow(g) for g in dips.groups(parts)]
+    joined = [j for j in joined if j]
+    return {
+        "items": items,
+        "verdict": verdict(items, model),
+        "slow": max(joined, key=lambda j: j["snr"], default=None),
+        "lone": lone,
+    }
+
+
+def size(depth, radius):
+    """Radius in Earths of an opaque disk that hides this share of the star."""
+    return None if radius is None else float(np.sqrt(depth / 1e6) * radius * 109.1)
+
+
+def planetary(depth, radius):
+    value = size(depth, radius)
+    return value is None or value <= GIANT
+
+
+def grade(found, radius):
+    """Keep one reading of the star, from the most to the least demanding."""
+    proof = found["verdict"]
+    if proof and planetary(proof["depth"], radius):
+        return "strong" if proof["strong"] and radius is not None else "review"
+    if found["slow"] and planetary(found["slow"]["depth"], radius):
+        return "slow"
+    if found["lone"] and planetary(found["lone"][0]["depth"], radius):
+        return "lone"
+    return None
+
+
+def load(source, tic, files):
+    rows = []
+    for sector, key in files:
+        try:
+            info, (t, f, e, m), extra = sky.fetch(source, tic, sector, key)
+        except (OSError, ValueError, KeyError, IndexError, TypeError):
+            continue
+        level = np.median(f)
+        if level > 0:
+            rows.append((info, (t, f / level, e / level, m), extra))
+    return rows
+
+
+_state = {}
+
+
+def start():
+    warnings.simplefilter("ignore")
+    _state["model"] = restore()
+
+
+def examine(job):
+    source, tic, files, period = job
+    rows = load(source, tic, files)
+    if not rows:
+        return {"tic": tic, "curves": 0}
+    radius = rows[0][0]["radius"]
+    found = inspect(rows, _state["model"])
+    if period:
+        peaks = [p for i in found["items"] for p in i["peaks"]]
+        hit = any(sustained(p) and abs(p["period"] / period - 1) < 0.01 for p in peaks)
+        return {"tic": tic, "curves": len(rows), "hit": hit}
+    mirror = inspect(
+        [(i, flip(c), extra) for i, c, extra in rows if usable(c)], _state["model"]
+    )
+    level = grade(found, radius)
+    return {
+        "tic": tic,
+        "curves": len(rows),
+        "magnitude": rows[0][0]["magnitude"],
+        "level": level,
+        "mirror": grade(mirror, radius),
+        "found": found if level else None,
+        "infos": [r[0] for r in rows] if level else None,
+    }
+
+
+def usable(curve):
+    try:
+        prepare(*curve)
+    except ValueError:
+        return False
+    return True
+
+
+def attempt(job):
+    try:
+        return examine(job)
+    except (OSError, ValueError, KeyError, IndexError, TypeError):
+        # The reason could name the star, so only the count is public.
+        return {"tic": job[1], "curves": 0, "failed": True}
+
+
+def tally(results, key="level"):
+    levels = Counter(r.get(key) for r in results)
+    return {k: levels[k] for k in ("review", "strong", "slow", "lone")}
+
+
+def gaia(tic, position):
+    """Sources within one arcsecond and known binary orbits. None if offline."""
+    from .orbit_sync import cross
+
+    try:
+        return cross({str(tic): position})[0][str(tic)]
+    except (OSError, ValueError, KeyError):
+        return None
+
+
+def flagged(source, tic, files):
+    """Has the NASA pipeline already marked a possible transit on this star?"""
+    for _, key in files:
+        try:
+            names = sky.keys(key.rsplit("/", 1)[0] + "/")
+        except OSError:
+            return None
+        if any("dvr" in n or "dvs" in n for n in names):
+            return True
+    return False
+
+
+def note(item, source, nearby, marked):
+    """Text of the private message for one star."""
+    found, infos = item["found"], {i["sector"]: i for i in item["infos"]}
+    first = item["infos"][0]
+    radius = first["radius"]
+    depth = (
+        found["verdict"]["depth"]
+        if item["level"] in ("strong", "review")
+        else (found["slow"] or found["lone"][0])["depth"]
+    )
+    planet = size(depth, radius)
+    seen = {
+        True: "O sistema da NASA já marcou algum sinal nesta estrela. Compare o período antes de enviar.",
+        False: "O sistema da NASA não marcou nenhum sinal nesta estrela nos setores usados.",
+        None: "Não foi possível consultar as marcações do sistema da NASA.",
+    }[marked]
+    facts = [
+        f"Magnitude no TESS: {item['magnitude'] or 0:.1f}",
+        f"Tamanho estimado do objeto: {planet:.1f} vezes a Terra"
+        if planet
+        else "Tamanho do objeto desconhecido, porque falta o raio da estrela",
+        seen,
+        "",
+    ]
+    alone = nearby is not None and len(nearby["close"]) == 1 and not nearby["orbits"]
+    if item["level"] in ("strong", "review"):
+        proof = found["verdict"]
+        peak = next(i for i in found["items"] if i["id"] == proof["id"])["peaks"][0]
+        info, other = infos[int(proof["id"])], infos[int(proof["other"])]
+        checks = [
+            ("Estrela fora das listas de candidatos TOI e CTOI", True),
+            ("Uma única fonte Gaia no lugar, sem órbita dupla registrada", alone),
+            ("Tamanho compatível com um planeta", planet is not None),
+            *proof["checks"],
+        ]
+        level = STRONG if all(ok for _, ok in checks) else REVIEW
+        text = package(
+            info | {"cadence": CADENCE[source]},
+            peak,
+            depth,
+            other,
+            {"position": first["position"]},
+            checks,
+        )
+        return level, "\n".join(facts) + text
+    if item["level"] == "slow":
+        row = found["slow"]
+        lines = [
+            f"Período {row['period']} dias, com {len(row['times'])} quedas em setores vizinhos",
+            "Horários (BJD, TDB): "
+            + ", ".join(f"{2457000 + t:.4f}" for t in row["times"]),
+        ]
+        english = f"a dip that repeats every {row['period']} days ({len(row['times'])} events)"
+    else:
+        rows = found["lone"]
+        lines = [
+            "Uma única queda por setor, então o período ainda é desconhecido",
+            "Horários (BJD, TDB): "
+            + ", ".join(f"{2457000 + r['time']:.4f}" for r in rows),
+        ]
+        if len(rows) == 2 and 2 / 3 <= rows[0]["depth"] / rows[1]["depth"] <= 1.5:
+            gap = abs(rows[1]["time"] - rows[0]["time"])
+            lines.append(
+                f"As duas quedas são parecidas. Se for o mesmo objeto, o período é {gap:.3f} dias dividido por um número inteiro."
+            )
+        row, english = rows[0], f"{len(rows)} isolated dip(s) of unknown period"
+    ra, dec = first["position"]
+    text = facts + [
+        *lines,
+        f"Duração {row['hours']} h · profundidade {depth:.0f} ppm · sinal/ruído {row['snr']:.1f}",
+        f"Posição (graus): RA {ra:.6f} · Dec {dec:.6f}",
+        f"[{'ok' if alone else 'falta'}] Uma única fonte Gaia no lugar, sem órbita dupla registrada",
+        "[ok] Estrela fora das listas de candidatos TOI e CTOI",
+        "",
+        "Links",
+        f"Ficha da estrela: https://exofop.ipac.caltech.edu/tess/target.php?id={item['tic']}",
+        *(i["url"] for i in item["infos"]),
+        "",
+        "Olhe a imagem anexa. Uma queda com fundo plano e lados parecidos merece ser enviada.",
+        "",
+        *CONTACTS,
+        "",
+        "TEXTO PRONTO (em inglês, revise antes de enviar)",
+        f"Subject: Possible long-period transit on TIC {item['tic']}",
+        "",
+        (
+            f"Hello, I run Asteria ({SITE}), an open-source search of public TESS light curves. "
+            f"On TIC {item['tic']} it found {english}, with a depth of {depth:.0f} ppm and a duration of {row['hours']} hours. "
+            f"Times (BJD, TDB) are {', '.join(f'{2457000 + t:.4f}' for t in row.get('times') or [r['time'] for r in found['lone']])}. "
+            f"Data: {CADENCE[source]}. I could not find it in the TOI or CTOI lists. Pixel-level checks are not done yet. "
+            "Would you say it deserves follow-up?"
+        ),
+    ]
+    return RARE, "\n".join(text)
+
+
+def picture(item, rows):
+    """Whole curves on top and the dip below, for a person to judge."""
+    import matplotlib as mpl
+
+    mpl.use("Agg")
+    from matplotlib import pyplot as plt
+
+    found = item["found"]
+    series = [
+        (i["sector"], *dips.grid(*prepare(*c)[:2])) for i, c, _ in rows if usable(c)
+    ]
+    if item["level"] in ("strong", "review"):
+        proof = found["verdict"]
+        folds = {}
+        for name in (proof["id"], proof["other"]):
+            part = next(i for i in found["items"] if i["id"] == name)
+            main = next(i for i in found["items"] if i["id"] == proof["id"])["peaks"][0]
+            folds[int(name)] = min(
+                part["peaks"], key=lambda p: abs(p["period"] - main["period"])
+            )
+        hours = 24 * max(p["duration"] for p in folds.values())
+        zoom = [
+            (f"S{n}", phase(t, folds[n]["period"], folds[n]["epoch"]), y)
+            for n, t, y in series
+            if n in folds
+        ]
+    else:
+        times = (
+            found["slow"]["times"]
+            if item["level"] == "slow"
+            else [e["time"] for e in found["lone"]]
+        )
+        hours = (found["slow"] or found["lone"][0])["hours"]
+        zoom = [
+            (f"BTJD {x:.2f}", t - x, y)
+            for x in times
+            for _, t, y in series
+            if t[0] < x < t[-1]
+        ]
+    figure, axes = plt.subplots(
+        len(series) + 1, 1, figsize=(9, 2.2 * len(series) + 3.6), layout="constrained"
+    )
+    for axis, (n, t, y) in zip(axes, series, strict=False):
+        axis.plot(t, y, ".", ms=2, color="#06365f")
+        axis.set_title(f"TIC {item['tic']} · setor {n}", loc="left", fontsize=9)
+        axis.set_xlabel("Tempo (BTJD, dias)", fontsize=8)
+    for name, x, y in zoom[:6]:
+        near = abs(x * 24) < 3 * hours
+        axes[-1].plot(x[near] * 24, y[near], ".", ms=4, label=name)
+    axes[-1].set_title("Quedas sobrepostas", loc="left", fontsize=9)
+    axes[-1].set_xlabel("Horas a partir do centro", fontsize=8)
+    axes[-1].legend(fontsize=8)
+    for axis in axes:
+        axis.set_ylabel("Brilho relativo", fontsize=8)
+        axis.tick_params(labelsize=8)
+    file = io.BytesIO()
+    figure.savefig(file, format="png", dpi=110)
+    plt.close(figure)
+    return base64.b64encode(file.getvalue()).decode()
+
+
+def deliver(items, source, files, folder):
+    """Private text and images. The caller removes the folder with the machine."""
+    rank = {"strong": 0, "slow": 1, "lone": 2, "review": 3}
+    items = sorted(
+        items,
+        key=lambda i: (
+            rank[i["level"]],
+            -(i["found"]["verdict"] or {"score": 0})["score"],
+        ),
+    )
+    message = {"found": {}, "files": []}
+    strong = 0
+    for item in items:
+        # Ordinary reviews are mostly false alarms. Only their count is kept.
+        if item["level"] == "review" or len(message["found"]) == SHOWN:
+            continue
+        tic = item["tic"]
+        level, text = note(
+            item,
+            source,
+            gaia(tic, item["infos"][0]["position"]),
+            flagged(source, tic, files[tic]),
+        )
+        strong += level == STRONG
+        message["found"][f"{level}TIC {tic}"] = text
+        message["files"].append(
+            {
+                "filename": f"TIC-{tic}.png",
+                "content": picture(item, load(source, tic, files[tic])),
+            }
+        )
+    if message["found"]:
+        write(Path(folder) / "wide.json", message, None)
+    return strong, len(message["found"])
+
+
+def listed():
+    from .data import get
+    from .known import CTOI, ctoi, toi
+
+    official = toi()
+    return official, {r["tic"] for r in official + ctoi(get(CTOI).text)}
+
+
+def totals(batches):
+    result = {}
+    for source in ("short", "faint"):
+        rows = [b for b in batches if b["source"] == source]
+        result[source] = {
+            "sectors": len({b["sector"] for b in rows}),
+            **{k: sum(b["counts"][k] for b in rows) for k in COUNTS},
+            "mirror": {
+                k: sum(b["mirror"][k] for b in rows)
+                for k in ("review", "strong", "slow", "lone")
+            },
+            "controls": [sum(b["controls"][i] for b in rows) for i in (0, 1)],
+        }
+    return result
+
+
+def run(folder=None, path=PATH, lists=None, limit=LIMIT, chosen=None):
+    begun = time.monotonic()
+    state = read(path) if path.exists() else {"batches": []}
+    done = Counter(f"{b['source']}-{b['sector']}" for b in state["batches"])
+    available = {s: sky.sectors(s) for s in ("short", "faint")}
+    source, sector, passes = chosen or queue(available, done)
+    official, names = lists or listed()
+    catalogue = read(ROOT.parent / "catalog.json")["rows"]
+    names |= {
+        int(t)
+        for r in catalogue
+        if (t := str(r["tic_id"] or "").removeprefix("TIC ").strip()).isdecimal()
+    }
+    stars = survey(source, sector, available[source])
+    sample, able = pick(stars, sector, passes, names)
+    sample = sample[:limit]
+    orbits = Counter(r["tic"] for r in official)
+    controls = {
+        r["tic"]: r["period"]
+        for r in official
+        if r["disposition"] in ("CP", "KP")
+        and orbits[r["tic"]] == 1
+        and r["period"]
+        and 1 <= r["period"] <= 13
+        and r["tic"] in stars
+    }
+    tests = sorted(controls, key=lambda t: order(sector, t))[:CONTROLS]
+    files = {
+        t: [(n, stars[t][n]) for n in nearest(stars[t], sector)] for t in sample + tests
+    }
+    print(source, sector, "estrelas", len(sample), "de", able, flush=True)
+    jobs = [(source, t, files[t], None) for t in sample]
+    jobs += [(source, t, files[t], controls[t]) for t in tests]
+    with ProcessPoolExecutor(os.cpu_count(), initializer=start) as pool:
+        results = list(pool.map(attempt, jobs, chunksize=4))
+    searched, checked = results[: len(sample)], results[len(sample) :]
+    valid = [r for r in searched if r["curves"]]
+    if len(valid) < 0.8 * len(sample) or not sample:
+        raise ValueError("Muitas curvas indisponíveis")
+    levels = tally(valid)
+    hits = [r for r in valid if r["level"]]
+    strong, sent = deliver(hits, source, files, folder) if folder else (0, 0)
+    if folder:
+        # A strong reading that fails the Gaia check goes back to ordinary review.
+        levels["review"] += levels["strong"] - strong
+        levels["strong"] = strong
+    batch = {
+        "at": now(),
+        "source": source,
+        "sector": sector,
+        "pass": passes + 1,
+        "able": able,
+        "minutes": round((time.monotonic() - begun) / 60, 1),
+        "magnitude": round(
+            float(np.median([r["magnitude"] for r in valid if r["magnitude"]])), 1
+        ),
+        "counts": {
+            "stars": len(valid),
+            "curves": sum(r["curves"] for r in valid),
+            **levels,
+        },
+        "mirror": tally(valid, "mirror"),
+        "controls": [sum(r.get("hit", False) for r in checked), len(checked)],
+    }
+    state["batches"].append(batch)
+    state.update(
+        protocol=PROTOCOL,
+        at=batch["at"],
+        model=restore()["version"],
+        totals=totals(state["batches"]),
+    )
+    write(path, state)
+    print(
+        "Estrelas",
+        len(valid),
+        "minutos",
+        batch["minutes"],
+        "avisos falsos nas curvas invertidas",
+        sum(batch["mirror"].values()),
+        flush=True,
+    )
+    return batch, sent
+
+
+if __name__ == "__main__":
+    run(os.getenv("ASTERIA_PRIVATE"))

@@ -43,7 +43,7 @@ NAMES = [
 ]
 
 
-def read_tess(raw, tic, sector=1):
+def read_tess(raw, tic, sector=1, seconds=120):
     with fits.open(io.BytesIO(raw)) as hdus:
         h = hdus[0].header
         ext = hdus[1]
@@ -58,7 +58,7 @@ def read_tess(raw, tic, sector=1):
             or hdr["BJDREFI"] != 2457000
             or hdr["BJDREFF"] != 0
             or hdr["TIMEUNIT"] != "d"
-            or not np.isclose(hdr["TIMEDEL"] * 86400, 120)
+            or not np.isclose(hdr["TIMEDEL"] * 86400, seconds)
         ):
             raise ValueError("Produto TESS incompatível")
         for item in hdus:

@@ -235,6 +235,7 @@ def publish(state):
             "recovery.json",
             "benchmark-summary.json",
             "learning.json",
+            "wide.json",
         ):
             if (OUT / name).exists():
                 write(dest / name, read(OUT / name))

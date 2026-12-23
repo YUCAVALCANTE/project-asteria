@@ -889,4 +889,29 @@ for (const width of [1366, 390]) {
     await s.getByText("Código da etapa 22").click();
     await expect(page.locator("pre code")).toContainText("def trial");
   });
+  test("Busca ampla " + width, async ({ page }) => {
+    const file = "public/research/watch/wide.json";
+    const report = JSON.parse(require("fs").readFileSync(file, "utf8"));
+    await page.setViewportSize({ width, height: 880 });
+    await page.goto("http://127.0.0.1:8765/#ampla");
+    const s = page.locator("#ampla");
+    await expect(s.locator("h2")).toBeInViewport({ timeout: 15000 });
+    if (report.batches.length) {
+      const total = report.totals.short.stars + report.totals.faint.stars;
+      await expect(s.locator(".pfKnown strong").first()).toHaveText(
+        total.toLocaleString("pt-BR"),
+      );
+      await expect(
+        s.locator(".pfTable").first().locator("tbody tr"),
+      ).toHaveCount(4);
+      await s.getByText("Setores já examinados").click();
+      await expect(s.locator("details tbody tr")).toHaveCount(
+        report.batches.length,
+      );
+      await s.screenshot({ path: "test-results/wide" + width + ".png" });
+    } else await expect(s).toContainText("primeira rodada");
+    expect(
+      await page.evaluate(() => document.documentElement.scrollWidth),
+    ).toBe(width);
+  });
 }
