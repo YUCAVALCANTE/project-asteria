@@ -117,7 +117,10 @@ def example(files):
             {
                 "passages": n,
                 "points": [
-                    [float(i + 0.5) / 2, round(float(y[keep][index == i].mean() - 1) * 1e6)]
+                    [
+                        float(i + 0.5) / 2,
+                        round(float(y[keep][index == i].mean() - 1) * 1e6),
+                    ]
                     for i in np.unique(index)
                 ],
             }

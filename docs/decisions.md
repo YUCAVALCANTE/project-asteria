@@ -295,3 +295,32 @@ A primeira rodada com e-mail trouxe quatro sinais, e a revisão reprovou todos. 
 - Uma queda única precisa ter as duas metades parecidas. A parte assimétrica pode ter até 10% da energia da queda. Em 515 quedas de planetas confirmados, 95% ficaram abaixo de 8,8%.
 - Procuramos quedas do mesmo tamanho na luz bruta, porque a marcação de qualidade da NASA pode esconder repetições verdadeiras. Se elas existem, a queda não é única, e o e-mail informa o período provável.
 - Um período longo ou uma queda única que falha em qualquer checagem chega como queda para revisar, sem destinos nem textos prontos.
+
+## 26 · Soma de setores
+
+### 26.1 · Todas as passagens em uma só conta
+
+A busca comum olha até três setores e perde planetas pequenos ou de órbita longa. Aqui entram as estrelas com pelo menos oito setores de 2 minutos, até 30 setores cada, espalhados por toda a missão. Reduzimos cada curva a intervalos de 10 minutos e retiramos variações com mais de dois dias.
+
+Para janelas de 2, 3, 4, 6 e 8 horas, cada ponto da curva recebe uma profundidade e um erro, medido no próprio setor. Dobramos essas medidas em órbitas de 2 a 100 dias, com passo de um quarto da janela ao longo de todo o intervalo observado. O valor de cada órbita é a soma das profundidades ponderada pelos erros. Uma única queda conta no máximo cinco vezes o erro, para que um defeito isolado não carregue a soma. Durações incompatíveis com o tamanho da estrela não são testadas.
+
+Um sinal precisa de:
+
+- Força de pelo menos 8 e destaque de 7,5 sobre as outras órbitas da mesma estrela.
+- Pelo menos 75% dessa força sem a melhor passagem, e queda em 75% das passagens.
+- Força de pelo menos 3 em cada metade dos dados. O sinal forte exige 5.
+- Nenhuma outra parte da órbita, para baixo ou para cima, com metade da força. Isso reprova manchas e pulsações.
+- Passagens pares e ímpares parecidas, e nada relevante a meia órbita. Isso reprova estrelas duplas.
+- Profundidade de até 2,5% e tamanho de até 22 raios da Terra.
+
+Depois valem as provas da etapa 24, nos seis setores em que as quedas são mais claras. Se passar em todas, o sinal é forte.
+
+O período e a época são medidos de novo sem o limite por queda. Os erros vêm de repetir a conta oito vezes, cada vez sem um oitavo das passagens. Em 62 planetas conhecidos, 84% dos períodos ficaram a até dois erros do valor publicado e 90% a até três. O erro informado é, portanto, um pouco otimista.
+
+### 26.2 · Medida
+
+As regras foram escolhidas em 140 estrelas com planetas conhecidos e 120 sem. A medida publicada usa outras estrelas: 106 planetas conhecidos e 300 simulados, escondidos em 100 estrelas. A busca em três setores achou 65 dos conhecidos, e a soma achou 100. Entre as órbitas de 13 a 100 dias, passou de 1 para 21 em 25. Nos simulados de 1 a 4 raios da Terra, passou de 23 para 102. A comparação favorece a busca antiga, que conta qualquer queda repetida, enquanto a soma precisa passar em todas as regras acima. Muitos planetas conhecidos foram descobertos justamente com vários setores, portanto essa taxa não vale para planetas ainda ocultos. A repetição mensal usa todas as estrelas disponíveis e inclui as da escolha das regras.
+
+Em 200 estrelas novas e fora das listas, as curvas invertidas deram um aviso falso. Na busca diária, uma em cada quatro estrelas é examinada também de cabeça para baixo.
+
+A ordem das estrelas vem do SHA-256 do identificador, e a rodada seguinte continua de onde a anterior parou. Repositório, logs e artefatos seguem a regra de sigilo da etapa 23.
