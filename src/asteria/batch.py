@@ -19,10 +19,18 @@ KOI_FIELDS = "kepid,kepoi_name,kepler_name,koi_disposition,koi_period,koi_time0b
 CLASSES = {"CONFIRMED": "planet", "FALSE POSITIVE": "false"}
 
 
-def write(path, data):
+def write(path, data, indent=1):
     path.parent.mkdir(exist_ok=True, parents=True)
     tmp = path.with_suffix(".tmp")
-    tmp.write_text(json.dumps(data, ensure_ascii=True, allow_nan=False, indent=1))
+    tmp.write_text(
+        json.dumps(
+            data,
+            ensure_ascii=True,
+            allow_nan=False,
+            indent=indent,
+            separators=None if indent else (",", ":"),
+        )
+    )
     tmp.replace(path)
 
 

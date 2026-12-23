@@ -1,0 +1,28 @@
+name: Medir a busca e treinar com exemplos confirmados
+on:
+  workflow_dispatch:
+  push:
+    branches: [fase-2-prova]
+    paths: [src/asteria/benchmark.py, .github/workflows/proof.yml]
+permissions:
+  contents: read
+concurrency:
+  group: asteria-refresh
+  cancel-in-progress: false
+jobs:
+  measure:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 90
+    permissions:
+      contents: write
+    env:
+      OMP_NUM_THREADS: '1'
+    steps:
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
+      - run: pipx install uv==0.14.0
+      - run: uv sync --frozen --python 3.13 --extra ml
+      - run: .venv/bin/python -m asteria.benchmark --limit 250
+      - run: |
+          git add -- web/public/research/watch/benchmark.json
+          git -c user.name="github-actions[bot]" -c user.email="41898282+github-actions[bot]@users.noreply.github.com" commit -m "Mede a busca em candidatos conhecidos do TESS"
+          git push origin "HEAD:$GITHUB_REF_NAME"
