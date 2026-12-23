@@ -208,14 +208,40 @@ def tally(results, key="level"):
     return {k: levels[k] for k in ("review", "strong", "slow", "lone")}
 
 
-def gaia(tic, position):
-    """Sources within one arcsecond and known binary orbits. None if offline."""
-    from .orbit_sync import cross
+def original(row):
+    """Gaia position moved back from 2016 to 2000, the epoch of the TESS catalogue."""
+    ra, dec = float(row["ra"]), float(row["dec"])
+    across, along = (float(row[k] or 0) * 16 / 3.6e6 for k in ("pmra", "pmdec"))
+    return ra - across / np.cos(np.radians(dec)), dec - along
 
+
+def gaia(position):
+    """Sources within one arcsecond and known binary orbits. None if offline."""
+    from .gaia_check import query
+
+    ra, dec = position
     try:
-        return cross({str(tic): position})[0][str(tic)]
+        rows = query(
+            "SELECT source_id,ra,dec,pmra,pmdec FROM gaiadr3.gaia_source WHERE "
+            f"1=CONTAINS(POINT('ICRS',ra,dec),CIRCLE('ICRS',{ra},{dec},0.01))",
+            [],
+        )
+        close = []
+        for row in rows:
+            x, y = original(row)
+            if np.hypot((x - ra) * np.cos(np.radians(dec)), y - dec) * 3600 <= 1:
+                close.append(row["source_id"])
+        if not all(i.isdecimal() for i in close):
+            return None
+        orbits = close and query(
+            "SELECT source_id FROM gaiadr3.nss_two_body_orbit WHERE source_id IN ("
+            + ",".join(close)
+            + ")",
+            [],
+        )
     except (OSError, ValueError, KeyError):
         return None
+    return {"close": close, "orbits": orbits}
 
 
 def flagged(source, tic, files):
@@ -407,7 +433,7 @@ def deliver(items, source, files, folder):
         level, text = note(
             item,
             source,
-            gaia(tic, item["infos"][0]["position"]),
+            gaia(item["infos"][0]["position"]),
             flagged(source, tic, files[tic]),
         )
         strong += level == STRONG

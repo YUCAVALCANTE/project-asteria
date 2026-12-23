@@ -74,6 +74,23 @@ def test_camera_defect_is_rejected():
     assert not dips.isolated(dips.lonely((t, f), [jump]))
 
 
+def test_flare_is_not_a_transit():
+    """Three bad points beside a flare gave a deep average on a real star."""
+    t, f, *_ = light(0)
+    burst = np.where((t > 12) & (t < 12.02), 0.9, f)
+    burst = np.where((t >= 12.02) & (t < 12.03), 1.2, burst)
+    events = dips.lonely((t, burst))
+    assert events and not dips.isolated(events)
+
+
+def test_fast_star_keeps_its_gaia_source():
+    """The proper motion of a near star exceeds the one arcsecond cone."""
+    row = {"ra": "94.12971605941772", "dec": "-13.323966636128514"}
+    row |= {"pmra": "33.04951826913185", "pmdec": "-85.89147857179073"}
+    ra, dec = wide.original(row)
+    assert np.hypot((ra - 94.129565) * np.cos(np.radians(dec)), dec + 13.323585) < 3e-5
+
+
 def test_queue_and_fixed_draw(monkeypatch):
     available = {"short": [90, 107, 109], "faint": [78, 79]}
     done = {}

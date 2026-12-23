@@ -242,9 +242,9 @@ Para cada estrela usamos o setor sorteado e os dois mais próximos. São três p
 
 - Quedas repetidas, com a busca e as regras 22.3.
 - Períodos de 10 a 40 dias em setores vizinhos unidos, até metade do intervalo observado. Exigimos três quedas, cada uma com quatro vezes o ruído da curva, dez vezes no conjunto, profundidades entre si de até o dobro e nenhuma outra queda com 60% dessa força.
-- Quedas únicas com 12 vezes o ruído, lados parecidos e nenhuma outra queda com 60% dessa força. Uma mudança simultânea no fundo ou na posição da luz reprova o evento.
+- Quedas únicas com 12 vezes o ruído, lados parecidos e nenhuma outra queda com 60% dessa força. Uma mudança simultânea no fundo ou na posição da luz reprova o evento. Pelo menos 65% da janela precisa estar abaixo de 40% da profundidade, porque uma erupção ou poucos pontos ruins podem simular uma queda média funda. A média das passagens longas segue a mesma regra.
 
-O ruído de cada janela vem da dispersão da própria curva, não do erro formal. A profundidade máxima das quedas longas e únicas é de 2,5%. Objetos acima de 22 raios da Terra saem da conta, com o raio da estrela no catálogo do TESS. Sem esse raio, o sinal não pode ser forte. O sinal forte exige ainda uma única fonte Gaia a até um segundo de arco e nenhuma órbita dupla registrada.
+O ruído de cada janela vem da dispersão da própria curva, não do erro formal. A profundidade máxima das quedas longas e únicas é de 2,5%. Objetos acima de 22 raios da Terra saem da conta, com o raio da estrela no catálogo do TESS. Sem esse raio, o sinal não pode ser forte. O sinal forte exige ainda uma única fonte Gaia a até um segundo de arco e nenhuma órbita dupla registrada. A posição do Gaia volta de 2016 para 2000, a época do catálogo do TESS, pois estrelas próximas se movem mais que isso.
 
 Toda curva também é examinada de cabeça para baixo. Como nenhum planeta aumenta o brilho, os achados medem os avisos falsos, embora erupções e pulsações possam torná-los diferentes dos falsos reais. Até 40 planetas conhecidos do mesmo setor entram como controle e contam como reencontrados se um dos cinco picos tiver o período publicado a menos de 1%.
 

@@ -15,6 +15,7 @@ LONGEST = 40
 LONE = 12
 EACH = 4
 TOGETHER = 10
+FILLED = 0.65
 # A deeper dip needs an object larger than a planet for almost every star.
 DEEPEST = 0.025
 
@@ -47,6 +48,19 @@ def box(y, hours):
 
     before, during, after = mean(-n - gap), mean(0), mean(n + gap)
     return (before + after) / 2 - during, abs(before - after)
+
+
+def filled(y, i, hours, depth):
+    """Share of the window that is really darker. A flare or a few bad points can
+    fake a deep average, but they leave most of the window at the normal level."""
+    n = round(hours / 24 / STEP)
+    a = i - n // 2
+    inside = y[max(0, a) : a + n]
+    beside = np.r_[y[max(0, a - n) : max(0, a)], y[a + n : a + 2 * n]]
+    inside, beside = inside[np.isfinite(inside)], beside[np.isfinite(beside)]
+    if not len(inside) or not len(beside):
+        return 0.0
+    return float(np.mean(inside < np.median(beside) - 0.4 * depth))
 
 
 def noise(values):
@@ -85,6 +99,7 @@ def lonely(series, extra=()):
                     "snr": round(float(ratio[i]), 2),
                     "uneven": round(float(slope[i] / depth[i]), 3),
                     "moved": round(float(moved), 2),
+                    "filled": round(filled(y, i, hours, depth[i]), 3),
                 }
             )
     best = []
@@ -105,6 +120,7 @@ def isolated(events):
         and top["depth"] <= DEEPEST * 1e6
         and top["uneven"] <= 0.3
         and top["moved"] < 5
+        and top["filled"] >= FILLED
         and second < 0.6 * top["snr"]
     )
     return top if clean else None
@@ -158,13 +174,18 @@ def slow(parts, minimum=10):
         places = np.round((epoch + cycles * period - t[0]) / STEP - 0.5).astype(int)
         places = places[(places >= 0) & (places < len(t))]
         depths = boxes[hours][places]
-        times, depths = t[places][np.isfinite(depths)], depths[np.isfinite(depths)]
+        seen = np.isfinite(depths)
+        times, depths = t[places][seen], depths[seen]
+        full = [
+            filled(y, i, hours, d) for i, d in zip(places[seen], depths, strict=True)
+        ]
         ratios = depths / spreads[hours]
         if (
             len(depths) >= 3
             and min(ratios) >= EACH
             and np.sqrt((ratios**2).sum()) >= TOGETHER
             and max(depths) <= 2 * min(depths)
+            and np.mean(full) >= FILLED
             and np.median(depths) <= DEEPEST
             and quiet(boxes[hours] / spreads[hours], places, hours)
             < 0.6 * np.median(ratios)
