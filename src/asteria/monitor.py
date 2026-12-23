@@ -2,6 +2,7 @@
 
 import hashlib
 import json
+import os
 import re
 import shutil
 import time
@@ -202,6 +203,11 @@ def plan(sectors, done):
     return sorted(({95} | pending | set(sectors[-3:])) - set(done))
 
 
+def fresh(state, sectors):
+    """Sectors still to process. The daily check must not collect or write."""
+    return sorted(set(plan(sectors, state["done"])) | set(state.get("pending", [])))
+
+
 def publish(state):
     dest = Path("web/dist/research/watch")
     if dest.parent.exists():
@@ -224,6 +230,7 @@ def publish(state):
             "anomaly.json",
             "investigations.json",
             "literature.json",
+            "candidates.json",
         ):
             if (OUT / name).exists():
                 write(dest / name, read(OUT / name))
@@ -428,6 +435,9 @@ if __name__ == "__main__":
 
     parser = argparse.ArgumentParser()
     parser.add_argument("--backfill", action="store_true")
+    parser.add_argument(
+        "--check", action="store_true", help="Só informar se há setor novo"
+    )
     parser.add_argument("--keep-offline", action="store_true")
     parser.add_argument(
         "--monthly",
@@ -435,6 +445,17 @@ if __name__ == "__main__":
         help="Repetir o treino se ainda não executado no mês UTC",
     )
     args = parser.parse_args()
+    if args.check:
+        try:
+            waiting = fresh(read(OUT / "index.json"), available())
+        except OSError:
+            print("::warning::MAST indisponível. A consulta será repetida amanhã.")
+            waiting = []
+        print("Setores a processar", waiting)
+        if path := os.getenv("GITHUB_OUTPUT"):
+            with open(path, "a") as f:
+                f.write(f"changed={str(bool(waiting)).lower()}\n")
+        raise SystemExit
     report = run(backfill=args.backfill)
     if report["failures"]:
         if (

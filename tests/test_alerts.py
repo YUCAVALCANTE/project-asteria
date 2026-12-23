@@ -29,20 +29,30 @@ def test_anomalies():
     ]:
         assert not run(veto)
     result = run(row(2))
-    assert "TIC 123" in alerts.digest(result, {})
+    text = alerts.digest(result, {})
+    assert "TIC 123" in text and "Não são candidatos a planeta" in text
+    assert "não são planetas" in alerts.headline(result)
     assert not alerts.digest(run(row(3)), result)
 
 
 def test_transit():
     info = {"tic": 42, "sector": 1, "url": "a", "raw_sha256": "raw"}
     row = {"id": "x", "sha256": "hash", "label": {}, "info": info}
-    peak = {"period": 3, "alerts": []}
+    peak = {
+        "period": 3,
+        "alerts": [],
+        "depth": 0.001,
+        "duration": 0.1,
+        "epoch": 1.5,
+        "snr": 20,
+    }
     record = {
         "row": row,
         "peaks": [peak],
         "comparison": {"category": "Sinal consistente"},
     }
-    stats = {"positive": 3, "withoutLargest": 2}
+    stats = {"positive": 3, "usable": 3, "withoutLargest": 2, "median": 1000}
+    half = {"positive": 1, "usable": 3, "withoutLargest": 0, "median": 10}
     match = {"factor": 1, "delta": 0.005, "rank": 1, "period": 3.015}
     second_peak = {"period": 3.015, "alerts": []}
     support = {
@@ -63,15 +73,59 @@ def test_transit():
         "sector": 2,
         "url": "b",
     }
-    d = {"primary": stats, "period": 3, "sha256": "hash", "others": [other]}
-    g = {"raw": "raw", "close": [{}], "orbits": []}
+    d = {
+        "primary": stats,
+        "secondary": half,
+        "period": 3,
+        "sha256": "hash",
+        "others": [other],
+    }
+    g = {"raw": "raw", "close": [{}], "orbits": [], "position": [10.5, -20.25]}
+    clear = {"42": []}
 
-    def run(catalog=None):
+    def run(catalog=None, lists=clear, follow=None):
         return alerts.candidates(
-            [], [record, support], {"x": d}, {"x": g}, catalog or []
+            [],
+            [record, support],
+            {"x": d},
+            {"x": g},
+            catalog or [],
+            None,
+            lists,
+            follow,
         )
 
-    assert run()
+    strong = run()
+    assert list(strong) == ["SINAL FORTE · TIC 42"]
+    body = alerts.digest(strong, {})
+    assert body.startswith("SINAL FORTE") and "not a confirmed planet" in body
+    assert "2457001.50000" in body and "PARA QUEM ENVIAR" in body
+    assert "TIC 42" in alerts.headline(strong)
+
+    # Unchecked lists, or any failed gate, never produce a strong signal.
+    listing = {"name": "TOI-1", "period": 7.7, "disposition": "PC"}
+    archive = {"tic": "42", "test": {"sectors": {"9": {"positive": 1, "usable": 9}}}}
+    weak = [run(lists=None), run(lists={}), run(lists={"42": [listing]})]
+    weak.append(run(follow=[archive]))
+    for obj, key, value in [
+        (half, "median", 400),
+        (half, "median", None),
+        (peak, "depth", 0.03),
+        (peak, "duration", 0.25),
+    ]:
+        old = obj[key]
+        obj[key] = value
+        weak.append(run())
+        obj[key] = old
+    for result in weak:
+        assert list(result) == ["Queda para revisar · TIC 42"]
+        assert "PARA QUEM ENVIAR" not in alerts.digest(result, {})
+        assert alerts.headline(result) == "Quedas para revisar"
+    # A listed period or its harmonic is a known signal.
+    assert not run(lists={"42": [dict(listing, period=3.01)]})
+    assert not run(lists={"42": [dict(listing, period=6)]})
+    # A dip promoted from review to strong is announced again.
+    assert alerts.fresh(strong, weak[0])
     assert not run([{"tic_id": "TIC 42"}])
     for obj, key, value in [
         (match, "factor", 2),
@@ -103,7 +157,9 @@ def test_mail(monkeypatch, capsys):
     monkeypatch.setenv("ASTERIA_ALERT_TO", "owner@example.org")
     monkeypatch.setenv("GITHUB_RUN_ID", "42")
     monkeypatch.setattr(
-        alerts, "snapshot", lambda previous=False: {} if previous else {"x": "signal"}
+        alerts,
+        "snapshot",
+        lambda previous=False: {} if previous else {"TIC 1 · aumento": "signal"},
     )
     alerts.main("simulate")
     assert not calls
@@ -112,6 +168,7 @@ def test_mail(monkeypatch, capsys):
     alerts.main("test")
     assert calls[0].headers == calls[1].headers != calls[2].headers
     assert json.loads(calls[0].data)["to"] == ["owner@example.org"]
+    assert "signal" in json.loads(calls[0].data)["text"]
     assert "signal" not in json.loads(calls[2].data)["text"]
     monkeypatch.setenv("ASTERIA_ALERT_TO", "a@example.org,b@example.org")
     with pytest.raises(ValueError):

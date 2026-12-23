@@ -12,10 +12,12 @@ import wf4 from "../../.github/workflows/process.yml?raw";
 import wf5 from "../../.github/workflows/publish.yml?raw";
 import wf6 from "../../.github/workflows/refresh.yml?raw";
 import wf8 from "../../.github/workflows/deep.yml?raw";
+import wf9 from "../../.github/workflows/candidates.yml?raw";
 import wf7 from "../../.github/workflows/train.yml?raw";
 const sources: Record<string, string> = {
   "../../.github/workflows/alerts.yml": wfAlerts,
   "../../.github/workflows/deep.yml": wf8,
+  "../../.github/workflows/candidates.yml": wf9,
   "./vite.config.mts": buildConfig,
   ...import.meta.glob<string>(["../../src/asteria/*.py", "./*.tsx", "./*.ts"], {
     query: "?raw",
@@ -222,9 +224,18 @@ const steps = [
     "monitor.py expansion.py pipeline.py Growth.tsx Coverage.tsx monitor.yml",
   ],
   [
+    "Cruzar com as listas do TESS",
+    "Alguém já encontrou este sinal?",
+    "Comparamos cada estrela do monitor com as listas públicas de candidatos TOI e CTOI. Um período igual, ou um múltiplo simples dele, indica um sinal conhecido. A consulta acontece depois da busca e não alimenta os modelos.",
+    "O alerta privado separa sinal forte, quedas para revisar e outras variações de brilho. O sinal forte precisa passar em todas as checagens automáticas, com as duas listas consultadas. Mesmo assim, ainda é um candidato e depende de revisão humana.",
+    "Consulta a cada coleta · protocolo 21.1",
+    "monitoramento",
+    "known.py alerts.py monitor.py candidates.yml alerts.yml monitor.yml",
+  ],
+  [
     "Atualizar o site",
     "O que roda sozinho?",
-    "A verificação diária procura mudanças no catálogo e no piloto. Toda segunda-feira às 10h41 UTC, o GitHub coleta os dados, recalcula os painéis dinâmicos e executa os testes. A publicação inclui os arquivos de código da versão compilada.",
+    "A verificação diária procura mudanças no catálogo e no piloto, além de novos setores do TESS. Toda segunda-feira às 10h41 UTC, ou quando há um setor novo, o GitHub coleta os dados, recalcula os painéis dinâmicos e executa os testes. A publicação inclui os arquivos de código da versão compilada.",
     "Se ambos os índices do TESS estiverem fora do ar, a rotina mantém as curvas anteriores e avisa no relatório. Uma falha de validação bloqueia a nova publicação.",
     "Código sincronizado a cada publicação",
     "monitoramento",

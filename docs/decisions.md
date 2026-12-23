@@ -187,3 +187,19 @@ A análise roda depois da classificação de evidências e não fornece atributo
 Quatro curvas do monitor continham grupos contínuos de duas ou oito medições, com metade dos valores não positivos. Em grupos mais curtos que a janela de correção e com exatamente metade dos pontos não positivos, usamos a mediana positiva do próprio grupo como referência constante. Isso evita extrapolar uma tendência por reflexões repetidas dos mesmos pontos. Continuamos rejeitando medianas e tendências não positivas ou não finitas. Nenhuma amostra foi interpolada ou transferida entre intervalos. Recalculamos os períodos, os escores e os dossiês afetados. As anomalias usam diretamente a série observada, que permaneceu intacta.
 
 Depois de uma compilação interrompida, o commit anterior pode não corresponder à versão publicada. Em atualizações diretas da main consultamos a última implantação bem-sucedida do GitHub Pages antes de publicar e comparamos os sinais com essa revisão. O monitor agendado continua comparando o lote validado com o pai imediato.
+
+## 21.1 · Candidatos conhecidos e níveis de alerta
+
+A consulta às listas TOI (NASA Exoplanet Archive) e CTOI (ExoFOP) ocorre depois da busca e não fornece atributos aos modelos. O arquivo candidates.json guarda todas as estrelas consultadas do monitor, inclusive as que não aparecem nas listas. Uma resposta incompleta é rejeitada e preserva a consulta anterior. Uma estrela ausente do arquivo conta como não verificada.
+
+Os critérios anteriores para quedas periódicas continuam obrigatórios. Se o período estiver nas listas, ou for um múltiplo simples com diferença inferior a 1%, o sinal é conhecido e não gera aviso. Os demais entram em um destes níveis:
+
+- Sinal forte. Exige as listas consultadas sem registro para a estrela, queda em pelo menos 80% das passagens de todos os setores disponíveis, com no mínimo seis passagens, profundidade entre metade e o dobro no segundo setor, queda a meia órbita de até um terço da principal, profundidade de até 2,5% e duração abaixo do limite de 6 horas da grade.
+- Queda para revisar. Falhou em pelo menos um desses critérios. O aviso mostra qual.
+- Outras variações de brilho. São as anomalias 17.1 e 18.1, apresentadas separadamente porque não são candidatos a planeta.
+
+Os cortes são escolhas operacionais e não medem a probabilidade de um planeta. O teste em pixels e a probabilidade de falso positivo ainda não existem, e o aviso informa essa ausência. O texto para envio é um rascunho. O sistema não contata pesquisadores.
+
+O registro de um CTOI no ExoFOP exige publicação em periódico revisado por pares, conforme a [ajuda oficial](https://exofop.ipac.caltech.edu/tess/help.php) consultada em 23/12/2026. Por isso, o aviso indica primeiro o fórum do Planet Hunters TESS e o contato científico da missão.
+
+A procura por setores é diária. A coleta completa ocorre às segundas ou quando há setor novo ou pendente.

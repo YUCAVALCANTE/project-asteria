@@ -2,15 +2,34 @@ name: Atualizar observações e publicar dados validados
 on:
   workflow_dispatch:
   schedule:
+    # Segunda: rotina completa. Outros dias: só se houver setor novo do TESS.
     - cron: '41 10 * * 1'
+    - cron: '41 10 * * 0,2-6'
 permissions:
   contents: read
 concurrency:
   group: asteria-refresh
   cancel-in-progress: false
 jobs:
+  check:
+    if: github.ref == 'refs/heads/main' && github.event.schedule == '41 10 * * 0,2-6'
+    runs-on: ubuntu-24.04
+    timeout-minutes: 10
+    outputs:
+      changed: ${{ steps.sectors.outputs.changed }}
+    steps:
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
+        with:
+          persist-credentials: false
+      - run: pipx install uv==0.14.0
+      - run: uv sync --frozen --python 3.13
+      - id: sectors
+        run: .venv/bin/python -m asteria.monitor --check
   collect:
-    if: github.ref == 'refs/heads/main'
+    needs: check
+    if: >-
+      !cancelled() && github.ref == 'refs/heads/main' &&
+      (needs.check.result == 'skipped' || needs.check.outputs.changed == 'true')
     runs-on: ubuntu-24.04
     timeout-minutes: 60
     steps:
@@ -22,6 +41,9 @@ jobs:
       - run: .venv/bin/python -m asteria.catalog
       - name: Monitorar TESS, detectar anomalias, verificar Gaia e executar as redes
         run: .venv/bin/python -m asteria.monitor --keep-offline --monthly
+      - name: Consultar as listas de candidatos TOI e CTOI
+        continue-on-error: true
+        run: .venv/bin/python -m asteria.known
       - run: .venv/bin/python -m asteria.expansion
       - run: .venv/bin/python -m asteria.screen
       - run: .venv/bin/python -m asteria.universe

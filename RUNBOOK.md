@@ -95,7 +95,7 @@ O monitor TESS atualiza automaticamente research/watch/follow.json ao incorporar
 
 ## Publicação semanal
 
-Às segundas, às 10h41 UTC, `monitor.yml` busca o catálogo PS, a vizinhança Gaia, novos produtos TESS e os cruzamentos Kepler. O fluxo também aceita disparo manual em main. A coleta não tem permissão de escrita. Após as verificações dos dados, os testes Python, a compilação e os testes de interface, outra tarefa grava somente os arquivos de dados autorizados. O Git rejeita avanços concorrentes em main. O fluxo chama `pages.yml` com a revisão gravada, pois envios feitos pelo bot não ativam automaticamente os demais fluxos. Falhas antes da publicação mantêm o site anterior. Consulte o histórico de execuções e repita a coleta após resolver o problema.
+Às segundas, às 10h41 UTC, `monitor.yml` busca o catálogo PS, a vizinhança Gaia, novos produtos TESS e os cruzamentos Kepler. Nos outros dias, no mesmo horário, a tarefa check executa `python -m asteria.monitor --check` e só inicia a coleta completa se houver setor novo ou pendente. O fluxo também aceita disparo manual em main. A coleta não tem permissão de escrita. Após as verificações dos dados, os testes Python, a compilação e os testes de interface, outra tarefa grava somente os arquivos de dados autorizados. O Git rejeita avanços concorrentes em main. O fluxo chama `pages.yml` com a revisão gravada, pois envios feitos pelo bot não ativam automaticamente os demais fluxos. Falhas antes da publicação mantêm o site anterior. Consulte o histórico de execuções e repita a coleta após resolver o problema.
 
 A verificação diária de alterações no catálogo e no piloto continua em `refresh.yml`. As amostras fixas de pesquisa, o estudo 10.1 e os pesos dos modelos não são substituídos pela rotina semanal.
 

@@ -1,0 +1,26 @@
+name: Consultar listas de candidatos
+on:
+  workflow_dispatch:
+  push:
+    paths:
+      - src/asteria/known.py
+      - .github/workflows/candidates.yml
+permissions:
+  contents: read
+jobs:
+  run:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
+        with:
+          persist-credentials: false
+      - run: pipx install uv==0.14.0
+      - run: uv sync --frozen --python 3.13
+      - run: .venv/bin/python -m asteria.known
+      - run: .venv/bin/python -m asteria.monitor --check
+      - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        with:
+          name: candidates
+          path: web/public/research/watch/candidates.json
+          if-no-files-found: error
