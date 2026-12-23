@@ -296,7 +296,7 @@ SECTIONS = [
     (
         REVIEW,
         "QUEDAS PARA REVISAR",
-        "Repetem em dois setores, mas falharam em alguma checagem. Não envie ainda.",
+        "Falharam em alguma checagem. Não envie ainda.",
     ),
     (
         RARE,

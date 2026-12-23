@@ -23,7 +23,7 @@ from .evidence import describe, restore, sustained, verdict
 from .monitor import now, read
 from .search import phase, prepare, search
 
-PROTOCOL = "25.1"
+PROTOCOL = "25.2"
 PATH = ROOT / "watch" / "wide.json"
 LIMIT = 1000
 CONTROLS = 40
@@ -357,6 +357,12 @@ def note(item, source, checks, marked, tested=None):
         f"Ficha da estrela: https://exofop.ipac.caltech.edu/tess/target.php?id={item['tic']}",
         *(i["url"] for i in item["infos"]),
         "",
+    ]
+    if not all(ok for _, ok in checks):
+        # The texts would invite sending a signal that already failed.
+        text.append("Falhou em pelo menos uma checagem. Não envie ainda.")
+        return REVIEW, "\n".join(text)
+    text += [
         "Olhe as imagens anexas. Uma queda com fundo plano, lados parecidos e o X sobre o círculo da estrela merece ser enviada.",
         "",
         *CONTACTS,

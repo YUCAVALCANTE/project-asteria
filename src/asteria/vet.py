@@ -16,7 +16,7 @@ from pathlib import Path
 
 import numpy as np
 
-from . import pixels, sky, transit
+from . import dips, pixels, sky, transit
 from .search import prepare
 
 # Rules 24.2. Published studies use 1.5% to call a planet validated.
@@ -139,6 +139,21 @@ def attempt(job):
         return None
 
 
+def repeated(item):
+    """Other dips like a single one, in light that the pipeline had set aside."""
+    if item["level"] != "lone":
+        return []
+    event, times = item["found"]["lone"][0], []
+    for info in item["infos"]:
+        try:
+            t, y = sky.raw(info["url"].removeprefix(sky.BUCKET))
+            times += dips.echoes(t, y, event["depth"], event["hours"])
+        except (OSError, ValueError, KeyError, IndexError, TypeError):
+            continue
+    known = [e["time"] for e in item["found"]["lone"]]
+    return sorted(times) if len(times) > len(known) else []
+
+
 def examine(item, rows):
     """Pixels and transit of one star, plus the question for the odds tool."""
     if not rows:
@@ -151,6 +166,7 @@ def examine(item, rows):
     result = {
         "pixels": pixels.judge(seen, first["magnitude"]),
         "images": seen,
+        "echoes": repeated(item),
         "fit": None,
         "case": None,
     }
@@ -248,6 +264,8 @@ def checks(result, chance):
             result["pixels"]["verdict"] == "star",
         )
     ]
+    if result.get("echoes"):
+        rows.append(("Queda única também na luz bruta", False))
     if chance:
         rows.append(
             (
@@ -265,6 +283,13 @@ def facts(result, chance):
     if place["offset"] is not None:
         lines.append(
             f"Distância até a estrela: {place['offset']:.1f} ± {place['error']:.1f} segundos de arco, em {place['sectors']} setor(es). Um pixel tem 21."
+        )
+    if times := result.get("echoes"):
+        period = dips.rhythm(times)
+        lines.append(
+            f"Na luz bruta há {len(times)} quedas parecidas"
+            + (f", a cada {period:.3f} dias" if period else "")
+            + ". O sinal se repete e pode ser uma estrela dupla."
         )
     if fit:
         lines.append(

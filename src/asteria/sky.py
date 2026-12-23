@@ -93,6 +93,20 @@ def fetch(source, tic, sector, key):
     return info, (t, f, e, np.ones(len(t), dtype=bool)), extra
 
 
+# Pointing losses, safe mode and argon marks. Other flags may hide real dips.
+SERIOUS = 0b1000000010111111
+
+
+def raw(key):
+    """Light before the pipeline correction, keeping the times it may discard."""
+    with fits.open(io.BytesIO(get(BUCKET + key).content)) as hdus:
+        data = hdus[1].data
+        t = np.asarray(data["TIME"], dtype=float)
+        y = np.asarray(data["SAP_FLUX"], dtype=float)
+        good = np.isfinite(t) & np.isfinite(y) & (data["QUALITY"] & SERIOUS == 0)
+    return t[good], y[good]
+
+
 def number(value):
     try:
         value = float(value)

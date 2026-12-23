@@ -287,3 +287,11 @@ O PDF tem três páginas em inglês: medidas e checagens, curvas com o modelo, e
 O e-mail traz dois textos. O particular segue para o contato científico oficial do TESS, e o público segue para o fórum do Planet Hunters TESS, com o aviso de que publicar revela a estrela. O ExoFOP vem por último, porque exige artigo revisado por pares. Os quatro dados que ele pede, período, época, profundidade e duração, estão na primeira página. Asteria não envia nada a terceiros.
 
 O exemplo público usa um planeta confirmado e passa pelo mesmo código. Duas checagens falham nele: o planeta está na lista TOI, e o Gaia mostra uma segunda estrela a menos de um segundo de arco.
+
+### 25.2 · Lições do primeiro e-mail real
+
+A primeira rodada com e-mail trouxe quatro sinais, e a revisão reprovou todos. Um era uma estrela que pulsa, outro um salto da câmera em uma estrela muito brilhante, e dois se repetiam sem que a busca percebesse, com características de estrelas duplas. Mudamos três regras:
+
+- Uma queda única precisa ter as duas metades parecidas. A parte assimétrica pode ter até 10% da energia da queda. Em 515 quedas de planetas confirmados, 95% ficaram abaixo de 8,8%.
+- Procuramos quedas do mesmo tamanho na luz bruta, porque a marcação de qualidade da NASA pode esconder repetições verdadeiras. Se elas existem, a queda não é única, e o e-mail informa o período provável.
+- Um período longo ou uma queda única que falha em qualquer checagem chega como queda para revisar, sem destinos nem textos prontos.

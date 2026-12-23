@@ -16,6 +16,8 @@ LONE = 12
 EACH = 4
 TOGETHER = 10
 FILLED = 0.65
+# Of 515 dips of confirmed planets, 95% stay below 0.09.
+LOPSIDED = 0.1
 # A deeper dip needs an object larger than a planet for almost every star.
 DEEPEST = 0.025
 
@@ -63,6 +65,24 @@ def filled(y, i, hours, depth):
     return float(np.mean(inside < np.median(beside) - 0.4 * depth))
 
 
+def lopsided(y, i, hours):
+    """How much one half of the dip differs from the other, from 0 to 1.
+
+    A jump of the camera falls at once and climbs slowly. A transit is even.
+    """
+    half = max(2, round(1.2 * hours / 24 / STEP))
+    part = y[max(0, i - half) : i + half + 1]
+    if len(part) < 2 * half + 1:
+        return 1.0
+    odd, even = (part - part[::-1]) / 2, (part + part[::-1]) / 2
+    seen = np.isfinite(odd)
+    if seen.sum() < half:
+        return 1.0
+    even = even[seen] - np.nanmax(even[seen])
+    first, second = (odd[seen] ** 2).sum(), (even**2).sum()
+    return float(first / (first + second)) if first + second else 1.0
+
+
 def noise(values):
     seen = values[np.isfinite(values)]
     if len(seen) < 100:
@@ -100,6 +120,7 @@ def lonely(series, extra=()):
                     "uneven": round(float(slope[i] / depth[i]), 3),
                     "moved": round(float(moved), 2),
                     "filled": round(filled(y, i, hours, depth[i]), 3),
+                    "lopsided": round(lopsided(y, i, hours), 3),
                 }
             )
     best = []
@@ -121,9 +142,57 @@ def isolated(events):
         and top["uneven"] <= 0.3
         and top["moved"] < 5
         and top["filled"] >= FILLED
+        and top["lopsided"] <= LOPSIDED
         and second < 0.6 * top["snr"]
     )
     return top if clean else None
+
+
+def flat(t, y, width=1.5):
+    """Raw light on the regular grid, without variations slower than a day."""
+    t, y = grid(t, y / np.median(y))
+    half = round(width / 2 / STEP)
+    trend = np.array(
+        [
+            np.nanmedian(part)
+            if np.isfinite(part := y[max(0, i - half) : i + half + 1]).any()
+            else np.nan
+            for i in range(len(y))
+        ]
+    )
+    return t, y / trend
+
+
+def echoes(t, y, depth, hours):
+    """Dips in the raw light with the size and duration of one already found."""
+    t, y = flat(t, y)
+    values = box(y, hours)[0]
+    ratio = values / noise(values)
+    able = np.isfinite(values) & (ratio >= 8)
+    able &= (values > 0.6 * depth / 1e6) & (values < 1.6 * depth / 1e6)
+    times = []
+    for i in sorted(np.flatnonzero(able), key=lambda i: -values[i]):
+        if all(abs(t[i] - x) > hours / 12 for x in times) and (
+            filled(y, i, hours, values[i]) >= FILLED
+        ):
+            times.append(float(t[i]))
+    return sorted(times)
+
+
+def rhythm(times, slack=0.04):
+    """Longest period that explains every time. None when there is no rhythm."""
+    if len(times) < 3:
+        return None
+    gaps = np.diff(times)
+    for n in range(1, 60):
+        period = gaps.min() / n
+        if period < 1:
+            return None
+        turns = np.round((np.array(times) - times[0]) / period)
+        fitted = np.polyfit(turns, times, 1)
+        if abs(np.polyval(fitted, turns) - times).max() < slack:
+            return round(float(fitted[0]), 3)
+    return None
 
 
 def groups(items, gap=20):

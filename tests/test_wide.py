@@ -233,3 +233,32 @@ def test_monitor_signals_are_reserved():
     state["reports"][0]["added"] = []
     assert not evidence.reserve({"2": proof}, state, listed, old, "m")[2]
     assert evidence.reserve({"2": proof}, state, listed, old, "n")[2]
+
+
+def test_camera_jump_is_not_even():
+    """A pointing jump that recovers slowly passed as a single dip once."""
+    t, f, *_ = light(0)
+    ramp = np.where(abs(t - 12) < 0.25, -0.008 + 0.012 * (t - 11.75) / 0.25, 0)
+    y = dips.grid(t, f + ramp)[1]
+    i = round(12 / dips.STEP)
+    assert dips.lopsided(y, i, 6) > dips.LOPSIDED
+    planet = dips.grid(*light(0, Orbit(9, 30, 90, 12))[:2])[1]
+    assert dips.lopsided(planet, i, 3) < dips.LOPSIDED
+
+
+def test_hidden_repetition_is_found():
+    orbit = Orbit(9, 4.8, 90, 2)
+    t, f, *_ = light(0, orbit)
+    single = dips.lonely((t, f))[0]
+    times = dips.echoes(t, f * 1e4, single["depth"], single["hours"])
+    assert len(times) >= 4 and abs(dips.rhythm(times) - 4.8) < 0.02
+    assert dips.rhythm([1.0, 9.0]) is None
+
+
+@pytest.mark.parametrize("ok", [True, False])
+def test_failed_single_dip_has_no_text_to_send(ok):
+    found = wide.inspect(rows(light(0, Orbit(9, 30, 90, 12))), model())
+    infos = [r[0] for r in rows(light(0))]
+    item = {"tic": 7, "level": "lone", "magnitude": 11, "found": found, "infos": infos}
+    level, text = wide.note(item, "short", [("Pixels examinados", ok)], False)
+    assert (level == alerts.RARE) is ok and ("dlatham" in text) is ok

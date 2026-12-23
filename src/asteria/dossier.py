@@ -29,6 +29,7 @@ CHECKS = (
     ("Duração menor", "Duration shorter than the 6-hour limit of the search"),
     ("Nota da IA", "Classifier score in the range of confirmed planets"),
     ("Nos pixels", "Difference-image centroid on the target star"),
+    ("Queda única também", "Single dip in the uncorrected light as well"),
     ("Pixels examinados", "Pixels examined"),
     ("Chance de falso positivo", "TRICERATOPS false positive probability below 50%"),
 )
