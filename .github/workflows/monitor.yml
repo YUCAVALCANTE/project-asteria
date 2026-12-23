@@ -11,25 +11,33 @@ concurrency:
   group: asteria-refresh
   cancel-in-progress: false
 jobs:
+  # Sempre roda até o fim: um job ignorado aqui faria o GitHub ignorar também a publicação.
   check:
-    if: github.ref == 'refs/heads/main' && github.event.schedule == '41 10 * * 0,2-6'
+    if: github.ref == 'refs/heads/main'
     runs-on: ubuntu-24.04
     timeout-minutes: 10
+    env:
+      DAILY: ${{ github.event.schedule == '41 10 * * 0,2-6' }}
     outputs:
-      changed: ${{ steps.sectors.outputs.changed }}
+      changed: ${{ steps.full.outputs.changed || steps.sectors.outputs.changed }}
     steps:
-      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
+      - id: full
+        if: env.DAILY != 'true'
+        run: echo "changed=true" >> "$GITHUB_OUTPUT"
+      - if: env.DAILY == 'true'
+        uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
         with:
           persist-credentials: false
-      - run: pipx install uv==0.14.0
-      - run: uv sync --frozen --python 3.13
+      - if: env.DAILY == 'true'
+        run: pipx install uv==0.14.0
+      - if: env.DAILY == 'true'
+        run: uv sync --frozen --python 3.13
       - id: sectors
+        if: env.DAILY == 'true'
         run: .venv/bin/python -m asteria.monitor --check
   collect:
     needs: check
-    if: >-
-      !cancelled() && github.ref == 'refs/heads/main' &&
-      (needs.check.result == 'skipped' || needs.check.outputs.changed == 'true')
+    if: needs.check.outputs.changed == 'true'
     runs-on: ubuntu-24.04
     timeout-minutes: 60
     steps:
