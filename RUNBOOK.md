@@ -168,3 +168,7 @@ O fluxo `wide.yml` roda todo dia às 3h07 UTC e aceita disparo manual em main. E
 A ação local `.github/actions/odds` prepara os desenhos e o TRICERATOPS em um ambiente separado. Se a instalação falhar, a rodada mostra um aviso e segue sem a chance de falso positivo. O programa consulta o catálogo do TESS no MAST e o modelo TRILEGAL em Pádua. Cada estrela tem no máximo 15 minutos.
 
 Para atualizar as versões, gere de novo a lista com `uv pip compile --python-version 3.12 --python-platform x86_64-manylinux_2_28 --generate-hashes` e rode `python -m asteria.trials` antes de publicar. O teste mensal grava `trials.json`, que contém apenas nomes da lista pública TOI.
+
+## Dossiê da etapa 25
+
+O arquivo `TIC-…-dossier.pdf` só existe em `ASTERIA_PRIVATE` e no e-mail. Não o anexe a uma issue nem ao repositório. Para mudar o formato, edite `src/asteria/dossier.py`, rode os testes e refaça o exemplo com `python -m asteria.dossier`. Uma checagem nova precisa da tradução na lista `CHECKS`.

@@ -112,7 +112,118 @@ def fit(folded, period, depth, mass, radius, teff, seed=24):
         "ratio": round(float(np.median(chain[:, 0])), 4),
         "grazing": round(float(np.mean(chain[:, 0] + chain[:, 1] > 1)), 2),
         "chi": round(float(2 * best.cost / max(1, len(t) - 3)), 2),
+        # The best curve itself: size, path, orbit and center.
+        "best": [
+            float(v) for v in (best.x[0], best.x[1], np.exp(best.x[2]), best.x[3])
+        ],
         "heat": round(float((teff or 5700) / np.sqrt(2 * np.exp(best.x[2]))))
         if teff
         else None,
+    }
+
+
+def middles(t, y, period, epoch, duration, model, u, exposure):
+    """Center of every passage, by sliding the fitted curve over the data."""
+    k, b, axis, offset = model
+    grid = np.linspace(-0.35, 0.35, 71) * duration
+    result = []
+    for n in range(
+        int(np.ceil((t[0] - epoch) / period)), int((t[-1] - epoch) // period) + 1
+    ):
+        expected = epoch + n * period + offset
+        near = abs(t - expected) < 1.5 * duration
+        x, light = t[near] - expected, y[near]
+        # Both sides and the bottom must be there, or the center is not measured.
+        need = 0.6 * duration / exposure
+        if min((x < 0).sum(), (x > 0).sum()) < 1.5 * need or (
+            (abs(x) < duration / 2).sum() < need
+        ):
+            continue
+        quiet = abs(x) > 0.75 * duration
+        level = np.median(light[quiet])
+        noise = 1.4826 * np.median(abs(light[quiet] - level)) / level
+        cost = np.array(
+            [
+                (
+                    (
+                        (light / level - curve(x, period, k, b, axis, s, u, exposure))
+                        / noise
+                    )
+                    ** 2
+                ).sum()
+                for s in grid
+            ]
+        )
+        i = int(np.argmin(cost))
+        if not 0 < i < len(grid) - 1:
+            continue
+        # A wide parabola, because close steps follow the noise.
+        part = slice(max(0, i - 8), i + 9)
+        c = np.polyfit(grid[part], cost[part], 2)
+        if c[0] <= 0:
+            continue
+        result.append((n, expected - c[1] / (2 * c[0]), 1 / np.sqrt(c[0])))
+    return result
+
+
+def line(points):
+    """Period and first epoch from the centers, with errors never below formal."""
+    n, times, errors = np.array(points).T
+    place = np.average(n, weights=errors**-2)
+    matrix = np.c_[np.ones(len(n)), n - place] / errors[:, None]
+    covariance = np.linalg.inv(matrix.T @ matrix)
+    epoch, period = covariance @ matrix.T @ (times / errors)
+    rest = times - epoch - period * (n - place)
+    chi = ((rest / errors) ** 2).sum() / max(1, len(n) - 2)
+    covariance *= max(1, chi)
+    return period, np.sqrt(covariance[1, 1]), epoch, np.sqrt(covariance[0, 0]), place
+
+
+def ephemeris(parts, model, teff):
+    """Period and epoch with errors. Distant sectors join only if the number of
+    orbits between them leaves no doubt."""
+    u = darkening(teff)
+    found = {}
+    for sector, (t, y, signal, exposure) in parts.items():
+        points = middles(
+            t,
+            y,
+            signal["period"],
+            signal["epoch"],
+            signal["duration"],
+            model,
+            u,
+            exposure,
+        )
+        if len(points) >= 2 and points[-1][0] > points[0][0]:
+            found[sector] = points
+    if not found:
+        return None
+    start = max(found, key=lambda s: len(found[s]))
+    points, joined = found[start], [start]
+    for sector in sorted(found, key=lambda s: abs(s - start)):
+        if sector in joined:
+            continue
+        period, error, epoch, spread, place = line(points)
+        cycles = [(time - epoch) / period for _, time, _ in found[sector]]
+        doubt = max(abs(c) for c in cycles) * error / period + spread / period
+        whole = [round(c + place) for c in cycles]
+        if 3 * doubt > 0.25 or any(
+            abs(c + place - w) * period > 5 * np.hypot(e, doubt * period)
+            for c, w, (_, _, e) in zip(cycles, whole, found[sector], strict=True)
+        ):
+            continue
+        points = points + [
+            (w, time, e) for w, (_, time, e) in zip(whole, found[sector], strict=True)
+        ]
+        joined.append(sector)
+    period, error, epoch, spread, place = line(points)
+    whole = round(place)
+    return {
+        "period": float(period),
+        "periodError": float(error),
+        "epoch": float(epoch + (whole - place) * period),
+        "epochError": float(np.hypot(spread, (whole - place) * error)),
+        "passages": len(points),
+        "sectors": sorted(joined),
     }

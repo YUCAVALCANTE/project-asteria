@@ -1,3 +1,4 @@
+import base64
 import json
 import sys
 
@@ -5,7 +6,7 @@ import numpy as np
 import pytest
 from astropy.wcs import WCS
 
-from asteria import odds, pixels, transit, vet
+from asteria import dossier, odds, pixels, transit, vet
 
 STEP = 200 / 86400
 PIXEL = pixels.ARCSEC / 3600
@@ -108,10 +109,75 @@ def test_messages_state_what_was_measured():
     result = {"pixels": place, "fit": fit, "images": []}
     text = "\n".join(vet.facts(result, chance))
     assert "2,0% no total e menos de 0,1%" in text and "raspa" in text
-    assert "FPP = 0.02" in "\n".join(vet.english(result, chance))
+    assert "FPP = 0.020" in "\n".join(vet.english(result, chance))
     assert all(ok for _, ok in vet.checks(result, chance))
     assert "não foi possível" in "\n".join(vet.facts(result, None))
 
 
 def test_missing_curves_do_not_stop_the_run():
     assert vet.attempt(({"level": "review"}, (list,))) is None
+
+
+def noisy(period, start, epoch, seed):
+    t = np.arange(start, start + 26, 120 / 86400)
+    truth = (period, 0.08, 0.3, transit.scale(period, 1, 1), 0)
+    x = (t - epoch + period / 2) % period - period / 2
+    y = transit.curve(x, *truth, transit.darkening(5700), 120 / 86400)
+    return t, y + np.random.default_rng(seed).normal(size=len(t)) * 1.5e-3
+
+
+def test_distant_sectors_refine_the_period():
+    period, epoch, parts = 4.2071, 2.3, {}
+    for sector, start in ((1, 0), (3, 54), (40, 1070)):
+        t, y = noisy(period, start, epoch, sector)
+        first = epoch + np.ceil((start - epoch) / period) * period
+        # Each sector alone gives a period with a much larger error.
+        guess = {"period": period * 1.0003, "epoch": first + 0.003, "duration": 0.13}
+        parts[sector] = (t, y, guess, 120 / 86400)
+    model = [0.08, 0.3, transit.scale(period, 1, 1), 0]
+    found = transit.ephemeris(parts, model, 5700)
+    assert found["sectors"] == [1, 3, 40]
+    assert abs(found["period"] - period) < 4 * found["periodError"] < 1e-4
+    turns = (found["epoch"] - epoch) / period
+    assert abs(turns - round(turns)) * period < 5 * found["epochError"]
+
+
+def test_every_check_has_an_english_name():
+    names = [n for n, _ in vet.checks({"pixels": {"verdict": "star"}}, {"fpp": 0.1})]
+    names += ["Tamanho compatível com um planeta", "Pixels examinados"]
+    names += ["Queda em pelo menos 80% das passagens medidas (17 de 17)"]
+    names += ["Sem queda relevante a meia órbita, que sugeriria estrela dupla"]
+    names += [
+        "Profundidade de até 2,5%",
+        "Nota da IA na faixa dos planetas confirmados",
+    ]
+    names += ["Duração menor que o limite de 6 horas da busca"]
+    names += ["Estrela fora das listas de candidatos TOI e CTOI"]
+    names += ["Uma única fonte Gaia no lugar, sem órbita dupla registrada"]
+    assert all(dossier.translate(n) != n for n in names)
+
+
+@pytest.mark.parametrize("level", ["strong", "slow", "lone"])
+def test_dossier_for_every_kind_of_signal(monkeypatch, level):
+    pytest.importorskip("matplotlib")
+    from test_wide import light, model, rows
+
+    from asteria import wide
+    from asteria.physics import Orbit
+
+    orbit = Orbit(9, {"strong": 4.2, "slow": 17.3, "lone": 30}[level], 90, 4)
+    curves = rows(light(0, orbit), light(27, orbit, seed=1))
+    for info, *_ in curves:
+        info |= {"teff": 5700.0, "logg": 4.44}
+    item = {"tic": 7, "level": level, "found": wide.inspect(curves, model())}
+    item["infos"] = [r[0] for r in curves]
+    monkeypatch.setattr(pixels, "cube", lambda _: camera(0))
+    result = vet.examine(item, curves)
+    checks = wide.gates(item, {"close": ["1"], "orbits": []}, result)
+    file, found = dossier.attach(item, curves, result, {"fpp": 0.1, "nfpp": 0}, checks)
+    assert file["filename"] == "TIC-7-dossier.pdf"
+    assert base64.b64decode(file["content"]).startswith(b"%PDF")
+    if level == "lone":
+        assert found is None
+    else:
+        assert abs(found["period"] - orbit.period) < 0.01

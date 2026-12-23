@@ -526,6 +526,21 @@ const steps = [
     "vet.py pixels.py transit.py odds.py trials.py Pixels.tsx",
   ],
   [
+    t("Montar o dossiê", "Build the dossier"),
+    t("O que um especialista precisa ver?", "What does an expert need to see?"),
+    t(
+      "Medimos o centro de cada queda e calculamos o período com a sua margem de erro, unindo setores distantes quando não há dúvida na contagem das voltas. Depois montamos um PDF com medidas, curvas, pixels, checagens e limites.",
+      "We measure the center of each dip and calculate the period with its margin of error, joining distant sectors when the count of orbits leaves no doubt. Then we build a PDF with measurements, curves, pixels, checks and limits.",
+    ),
+    t(
+      "O dossiê de um sinal inédito segue só no e-mail privado, com um texto para cada destino. O envio aos especialistas depende da revisão de uma pessoa.",
+      "The dossier of an unlisted signal goes only in the private e-mail, with a text for each recipient. Sending it to the experts depends on a person's review.",
+    ),
+    t("A cada sinal · protocolo 25.1", "For each signal · protocol 25.1"),
+    "dossie",
+    "dossier.py transit.py alerts.py vet.py Submission.tsx",
+  ],
+  [
     t("Atualizar o site", "Update the site"),
     t("O que roda sozinho?", "What runs on its own?"),
     t(

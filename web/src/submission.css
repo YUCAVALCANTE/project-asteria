@@ -1,0 +1,48 @@
+.dsPages {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 24px;
+  margin: 26px 0;
+}
+.dsPages figure {
+  margin: 0;
+}
+.dsPages img {
+  display: block;
+  width: 100%;
+  height: auto;
+  border: 1px solid var(--edge);
+}
+.dsPages figcaption {
+  font-size: 14px;
+  padding-top: 8px;
+}
+.dsPath {
+  list-style: none;
+  counter-reset: step;
+  margin: 24px 0 0;
+  padding: 0;
+  border-top: 1px solid var(--ink);
+}
+.dsPath li {
+  counter-increment: step;
+  display: grid;
+  grid-template-columns: 2em minmax(0, 14em) minmax(0, 1fr);
+  gap: 8px 16px;
+  padding: 16px 0;
+  border-bottom: 1px solid var(--edge);
+}
+.dsPath li::before {
+  content: counter(step);
+}
+@media (max-width: 700px) {
+  .dsPages {
+    grid-template-columns: 1fr;
+  }
+  .dsPath li {
+    grid-template-columns: 2em 1fr;
+  }
+  .dsPath span {
+    grid-column: 2;
+  }
+}

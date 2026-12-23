@@ -51,6 +51,9 @@ def test_transit():
         "checks": [gate],
         "vet": {"checks": [["Pixels", True]], "facts": ["Pixels"], "english": ["FPP"]},
     }
+    proof["vet"]["dossier"] = {"filename": "x.pdf", "content": ""}
+    proof["vet"]["ephemeris"] = {"period": 3.0001234, "periodError": 0.0000021}
+    proof["vet"]["ephemeris"] |= {"epoch": 1.5, "epochError": 0.0004}
     gaia = {"raw": "raw", "close": [{}], "orbits": [], "position": [10.5, -20.25]}
     clear = {"42": []}
 
@@ -65,6 +68,10 @@ def test_transit():
     assert body.startswith("SINAL FORTE") and "not a confirmed planet" in body
     assert "2457001.50000" in body and "PARA QUEM ENVIAR" in body
     assert "TIC 42" in alerts.headline(strong)
+    # The refined orbit goes to both texts, and the public one has a warning.
+    assert body.count("3.0001234 ± 0.0000021 days") == 2
+    assert "Dear Dr. Latham" in body and "@researchers" in body
+    assert "qualquer pessoa passa a ver" in body and "Anexe o dossiê" in body
 
     # Unchecked lists, or any failed gate, never produce a strong signal.
     listing = {"name": "TOI-1", "period": 7.7, "disposition": "PC"}

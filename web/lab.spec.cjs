@@ -909,6 +909,25 @@ for (const width of [1366, 390]) {
     await s.getByText("Código da etapa 24").click();
     await expect(page.locator("pre code")).toContainText("Try to knock");
   });
+  test("Dossiê de exemplo " + width, async ({ page }) => {
+    await page.setViewportSize({ width, height: 880 });
+    await page.goto("http://127.0.0.1:8765/#dossie");
+    const s = page.locator("#dossie");
+    await expect(s.locator("h2")).toBeInViewport({ timeout: 15000 });
+    for (const image of await s.locator("img").all()) {
+      await image.scrollIntoViewIfNeeded();
+      await expect(image).toHaveJSProperty("naturalWidth", 909);
+    }
+    const href = await s.getByText("Abrir o dossiê").getAttribute("href");
+    const pdf = await page.request.get("http://127.0.0.1:8765/" + href);
+    expect((await pdf.body()).subarray(0, 4).toString()).toBe("%PDF");
+    await s.screenshot({ path: "test-results/dossier" + width + ".png" });
+    expect(
+      await page.evaluate(() => document.documentElement.scrollWidth),
+    ).toBe(width);
+    await s.getByText("Código da etapa 25").click();
+    await expect(page.locator("pre code")).toContainText("One PDF in English");
+  });
   test("Busca ampla " + width, async ({ page }) => {
     const file = "public/research/watch/wide.json";
     const report = JSON.parse(require("fs").readFileSync(file, "utf8"));

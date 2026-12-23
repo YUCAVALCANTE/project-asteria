@@ -1,5 +1,6 @@
 """Compare two published TESS snapshots. Never print mail or provider responses."""
 
+import base64
 import hashlib
 import json
 import math
@@ -12,6 +13,7 @@ from pathlib import Path
 
 SITE = "https://yucavalcante.com/project-asteria/"
 WATCH = "research/watch/"
+EXAMPLE = Path("web/public/" + WATCH + "dossier-example.pdf")
 STRONG = "SINAL FORTE · "
 REVIEW = "Queda para revisar · "
 RARE = "Trânsito raro · "
@@ -20,11 +22,11 @@ FACTORS = (1, 2, 3, 4, 1 / 2, 1 / 3, 1 / 4)
 
 CONTACTS = (
     "PARA QUEM ENVIAR",
-    "1. Fórum do Planet Hunters TESS. Aceita sinais de voluntários. Marque @researchers.",
+    "1. David Latham, diretor de ciência do TESS: dlatham [at] cfa.harvard.edu",
+    "É o contato oficial para dúvidas científicas, e a conversa é particular: https://tess.mit.edu/contact/",
+    "2. Fórum do Planet Hunters TESS. Aceita sinais de voluntários, mas é público. Marque @researchers.",
     "https://www.zooniverse.org/projects/nora-dot-eisner/planet-hunters-tess/talk",
-    "2. David Latham, diretor de ciência do TESS: dlatham [at] cfa.harvard.edu",
-    "Contato oficial para dúvidas científicas: https://tess.mit.edu/contact/",
-    "3. ExoFOP, o registro oficial. Hoje exige artigo revisado por pares.",
+    "3. ExoFOP, o registro oficial. Exige artigo publicado em revista revisada por pares, então fica para o fim.",
     "https://exofop.ipac.caltech.edu/tess/help.php",
 )
 
@@ -83,16 +85,83 @@ def related(period, listed):
     )
 
 
+def orbit(found):
+    """Period and epoch, each with the error of the refined measurement."""
+
+    def show(value, error):
+        places = min(8, max(1, 1 - math.floor(math.log10(error)))) if error > 0 else 5
+        return f"{value:.{places}f} ± {error:.{places}f}"
+
+    return (
+        show(found["period"], found["periodError"]),
+        show(2457000 + found["epoch"], found["epochError"]),
+    )
+
+
+def letters(tic, subject, finding, measures, tests, attached):
+    """Two texts in English: a private letter and a public post."""
+    page = f"https://exofop.ipac.caltech.edu/tess/target.php?id={tic}"
+    caution = "This is a candidate signal, not a confirmed planet."
+    return [
+        "TEXTOS PRONTOS (em inglês, revise antes de enviar)",
+        "",
+        "A. E-mail particular, para David Latham",
+        *(["Anexe o dossiê em PDF."] if attached else []),
+        "",
+        f"Subject: {subject}",
+        "",
+        "Dear Dr. Latham,",
+        "",
+        (
+            f"I run Asteria, an open-source search of public TESS light curves. On TIC {tic} it found {finding}, "
+            "which I could not find in the TOI or CTOI lists. I would appreciate your opinion on whether it deserves follow-up."
+        ),
+        "",
+        *measures,
+        "",
+        *tests,
+        caution,
+        "",
+        *(
+            [
+                "The attached dossier has the light curves, the tests and the limitations."
+            ]
+            if attached
+            else []
+        ),
+        f"Method: {SITE}",
+        "",
+        "Best regards,",
+        "[seu nome]",
+        "",
+        "B. Mensagem pública, para o fórum do Planet Hunters TESS",
+        "Atenção: ao publicar, qualquer pessoa passa a ver qual é a estrela.",
+        "",
+        (
+            f"@researchers My open-source search of public TESS light curves (Asteria, {SITE}) found {finding} "
+            f"on TIC {tic}. I could not find it in the TOI or CTOI lists. Could you take a look?"
+        ),
+        "",
+        *measures,
+        "",
+        *tests,
+        caution,
+        page,
+    ]
+
+
 def package(info, peak, depth, other, gaia, checks, uid=None, vet=None):
     """Everything needed to review a signal and tell someone else about it."""
     page = f"#investigacao/{uid}" if uid else ""
     tic = info["tic"]
     strong = all(ok for _, ok in checks)
     ra, dec = gaia["position"]
-    epoch = 2457000 + peak["epoch"]
+    period, epoch = f"{peak['period']:.6f}", f"{2457000 + peak['epoch']:.5f}"
+    if vet and vet.get("ephemeris"):
+        period, epoch = orbit(vet["ephemeris"])
     lines = [
-        f"Período {peak['period']:.6f} dias · S{info['sector']} e S{other['sector']}",
-        f"Primeiro trânsito (BJD, TDB) {epoch:.5f}",
+        f"Período {period} dias · S{info['sector']} e S{other['sector']}",
+        f"Trânsito de referência (BJD, TDB) {epoch}",
         f"Duração {peak['duration'] * 24:.1f} h · profundidade {depth:.0f} ppm · sinal/ruído {peak['snr']:.1f}",
         f"Raio pela profundidade: {math.sqrt(depth / 1e6):.3f} do raio da estrela, sem corrigir luz de vizinhas",
         f"Posição (graus): RA {ra:.6f} · Dec {dec:.6f}",
@@ -116,43 +185,38 @@ def package(info, peak, depth, other, gaia, checks, uid=None, vet=None):
             "ANTES DE ENVIAR, confira",
             "1. Na imagem dos pixels, se o X da queda cai sobre o círculo da estrela.",
             "2. Na ficha da estrela, se alguém registrou o sinal depois da última coleta.",
-            f"3. {'No dossiê' if uid else 'Na imagem anexa'}, se as quedas têm o mesmo formato.",
+            "3. No PDF anexo, se as quedas têm o mesmo formato e se as ímpares e pares são iguais.",
             "",
             *CONTACTS,
             "",
-            "TEXTO PRONTO (em inglês, revise antes de enviar)",
-            f"Subject: Possible transit signal on TIC {tic}, not listed as a TOI or CTOI",
-            "",
-            "Hello,",
-            "",
-            (
-                f"I run Asteria, an open-source search of public TESS light curves. It found a repeating dip on TIC {tic} "
-                f"that I could not find in the TOI or CTOI lists. I would appreciate your opinion on whether it deserves follow-up."
+            *letters(
+                tic,
+                f"Possible transit signal on TIC {tic}, not listed as a TOI or CTOI",
+                "a repeating dip",
+                [
+                    f"Period: {period} days",
+                    f"Transit epoch: {epoch} BJD (TDB)",
+                    f"Duration: {peak['duration'] * 24:.1f} hours",
+                    f"Depth: {depth:.0f} ppm",
+                    f"Sectors: {info['sector']} and {other['sector']} ({info.get('cadence') or 'SPOC, 2-minute cadence'})",
+                    f"Coordinates: RA {ra:.6f}, Dec {dec:.6f} (deg)",
+                ],
+                [
+                    (
+                        "Automated checks passed: independent detections in two sectors with the same period and similar depth, "
+                        "no alternating depths, no significant dip at half phase, and a single Gaia DR3 source within 1 arcsec "
+                        "without a listed binary orbit."
+                    ),
+                    *(
+                        vet["english"]
+                        if vet
+                        else [
+                            "Not done yet: pixel analysis and a false positive probability."
+                        ]
+                    ),
+                ],
+                bool(vet and vet.get("dossier")),
             ),
-            "",
-            f"Period: {peak['period']:.6f} days",
-            f"Transit epoch: {epoch:.5f} BJD (TDB)",
-            f"Duration: {peak['duration'] * 24:.1f} hours",
-            f"Depth: {depth:.0f} ppm",
-            f"Sectors: {info['sector']} and {other['sector']} ({info.get('cadence') or 'SPOC, 2-minute cadence'})",
-            f"Coordinates: RA {ra:.6f}, Dec {dec:.6f} (deg)",
-            "",
-            (
-                "Automated checks passed: independent detections in two sectors with the same period and similar depth, "
-                "no alternating depths, no significant dip at half phase, and a single Gaia DR3 source within 1 arcsec "
-                "without a listed binary orbit."
-            ),
-            *(
-                vet["english"]
-                if vet
-                else ["Not done yet: pixel analysis and a false positive probability."]
-            ),
-            "This is a candidate signal, not a confirmed planet.",
-            "",
-            f"Data and method: {SITE}{page}",
-            "",
-            "Best regards,",
-            "[seu nome]",
         ]
     )
 
@@ -328,12 +392,16 @@ def private(folder):
             if k.startswith((STRONG, REVIEW))
         }
         found |= extra
-        files = files + [
-            {"filename": f"TIC-{tic}-pixels.png", "content": proof["vet"]["image"]}
-            for tic, proof in saved.items()
-            if (proof.get("vet") or {}).get("image")
-            and any(k.endswith(f"TIC {tic}") for k in extra)
-        ]
+        for tic, proof in saved.items():
+            vet = proof.get("vet") or {}
+            if not any(k.endswith(f"TIC {tic}") for k in extra):
+                continue
+            if vet.get("dossier"):
+                files.append(vet["dossier"])
+            if vet.get("image"):
+                files.append(
+                    {"filename": f"TIC-{tic}-pixels.png", "content": vet["image"]}
+                )
     if not found:
         print("Nenhum sinal reservado.")
         return
@@ -359,8 +427,14 @@ def main(mode, folder=None):
         return
     if mode == "test":
         send(
-            f"Teste de entrega do Asteria. Execução {os.environ['GITHUB_RUN_ID']}. Nenhum sinal científico é anunciado neste teste.",
+            f"Teste de entrega do Asteria. Execução {os.environ['GITHUB_RUN_ID']}. O PDF anexo mostra o formato do dossiê com um planeta já conhecido. Nenhum sinal científico é anunciado neste teste.",
             "Teste de entrega",
+            [
+                {
+                    "filename": "exemplo-de-dossie.pdf",
+                    "content": base64.b64encode(EXAMPLE.read_bytes()).decode(),
+                }
+            ],
         )
     else:
         current, previous = snapshot(), snapshot(True)

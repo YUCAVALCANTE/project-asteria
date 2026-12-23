@@ -278,10 +278,15 @@ def run(out, state):
     if fresh and (folder := os.getenv("ASTERIA_PRIVATE")):
         from .vet import recheck
 
+        names = read(listed)["targets"] if listed.exists() else {}
         rows = {i["row"]["id"]: i["row"]["info"] for i in state["records"]}
         fresh = {
             t: p
-            | {"vet": recheck(t, stars[int(t)], p, [rows[p["id"]], rows[p["other"]]])}
+            | {
+                "vet": recheck(
+                    t, stars[int(t)], p, [rows[p["id"]], rows[p["other"]]], names.get(t)
+                )
+            }
             for t, p in fresh.items()
         }
         write(Path(folder) / "evidence.json", fresh)

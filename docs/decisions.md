@@ -275,3 +275,15 @@ A chance de falso positivo vem do TRICERATOPS 1.1.0, com 200 mil sorteios por ce
 Uma chance de 50% ou mais impede o sinal forte. O limite de 1,5%, usado em estudos para validar um planeta, aparece no e-mail apenas como referência, pois muitos planetas confirmados não o alcançam com estes dados. Se o cálculo falhar, o sinal ainda pode ser forte e a mensagem informa a ausência.
 
 As mesmas provas valem para os sinais reservados do monitor semanal. O TRICERATOPS envia a posição da estrela aos serviços públicos do MAST e do TRILEGAL. Nenhum nome entra nos logs, no repositório ou nos artefatos.
+
+## 25 · Dossiê do candidato
+
+### 25.1 · Medida do período e conteúdo
+
+O centro de cada passagem vem do trânsito ajustado, deslocado até o menor resíduo. Uma reta entre o número da volta e o horário dá o período e a época, com erros que nunca ficam abaixo da dispersão observada. Setores distantes só entram quando a incerteza acumulada, multiplicada por três, fica abaixo de um quarto de volta e os horários concordam. Em 25 curvas simuladas, os desvios foram compatíveis com os erros informados. No TOI-2384.01, o resultado foi 2,1357030 ± 0,0000005 dias, para 2,1357026 ± 0,0000009 publicados.
+
+O PDF tem três páginas em inglês: medidas e checagens, curvas com o modelo, e pixels com limites e arquivos. Se a montagem falhar, o e-mail segue sem ele. Uma queda única não tem período nem ajuste, e o dossiê informa isso.
+
+O e-mail traz dois textos. O particular segue para o contato científico oficial do TESS, e o público segue para o fórum do Planet Hunters TESS, com o aviso de que publicar revela a estrela. O ExoFOP vem por último, porque exige artigo revisado por pares. Os quatro dados que ele pede, período, época, profundidade e duração, estão na primeira página. Asteria não envia nada a terceiros.
+
+O exemplo público usa um planeta confirmado e passa pelo mesmo código. Duas checagens falham nele: o planeta está na lista TOI, e o Gaia mostra uma segunda estrela a menos de um segundo de arco.

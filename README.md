@@ -182,6 +182,12 @@ A [checagem nos pixels](https://yucavalcante.com/project-asteria/#pixels) compar
 
 O TRICERATOPS pede bibliotecas antigas e roda em um ambiente próprio de Python 3.12, com `.github/odds.txt`. Aponte `ASTERIA_ODDS` para o Python desse ambiente. Sem ele, a busca continua e a mensagem avisa que a chance não foi calculada. Para medir as checagens em candidatos já classificados, execute `python -m asteria.trials`. O método está em [decisões](docs/decisions.md) e no [código da etapa](https://yucavalcante.com/project-asteria/?codigo=24).
 
+## Etapa 25 · Dossiê do candidato
+
+Cada sinal enviado no e-mail privado leva um [dossiê em PDF](https://yucavalcante.com/project-asteria/#dossie), em inglês, com medidas, curvas, pixels, checagens e limites. O e-mail também traz um texto particular para a equipe do TESS e outro para o fórum público do Planet Hunters TESS. Nenhum envio a terceiros é automático.
+
+O site mostra um exemplo com um planeta conhecido. Para refazê-lo, instale `.github/plots.txt`, defina `ASTERIA_ODDS` e execute `python -m asteria.dossier`. O método está em [decisões](docs/decisions.md) e no [código da etapa](https://yucavalcante.com/project-asteria/?codigo=25).
+
 ## Licença
 
 O código está sob a [licença Apache 2.0](LICENSE). Os dados da NASA, do MAST, do Gaia e das demais fontes seguem os termos e créditos de cada arquivo, descritos em [Dados e créditos](DATA_SOURCES.md).

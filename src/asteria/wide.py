@@ -16,14 +16,14 @@ from pathlib import Path
 
 import numpy as np
 
-from . import dips, sky, vet
-from .alerts import CONTACTS, RARE, REVIEW, SITE, STRONG, package
+from . import dips, dossier, sky, vet
+from .alerts import CONTACTS, RARE, REVIEW, STRONG, letters, orbit, package
 from .batch import ROOT, write
 from .evidence import describe, restore, sustained, verdict
 from .monitor import now, read
 from .search import phase, prepare, search
 
-PROTOCOL = "24.1"
+PROTOCOL = "25.1"
 PATH = ROOT / "watch" / "wide.json"
 LIMIT = 1000
 CONTROLS = 40
@@ -257,7 +257,35 @@ def flagged(source, tic, files):
     return False
 
 
-def note(item, source, nearby, marked, tested=None):
+def refined(row, tested):
+    """Period with its error when the passages allowed a second measurement."""
+    found = tested and tested.get("ephemeris")
+    return orbit(found)[0] if found else row["period"]
+
+
+def gates(item, nearby, result, listed=False):
+    """Checks before the pixels, in the order of the message."""
+    found, radius = item["found"], item["infos"][0]["radius"]
+    alone = nearby is not None and len(nearby["close"]) == 1 and not nearby["orbits"]
+    rows = [
+        ("Estrela fora das listas de candidatos TOI e CTOI", not listed),
+        ("Uma única fonte Gaia no lugar, sem órbita dupla registrada", alone),
+    ]
+    if item["level"] in ("strong", "review"):
+        proof, fitted = found["verdict"], result and result["fit"]
+        rows += [
+            (
+                "Tamanho compatível com um planeta",
+                radius is not None
+                and planetary(proof["depth"], radius)
+                and (not fitted or fitted["radius"] <= GIANT),
+            ),
+            *proof["checks"],
+        ]
+    return rows
+
+
+def note(item, source, checks, marked, tested=None):
     """Text of the private message for one star."""
     found, infos = item["found"], {i["sector"]: i for i in item["infos"]}
     first = item["infos"][0]
@@ -268,7 +296,6 @@ def note(item, source, nearby, marked, tested=None):
         else (found["slow"] or found["lone"][0])["depth"]
     )
     planet = size(depth, radius)
-    fitted = tested and tested["fit"]
     seen = {
         True: "O sistema da NASA já marcou algum sinal nesta estrela. Compare o período antes de enviar.",
         False: "O sistema da NASA não marcou nenhum sinal nesta estrela nos setores usados.",
@@ -282,21 +309,10 @@ def note(item, source, nearby, marked, tested=None):
         seen,
         "",
     ]
-    alone = nearby is not None and len(nearby["close"]) == 1 and not nearby["orbits"]
     if item["level"] in ("strong", "review"):
         proof = found["verdict"]
         peak = next(i for i in found["items"] if i["id"] == proof["id"])["peaks"][0]
         info, other = infos[int(proof["id"])], infos[int(proof["other"])]
-        checks = [
-            ("Estrela fora das listas de candidatos TOI e CTOI", True),
-            ("Uma única fonte Gaia no lugar, sem órbita dupla registrada", alone),
-            (
-                "Tamanho compatível com um planeta",
-                planet is not None and (not fitted or fitted["radius"] <= GIANT),
-            ),
-            *proof["checks"],
-            *(tested["checks"] if tested else [("Pixels examinados", False)]),
-        ]
         level = STRONG if all(ok for _, ok in checks) else REVIEW
         text = package(
             info | {"cadence": CADENCE[source]},
@@ -311,11 +327,11 @@ def note(item, source, nearby, marked, tested=None):
     if item["level"] == "slow":
         row = found["slow"]
         lines = [
-            f"Período {row['period']} dias, com {len(row['times'])} quedas em setores vizinhos",
+            f"Período {refined(row, tested)} dias, com {len(row['times'])} quedas em setores vizinhos",
             "Horários (BJD, TDB): "
             + ", ".join(f"{2457000 + t:.4f}" for t in row["times"]),
         ]
-        english = f"a dip that repeats every {row['period']} days ({len(row['times'])} events)"
+        english = f"a dip that repeats every {refined(row, tested)} days ({len(row['times'])} events)"
     else:
         rows = found["lone"]
         lines = [
@@ -334,8 +350,7 @@ def note(item, source, nearby, marked, tested=None):
         *lines,
         f"Duração {row['hours']} h · profundidade {depth:.0f} ppm · sinal/ruído {row['snr']:.1f}",
         f"Posição (graus): RA {ra:.6f} · Dec {dec:.6f}",
-        f"[{'ok' if alone else 'falta'}] Uma única fonte Gaia no lugar, sem órbita dupla registrada",
-        "[ok] Estrela fora das listas de candidatos TOI e CTOI",
+        *(f"[{'ok' if ok else 'falta'}] {name}" for name, ok in checks),
         "",
         *([*tested["facts"], ""] if tested else ["Pixels não examinados.", ""]),
         "Links",
@@ -346,16 +361,23 @@ def note(item, source, nearby, marked, tested=None):
         "",
         *CONTACTS,
         "",
-        "TEXTO PRONTO (em inglês, revise antes de enviar)",
-        f"Subject: Possible long-period transit on TIC {item['tic']}",
-        "",
-        (
-            f"Hello, I run Asteria ({SITE}), an open-source search of public TESS light curves. "
-            f"On TIC {item['tic']} it found {english}, with a depth of {depth:.0f} ppm and a duration of {row['hours']} hours. "
-            f"Times (BJD, TDB) are {', '.join(f'{2457000 + t:.4f}' for t in row.get('times') or [r['time'] for r in found['lone']])}. "
-            f"Data: {CADENCE[source]}. I could not find it in the TOI or CTOI lists. "
-            f"{' '.join(tested['english']) if tested else 'Pixel-level checks are not done yet.'} "
-            "Would you say it deserves follow-up?"
+        *letters(
+            item["tic"],
+            f"Possible long-period transit on TIC {item['tic']}",
+            english,
+            [
+                f"Depth: {depth:.0f} ppm",
+                f"Duration: {row['hours']} hours",
+                "Times (BJD, TDB): "
+                + ", ".join(
+                    f"{2457000 + t:.4f}"
+                    for t in row.get("times") or [r["time"] for r in found["lone"]]
+                ),
+                f"Coordinates: RA {ra:.6f}, Dec {dec:.6f} (deg)",
+                f"Data: {CADENCE[source]}",
+            ],
+            tested["english"] if tested else ["Pixel-level checks are not done yet."],
+            bool(tested and tested.get("dossier")),
         ),
     ]
     return RARE, "\n".join(text)
@@ -459,24 +481,29 @@ def deliver(items, source, files, folder):
     strong = 0
     for item in chosen:
         tic = item["tic"]
-        tested = vet.summary(tests[tic], chances.get(tic), tic)
-        if tested:
-            tested["fit"] = tests[tic]["fit"]
+        result, chance = tests[tic], chances.get(tic)
+        rows = load(source, tic, files[tic])
+        tested = vet.summary(result, chance, tic)
+        checks = gates(item, gaia(item["infos"][0]["position"]), result) + (
+            tested["checks"] if tested else [("Pixels examinados", False)]
+        )
+        if tested and rows:
+            tested["dossier"], tested["ephemeris"] = dossier.attach(
+                item, rows, result, chance, checks
+            )
         level, text = note(
-            item,
-            source,
-            gaia(item["infos"][0]["position"]),
-            flagged(source, tic, files[tic]),
-            tested,
+            item, source, checks, flagged(source, tic, files[tic]), tested
         )
         strong += level == STRONG
         message["found"][f"{level}TIC {tic}"] = text
         message["files"].append(
             {
                 "filename": f"TIC-{tic}.png",
-                "content": picture(item, load(source, tic, files[tic])),
+                "content": picture(item, rows),
             }
         )
+        if tested and tested.get("dossier"):
+            message["files"].append(tested["dossier"])
         if tested and tested["image"]:
             message["files"].append(
                 {"filename": f"TIC-{tic}-pixels.png", "content": tested["image"]}

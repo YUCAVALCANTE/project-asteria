@@ -225,6 +225,10 @@ def ask(python, case):
     return answer if "fpp" in answer else None
 
 
+def small(value):
+    return "< 0.001" if value < 0.001 else f"= {value:.3f}"
+
+
 def percent(value):
     return "menos de 0,1%" if value < 0.001 else f"{100 * value:.1f}%".replace(".", ",")
 
@@ -295,7 +299,7 @@ def english(result, chance):
         )
     if chance:
         lines.append(
-            f"TRICERATOPS: FPP = {chance['fpp']:.3g}, NFPP = {chance['nfpp']:.3g} (no high-resolution imaging)."
+            f"TRICERATOPS: FPP {small(chance['fpp'])}, NFPP {small(chance['nfpp'])} (no high-resolution imaging)."
         )
     else:
         lines.append("A false positive probability has not been computed.")
@@ -314,8 +318,10 @@ def summary(result, chance, tic):
     }
 
 
-def recheck(tic, items, proof, infos):
+def recheck(tic, items, proof, infos, listed=None):
     """The same tests for a signal of the weekly monitor."""
+    from .dossier import attach
+
     rows = []
     for info in infos:
         name = f"{int(tic):016}"
@@ -333,6 +339,7 @@ def recheck(tic, items, proof, infos):
     if not rows:
         return None
     item = {
+        "tic": int(tic),
         "level": "review",
         "found": {"verdict": proof, "items": items},
         "infos": [r[0] for r in rows],
@@ -341,7 +348,17 @@ def recheck(tic, items, proof, infos):
         result = examine(item, rows)
     except (OSError, ValueError, KeyError, IndexError, TypeError, ArithmeticError):
         return None
-    return summary(result, odds({tic: result["case"]}).get(tic), tic)
+    chance = odds({tic: result["case"]}).get(tic)
+    answer = summary(result, chance, tic)
+    # The message is dropped later unless Gaia shows a single star without orbit.
+    tests = [
+        ("Estrela fora das listas de candidatos TOI e CTOI", listed == []),
+        ("Uma única fonte Gaia no lugar, sem órbita dupla registrada", True),
+        *proof["checks"],
+        *answer["checks"],
+    ]
+    answer["dossier"], answer["ephemeris"] = attach(item, rows, result, chance, tests)
+    return answer
 
 
 def picture(result, tic):

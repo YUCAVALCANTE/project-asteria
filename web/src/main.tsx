@@ -12,6 +12,7 @@ import { Funnel } from "./Funnel";
 import { Story } from "./Story";
 import { Guide } from "./Guide";
 import { Lab, type Request } from "./Lab";
+import { Submission } from "./Submission";
 import { Pixels } from "./Pixels";
 import { Wide } from "./Wide";
 import { Proof } from "./Proof";
@@ -56,6 +57,7 @@ function App() {
         <Part of="ampla">
           <Wide />
           <Pixels />
+          <Submission />
           <Proof />
         </Part>
         <Part of="universo">
