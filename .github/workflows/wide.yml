@@ -13,7 +13,7 @@ jobs:
   search:
     if: github.ref == 'refs/heads/main'
     runs-on: ubuntu-24.04
-    timeout-minutes: 120
+    timeout-minutes: 150
     env:
       OMP_NUM_THREADS: '1'
       ASTERIA_PRIVATE: ${{ github.workspace }}/../private
@@ -23,7 +23,7 @@ jobs:
           persist-credentials: false
       - run: pipx install uv==0.14.0
       - run: uv sync --frozen --python 3.13
-      - run: uv pip install --require-hashes -r .github/plots.txt
+      - uses: ./.github/actions/odds
       - run: mkdir -p "$ASTERIA_PRIVATE"
       - name: Procurar quedas em um setor
         run: .venv/bin/python -m asteria.wide

@@ -39,7 +39,7 @@ jobs:
     needs: check
     if: needs.check.outputs.changed == 'true'
     runs-on: ubuntu-24.04
-    timeout-minutes: 60
+    timeout-minutes: 90
     env:
       ASTERIA_PRIVATE: ${{ github.workspace }}/../private
     steps:
@@ -48,6 +48,7 @@ jobs:
           persist-credentials: false
       - run: pipx install uv==0.14.0
       - run: uv sync --frozen --python 3.13 --extra ml
+      - uses: ./.github/actions/odds
       - run: .venv/bin/python -m asteria.catalog
       - name: Monitorar TESS, detectar anomalias, verificar Gaia e executar as redes
         run: .venv/bin/python -m asteria.monitor --keep-offline --monthly

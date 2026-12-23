@@ -86,6 +86,8 @@ def fetch(source, tic, sector, key):
             url=BUCKET + key,
             magnitude=number(head.get("TESSMAG")),
             radius=number(head.get("RADIUS")),
+            teff=number(head.get("TEFF")),
+            logg=number(head.get("LOGG")),
             position=[float(head["RA_OBJ"]), float(head["DEC_OBJ"])],
         )
     return info, (t, f, e, np.ones(len(t), dtype=bool)), extra

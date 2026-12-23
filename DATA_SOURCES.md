@@ -58,3 +58,7 @@ As [listagens de produtos por setor do MAST](https://archive.stsci.edu/missions/
 ## Estudo multissetorial
 
 Usamos [as listas por setor do MAST](https://archive.stsci.edu/missions/tess/download_scripts/sector/) e produtos FITS SPOC de dois minutos do TESS. Os 26 produtos históricos adicionais estão identificados no [manifesto](web/public/research/multisector/products.json), com URL, setor, versão SPOC, cadência, referência BTJD, contagem de exposições e SHA-256 dos dados brutos e reduzidos. A data de coleta corresponde ao arquivo em cache. Os cinco produtos de referência do setor 95 estão no índice do monitor. O [relatório](web/public/research/multisector/report.json) reúne as duas origens e os resultados derivados. Créditos NASA, TESS, SPOC e MAST.
+
+## Etapa 24 · Pixels e chance de falso positivo
+
+Usamos os arquivos de pixels SPOC e TESS-SPOC da cópia pública do MAST na AWS. A chance de falso positivo usa o [TRICERATOPS](https://github.com/stevengiacalone/triceratops) (Giacalone et al. 2021, licença MIT), o TESS Input Catalog e o modelo [TRILEGAL](https://stev.oapd.inaf.it/cgi-bin/trilegal) da Via Láctea. Os coeficientes de escurecimento da borda são aproximações de Claret (2017). O raio publicado dos planetas do teste vem da tabela TOI do NASA Exoplanet Archive.

@@ -891,6 +891,24 @@ for (const width of [1366, 390]) {
     await s.getByText("Código da etapa 22").click();
     await expect(page.locator("pre code")).toContainText("def trial");
   });
+  test("Checagem nos pixels " + width, async ({ page }) => {
+    const file = "public/research/watch/trials.json";
+    const report = JSON.parse(require("fs").readFileSync(file, "utf8"));
+    await page.setViewportSize({ width, height: 880 });
+    await page.goto("http://127.0.0.1:8765/#pixels");
+    const s = page.locator("#pixels");
+    await expect(s.locator("h2")).toBeInViewport({ timeout: 15000 });
+    await expect(s.locator("svg")).toHaveCount(2 * report.examples.length);
+    await expect(s.locator("tbody tr").first()).toContainText(
+      String(report.groups.planet.star),
+    );
+    await s.screenshot({ path: "test-results/pixels" + width + ".png" });
+    expect(
+      await page.evaluate(() => document.documentElement.scrollWidth),
+    ).toBe(width);
+    await s.getByText("Código da etapa 24").click();
+    await expect(page.locator("pre code")).toContainText("Try to knock");
+  });
   test("Busca ampla " + width, async ({ page }) => {
     const file = "public/research/watch/wide.json";
     const report = JSON.parse(require("fs").readFileSync(file, "utf8"));

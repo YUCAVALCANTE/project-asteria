@@ -251,3 +251,27 @@ Toda curva também é examinada de cabeça para baixo. Como nenhum planeta aumen
 Quedas repetidas que falham em alguma checagem só entram na contagem, porque nas curvas invertidas elas aparecem na mesma proporção. O e-mail traz os sinais fortes, os períodos longos e as quedas únicas, no máximo dez por rodada.
 
 O repositório, os logs e os artefatos públicos guardam apenas contagens. Os dados da estrela seguem somente no e-mail, enviado pela mesma máquina da busca. Se o envio falhar, a rodada para antes de registrar e o setor é examinado de novo. O sigilo evita anunciar um sinal antes da revisão, mas não impede que outra pessoa repita a busca, pois o código e os dados são públicos. A mesma regra passa a valer para sinais do monitor semanal sem registro TOI ou CTOI, que ficam em `evidence.json` só como contagem.
+
+## 24 · Checagem nos pixels, tamanho e chance de engano
+
+### 24.1 · Origem da queda
+
+Para cada setor com o sinal, lemos o arquivo de pixels calibrados. Em cada passagem, a média das imagens dos dois lados da queda menos a média das imagens do centro mostra a luz que sumiu. Ajustamos uma mancha circular a essa diferença e comparamos o centro com a posição do catálogo, corrigida pelo movimento da estrela. Setores se combinam pela média ponderada, com um erro mínimo de 1,7 segundo de arco, porque o mapa e a forma da estrela não são perfeitos.
+
+- Outra estrela: distância de pelo menos 10,5 segundos de arco, meio pixel, e 3,5 vezes o erro.
+- A própria estrela: distância menor que essa e erro de até 7,5 segundos de arco.
+- Sem resposta: os demais casos, sinais fracos na diferença e estrelas com magnitude abaixo de 6,8, que transbordam na câmera.
+
+Os limites foram escolhidos com 80 planetas confirmados e 79 alarmes falsos, um setor cada. O teste publicado usa até 100 estrelas por grupo e inclui essas, portanto não é uma medida independente. Os alarmes falsos vêm da lista TOI, de onde os casos mais óbvios já saíram.
+
+Um sinal só é forte se a luz sumir na própria estrela. Um período longo ou uma queda única sem resposta continua no e-mail, com aviso. Quando a queda é de outra estrela, o sinal sai do e-mail e entra apenas na contagem.
+
+### 24.2 · Tamanho e chance de falso positivo
+
+O ajuste usa órbita circular, brilho menor na borda da estrela com coeficientes aproximados de Claret (2017) e média durante a exposição. A massa e o raio do catálogo do TESS fixam o tamanho da órbita com folga de 15%. A incerteza vem de um passeio aleatório de 6.000 passos e soma 6% do raio da estrela. Não corrigimos a luz de vizinhas. Quedas únicas não têm ajuste, porque o período é desconhecido. Um sinal forte precisa de raio de até 22 vezes o da Terra também no ajuste.
+
+A chance de falso positivo vem do TRICERATOPS 1.1.0, com 200 mil sorteios por cenário e três repetições. Retiramos as vizinhas que a checagem nos pixels excluiu. Limitamos a precisão informada a um quinto da profundidade. Sem esse teto, quase nenhum sorteio combinava com curvas muito precisas e o resultado mudava a cada tentativa, inclusive para planetas confirmados. O teto deixa o cálculo estável e em geral mais cauteloso, portanto o valor não equivale ao de um artigo de validação. Ele foi escolhido em 31 estrelas da mesma lista usada no teste publicado.
+
+Uma chance de 50% ou mais impede o sinal forte. O limite de 1,5%, usado em estudos para validar um planeta, aparece no e-mail apenas como referência, pois muitos planetas confirmados não o alcançam com estes dados. Se o cálculo falhar, o sinal ainda pode ser forte e a mensagem informa a ausência.
+
+As mesmas provas valem para os sinais reservados do monitor semanal. O TRICERATOPS envia a posição da estrela aos serviços públicos do MAST e do TRILEGAL. Nenhum nome entra nos logs, no repositório ou nos artefatos.

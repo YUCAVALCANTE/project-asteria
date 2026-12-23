@@ -83,7 +83,7 @@ def related(period, listed):
     )
 
 
-def package(info, peak, depth, other, gaia, checks, uid=None):
+def package(info, peak, depth, other, gaia, checks, uid=None, vet=None):
     """Everything needed to review a signal and tell someone else about it."""
     page = f"#investigacao/{uid}" if uid else ""
     tic = info["tic"]
@@ -94,12 +94,13 @@ def package(info, peak, depth, other, gaia, checks, uid=None):
         f"Período {peak['period']:.6f} dias · S{info['sector']} e S{other['sector']}",
         f"Primeiro trânsito (BJD, TDB) {epoch:.5f}",
         f"Duração {peak['duration'] * 24:.1f} h · profundidade {depth:.0f} ppm · sinal/ruído {peak['snr']:.1f}",
-        f"Raio estimado: {math.sqrt(depth / 1e6):.3f} do raio da estrela, sem corrigir luz de vizinhas",
+        f"Raio pela profundidade: {math.sqrt(depth / 1e6):.3f} do raio da estrela, sem corrigir luz de vizinhas",
         f"Posição (graus): RA {ra:.6f} · Dec {dec:.6f}",
         "",
         "Checagens automáticas",
         *(("[ok] " if ok else "[falta] ") + name for name, ok in checks),
         "",
+        *([*vet["facts"], ""] if vet else []),
         "Links",
         *([f"Dossiê: {SITE}{page}"] if uid else []),
         f"Ficha da estrela: https://exofop.ipac.caltech.edu/tess/target.php?id={tic}",
@@ -113,7 +114,7 @@ def package(info, peak, depth, other, gaia, checks, uid=None):
         + [
             "",
             "ANTES DE ENVIAR, confira",
-            "1. Nos pixels do TESS, se a queda vem desta estrela e não de uma vizinha.",
+            "1. Na imagem dos pixels, se o X da queda cai sobre o círculo da estrela.",
             "2. Na ficha da estrela, se alguém registrou o sinal depois da última coleta.",
             f"3. {'No dossiê' if uid else 'Na imagem anexa'}, se as quedas têm o mesmo formato.",
             "",
@@ -141,7 +142,12 @@ def package(info, peak, depth, other, gaia, checks, uid=None):
                 "no alternating depths, no significant dip at half phase, and a single Gaia DR3 source within 1 arcsec "
                 "without a listed binary orbit."
             ),
-            "Not done yet: pixel-level centroid analysis and a false positive probability. This is a candidate signal, not a confirmed planet.",
+            *(
+                vet["english"]
+                if vet
+                else ["Not done yet: pixel analysis and a false positive probability."]
+            ),
+            "This is a candidate signal, not a confirmed planet.",
             "",
             f"Data and method: {SITE}{page}",
             "",
@@ -207,9 +213,12 @@ def candidates(items, records, targets, catalog, cases=None, lists=None, evidenc
             ("Estrela fora das listas de candidatos TOI e CTOI", listed == []),
             *proof["checks"],
         ]
+        vet = proof.get("vet")
+        # Without the pixel test a signal cannot be strong.
+        checks += vet["checks"] if vet else [("Pixels examinados", False)]
         level = STRONG if all(ok for _, ok in checks) else REVIEW
         found[f"{level}TIC {tic}"] = package(
-            info, peak, proof["depth"], second, gaia, checks, proof["id"]
+            info, peak, proof["depth"], second, gaia, checks, proof["id"], vet
         )
     return found
 
@@ -312,11 +321,19 @@ def private(folder):
         saved = json.loads(path.read_text(encoding="utf8"))
         found, files = saved["found"], saved["files"]
     if (path := folder / "evidence.json").exists():
-        found |= {
+        saved = json.loads(path.read_text(encoding="utf8"))
+        extra = {
             k: v
-            for k, v in snapshot(reserved=json.loads(path.read_text())).items()
+            for k, v in snapshot(reserved=saved).items()
             if k.startswith((STRONG, REVIEW))
         }
+        found |= extra
+        files = files + [
+            {"filename": f"TIC-{tic}-pixels.png", "content": proof["vet"]["image"]}
+            for tic, proof in saved.items()
+            if (proof.get("vet") or {}).get("image")
+            and any(k.endswith(f"TIC {tic}") for k in extra)
+        ]
     if not found:
         print("Nenhum sinal reservado.")
         return

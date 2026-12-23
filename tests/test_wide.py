@@ -3,7 +3,7 @@ import json
 import numpy as np
 import pytest
 
-from asteria import alerts, dips, evidence, wide
+from asteria import alerts, dips, evidence, vet, wide
 from asteria.physics import Orbit
 from asteria.sky import faint
 
@@ -119,6 +119,9 @@ def test_queue_and_fixed_draw(monkeypatch):
     )
 
 
+CHANCE = {"fpp": 0.004, "nfpp": 0.0002}
+
+
 @pytest.fixture
 def offline(monkeypatch):
     planet = Orbit(9, 4.2, 90, 2)
@@ -128,8 +131,9 @@ def offline(monkeypatch):
     }
 
     class Pool:
-        def __init__(self, *_, initializer):
-            initializer()
+        def __init__(self, *_, initializer=None):
+            if initializer:
+                initializer()
 
         def __enter__(self):
             return self
@@ -137,7 +141,7 @@ def offline(monkeypatch):
         def __exit__(self, *_):
             return None
 
-        def map(self, call, jobs, chunksize):
+        def map(self, call, jobs, chunksize=1):
             return map(call, jobs)
 
     monkeypatch.setattr(wide, "ProcessPoolExecutor", Pool)
@@ -149,6 +153,13 @@ def offline(monkeypatch):
     monkeypatch.setattr(wide, "flagged", lambda *_: False)
     alone = {"close": [{"id": "1"}], "orbits": []}
     monkeypatch.setattr(wide, "gaia", lambda *_: alone)
+    seen = {"verdict": "star", "offset": 2.0, "error": 1.9, "sectors": 2}
+    monkeypatch.setattr(
+        vet,
+        "attempt",
+        lambda _: {"pixels": seen, "images": [], "fit": None, "case": {"tic": 7}},
+    )
+    monkeypatch.setattr(vet, "odds", lambda c: {t: {**CHANCE} for t in c})
     return monkeypatch
 
 
@@ -160,6 +171,8 @@ def test_strong_signal_stays_private(offline, tmp_path, capsys):
     message = json.loads((tmp_path / "wide.json").read_text())
     ((key, text),) = message["found"].items()
     assert key == "SINAL FORTE · TIC 7" and "dlatham" in text and "200-second" in text
+    assert "Difference-image centroid: 2.0" in text and "FPP = 0.004" in text
+    assert batch["pixels"] == {"star": 1, "other": 0, "unsure": 0}
     # Neither the report nor the log may name the star, its place or its period.
     public = path.read_text() + capsys.readouterr().out
     for secret in ("TIC", "4.2", "example.org", "position", '"tic"'):
@@ -177,6 +190,32 @@ def test_failed_gaia_check_is_not_strong(offline, tmp_path):
         tmp_path, tmp_path / "p" / "w.json", ([], set()), chosen=("faint", 1, 0)
     )
     assert batch["counts"]["strong"] == 0 and batch["counts"]["review"] == 1
+
+
+def test_failed_pixel_checks_are_not_strong(offline, tmp_path):
+    def run(name):
+        folder = tmp_path / name
+        folder.mkdir()
+        return wide.run(folder, folder / "p.json", ([], set()), chosen=("faint", 1, 0))
+
+    offline.setitem(CHANCE, "fpp", 0.9)
+    batch, sent = run("odds")
+    assert batch["counts"]["strong"] == 0 and sent == 1
+    # An unreadable image is not proof, so the signal waits for a person.
+    offline.setattr(vet, "attempt", lambda _: None)
+    batch, sent = run("unread")
+    assert batch["counts"]["strong"] == 0 and sent == 1
+    assert batch["pixels"]["unsure"] == 1
+    # A dip on another star leaves the message.
+    away = {"verdict": "other", "offset": 30.0, "error": 2.0, "sectors": 2}
+    offline.setattr(
+        vet,
+        "attempt",
+        lambda _: {"pixels": away, "images": [], "fit": None, "case": None},
+    )
+    batch, sent = run("away")
+    assert batch["counts"]["strong"] == 0 and sent == 0
+    assert batch["pixels"]["other"] == 1
 
 
 def test_monitor_signals_are_reserved():

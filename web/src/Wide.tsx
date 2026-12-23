@@ -11,7 +11,12 @@ export type Report = {
   at: string;
   totals: Record<
     Source,
-    Counts & { sectors: number; mirror: Levels; controls: [number, number] }
+    Counts & {
+      sectors: number;
+      mirror: Levels;
+      controls: [number, number];
+      pixels?: Record<"star" | "other" | "unsure", number>;
+    }
   >;
   batches: {
     at: string;
@@ -254,8 +259,8 @@ export function Wide() {
         <summary>{t("Limites desta busca", "Limits of this search")}</summary>
         <p>
           {t(
-            "O sorteio usa só estrelas observadas em pelo menos dois setores, porque uma queda precisa se repetir para ser confirmada. A busca ainda não olha os pixels, então a queda pode vir de uma estrela vizinha.",
-            "The draw uses only stars observed in at least two sectors, because a dip has to repeat to be confirmed. The search does not look at the pixels yet, so the dip may come from a neighboring star.",
+            "O sorteio usa só estrelas observadas em pelo menos dois setores, porque uma queda precisa se repetir para ser confirmada. A etapa seguinte olha os pixels para ver se a queda vem de uma estrela vizinha.",
+            "The draw uses only stars observed in at least two sectors, because a dip has to repeat to be confirmed. The next stage looks at the pixels to see whether the dip comes from a neighboring star.",
           )}
         </p>
         <p>

@@ -49,6 +49,7 @@ def test_transit():
         "sha256": ["h1", "h2"],
         "depth": 1000,
         "checks": [gate],
+        "vet": {"checks": [["Pixels", True]], "facts": ["Pixels"], "english": ["FPP"]},
     }
     gaia = {"raw": "raw", "close": [{}], "orbits": [], "position": [10.5, -20.25]}
     clear = {"42": []}
@@ -71,6 +72,10 @@ def test_transit():
     gate[1] = False
     weak.append(run())
     gate[1] = True
+    # Neither does a signal whose pixels were not examined.
+    tested = proof.pop("vet")
+    weak.append(run())
+    proof["vet"] = tested
     for result in weak:
         assert list(result) == ["Queda para revisar · TIC 42"]
         assert "PARA QUEM ENVIAR" not in alerts.digest(result, {})

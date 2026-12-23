@@ -176,6 +176,12 @@ A [busca ampla](https://yucavalcante.com/project-asteria/#ampla) examina até 1.
 
 O repositório guarda somente contagens. A estrela de um sinal inédito segue apenas no e-mail privado, com imagem, medidas, destinos e texto pronto. Para repetir a busca, instale também `.github/plots.txt`, defina `ASTERIA_PRIVATE` com uma pasta fora do repositório e execute `python -m asteria.wide`. O método está em [decisões](docs/decisions.md) e no [código da etapa](https://yucavalcante.com/project-asteria/?codigo=23).
 
+## Etapa 24 · Checagem nos pixels, tamanho e chance de engano
+
+A [checagem nos pixels](https://yucavalcante.com/project-asteria/#pixels) compara a imagem do TESS fora e durante a queda para achar de onde a luz sumiu. Depois o Asteria ajusta um trânsito realista, estima o tamanho do objeto e calcula a chance de falso positivo com o [TRICERATOPS](https://github.com/stevengiacalone/triceratops), publicado por Giacalone e colaboradores em 2021. O sinal forte precisa passar por essas provas, e o e-mail traz os resultados e a imagem dos pixels.
+
+O TRICERATOPS pede bibliotecas antigas e roda em um ambiente próprio de Python 3.12, com `.github/odds.txt`. Aponte `ASTERIA_ODDS` para o Python desse ambiente. Sem ele, a busca continua e a mensagem avisa que a chance não foi calculada. Para medir as checagens em candidatos já classificados, execute `python -m asteria.trials`. O método está em [decisões](docs/decisions.md) e no [código da etapa](https://yucavalcante.com/project-asteria/?codigo=24).
+
 ## Licença
 
 O código está sob a [licença Apache 2.0](LICENSE). Os dados da NASA, do MAST, do Gaia e das demais fontes seguem os termos e créditos de cada arquivo, descritos em [Dados e créditos](DATA_SOURCES.md).

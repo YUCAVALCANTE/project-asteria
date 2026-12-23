@@ -16,14 +16,14 @@ from pathlib import Path
 
 import numpy as np
 
-from . import dips, sky
+from . import dips, sky, vet
 from .alerts import CONTACTS, RARE, REVIEW, SITE, STRONG, package
 from .batch import ROOT, write
 from .evidence import describe, restore, sustained, verdict
 from .monitor import now, read
 from .search import phase, prepare, search
 
-PROTOCOL = "23.1"
+PROTOCOL = "24.1"
 PATH = ROOT / "watch" / "wide.json"
 LIMIT = 1000
 CONTROLS = 40
@@ -37,6 +37,7 @@ CADENCE = {
     "short": "SPOC, 2-minute cadence",
     "faint": "TESS-SPOC, full-frame images, 200-second cadence",
 }
+PLACES = ("star", "other", "unsure")
 COUNTS = ("stars", "curves", "review", "strong", "slow", "lone")
 
 
@@ -256,7 +257,7 @@ def flagged(source, tic, files):
     return False
 
 
-def note(item, source, nearby, marked):
+def note(item, source, nearby, marked, tested=None):
     """Text of the private message for one star."""
     found, infos = item["found"], {i["sector"]: i for i in item["infos"]}
     first = item["infos"][0]
@@ -267,6 +268,7 @@ def note(item, source, nearby, marked):
         else (found["slow"] or found["lone"][0])["depth"]
     )
     planet = size(depth, radius)
+    fitted = tested and tested["fit"]
     seen = {
         True: "O sistema da NASA já marcou algum sinal nesta estrela. Compare o período antes de enviar.",
         False: "O sistema da NASA não marcou nenhum sinal nesta estrela nos setores usados.",
@@ -288,8 +290,12 @@ def note(item, source, nearby, marked):
         checks = [
             ("Estrela fora das listas de candidatos TOI e CTOI", True),
             ("Uma única fonte Gaia no lugar, sem órbita dupla registrada", alone),
-            ("Tamanho compatível com um planeta", planet is not None),
+            (
+                "Tamanho compatível com um planeta",
+                planet is not None and (not fitted or fitted["radius"] <= GIANT),
+            ),
             *proof["checks"],
+            *(tested["checks"] if tested else [("Pixels examinados", False)]),
         ]
         level = STRONG if all(ok for _, ok in checks) else REVIEW
         text = package(
@@ -299,6 +305,7 @@ def note(item, source, nearby, marked):
             other,
             {"position": first["position"]},
             checks,
+            vet=tested,
         )
         return level, "\n".join(facts) + text
     if item["level"] == "slow":
@@ -330,11 +337,12 @@ def note(item, source, nearby, marked):
         f"[{'ok' if alone else 'falta'}] Uma única fonte Gaia no lugar, sem órbita dupla registrada",
         "[ok] Estrela fora das listas de candidatos TOI e CTOI",
         "",
+        *([*tested["facts"], ""] if tested else ["Pixels não examinados.", ""]),
         "Links",
         f"Ficha da estrela: https://exofop.ipac.caltech.edu/tess/target.php?id={item['tic']}",
         *(i["url"] for i in item["infos"]),
         "",
-        "Olhe a imagem anexa. Uma queda com fundo plano e lados parecidos merece ser enviada.",
+        "Olhe as imagens anexas. Uma queda com fundo plano, lados parecidos e o X sobre o círculo da estrela merece ser enviada.",
         "",
         *CONTACTS,
         "",
@@ -345,7 +353,8 @@ def note(item, source, nearby, marked):
             f"Hello, I run Asteria ({SITE}), an open-source search of public TESS light curves. "
             f"On TIC {item['tic']} it found {english}, with a depth of {depth:.0f} ppm and a duration of {row['hours']} hours. "
             f"Times (BJD, TDB) are {', '.join(f'{2457000 + t:.4f}' for t in row.get('times') or [r['time'] for r in found['lone']])}. "
-            f"Data: {CADENCE[source]}. I could not find it in the TOI or CTOI lists. Pixel-level checks are not done yet. "
+            f"Data: {CADENCE[source]}. I could not find it in the TOI or CTOI lists. "
+            f"{' '.join(tested['english']) if tested else 'Pixel-level checks are not done yet.'} "
             "Would you say it deserves follow-up?"
         ),
     ]
@@ -413,6 +422,16 @@ def picture(item, rows):
     return base64.b64encode(file.getvalue()).decode()
 
 
+def trial(items, source, files):
+    """Pixels and transit fit for every signal found, a few stars at a time."""
+    jobs = [(i, (load, source, i["tic"], files[i["tic"]])) for i in items]
+    if not jobs:
+        return {}
+    with ProcessPoolExecutor(min(os.cpu_count(), len(jobs))) as pool:
+        results = pool.map(vet.attempt, jobs)
+        return {i["tic"]: r for i, r in zip(items, results, strict=True)}
+
+
 def deliver(items, source, files, folder):
     """Private text and images. The caller removes the folder with the machine."""
     rank = {"strong": 0, "slow": 1, "lone": 2, "review": 3}
@@ -423,18 +442,32 @@ def deliver(items, source, files, folder):
             -(i["found"]["verdict"] or {"score": 0})["score"],
         ),
     )
+    tests = trial(items, source, files)
+    places = Counter(r["pixels"]["verdict"] if r else "unsure" for r in tests.values())
+    # Ordinary reviews are mostly false alarms, so only their count is kept.
+    # A dip that belongs to another star leaves the message as well.
+    chosen = [
+        i
+        for i in items
+        if i["level"] != "review"
+        and not (tests[i["tic"]] and tests[i["tic"]]["pixels"]["verdict"] == "other")
+    ][:SHOWN]
+    chances = vet.odds(
+        {i["tic"]: tests[i["tic"]]["case"] for i in chosen if tests[i["tic"]]}
+    )
     message = {"found": {}, "files": []}
     strong = 0
-    for item in items:
-        # Ordinary reviews are mostly false alarms. Only their count is kept.
-        if item["level"] == "review" or len(message["found"]) == SHOWN:
-            continue
+    for item in chosen:
         tic = item["tic"]
+        tested = vet.summary(tests[tic], chances.get(tic), tic)
+        if tested:
+            tested["fit"] = tests[tic]["fit"]
         level, text = note(
             item,
             source,
             gaia(item["infos"][0]["position"]),
             flagged(source, tic, files[tic]),
+            tested,
         )
         strong += level == STRONG
         message["found"][f"{level}TIC {tic}"] = text
@@ -444,9 +477,13 @@ def deliver(items, source, files, folder):
                 "content": picture(item, load(source, tic, files[tic])),
             }
         )
+        if tested and tested["image"]:
+            message["files"].append(
+                {"filename": f"TIC-{tic}-pixels.png", "content": tested["image"]}
+            )
     if message["found"]:
         write(Path(folder) / "wide.json", message, None)
-    return strong, len(message["found"])
+    return strong, len(message["found"]), {k: places[k] for k in PLACES}
 
 
 def listed():
@@ -469,6 +506,9 @@ def totals(batches):
                 for k in ("review", "strong", "slow", "lone")
             },
             "controls": [sum(b["controls"][i] for b in rows) for i in (0, 1)],
+            "pixels": {
+                k: sum(b.get("pixels", {}).get(k, 0) for b in rows) for k in PLACES
+            },
         }
     return result
 
@@ -514,9 +554,11 @@ def run(folder=None, path=PATH, lists=None, limit=LIMIT, chosen=None):
         raise ValueError("Muitas curvas indisponíveis")
     levels = tally(valid)
     hits = [r for r in valid if r["level"]]
-    strong, sent = deliver(hits, source, files, folder) if folder else (0, 0)
+    strong, sent, places = (
+        deliver(hits, source, files, folder) if folder else (0, 0, None)
+    )
     if folder:
-        # A strong reading that fails the Gaia check goes back to ordinary review.
+        # A strong reading that fails a later check goes back to ordinary review.
         levels["review"] += levels["strong"] - strong
         levels["strong"] = strong
     batch = {
@@ -534,6 +576,7 @@ def run(folder=None, path=PATH, lists=None, limit=LIMIT, chosen=None):
             "curves": sum(r["curves"] for r in valid),
             **levels,
         },
+        **({"pixels": places} if places else {}),
         "mirror": tally(valid, "mirror"),
         "controls": [sum(r.get("hit", False) for r in checked), len(checked)],
     }

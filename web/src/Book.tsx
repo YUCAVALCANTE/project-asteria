@@ -508,6 +508,24 @@ const steps = [
     "wide.py dips.py sky.py evidence.py alerts.py Wide.tsx wide.yml",
   ],
   [
+    t("Conferir nos pixels", "Check the pixels"),
+    t(
+      "E se a queda vier da estrela vizinha?",
+      "What if the dip comes from the star next door?",
+    ),
+    t(
+      "Subtraímos a imagem durante a queda da imagem fora dela. O que sobra mostra onde a luz sumiu. Depois ajustamos um trânsito realista para estimar o tamanho e calculamos a chance de ser um alarme falso.",
+      "We subtract the image during the dip from the image outside it. What remains shows where the light was lost. Then we fit a realistic transit to estimate the size and calculate the chance of a false alarm.",
+    ),
+    t(
+      "Medimos o acerto em planetas confirmados e em alarmes falsos já conhecidos. Um sinal só é forte se a luz sumir na própria estrela. Mesmo assim, ele ainda é um candidato.",
+      "We measure how often it is right on confirmed planets and on known false alarms. A signal is strong only if the light is lost on the star itself. Even then, it is still a candidate.",
+    ),
+    t("Todo dia · protocolo 24.1", "Every day · protocol 24.1"),
+    "pixels",
+    "vet.py pixels.py transit.py odds.py trials.py Pixels.tsx",
+  ],
+  [
     t("Atualizar o site", "Update the site"),
     t("O que roda sozinho?", "What runs on its own?"),
     t(

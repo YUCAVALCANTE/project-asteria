@@ -1,0 +1,19 @@
+name: Preparar as checagens da fase 4
+description: Instala o desenho das imagens e o TRICERATOPS, que pede bibliotecas antigas em um ambiente separado.
+runs:
+  using: composite
+  steps:
+    - shell: bash
+      run: uv pip install --require-hashes -r .github/plots.txt
+    # Sem esta ferramenta a busca continua, e o e-mail diz que a chance não foi calculada.
+    - shell: bash
+      run: |
+        folder="$RUNNER_TEMP/odds"
+        if uv venv --python 3.12 "$folder" \
+          && uv pip install --python "$folder/bin/python" --require-hashes -r .github/odds.txt \
+          && "$folder/bin/python" -I -c "from triceratops import triceratops"; then
+          echo "ASTERIA_ODDS=$folder/bin/python" >> "$GITHUB_ENV"
+          echo "NUMBA_NUM_THREADS=1" >> "$GITHUB_ENV"
+        else
+          echo "::warning::TRICERATOPS indisponível nesta rodada"
+        fi

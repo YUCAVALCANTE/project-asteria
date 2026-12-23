@@ -13,7 +13,7 @@ jobs:
   measure:
     if: github.ref == 'refs/heads/main'
     runs-on: ubuntu-24.04
-    timeout-minutes: 90
+    timeout-minutes: 150
     env:
       OMP_NUM_THREADS: '1'
       ASTERIA_PRIVATE: ${{ github.workspace }}/../private
@@ -23,6 +23,7 @@ jobs:
           persist-credentials: false
       - run: pipx install uv==0.14.0
       - run: uv sync --frozen --python 3.13 --extra ml
+      - uses: ./.github/actions/odds
       - name: Procurar candidatos conhecidos sem ver a resposta
         run: .venv/bin/python -m asteria.benchmark --limit 60
       - name: Treinar e comparar com o modelo em uso
@@ -31,6 +32,8 @@ jobs:
         run: .venv/bin/python -m asteria.recovery
       - name: Reavaliar as estrelas do monitor
         run: .venv/bin/python -m asteria.evidence
+      - name: Medir as checagens nos pixels, no tamanho e na chance de engano
+        run: .venv/bin/python -m asteria.trials
       - run: .venv/bin/python -m pytest -q
       - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
         with:
@@ -42,6 +45,7 @@ jobs:
             web/public/research/watch/learning.json
             web/public/research/watch/recovery.json
             web/public/research/watch/evidence.json
+            web/public/research/watch/trials.json
           if-no-files-found: error
       - name: Enviar os sinais reservados só por e-mail
         env:

@@ -162,3 +162,9 @@ O modelo em uso está em experiments/tess-model.json, em texto simples. Para vol
 ## Busca ampla
 
 O fluxo `wide.yml` roda todo dia às 3h07 UTC e aceita disparo manual em main. Ele envia o e-mail antes de guardar o artefato, e o artefato contém só `wide.json`. Nunca imprima o conteúdo de `ASTERIA_PRIVATE`, que tem os nomes das estrelas. Se a etapa de envio falhar, confira os segredos do Resend e repita a rodada. Nenhum resultado é registrado nesse caso.
+
+## Checagens da etapa 24
+
+A ação local `.github/actions/odds` prepara os desenhos e o TRICERATOPS em um ambiente separado. Se a instalação falhar, a rodada mostra um aviso e segue sem a chance de falso positivo. O programa consulta o catálogo do TESS no MAST e o modelo TRILEGAL em Pádua. Cada estrela tem no máximo 15 minutos.
+
+Para atualizar as versões, gere de novo a lista com `uv pip compile --python-version 3.12 --python-platform x86_64-manylinux_2_28 --generate-hashes` e rode `python -m asteria.trials` antes de publicar. O teste mensal grava `trials.json`, que contém apenas nomes da lista pública TOI.

@@ -276,6 +276,14 @@ def run(out, state):
         model["version"],
     )
     if fresh and (folder := os.getenv("ASTERIA_PRIVATE")):
+        from .vet import recheck
+
+        rows = {i["row"]["id"]: i["row"]["info"] for i in state["records"]}
+        fresh = {
+            t: p
+            | {"vet": recheck(t, stars[int(t)], p, [rows[p["id"]], rows[p["other"]]])}
+            for t, p in fresh.items()
+        }
         write(Path(folder) / "evidence.json", fresh)
     report = {
         "protocol": PROTOCOL,
