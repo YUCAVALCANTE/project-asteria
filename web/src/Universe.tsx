@@ -1,3 +1,4 @@
+import { locale, t } from "./i18n";
 import { memo, useEffect, useMemo, useRef, useState } from "react";
 import { Minus, Plus, RotateCcw, Pause, Play } from "lucide-react";
 import { Term } from "./Help";
@@ -53,7 +54,10 @@ function MapView({
       <svg
         viewBox="0 0 600 470"
         tabIndex={0}
-        aria-label="Mapa 3D. Use as setas para girar e mais ou menos para o zoom."
+        aria-label={t(
+          "Mapa 3D. Use as setas para girar e mais ou menos para o zoom.",
+          "3D map. Use the arrow keys to rotate and plus or minus to zoom.",
+        )}
         onKeyDown={(e) => {
           const k = e.key;
           if (k.startsWith("Arrow")) {
@@ -132,7 +136,7 @@ function MapView({
           textAnchor={x > 300 ? "end" : "start"}
           y={y > 235 ? 210 : 270}
         >
-          Sol
+          {t("Sol", "Sun")}
         </text>
         <circle
           cx={x}
@@ -161,21 +165,21 @@ function MapView({
       </svg>
       <div className="tools">
         <button
-          aria-label="Afastar"
+          aria-label={t("Afastar", "Zoom out")}
           disabled={zoom <= 1}
           onClick={() => change(zoom / 1.5)}
         >
           <Minus />
         </button>
         <button
-          aria-label="Aproximar"
+          aria-label={t("Aproximar", "Zoom in")}
           disabled={zoom >= 16}
           onClick={() => change(zoom * 1.5)}
         >
           <Plus />
         </button>
         <button
-          aria-label="Restaurar mapa"
+          aria-label={t("Restaurar mapa", "Reset map")}
           onClick={() => {
             turn([-0.6, 0.38]);
             scale(1);
@@ -220,7 +224,9 @@ function Tracks({
       <svg
         viewBox="-300 -230 600 460"
         role="img"
-        aria-label={"Órbitas calculadas de " + star.name}
+        aria-label={
+          t("Órbitas calculadas de ", "Calculated orbits of ") + star.name
+        }
       >
         <defs>
           <radialGradient id="sun">
@@ -266,10 +272,10 @@ function Tracks({
       <div className="tools">
         <button onClick={() => play(!playing)}>
           {playing ? <Pause /> : <Play />}
-          {playing ? "Pausar" : "Animar"}
+          {playing ? t("Pausar", "Pause") : t("Animar", "Animate")}
         </button>
         <button
-          aria-label="Reiniciar órbitas"
+          aria-label={t("Reiniciar órbitas", "Restart orbits")}
           onClick={() => {
             play(false);
             set(0);
@@ -278,10 +284,14 @@ function Tracks({
           <RotateCcw />
         </button>
         <button onClick={() => solo(!single)}>
-          {single ? "Ver sistema" : "Isolar planeta"}
+          {single
+            ? t("Ver sistema", "Show system")
+            : t("Isolar planeta", "Isolate planet")}
         </button>
       </div>
-      <output aria-live="off">+ {fmt(days)} dias</output>
+      <output aria-live="off">
+        {t(<>+ {fmt(days)} dias</>, <>+ {fmt(days)} days</>)}
+      </output>
     </div>
   );
 }
@@ -291,14 +301,16 @@ function Compare({ planet }: { planet: Planet }) {
   const max = Math.max(1, planet.radius ?? 0);
   return (
     <div className="sizes">
-      <h3>Comparar com o Sistema Solar</h3>
+      <h3>
+        {t("Comparar com o Sistema Solar", "Compare with the Solar System")}
+      </h3>
       <div className="sizegrid">
         <div>
           <span />
           <span />
-          <Term k="radius">Raio (R⊕)</Term>
-          <Term k="period">Ano (dias)</Term>
-          <Term k="axis">Semieixo (UA)</Term>
+          <Term k="radius">{t("Raio (R⊕)", "Radius (R⊕)")}</Term>
+          <Term k="period">{t("Ano (dias)", "Year (days)")}</Term>
+          <Term k="axis">{t("Semieixo (UA)", "Semi-major axis (AU)")}</Term>
         </div>
         {items.map((p) => (
           <div key={p.name}>
@@ -322,10 +334,20 @@ function Compare({ planet }: { planet: Planet }) {
         ))}
       </div>
       <p>
-        Os círculos usam a mesma escala de raio.{" "}
-        {planet.radius
-          ? "As cores são ilustrativas."
-          : "O raio deste planeta não está disponível na solução adotada."}
+        {t(
+          <>
+            Os círculos usam a mesma escala de raio.{" "}
+            {planet.radius
+              ? "As cores são ilustrativas."
+              : "O raio deste planeta não está disponível na solução adotada."}
+          </>,
+          <>
+            The circles use the same radius scale.{" "}
+            {planet.radius
+              ? "The colors are illustrative."
+              : "The radius of this planet is not available in the adopted solution."}
+          </>,
+        )}
       </p>
     </div>
   );
@@ -370,10 +392,10 @@ function Explorer({ data }: { data: Atlas }) {
             <span className="spectrum" />
             Gaia DR3 · NASA Exoplanet Archive
           </small>
-          <h2>Universo interativo</h2>
+          <h2>{t("Universo interativo", "Interactive universe")}</h2>
         </div>
         <div className="switches">
-          {["Mapa 3D", "Órbitas"].map((label, i) => (
+          {[t("Mapa 3D", "3D map"), t("Órbitas", "Orbits")].map((label, i) => (
             <button
               key={label}
               aria-pressed={orbit === !!i}
@@ -394,30 +416,50 @@ function Explorer({ data }: { data: Atlas }) {
           <p>
             {orbit ? (
               <>
-                Vista de cima, com distâncias proporcionais e corpos ampliados.
-                A volta mais curta leva 10 segundos. Todas as órbitas começam
-                alinhadas por convenção. A animação não indica posições atuais.
-                Órbitas sem <Term k="ecc">excentricidade</Term> publicada
-                aparecem como círculos.
+                {t(
+                  <>
+                    Vista de cima, com distâncias proporcionais e corpos
+                    ampliados. A volta mais curta leva 10 segundos. Todas as
+                    órbitas começam alinhadas por convenção. A animação não
+                    indica posições atuais. Órbitas sem{" "}
+                    <Term k="ecc">excentricidade</Term> publicada aparecem como
+                    círculos.
+                  </>,
+                  <>
+                    Seen from above, with proportional distances and enlarged
+                    bodies. The shortest orbit takes 10 seconds. All orbits
+                    start aligned by convention. The animation does not show
+                    current positions. Orbits with no published{" "}
+                    <Term k="ecc">eccentricity</Term> appear as circles.
+                  </>,
+                )}
               </>
             ) : (
               <>
-                Arraste ou use as setas para girar. Toque num ponto para
-                explorar. Os anéis marcam intervalos de 25 pc em torno do Sol.
-                Pontos maiores estão mais perto do observador virtual. O zoom
-                amplia o centro.
+                {t(
+                  "Arraste ou use as setas para girar. Toque num ponto para explorar. Os anéis marcam intervalos de 25 pc em torno do Sol. Pontos maiores estão mais perto do observador virtual. O zoom amplia o centro.",
+                  "Drag or use the arrow keys to rotate. Tap a point to explore it. The rings mark 25 pc steps around the Sun. Larger points are closer to the virtual observer. Zoom enlarges the center.",
+                )}
               </>
             )}
           </p>
         </div>
         <div className="skyinfo">
           <small>
-            {stars.length} sistemas ·{" "}
-            {stars.reduce((n, s) => n + s.planets.length, 0)} planetas
+            {t(
+              <>
+                {stars.length} sistemas ·{" "}
+                {stars.reduce((n, s) => n + s.planets.length, 0)} planetas
+              </>,
+              <>
+                {stars.length} systems ·{" "}
+                {stars.reduce((n, s) => n + s.planets.length, 0)} planets
+              </>,
+            )}
           </small>
           <h3>{star.name}</h3>
           <select
-            aria-label="Sistema estelar"
+            aria-label={t("Sistema estelar", "Star system")}
             value={star.id}
             onChange={(e) =>
               choose(stars.find((s) => s.id === e.target.value)!)
@@ -430,11 +472,19 @@ function Explorer({ data }: { data: Atlas }) {
             ))}
           </select>
           <p>
-            <Term k="distance">Distância</Term> de {fmt(pc)} pc ·{" "}
-            {fmt(pc * 3.26156)} <Term k="light">anos-luz</Term>
+            {t(
+              <>
+                <Term k="distance">Distância</Term> de {fmt(pc)} pc ·{" "}
+                {fmt(pc * 3.26156)} <Term k="light">anos-luz</Term>
+              </>,
+              <>
+                <Term k="distance">Distance</Term> of {fmt(pc)} pc ·{" "}
+                {fmt(pc * 3.26156)} <Term k="light">light-years</Term>
+              </>,
+            )}
           </p>
           <select
-            aria-label="Planeta do sistema"
+            aria-label={t("Planeta do sistema", "Planet in the system")}
             value={planet.name}
             onChange={(e) =>
               pick(star.planets.find((p) => p.name === e.target.value)!)
@@ -447,90 +497,163 @@ function Explorer({ data }: { data: Atlas }) {
           <dl>
             <div>
               <dt>
-                <Term k="period">Período orbital</Term>
-              </dt>
-              <dd>{fmt(planet.period)} dias</dd>
-            </div>
-            <div>
-              <dt>
-                <Term k="radius">Raio</Term>
+                <Term k="period">{t("Período orbital", "Orbital period")}</Term>
               </dt>
               <dd>
-                {planet.radius ? (
-                  fmt(planet.radius) + " R⊕"
-                ) : (
-                  <Term k="missing">Indisponível</Term>
+                {t(
+                  <>{fmt(planet.period)} dias</>,
+                  <>{fmt(planet.period)} days</>,
                 )}
               </dd>
             </div>
             <div>
               <dt>
-                <Term k="axis">Semieixo maior</Term>
+                <Term k="radius">{t("Raio", "Radius")}</Term>
               </dt>
               <dd>
-                {fmt(planet.axis)} UA {planet.derived ? "(estimado)" : ""}
+                {planet.radius ? (
+                  fmt(planet.radius) + " R⊕"
+                ) : (
+                  <Term k="missing">{t("Indisponível", "Unavailable")}</Term>
+                )}
               </dd>
             </div>
             <div>
               <dt>
-                <Term k="ecc">Excentricidade</Term>
+                <Term k="axis">{t("Semieixo maior", "Semi-major axis")}</Term>
               </dt>
               <dd>
-                {planet.e === null ? "Círculo aproximado" : fmt(planet.e)}
+                {t(
+                  <>
+                    {fmt(planet.axis)} UA {planet.derived ? "(estimado)" : ""}
+                  </>,
+                  <>
+                    {fmt(planet.axis)} AU {planet.derived ? "(estimated)" : ""}
+                  </>,
+                )}
+              </dd>
+            </div>
+            <div>
+              <dt>
+                <Term k="ecc">{t("Excentricidade", "Eccentricity")}</Term>
+              </dt>
+              <dd>
+                {planet.e === null
+                  ? t("Círculo aproximado", "Approximated as a circle")
+                  : fmt(planet.e)}
               </dd>
             </div>
           </dl>
           <button className="primary" onClick={() => mode(!orbit)}>
-            {orbit ? "Voltar ao mapa" : "Explorar órbitas"}
+            {orbit
+              ? t("Voltar ao mapa", "Back to the map")
+              : t("Explorar órbitas", "Explore orbits")}
           </button>
         </div>
       </div>
       <Compare planet={planet} />
       <details>
-        <summary>Fontes e cálculos do mapa</summary>
+        <summary>
+          {t("Fontes e cálculos do mapa", "Map sources and calculations")}
+        </summary>
         <p>
-          <Term k="gaia">Gaia DR3</Term> {star.id} · Época J2016.0 ·{" "}
-          <Term k="coords">Coordenadas</Term> {fmt(star.ra)}° e {fmt(star.dec)}°
-          · <Term k="parallax">Paralaxe</Term> {fmt(star.plx)} ±{" "}
-          {fmt(star.error)} mas.
+          {t(
+            <>
+              <Term k="gaia">Gaia DR3</Term> {star.id} · Época J2016.0 ·{" "}
+              <Term k="coords">Coordenadas</Term> {fmt(star.ra)}° e{" "}
+              {fmt(star.dec)}° · <Term k="parallax">Paralaxe</Term>{" "}
+              {fmt(star.plx)} ± {fmt(star.error)} mas.
+            </>,
+            <>
+              <Term k="gaia">Gaia DR3</Term> {star.id} · Epoch J2016.0 ·{" "}
+              <Term k="coords">Coordinates</Term> {fmt(star.ra)}° and{" "}
+              {fmt(star.dec)}° · <Term k="parallax">Parallax</Term>{" "}
+              {fmt(star.plx)} ± {fmt(star.error)} mas.
+            </>,
+          )}
         </p>
         <p>
-          Amostra de até 100 pc com erro relativo de paralaxe de até 10% e{" "}
-          <Term k="ruwe">RUWE</Term> até 1,4. Incluímos apenas sistemas com
-          identificação única por fonte e planetas com período e tamanho de
-          órbita disponíveis ou calculáveis. A distância estimada pelo inverso
-          da paralaxe pode diferir da ficha da NASA.
+          {t(
+            <>
+              Amostra de até 100 pc com erro relativo de paralaxe de até 10% e{" "}
+              <Term k="ruwe">RUWE</Term> até 1,4. Incluímos apenas sistemas com
+              identificação única por fonte e planetas com período e tamanho de
+              órbita disponíveis ou calculáveis. A distância estimada pelo
+              inverso da paralaxe pode diferir da ficha da NASA.
+            </>,
+            <>
+              Sample out to 100 pc with a relative parallax error of up to 10%
+              and <Term k="ruwe">RUWE</Term> up to 1.4. We include only systems
+              with a unique source match and planets whose period and orbit size
+              are available or can be calculated. The distance estimated from
+              the inverse of the parallax may differ from the NASA page.
+            </>,
+          )}
         </p>
         <p>
-          Usamos a solução padrão da NASA. Quando falta o semieixo, calculamos
-          uma estimativa pelo período e pela massa da estrela, desprezando a
-          massa do planeta. A animação usa a equação de Kepler em um plano comum
-          e ignora interações entre planetas.
+          {t(
+            "Usamos a solução padrão da NASA. Quando falta o semieixo, calculamos uma estimativa pelo período e pela massa da estrela, desprezando a massa do planeta. A animação usa a equação de Kepler em um plano comum e ignora interações entre planetas.",
+            "We use the NASA default solution. When the semi-major axis is missing, we estimate it from the period and the mass of the star, ignoring the mass of the planet. The animation uses the Kepler equation in a common plane and ignores interactions between planets.",
+          )}
         </p>
         <p>
-          Coleta em {new Date(data.collected).toLocaleDateString("pt-BR")} ·{" "}
-          <a href="https://www.cosmos.esa.int/web/gaia/dr3">ESA Gaia / DPAC</a>{" "}
-          ·{" "}
-          <a
-            href={
-              "https://exoplanetarchive.ipac.caltech.edu/overview/" +
-              encodeURIComponent(planet.name)
-            }
-          >
-            NASA · {planet.name}
-          </a>{" "}
-          ·{" "}
-          <a href="https://ssd.jpl.nasa.gov/planets/phys_par.html">
-            NASA/JPL · raios e anos
-          </a>{" "}
-          ·{" "}
-          <a href="https://ssd.jpl.nasa.gov/planets/approx_pos.html">
-            Órbitas solares
-          </a>{" "}
-          ·{" "}
-          <a download href="./universe.json">
-            Baixar dados
-          </a>
+          {t(
+            <>
+              Coleta em {new Date(data.collected).toLocaleDateString(locale)} ·{" "}
+              <a href="https://www.cosmos.esa.int/web/gaia/dr3">
+                ESA Gaia / DPAC
+              </a>{" "}
+              ·{" "}
+              <a
+                href={
+                  "https://exoplanetarchive.ipac.caltech.edu/overview/" +
+                  encodeURIComponent(planet.name)
+                }
+              >
+                NASA · {planet.name}
+              </a>{" "}
+              ·{" "}
+              <a href="https://ssd.jpl.nasa.gov/planets/phys_par.html">
+                NASA/JPL · raios e anos
+              </a>{" "}
+              ·{" "}
+              <a href="https://ssd.jpl.nasa.gov/planets/approx_pos.html">
+                Órbitas solares
+              </a>{" "}
+              ·{" "}
+              <a download href="./universe.json">
+                Baixar dados
+              </a>
+            </>,
+            <>
+              Collected on {new Date(data.collected).toLocaleDateString(locale)}{" "}
+              ·{" "}
+              <a href="https://www.cosmos.esa.int/web/gaia/dr3">
+                ESA Gaia / DPAC
+              </a>{" "}
+              ·{" "}
+              <a
+                href={
+                  "https://exoplanetarchive.ipac.caltech.edu/overview/" +
+                  encodeURIComponent(planet.name)
+                }
+              >
+                NASA · {planet.name}
+              </a>{" "}
+              ·{" "}
+              <a href="https://ssd.jpl.nasa.gov/planets/phys_par.html">
+                NASA/JPL · radii and years
+              </a>{" "}
+              ·{" "}
+              <a href="https://ssd.jpl.nasa.gov/planets/approx_pos.html">
+                Solar orbits
+              </a>{" "}
+              ·{" "}
+              <a download href="./universe.json">
+                Download data
+              </a>
+            </>,
+          )}
         </p>
       </details>
     </>
@@ -550,9 +673,9 @@ export const Universe = memo(function Universe() {
       {data ? (
         <Explorer data={data} />
       ) : failed ? (
-        "Mapa indisponível."
+        t("Mapa indisponível.", "Map unavailable.")
       ) : (
-        "Carregando mapa…"
+        t("Carregando mapa…", "Loading map…")
       )}
     </section>
   );
@@ -570,7 +693,7 @@ export function SkyLink({ name }: { name: string }) {
         window.dispatchEvent(new CustomEvent("planet-open", { detail: name }))
       }
     >
-      Ver órbita no universo
+      {t("Ver órbita no universo", "See the orbit in the universe")}
     </button>
   ) : null;
 }

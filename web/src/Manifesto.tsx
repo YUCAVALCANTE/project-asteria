@@ -1,3 +1,4 @@
+import { locale, t } from "./i18n";
 import { Term } from "./Help";
 import { ArrowDown, ArrowUpRight } from "lucide-react";
 export function Manifesto() {
@@ -5,28 +6,57 @@ export function Manifesto() {
     <article className="manifest">
       <div className="copy">
         <small>
-          <i className="spectrum" />
-          Manifesto &nbsp; / &nbsp; Observatório de exoplanetas
+          {t(
+            <>
+              <i className="spectrum" />
+              Manifesto &nbsp; / &nbsp; Observatório de exoplanetas
+            </>,
+            <>
+              <i className="spectrum" /> Manifesto &nbsp; / &nbsp; Exoplanet
+              observatory
+            </>,
+          )}
         </small>
         <h1>
-          O que atravessa
-          <br />a luz de uma
-          <br />
-          estrela?
+          {t(
+            <>
+              O que atravessa
+              <br />a luz de uma
+              <br />
+              estrela?
+            </>,
+            <>
+              What crosses
+              <br />
+              the light of
+              <br />a star?
+            </>,
+          )}
         </h1>
         <p>
-          Quando um <Term k="planet">planeta</Term> passa diante de uma{" "}
-          <Term k="star">estrela</Term>, o brilho que chega até nós diminui. A
-          queda pode durar só algumas horas. Se ela se repete, podemos medir
-          quanto tempo o planeta leva para dar uma volta.
+          {t(
+            <>
+              Quando um <Term k="planet">planeta</Term> passa diante de uma{" "}
+              <Term k="star">estrela</Term>, o brilho que chega até nós diminui.
+              A queda pode durar só algumas horas. Se ela se repete, podemos
+              medir quanto tempo o planeta leva para dar uma volta.
+            </>,
+            <>
+              When a <Term k="planet">planet</Term> passes in front of a{" "}
+              <Term k="star">star</Term>, the brightness that reaches us drops.
+              The dip may last only a few hours. If it repeats, we can measure
+              how long the planet takes to go around once.
+            </>,
+          )}
         </p>
         <p>
-          Criamos o Asteria para que qualquer pessoa possa investigar esses
-          sinais. Começamos pela luz medida, mostramos de onde vêm os dados e
-          deixamos à vista o que ainda é incerto.
+          {t(
+            "Criamos o Asteria para que qualquer pessoa possa investigar esses sinais. Começamos pela luz medida, mostramos de onde vêm os dados e deixamos à vista o que ainda é incerto.",
+            "We created Asteria so that anyone can investigate these signals. We start from measured light, show where the data comes from and leave in plain sight what is still uncertain.",
+          )}
         </p>
         <a className="primary" href="#observacoes">
-          Explorar observações <ArrowDown />
+          {t("Explorar observações", "Explore observations")} <ArrowDown />
         </a>
       </div>
       <div className="poster" aria-hidden="true">
@@ -144,32 +174,70 @@ export function Evidence({ source }: { source: Source }) {
   const meta = source.product;
   return (
     <details className="evidence">
-      <summary>Dados e procedência · KIC {source.target}</summary>
+      <summary>
+        {t(
+          <>Dados e procedência · KIC {source.target}</>,
+          <>Data and provenance · KIC {source.target}</>,
+        )}
+      </summary>
       <p>
-        <Term k="missions">Kepler Q2</Term> · {meta.usable} de {meta.read}{" "}
-        exposições utilizadas. Foram excluídas {meta.rejected} exposições por
-        qualidade, duplicação ou valores inválidos. A série usa{" "}
-        <Term k="corrected">PDCSAP_FLUX</Term>. Dia zero em{" "}
-        <Term k="bjd">BKJD</Term> {source.origin_bkjd.toFixed(6)}.{" "}
-        <Term k="cadence">Cadência</Term> de{" "}
-        {(source.cadence * 1440).toFixed(2)} min.
+        {t(
+          <>
+            <Term k="missions">Kepler Q2</Term> · {meta.usable} de {meta.read}{" "}
+            exposições utilizadas. Foram excluídas {meta.rejected} exposições
+            por qualidade, duplicação ou valores inválidos. A série usa{" "}
+            <Term k="corrected">PDCSAP_FLUX</Term>. Dia zero em{" "}
+            <Term k="bjd">BKJD</Term> {source.origin_bkjd.toFixed(6)}.{" "}
+            <Term k="cadence">Cadência</Term> de{" "}
+            {(source.cadence * 1440).toFixed(2)} min.
+          </>,
+          <>
+            <Term k="missions">Kepler Q2</Term> · {meta.usable} of {meta.read}{" "}
+            exposures used. {meta.rejected} exposures were excluded because of
+            quality, duplication or invalid values. The series uses{" "}
+            <Term k="corrected">PDCSAP_FLUX</Term>. Day zero at{" "}
+            <Term k="bjd">BKJD</Term> {source.origin_bkjd.toFixed(6)}.{" "}
+            <Term k="cadence">Cadence</Term> of{" "}
+            {(source.cadence * 1440).toFixed(2)} min.
+          </>,
+        )}
       </p>
       <p>
-        <Term k="dr25">Catálogo KOI DR25</Term> · coleta em{" "}
-        {new Date(meta.collected).toLocaleDateString("pt-BR")}
+        {t(
+          <>
+            <Term k="dr25">Catálogo KOI DR25</Term> · coleta em{" "}
+            {new Date(meta.collected).toLocaleDateString(locale)}
+          </>,
+          <>
+            <Term k="dr25">KOI DR25 catalog</Term> · collected on{" "}
+            {new Date(meta.collected).toLocaleDateString(locale)}
+          </>,
+        )}
       </p>
       {meta.catalog.Q1_Q17_DR25_KOI.map((k) => (
         <p key={k.kepoi_name}>
-          {k.kepoi_name} ·{" "}
-          {k.koi_disposition === "CONFIRMED"
-            ? "Confirmado no catálogo"
-            : k.koi_disposition}{" "}
-          · {k.koi_period} ± {k.koi_period_err1} dias · {k.koi_prad} R⊕ ·{" "}
-          {k.koi_depth} ppm
+          {t(
+            <>
+              {k.kepoi_name} ·{" "}
+              {k.koi_disposition === "CONFIRMED"
+                ? "Confirmado no catálogo"
+                : k.koi_disposition}{" "}
+              · {k.koi_period} ± {k.koi_period_err1} dias · {k.koi_prad} R⊕ ·{" "}
+              {k.koi_depth} ppm
+            </>,
+            <>
+              {k.kepoi_name} ·{" "}
+              {k.koi_disposition === "CONFIRMED"
+                ? "Confirmed in the catalog"
+                : k.koi_disposition}{" "}
+              · {k.koi_period} ± {k.koi_period_err1} days · {k.koi_prad} R⊕ ·{" "}
+              {k.koi_depth} ppm
+            </>,
+          )}
         </p>
       ))}
       <a href={meta.url}>
-        FITS original · MAST <ArrowUpRight />
+        {t("FITS original · MAST", "Original FITS · MAST")} <ArrowUpRight />
       </a>{" "}
       <a
         href="https://exoplanetarchive.ipac.caltech.edu/"

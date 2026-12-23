@@ -1,0 +1,229 @@
+.funnel,
+.story {
+  border-top: 1px solid;
+  padding: 36px 0;
+  scroll-margin-top: 12px;
+}
+.funnel h2,
+.story h2 {
+  font-size: clamp(31px, 3.8vw, 52px);
+  letter-spacing: -0.055em;
+  line-height: 1.05;
+  margin: 0 0 14px;
+}
+.funnel > p,
+.story > p {
+  max-width: 68ch;
+  font-size: 16px;
+}
+.funnel a,
+.story p a {
+  color: #004cac;
+}
+.funnel ol {
+  list-style: none;
+  margin: 24px 0;
+  padding: 0;
+}
+.funnel li {
+  display: grid;
+  grid-template-columns: minmax(260px, 1fr) 1.4fr 1.2fr;
+  gap: 8px 28px;
+  align-items: center;
+  border-top: 1px solid var(--edge);
+  padding: 14px 0;
+}
+.funnel li > div:first-child {
+  display: flex;
+  align-items: baseline;
+  gap: 14px;
+}
+.funnel li strong {
+  font: 600 clamp(32px, 3.6vw, 48px)/1 Inter;
+  letter-spacing: -0.05em;
+  min-width: 2.4em;
+}
+.funnel li span {
+  font-weight: 600;
+}
+.funnel li p {
+  margin: 0;
+  font-size: 14px;
+  color: #42454c;
+}
+.fnBar {
+  height: 22px;
+  background: #e6e5da;
+}
+.fnBar i {
+  display: block;
+  height: 100%;
+  background: #004fc1;
+}
+.funnel li[data-step="signals"] i {
+  background: #0a7d74;
+}
+.funnel li[data-step="dropped"] i {
+  background: #7b7f86;
+}
+.funnel li[data-step="kept"] i {
+  background: #d62a16;
+}
+.stGrid {
+  display: grid;
+  grid-template-columns: 290px 1fr;
+  gap: 36px;
+  margin-top: 24px;
+}
+.stSteps {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+}
+.stSteps button {
+  width: 100%;
+  display: flex;
+  text-align: left;
+  gap: 14px;
+  border: 0;
+  border-radius: 0;
+  border-bottom: 1px solid var(--edge);
+  padding: 14px 10px;
+  font-size: 15px;
+}
+.stSteps button[aria-current] {
+  background: var(--ink);
+  color: white;
+}
+.stPanel {
+  min-width: 0;
+  scroll-margin-top: 12px;
+  outline: none;
+  display: flex;
+  flex-direction: column;
+}
+.stPanel:focus-visible {
+  outline: none !important;
+  box-shadow: none;
+}
+.stPanel h3 {
+  font: 600 clamp(24px, 2.4vw, 34px)/1.1 Inter;
+  letter-spacing: -0.045em;
+  margin: 0 0 6px;
+}
+.stPanel p {
+  max-width: 68ch;
+  font-size: 16px;
+  margin: 10px 0;
+}
+.stPanel p strong {
+  font: 600 1em Inter;
+}
+.stChart {
+  margin: 8px 0;
+  height: 250px;
+  overflow: hidden;
+}
+.stChart text {
+  font:
+    12px "IBM Plex Mono",
+    monospace;
+  fill: #41434a;
+}
+.stChart line {
+  stroke: #cfcfc4;
+}
+.stKey {
+  display: flex;
+  gap: 20px;
+  font-size: 14px;
+  margin-top: 6px;
+}
+.stKey i {
+  display: inline-block;
+  width: 20px;
+  height: 4px;
+  vertical-align: middle;
+  margin-right: 8px;
+}
+.stChecks {
+  list-style: none;
+  padding: 0;
+  margin: 10px 0;
+}
+.stChecks li {
+  display: grid;
+  grid-template-columns: 110px 1fr;
+  gap: 12px;
+  padding: 12px 0;
+  border-bottom: 1px solid var(--edge);
+  line-height: 1.5;
+}
+.stChecks span {
+  font-weight: 600;
+  color: #12693f;
+}
+.stChecks li[data-ok="false"] span {
+  color: #ad1d0d;
+}
+.stPair {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 16px 48px;
+  margin: 14px 0;
+}
+.stPair dd {
+  margin: 4px 0 0;
+  font: 600 clamp(26px, 3vw, 40px)/1.1 Inter;
+  letter-spacing: -0.045em;
+}
+.stOpen {
+  max-width: 68ch;
+  padding-left: 20px;
+  line-height: 1.6;
+}
+.stOpen li {
+  margin: 10px 0;
+}
+.stMove {
+  display: flex;
+  gap: 10px;
+  margin-top: 16px;
+}
+.stMove .primary {
+  min-height: 44px;
+  padding: 0 22px;
+}
+.story > .stNote {
+  font-size: 13px;
+  color: #42454c;
+  margin-top: 24px;
+}
+@media (max-width: 860px) {
+  .funnel li {
+    grid-template-columns: 1fr;
+  }
+  .fnBar {
+    height: 14px;
+  }
+  .stGrid {
+    grid-template-columns: 1fr;
+    gap: 18px;
+  }
+  .stSteps {
+    display: flex;
+    gap: 6px;
+  }
+  .stSteps li {
+    flex: 1;
+  }
+  .stSteps button {
+    justify-content: center;
+    border: 1px solid var(--edge);
+    border-radius: 24px;
+    padding: 0;
+  }
+  .stSteps span {
+    display: none;
+  }
+}

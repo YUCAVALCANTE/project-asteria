@@ -1,3 +1,4 @@
+import { locale, t } from "./i18n";
 import { useEffect, useState } from "react";
 import "./deep.css";
 import "./proof.css";
@@ -5,7 +6,7 @@ import "./proof.css";
 type Levels = Record<"review" | "strong" | "slow" | "lone", number>;
 type Counts = Levels & Record<"stars" | "curves", number>;
 type Source = "short" | "faint";
-type Report = {
+export type Report = {
   protocol: string;
   at: string;
   totals: Record<
@@ -23,16 +24,34 @@ type Report = {
   }[];
 };
 
-const fmt = (v: number) => v.toLocaleString("pt-BR");
+const fmt = (v: number) => v.toLocaleString(locale);
 const names: Record<Source, string> = {
-  short: "Curvas de 2 minutos",
-  faint: "Estrelas mais fracas",
+  short: t("Curvas de 2 minutos", "2-minute curves"),
+  faint: t("Estrelas mais fracas", "Fainter stars"),
 };
 const steps = [
-  ["review", "Queda repetida em dois setores, ainda com dúvida"],
-  ["slow", "Período longo, unindo setores vizinhos"],
-  ["lone", "Uma única queda isolada"],
-  ["strong", "Sinal forte, em todas as checagens"],
+  [
+    "review",
+    t(
+      "Queda repetida em dois setores, ainda com dúvida",
+      "Dip repeated in two sectors, still in doubt",
+    ),
+  ],
+  [
+    "slow",
+    t(
+      "Período longo, unindo setores vizinhos",
+      "Long period, joining nearby sectors",
+    ),
+  ],
+  ["lone", t("Uma única queda isolada", "A single isolated dip")],
+  [
+    "strong",
+    t(
+      "Sinal forte, em todas as checagens",
+      "Strong signal, passing every check",
+    ),
+  ],
 ] as const;
 
 export function Wide() {
@@ -52,21 +71,36 @@ export function Wide() {
   if (!data)
     return (
       <section id="ampla" className="deep proof">
-        <h2>A busca em milhares de estrelas</h2>
+        <h2>
+          {t(
+            "A busca em milhares de estrelas",
+            "The search across thousands of stars",
+          )}
+        </h2>
         <p role="status">
           {failed
-            ? "Não foi possível carregar a busca. Recarregue a página."
-            : "Carregando a busca…"}
+            ? t(
+                "Não foi possível carregar a busca. Recarregue a página.",
+                "Could not load the search. Reload the page.",
+              )
+            : t("Carregando a busca…", "Loading the search…")}
         </p>
       </section>
     );
   if (!data.batches.length)
     return (
       <section id="ampla" className="deep proof">
-        <h2>A busca em milhares de estrelas</h2>
+        <h2>
+          {t(
+            "A busca em milhares de estrelas",
+            "The search across thousands of stars",
+          )}
+        </h2>
         <p>
-          A primeira rodada está em andamento. Os números aparecem aqui assim
-          que ela terminar.
+          {t(
+            "A primeira rodada está em andamento. Os números aparecem aqui assim que ela terminar.",
+            "The first run is in progress. The numbers will show up here as soon as it ends.",
+          )}
         </p>
       </section>
     );
@@ -79,45 +113,86 @@ export function Wide() {
   return (
     <section id="ampla" className="deep proof">
       <small>
-        <i className="spectrum" /> Etapa 23 · Busca ampla
+        {t(
+          <>
+            <i className="spectrum" /> Etapa 23 · Busca ampla
+          </>,
+          <>
+            <i className="spectrum" /> Stage 23 · Wide search
+          </>,
+        )}
       </small>
       <div className="row">
-        <h2>A busca em milhares de estrelas</h2>
-        <a href="./?codigo=23">Código da etapa 23 ↗</a>
+        <h2>
+          {t(
+            "A busca em milhares de estrelas",
+            "The search across thousands of stars",
+          )}
+        </h2>
+        <a href="?codigo=23">{t("Código da etapa 23 ↗", "Stage 23 code ↗")}</a>
       </div>
       <p>
-        Todo dia, o Asteria sorteia até 1.000 estrelas de um setor do TESS que
-        ainda não estão em nenhuma lista de candidatos. Um setor novo passa na
-        frente. A busca procura quedas que se repetem, períodos longos e quedas
-        únicas.
+        {t(
+          "Todo dia, o Asteria sorteia até 1.000 estrelas de um setor do TESS que ainda não estão em nenhuma lista de candidatos. Um setor novo passa na frente. A busca procura quedas que se repetem, períodos longos e quedas únicas.",
+          "Every day, Asteria draws up to 1,000 stars from one TESS sector that are not on any candidate list. A new sector goes first. The search looks for repeating dips, long periods and single dips.",
+        )}
       </p>
       <div className="pfKnown">
         <div>
-          <span>Estrelas examinadas</span>
+          <span>{t("Estrelas examinadas", "Stars examined")}</span>
           <strong>{fmt(sum("stars"))}</strong>
-          <div>{fmt(sum("curves"))} curvas de luz</div>
+          <div>
+            {t(
+              <>{fmt(sum("curves"))} curvas de luz</>,
+              <>{fmt(sum("curves"))} light curves</>,
+            )}
+          </div>
         </div>
         <div>
-          <span>Sinais fortes</span>
+          <span>{t("Sinais fortes", "Strong signals")}</span>
           <strong>{fmt(sum("strong"))}</strong>
-          <div>Reservados até a revisão humana</div>
+          <div>
+            {t(
+              "Reservados até a revisão humana",
+              "Kept private until human review",
+            )}
+          </div>
         </div>
         <div>
-          <span>Planetas conhecidos reencontrados</span>
+          <span>
+            {t(
+              "Planetas conhecidos reencontrados",
+              "Known planets found again",
+            )}
+          </span>
           <strong>
-            {fmt(hits)} de {fmt(tests)}
+            {t(
+              <>
+                {fmt(hits)} de {fmt(tests)}
+              </>,
+              <>
+                {fmt(hits)} of {fmt(tests)}
+              </>,
+            )}
           </strong>
-          <div>Um teste sem dar a resposta à busca</div>
+          <div>
+            {t(
+              "Um teste sem dar a resposta à busca",
+              "A test in which the search is not given the answer",
+            )}
+          </div>
         </div>
       </div>
       <div className="pfScroll">
         <table className="pfTable">
           <thead>
             <tr>
-              <th scope="col">O que a busca achou</th>
+              <th scope="col">
+                {t("O que a busca achou", "What the search found")}
+              </th>
               <th scope="col">{names.short}</th>
               <th scope="col">{names.faint}</th>
-              <th scope="col">Curvas invertidas</th>
+              <th scope="col">{t("Curvas invertidas", "Inverted curves")}</th>
             </tr>
           </thead>
           <tbody>
@@ -133,26 +208,32 @@ export function Wide() {
         </table>
       </div>
       <p>
-        Na última coluna, repetimos a busca com as mesmas curvas de cabeça para
-        baixo, onde nenhum planeta pode aparecer. Ela mostra quantos avisos
-        surgem por acaso. Se os números forem parecidos, a maioria dos sinais
-        daquela linha deve ser falsa.
+        {t(
+          "Na última coluna, repetimos a busca com as mesmas curvas de cabeça para baixo, onde nenhum planeta pode aparecer. Ela mostra quantos avisos surgem por acaso. Se os números forem parecidos, a maioria dos sinais daquela linha deve ser falsa.",
+          "In the last column, we repeat the search with the same curves upside down, where no planet can appear. It shows how many alerts come up by chance. If the numbers are similar, most signals in that row are probably false.",
+        )}
       </p>
       <p>
-        O site mostra só as contagens. O nome da estrela de um sinal inédito
-        fica reservado até alguém revisar.
+        {t(
+          "O site mostra só as contagens. O nome da estrela de um sinal inédito fica reservado até alguém revisar.",
+          "The site shows only the counts. The name of a star with an unlisted signal is kept private until someone reviews it.",
+        )}
       </p>
       <details>
-        <summary>Setores já examinados</summary>
+        <summary>
+          {t("Setores já examinados", "Sectors already examined")}
+        </summary>
         <div className="pfScroll">
           <table className="pfTable">
             <thead>
               <tr>
-                <th scope="col">Setor</th>
-                <th scope="col">Dados</th>
-                <th scope="col">Estrelas</th>
-                <th scope="col">Magnitude típica</th>
-                <th scope="col">Minutos</th>
+                <th scope="col">{t("Setor", "Sector")}</th>
+                <th scope="col">{t("Dados", "Data")}</th>
+                <th scope="col">{t("Estrelas", "Stars")}</th>
+                <th scope="col">
+                  {t("Magnitude típica", "Typical magnitude")}
+                </th>
+                <th scope="col">{t("Minutos", "Minutes")}</th>
               </tr>
             </thead>
             <tbody>
@@ -170,19 +251,21 @@ export function Wide() {
         </div>
       </details>
       <details>
-        <summary>Limites desta busca</summary>
+        <summary>{t("Limites desta busca", "Limits of this search")}</summary>
         <p>
-          O sorteio usa só estrelas observadas em pelo menos dois setores,
-          porque uma queda precisa se repetir para ser confirmada. A busca ainda
-          não olha os pixels, então a queda pode vir de uma estrela vizinha.
+          {t(
+            "O sorteio usa só estrelas observadas em pelo menos dois setores, porque uma queda precisa se repetir para ser confirmada. A busca ainda não olha os pixels, então a queda pode vir de uma estrela vizinha.",
+            "The draw uses only stars observed in at least two sectors, because a dip has to repeat to be confirmed. The search does not look at the pixels yet, so the dip may come from a neighboring star.",
+          )}
         </p>
         <p>
-          O tamanho do objeto depende do raio da estrela no catálogo do TESS.
-          Objetos com mais de 22 vezes o raio da Terra saem da conta, porque
-          costumam ser estrelas.
+          {t(
+            "O tamanho do objeto depende do raio da estrela no catálogo do TESS. Objetos com mais de 22 vezes o raio da Terra saem da conta, porque costumam ser estrelas.",
+            "The size of the object depends on the radius of the star in the TESS catalog. Objects larger than 22 Earth radii are left out, because they are usually stars.",
+          )}
         </p>
         <a href="./research/watch/wide.json" download>
-          Baixar as contagens
+          {t("Baixar as contagens", "Download the counts")}
         </a>
       </details>
     </section>

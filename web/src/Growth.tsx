@@ -1,14 +1,15 @@
+import { locale, t as tr } from "./i18n";
 import { useState } from "react";
 import type { Watch } from "./Monitor";
 import { Term } from "./Help";
 import "./growth.css";
 
-const fmt = (v: number) => v.toLocaleString("pt-BR");
+const fmt = (v: number) => v.toLocaleString(locale);
 const measures = [
-  ["stars", "Estrelas distintas"],
-  ["curves", "Curvas válidas"],
-  ["repeated", "Estrelas em vários setores"],
-  ["measurements", "Medições aproveitadas"],
+  ["stars", tr("Estrelas distintas", "Distinct stars")],
+  ["curves", tr("Curvas válidas", "Valid curves")],
+  ["repeated", tr("Estrelas em vários setores", "Stars in several sectors")],
+  ["measurements", tr("Medições aproveitadas", "Usable measurements")],
 ] as const;
 const hues = ["#0b65a5", "#00816e", "#e9990d", "#cf3d22", "#563fa4"];
 
@@ -52,16 +53,32 @@ export function Growth({
   return (
     <section id="ampliacao" className="deep growth">
       <small>
-        <i className="spectrum" /> Etapa 20 · Monitor TESS
+        {tr(
+          <>
+            <i className="spectrum" /> Etapa 20 · Monitor TESS
+          </>,
+          <>
+            <i className="spectrum" /> Stage 20 · TESS monitor
+          </>,
+        )}
       </small>
       <div className="row">
-        <h2>Mapa de cobertura</h2>
-        <a href="./?codigo=20">Código da etapa 20 ↗</a>
+        <h2>{tr("Mapa de cobertura", "Coverage map")}</h2>
+        <a href="?codigo=20">{tr("Código da etapa 20 ↗", "Stage 20 code ↗")}</a>
       </div>
       <p>
-        Quantas estrelas voltaram ao campo de visão? Comparamos a amostra
-        anterior à ampliação com a de hoje. Cada estrela conta uma vez, mesmo
-        quando aparece em vários <Term k="tessField">setores</Term>.
+        {tr(
+          <>
+            Quantas estrelas voltaram ao campo de visão? Comparamos a amostra
+            anterior à ampliação com a de hoje. Cada estrela conta uma vez,
+            mesmo quando aparece em vários <Term k="tessField">setores</Term>.
+          </>,
+          <>
+            How many stars came back into view? We compare the sample before the
+            extension with the current one. Each star counts once, even when it
+            appears in several <Term k="tessField">sectors</Term>.
+          </>,
+        )}
       </p>
       <div className="gCompare">
         {measures.map(([key, label], i) => (
@@ -77,7 +94,12 @@ export function Growth({
               />
             </div>
             <div className="gDelta">
-              <span>Antes · {fmt(baseline[key])}</span>
+              <span>
+                {tr(
+                  <>Antes · {fmt(baseline[key])}</>,
+                  <>Before · {fmt(baseline[key])}</>,
+                )}
+              </span>
               <span>+{fmt(current[key] - baseline[key])}</span>
             </div>
           </div>
@@ -85,11 +107,11 @@ export function Growth({
       </div>
       <div className="gMap">
         <div className="gTitle">
-          <h3>Histórico por estrela</h3>
+          <h3>{tr("Histórico por estrela", "History by star")}</h3>
           <div className="gButtons">
             {[
-              ["repeat", "Em vários setores"],
-              ["all", "Todas as estrelas"],
+              ["repeat", tr("Em vários setores", "In several sectors")],
+              ["all", tr("Todas as estrelas", "All stars")],
             ].map(([value, label]) => (
               <button
                 key={value}
@@ -108,9 +130,9 @@ export function Growth({
         </div>
         <div className="gControls">
           <label>
-            Buscar por TIC
+            {tr("Buscar por TIC", "Search by TIC")}
             <input
-              placeholder="Número da estrela"
+              placeholder={tr("Número da estrela", "Star number")}
               type="search"
               value={query}
               onChange={(e) => {
@@ -122,7 +144,10 @@ export function Growth({
             />
           </label>
           <label>
-            Estrelas disponíveis ({tics.length})
+            {tr(
+              <>Estrelas disponíveis ({tics.length})</>,
+              <>Available stars ({tics.length})</>,
+            )}
             <select
               value={tic ?? ""}
               disabled={!tics.length}
@@ -133,8 +158,16 @@ export function Growth({
             >
               {tics.map((t) => (
                 <option key={t} value={t}>
-                  TIC {t} · {byStar.get(t)!.size}{" "}
-                  {byStar.get(t)!.size === 1 ? "setor" : "setores"}
+                  {tr(
+                    <>
+                      TIC {t} · {byStar.get(t)!.size}{" "}
+                      {byStar.get(t)!.size === 1 ? "setor" : "setores"}
+                    </>,
+                    <>
+                      TIC {t} · {byStar.get(t)!.size}{" "}
+                      {byStar.get(t)!.size === 1 ? "sector" : "sectors"}
+                    </>,
+                  )}
                 </option>
               ))}
             </select>
@@ -152,7 +185,7 @@ export function Growth({
                     aria-pressed={active.info.sector === n}
                     onClick={() => choose(n)}
                   >
-                    <span>Setor {n}</span>
+                    <span>{tr(<>Setor {n}</>, <>Sector {n}</>)}</span>
                     <i
                       style={{
                         background: row ? hues[i % hues.length] : "transparent",
@@ -160,10 +193,11 @@ export function Growth({
                     />
                     <span>
                       {row
-                        ? fmt(row.info.usable) + " medições"
+                        ? fmt(row.info.usable) +
+                          tr(" medições", " measurements")
                         : missing(n)
-                          ? "Excluída"
-                          : "Sem curva"}
+                          ? tr("Excluída", "Excluded")
+                          : tr("Sem curva", "No curve")}
                     </span>
                   </button>
                 );
@@ -171,44 +205,79 @@ export function Growth({
             </div>
             <div className="gFoot">
               <div aria-live="polite">
-                <strong>
-                  TIC {tic} · Setor {active.info.sector}
-                </strong>
-                <br />
-                {fmt(active.info.usable)} de {fmt(active.info.read)} medições
-                aproveitadas
+                {tr(
+                  <>
+                    <strong>
+                      TIC {tic} · Setor {active.info.sector}
+                    </strong>
+                    <br />
+                    {fmt(active.info.usable)} de {fmt(active.info.read)}{" "}
+                    medições aproveitadas
+                  </>,
+                  <>
+                    <strong>
+                      TIC {tic} · Sector {active.info.sector}
+                    </strong>{" "}
+                    <br /> {fmt(active.info.usable)} of {fmt(active.info.read)}{" "}
+                    usable measurements
+                  </>,
+                )}
               </div>
-              <a href={active.info.url}>FITS do setor ↗</a>
+              <a href={active.info.url}>
+                {tr("FITS do setor ↗", "Sector FITS ↗")}
+              </a>
               <button onClick={() => open(active.id)}>
-                Examinar observação ↗
+                {tr("Examinar observação ↗", "Examine observation ↗")}
               </button>
             </div>
           </>
         ) : (
-          <p aria-live="polite">Nenhuma estrela com esse número no monitor.</p>
+          <p aria-live="polite">
+            {tr(
+              "Nenhuma estrela com esse número no monitor.",
+              "No star with that number in the monitor.",
+            )}
+          </p>
         )}
       </div>
       <details>
-        <summary>Como interpretar a cobertura e as exclusões</summary>
+        <summary>
+          {tr(
+            "Como interpretar a cobertura e as exclusões",
+            "How to read the coverage and the exclusions",
+          )}
+        </summary>
         <p>
-          O trecho escuro em cada barra representa a amostra anterior. O trecho
-          colorido mostra o acréscimo. Os círculos identificam os setores com
-          curva válida. “Sem curva” significa que o monitor não incluiu essa
-          combinação de estrela e setor. O arquivo histórico complementar é
-          analisado separadamente.
+          {tr(
+            "O trecho escuro em cada barra representa a amostra anterior. O trecho colorido mostra o acréscimo. Os círculos identificam os setores com curva válida. “Sem curva” significa que o monitor não incluiu essa combinação de estrela e setor. O arquivo histórico complementar é analisado separadamente.",
+            "The dark part of each bar is the earlier sample. The colored part shows what was added. The circles mark the sectors with a valid curve. “No curve” means the monitor did not include that combination of star and sector. The complementary historical archive is analyzed separately.",
+          )}
         </p>
         <p>
-          O limite da amostra passou de 12 para 24 identificadores por setor,
-          além dos alvos em acompanhamento. A seleção acontece antes da análise
-          do brilho. A amostra não representa todo o céu.
+          {tr(
+            "O limite da amostra passou de 12 para 24 identificadores por setor, além dos alvos em acompanhamento. A seleção acontece antes da análise do brilho. A amostra não representa todo o céu.",
+            "The sample limit went from 12 to 24 identifiers per sector, plus the targets being followed. Selection happens before the brightness is analyzed. The sample does not represent the whole sky.",
+          )}
         </p>
         <p>
-          {watch.excluded?.length ?? 0} curvas do monitor foram excluídas por
-          qualidade. Uma estrela excluída de um setor pode ter uma curva válida
-          em outro.
+          {tr(
+            <>
+              {watch.excluded?.length ?? 0} curvas do monitor foram excluídas
+              por qualidade. Uma estrela excluída de um setor pode ter uma curva
+              válida em outro.
+            </>,
+            <>
+              {watch.excluded?.length ?? 0} monitor curves were excluded for
+              quality. A star excluded from one sector can have a valid curve in
+              another.
+            </>,
+          )}
         </p>
         <a href="./research/watch/index.json" download>
-          Baixar cobertura e motivos das exclusões
+          {tr(
+            "Baixar cobertura e motivos das exclusões",
+            "Download coverage and exclusion reasons",
+          )}
         </a>
       </details>
     </section>

@@ -1,3 +1,4 @@
+import { locale, t } from "./i18n";
 import { useEffect, useState } from "react";
 import { Term } from "./Help";
 import "./literature.css";
@@ -26,12 +27,12 @@ type Focus = {
   active: boolean;
 };
 const tags: Record<string, string> = {
-  flare: "Erupções",
-  activity: "Atividade estelar",
-  transit: "Trânsitos",
+  flare: t("Erupções", "Flares"),
+  activity: t("Atividade estelar", "Stellar activity"),
+  transit: t("Trânsitos", "Transits"),
   eclipse: "Eclipses",
 };
-const date = (s: string) => new Date(s).toLocaleDateString("pt-BR");
+const date = (s: string) => new Date(s).toLocaleDateString(locale);
 export function useLiterature() {
   const [data, set] = useState<Report>(),
     [failed, fail] = useState(false),
@@ -96,30 +97,45 @@ export function Literature({
   return (
     <section className="lit" id="literatura">
       <small>
-        <i className="spectrum" /> Etapa 19 · Literatura científica
+        {t(
+          <>
+            <i className="spectrum" /> Etapa 19 · Literatura científica
+          </>,
+          <>
+            <i className="spectrum" /> Stage 19 · Scientific literature
+          </>,
+        )}
       </small>
       <div className="row">
-        <h2>O que já foi publicado?</h2>
-        <a href="./?codigo=19">Código da etapa 19 ↗</a>
+        <h2>{t("O que já foi publicado?", "What has been published?")}</h2>
+        <a href="?codigo=19">{t("Código da etapa 19 ↗", "Stage 19 code ↗")}</a>
       </div>
       <p>
-        Buscamos o identificador da estrela e seus nomes no catálogo da NASA em
-        títulos indexados pela Crossref. Um artigo pode estudar a mesma estrela
-        sem mencionar o pico desta investigação.
+        {t(
+          "Buscamos o identificador da estrela e seus nomes no catálogo da NASA em títulos indexados pela Crossref. Um artigo pode estudar a mesma estrela sem mencionar o pico desta investigação.",
+          "We look for the star identifier and its names in the NASA catalog in titles indexed by Crossref. A paper can study the same star without mentioning the peak in this investigation.",
+        )}
       </p>
       {!data ? (
         failed ? (
           <button onClick={reload}>
-            Tentar carregar a bibliografia novamente
+            {t(
+              "Tentar carregar a bibliografia novamente",
+              "Try to load the references again",
+            )}
           </button>
         ) : (
-          <p role="status">Carregando referências…</p>
+          <p role="status">
+            {t("Carregando referências…", "Loading references…")}
+          </p>
         )
       ) : (
         <>
           <div className="litTop">
             <div>
-              <small>Estrelas com referências</small>
+              <small>
+                {t("Estrelas com referências", "Stars with references")}
+              </small>
               <div className="litNum">
                 {covered} <span>/ {Object.keys(data.names).length}</span>
               </div>
@@ -141,15 +157,28 @@ export function Literature({
               </div>
             </div>
             <label>
-              Investigação selecionada
+              {t("Investigação selecionada", "Selected investigation")}
               <select value={focus.id} onChange={(e) => onPick(e.target.value)}>
                 {cases.map((c) => (
                   <option key={c.id} value={c.id}>
-                    {data.names[c.tic]
-                      ?.filter((n) => !n.startsWith("TIC "))
-                      .join(" ") || ""}{" "}
-                    TIC {c.tic} · {c.direction === "up" ? "Aumento" : "Queda"} ·{" "}
-                    {data.links[c.id]?.papers.length ?? "—"} ref.
+                    {t(
+                      <>
+                        {data.names[c.tic]
+                          ?.filter((n) => !n.startsWith("TIC "))
+                          .join(" ") || ""}{" "}
+                        TIC {c.tic} ·{" "}
+                        {c.direction === "up" ? "Aumento" : "Queda"} ·{" "}
+                        {data.links[c.id]?.papers.length ?? "—"} ref.
+                      </>,
+                      <>
+                        {data.names[c.tic]
+                          ?.filter((n) => !n.startsWith("TIC "))
+                          .join(" ") || ""}{" "}
+                        TIC {c.tic} ·{" "}
+                        {c.direction === "up" ? "Increase" : "Drop"} ·{" "}
+                        {data.links[c.id]?.papers.length ?? "—"} ref.
+                      </>,
+                    )}
                   </option>
                 ))}
               </select>
@@ -158,35 +187,50 @@ export function Literature({
           {!info ? (
             <p role="status">
               {focus.active
-                ? "A bibliografia desta versão ainda não está disponível."
-                : "Caso arquivado sem consulta neste lote."}
+                ? t(
+                    "A bibliografia desta versão ainda não está disponível.",
+                    "The references for this version are not available yet.",
+                  )
+                : t(
+                    "Caso arquivado sem consulta neste lote.",
+                    "Archived case with no query in this batch.",
+                  )}
             </p>
           ) : (
             <>
               <div className="litMeta">
                 <span>{info.names.join(" · ")}</span>
-                <span>Consulta de {date(data.at)}</span>
-                <a href={"#casos/" + focus.id}>Ver a curva ↑</a>
+                <span>
+                  {t(
+                    <>Consulta de {date(data.at)}</>,
+                    <>Queried on {date(data.at)}</>,
+                  )}
+                </span>
+                <a href={"#casos/" + focus.id}>
+                  {t("Ver a curva ↑", "See the curve ↑")}
+                </a>
               </div>
               {!!info.pending && (
                 <p className="litWarn" role="status">
-                  Consulta incompleta. Mantivemos os resultados anteriores
-                  quando disponíveis. A próxima atualização tentará novamente.
+                  {t(
+                    "Consulta incompleta. Mantivemos os resultados anteriores quando disponíveis. A próxima atualização tentará novamente.",
+                    "Incomplete query. We kept the previous results when available. The next update will try again.",
+                  )}
                 </p>
               )}
               {papers.length > 0 ? (
                 <>
                   <div className="litTabs">
                     {[
-                      ["", "Todas", papers.length],
+                      ["", t("Todas", "All"), papers.length],
                       [
                         "theme",
-                        "Tema relacionado",
+                        t("Tema relacionado", "Related topic"),
                         papers.filter((p) => p.related.length).length,
                       ],
                       [
                         "sector",
-                        "Mesmo setor",
+                        t("Mesmo setor", "Same sector"),
                         papers.filter((p) => p.sectors.length).length,
                       ],
                     ].map(([id, label, n]) => (
@@ -219,7 +263,14 @@ export function Literature({
                         <div className="litTags">
                           {p.sectors.length > 0 && (
                             <span>
-                              Setor {p.sectors.join(", ")} · revisão manual
+                              {t(
+                                <>
+                                  Setor {p.sectors.join(", ")} · revisão manual
+                                </>,
+                                <>
+                                  Sector {p.sectors.join(", ")} · manual review
+                                </>,
+                              )}
                             </span>
                           )}
                           {p.related.map((t) => (
@@ -231,50 +282,92 @@ export function Literature({
                     ))}
                   </ol>
                   {!list.length && (
-                    <p>Nenhum artigo classificado neste filtro.</p>
+                    <p>
+                      {t(
+                        "Nenhum artigo classificado neste filtro.",
+                        "No papers classified in this filter.",
+                      )}
+                    </p>
                   )}
                   {list.length > limit && (
                     <button onClick={() => expand(limit + 6)}>
-                      Mostrar mais referências
+                      {t("Mostrar mais referências", "Show more references")}
                     </button>
                   )}
                 </>
               ) : (
                 <p>
                   {info.pending
-                    ? "Ainda não há referências disponíveis."
-                    : "Nenhum título correspondente nesta busca. Artigos podem usar outros nomes ou citar a estrela apenas no texto."}
+                    ? t(
+                        "Ainda não há referências disponíveis.",
+                        "No references available yet.",
+                      )
+                    : t(
+                        "Nenhum título correspondente nesta busca. Artigos podem usar outros nomes ou citar a estrela apenas no texto.",
+                        "No matching title in this search. Papers may use other names or mention the star only in the text.",
+                      )}
                 </p>
               )}
               <p className="litNote">
-                <strong>Evento específico ainda sem verificação.</strong> Para
-                identificar a mesma ocorrência, compare o horário e a curva
-                original com os dados do estudo. A bibliografia não altera o
-                status nem dispara alertas.
+                {t(
+                  <>
+                    <strong>Evento específico ainda sem verificação.</strong>{" "}
+                    Para identificar a mesma ocorrência, compare o horário e a
+                    curva original com os dados do estudo. A bibliografia não
+                    altera o status nem dispara alertas.
+                  </>,
+                  <>
+                    <strong>This specific event is still unverified.</strong> To
+                    identify the same occurrence, compare the time and the
+                    original curve with the data in the study. The references do
+                    not change the status or trigger alerts.
+                  </>,
+                )}
               </p>
               <details>
-                <summary>Como pesquisamos e selecionamos os artigos</summary>
+                <summary>
+                  {t(
+                    "Como pesquisamos e selecionamos os artigos",
+                    "How we search for and select papers",
+                  )}
+                </summary>
                 <p>
-                  Verificamos até {data.limit} resultados por nome na Crossref.
-                  Exigimos o nome no título e agrupamos referências pelo{" "}
-                  <Term k="doi19">DOI</Term>. O tema vem de palavras do título.
-                  O setor é marcado apenas após leitura humana. A pesquisa pode
-                  deixar estudos de fora e nomes semelhantes podem gerar
-                  coincidências.
+                  {t(
+                    <>
+                      Verificamos até {data.limit} resultados por nome na
+                      Crossref. Exigimos o nome no título e agrupamos
+                      referências pelo <Term k="doi19">DOI</Term>. O tema vem de
+                      palavras do título. O setor é marcado apenas após leitura
+                      humana. A pesquisa pode deixar estudos de fora e nomes
+                      semelhantes podem gerar coincidências.
+                    </>,
+                    <>
+                      We check up to {data.limit} results per name in Crossref.
+                      We require the name in the title and group references by{" "}
+                      <Term k="doi19">DOI</Term>. The topic comes from words in
+                      the title. The sector is marked only after a person reads
+                      the paper. The search can miss studies, and similar names
+                      can produce coincidences.
+                    </>,
+                  )}
                 </p>
                 <ul>
                   {info.queries.map((q) => (
                     <li key={q.name}>
                       {q.name} ·{" "}
                       {q.at
-                        ? "último resultado em " + date(q.at)
-                        : "sem resposta"}
-                      {q.pending ? " · pendente" : ""}
+                        ? t("último resultado em ", "last result on ") +
+                          date(q.at)
+                        : t("sem resposta", "no answer")}
+                      {q.pending ? t(" · pendente", " · pending") : ""}
                     </li>
                   ))}
                 </ul>
                 <a href="./research/watch/literature.json" download>
-                  Baixar referências e consultas em JSON
+                  {t(
+                    "Baixar referências e consultas em JSON",
+                    "Download references and queries as JSON",
+                  )}
                 </a>
               </details>
             </>

@@ -1,3 +1,4 @@
+import { locale, say, t } from "./i18n";
 import { useEffect, useState } from "react";
 import { Download } from "lucide-react";
 import type { SetData } from "./Research";
@@ -103,8 +104,8 @@ export function merge(base: SetData, watch: Watch): SetData {
   return { rows, peaks, report: { ...base.report, items } };
 }
 const fmt = (n: number) =>
-  n.toLocaleString("pt-BR", { maximumFractionDigits: 5 });
-const date = (s: string) => new Date(s).toLocaleString("pt-BR");
+  n.toLocaleString(locale, { maximumFractionDigits: 5 });
+const date = (s: string) => new Date(s).toLocaleString(locale);
 const title = (id: string) =>
   id.split("-").slice(0, 2).join(" · ").replace("TIC", "TIC ");
 export function Monitor({
@@ -169,55 +170,89 @@ export function Monitor({
   return (
     <section id="monitoramento" className="monitor">
       <small>
-        <i className="spectrum" />
-        Etapa 06 · TESS / MAST
+        {t(
+          <>
+            <i className="spectrum" />
+            Etapa 06 · TESS / MAST
+          </>,
+          <>
+            <i className="spectrum" /> Stage 06 · TESS / MAST
+          </>,
+        )}
       </small>
       <div className="row">
-        <h2>Monitoramento</h2>
-        <a href="#rotina">Redes e Gaia ↓</a>
+        <h2>{t("Monitoramento", "Monitoring")}</h2>
+        <a href="#rotina">{t("Redes e Gaia →", "Networks and Gaia →")}</a>
         {r && (
           <button onClick={download}>
             <Download />
-            Baixar relatório
+            {t("Baixar relatório", "Download report")}
           </button>
         )}
       </div>
       {failed && (
         <p role="alert">
-          Falha ao atualizar o monitor. Confira a coleta local.
+          {t(
+            "Falha ao atualizar o monitor. Confira a coleta local.",
+            "Could not update the monitor. Check the local collection.",
+          )}
         </p>
       )}
       {r && watch ? (
         <>
           <p>
-            Última verificação em {date(reports[0].finished)} ·{" "}
-            {reports[0].events.length} novas curvas nesta verificação ·{" "}
-            {watch.records.length} no histórico.{" "}
-            {import.meta.env.MODE === "pages"
-              ? "O GitHub procura novos setores todos os dias. O relatório mantém a data da última coleta publicada."
-              : "A consulta diária depende de o servidor local estar ativo com o monitor ligado."}
+            {t(
+              <>
+                Última verificação em {date(reports[0].finished)} ·{" "}
+                {reports[0].events.length} novas curvas nesta verificação ·{" "}
+                {watch.records.length} no histórico.{" "}
+                {import.meta.env.MODE === "pages"
+                  ? "O GitHub procura novos setores todos os dias. O relatório mantém a data da última coleta publicada."
+                  : "A consulta diária depende de o servidor local estar ativo com o monitor ligado."}
+              </>,
+              <>
+                Last checked on {date(reports[0].finished)} ·{" "}
+                {reports[0].events.length} new curves in this check ·{" "}
+                {watch.records.length} in the history.{" "}
+                {import.meta.env.MODE === "pages"
+                  ? "GitHub looks for new sectors every day. The report keeps the date of the last published collection."
+                  : "The daily check needs the local server running with the monitor on."}
+              </>,
+            )}
           </p>
           {watch.excluded?.length ? (
             <details>
               <summary>
-                {watch.excluded.length} curvas excluídas por qualidade
+                {t(
+                  <>{watch.excluded.length} curvas excluídas por qualidade</>,
+                  <>{watch.excluded.length} curves excluded for quality</>,
+                )}
               </summary>
               {watch.excluded.map((e) => (
                 <p key={e.tic + "-" + e.sector}>
-                  TIC {e.tic} · Setor {e.sector} · {e.reason}
+                  {t(
+                    <>
+                      TIC {e.tic} · Setor {e.sector} · {e.reason}
+                    </>,
+                    <>
+                      TIC {e.tic} · Sector {e.sector} · {say(e.reason)}
+                    </>,
+                  )}
                 </p>
               ))}
             </details>
           ) : null}
           {reports[0].failures.length > 0 && r !== reports[0] && (
             <p role="alert">
-              A verificação mais recente registrou falhas. Consulte seu
-              relatório.
+              {t(
+                "A verificação mais recente registrou falhas. Consulte seu relatório.",
+                "The latest check recorded failures. See its report.",
+              )}
             </p>
           )}
           <div className="row">
             <select
-              aria-label="Relatório de coleta"
+              aria-label={t("Relatório de coleta", "Collection report")}
               value={r.finished}
               onChange={(e) => {
                 pick(e.target.value);
@@ -227,27 +262,48 @@ export function Monitor({
             >
               {reports.map((v) => (
                 <option key={v.finished} value={v.finished}>
-                  {date(v.finished)} · {v.events.length} novas curvas
+                  {t(
+                    <>
+                      {date(v.finished)} · {v.events.length} novas curvas
+                    </>,
+                    <>
+                      {date(v.finished)} · {v.events.length} new curves
+                    </>,
+                  )}
                 </option>
               ))}
             </select>
             <span className="mono">
               {r.backfill
-                ? "Ampliação de setores anteriores"
+                ? t(
+                    "Ampliação de setores anteriores",
+                    "Extension of earlier sectors",
+                  )
                 : r.latest
-                  ? "Último setor no índice · " + r.latest
-                  : "Índice indisponível"}
+                  ? t(
+                      "Último setor no índice · ",
+                      "Last sector in the index · ",
+                    ) + r.latest
+                  : t("Índice indisponível", "Index unavailable")}
             </span>
           </div>
           {unresolved.length > 0 && (
             <details open>
-              <summary>{unresolved.length} falhas na coleta</summary>
+              <summary>
+                {t(
+                  <>{unresolved.length} falhas na coleta</>,
+                  <>{unresolved.length} collection failures</>,
+                )}
+              </summary>
               <p>
                 {unresolved
                   .map((f) =>
                     f.replace(
                       "ValueError",
-                      "produto incompatível com a análise",
+                      t(
+                        "produto incompatível com a análise",
+                        "product not compatible with the analysis",
+                      ),
                     ),
                   )
                   .join(" · ")}
@@ -256,11 +312,11 @@ export function Monitor({
           )}
           <div className="watchstats">
             {[
-              ["", "Novas curvas"],
-              ["Primeira observação", "Primeiro registro"],
-              ["Período diferente", "Período diferente"],
-              ["Período semelhante", "Período semelhante"],
-              ["changes", "Classe alterada"],
+              ["", t("Novas curvas", "New curves")],
+              ["Primeira observação", t("Primeiro registro", "First record")],
+              ["Período diferente", t("Período diferente", "Different period")],
+              ["Período semelhante", t("Período semelhante", "Similar period")],
+              ["changes", t("Classe alterada", "Class changed")],
             ].map(([v, label]) => (
               <button
                 key={label}
@@ -284,9 +340,12 @@ export function Monitor({
           {event ? (
             <div className="watchdetail">
               <div>
-                <small>{event.status}</small>
+                <small>{say(event.status)}</small>
                 <select
-                  aria-label="Observação monitorada"
+                  aria-label={t(
+                    "Observação monitorada",
+                    "Monitored observation",
+                  )}
                   value={event.id}
                   onChange={(e) => select(e.target.value)}
                 >
@@ -298,30 +357,46 @@ export function Monitor({
                 </select>
                 <p>
                   {event.previousId
-                    ? "Comparação com a observação anterior do mesmo TIC."
-                    : "Primeira curva desta estrela no monitor e no lote inicial."}
+                    ? t(
+                        "Comparação com a observação anterior do mesmo TIC.",
+                        "Compared with the previous observation of the same TIC.",
+                      )
+                    : t(
+                        "Primeira curva desta estrela no monitor e no lote inicial.",
+                        "First curve of this star in the monitor and the initial batch.",
+                      )}
                 </p>
               </div>
               <div>
                 <a href={"#investigacao/" + event.id}>
-                  Investigar este sinal ↗
+                  {t("Investigar este sinal ↗", "Investigate this signal ↗")}
                 </a>
                 {event.previousId && (
                   <div className="watchline">
-                    <span>Setor {event.previousSector}</span>
+                    <span>
+                      {t(
+                        <>Setor {event.previousSector}</>,
+                        <>Sector {event.previousSector}</>,
+                      )}
+                    </span>
                     <strong>{fmt(event.previousPeriod!)} d</strong>
-                    <span>{event.previous}</span>
+                    <span>{say(event.previous!)}</span>
                     <button onClick={() => open(event.previousId!)}>
-                      Ver anterior
+                      {t("Ver anterior", "See previous")}
                     </button>
                   </div>
                 )}
                 <div className="watchline">
-                  <span>Setor {event.id.split("-S")[1].split("-")[0]}</span>
+                  <span>
+                    {t(
+                      <>Setor {event.id.split("-S")[1].split("-")[0]}</>,
+                      <>Sector {event.id.split("-S")[1].split("-")[0]}</>,
+                    )}
+                  </span>
                   <strong>{fmt(event.period)} d</strong>
-                  <span>{event.category}</span>
+                  <span>{say(event.category)}</span>
                   <button className="primary" onClick={() => open(event.id)}>
-                    Revisar sinal
+                    {t("Revisar sinal", "Review signal")}
                   </button>
                 </div>
               </div>
@@ -329,33 +404,48 @@ export function Monitor({
           ) : (
             <p>
               {r.events.length
-                ? "Nenhum sinal neste filtro."
+                ? t("Nenhum sinal neste filtro.", "No signal in this filter.")
                 : unresolved.length
-                  ? "Nenhuma curva incorporada nesta tentativa."
-                  : "Nenhum produto novo na amostra desta verificação."}
+                  ? t(
+                      "Nenhuma curva incorporada nesta tentativa.",
+                      "No curve added in this attempt.",
+                    )
+                  : t(
+                      "Nenhum produto novo na amostra desta verificação.",
+                      "No new product in the sample of this check.",
+                    )}
             </p>
           )}
           <p>
-            Um <Term k="watch">período diferente</Term> indica uma repetição
-            ainda não vista aqui para a estrela. Pode ser ruído ou um{" "}
-            <Term k="harmonic">harmônico</Term>. Uma mudança de classe compara
-            os picos principais dos setores, que podem vir de fenômenos
-            distintos.
+            {t(
+              <>
+                Um <Term k="watch">período diferente</Term> indica uma repetição
+                ainda não vista aqui para a estrela. Pode ser ruído ou um{" "}
+                <Term k="harmonic">harmônico</Term>. Uma mudança de classe
+                compara os picos principais dos setores, que podem vir de
+                fenômenos distintos.
+              </>,
+              <>
+                A <Term k="watch">different period</Term> means a repetition not
+                seen here before for this star. It can be noise or a{" "}
+                <Term k="harmonic">harmonic</Term>. A class change compares the
+                main peaks of the sectors, which may come from different
+                phenomena.
+              </>,
+            )}
           </p>
           <details>
-            <summary>Cobertura e limites</summary>
+            <summary>{t("Cobertura e limites", "Coverage and limits")}</summary>
             <p>
-              Acompanhamos os 24 alvos TESS do setor 1 quando reaparecem e até
-              doze outros TICs por setor, escolhidos de forma reproduzível antes
-              da análise. O ponto de partida inclui o setor 95 e os três setores
-              recentes da coleta inicial. Usamos produtos SPOC de dois minutos.
-              O histórico registra apenas o que entrou em cada execução. Uma
-              mudança de classe também pode entrar nas contagens por período.
+              {t(
+                "Acompanhamos os 24 alvos TESS do setor 1 quando reaparecem e até doze outros TICs por setor, escolhidos de forma reproduzível antes da análise. O ponto de partida inclui o setor 95 e os três setores recentes da coleta inicial. Usamos produtos SPOC de dois minutos. O histórico registra apenas o que entrou em cada execução. Uma mudança de classe também pode entrar nas contagens por período.",
+                "We follow the 24 TESS targets from sector 1 when they reappear and up to twelve other TICs per sector, chosen reproducibly before the analysis. The starting point includes sector 95 and the three recent sectors of the initial collection. We use two-minute SPOC products. The history records only what went into each run. A class change can also be included in the period counts.",
+              )}
             </p>
           </details>
         </>
       ) : (
-        !failed && <p>Carregando relatórios…</p>
+        !failed && <p>{t("Carregando relatórios…", "Loading reports…")}</p>
       )}
     </section>
   );

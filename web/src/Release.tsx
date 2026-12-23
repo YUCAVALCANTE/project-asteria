@@ -1,3 +1,4 @@
+import { say, t } from "./i18n";
 import { useState } from "react";
 import "./release.css";
 const repo = "https://github.com/YUCAVALCANTE/project-asteria";
@@ -25,18 +26,18 @@ async function verify(f: Entry) {
           : "Divergente",
     };
   } catch {
-    return { path: f.path, status: "Não verificado" };
+    return { path: f.path, status: t("Não verificado", "Not checked") };
   }
 }
 export function Release() {
   const [results, update] = useState<{ path: string; status: string }[]>([]);
   const [busy, run] = useState(false),
-    [msg, say] = useState(""),
+    [msg, tell] = useState(""),
     [revision, setRevision] = useState("");
   async function check() {
     run(true);
     update([]);
-    say("Comparando os arquivos…");
+    tell(t("Comparando os arquivos…", "Comparing the files…"));
     setRevision("");
     try {
       const m = await (await read("integrity.json")).json();
@@ -51,17 +52,25 @@ export function Release() {
       const good = rows.filter((r) => r.status === "Confere").length;
       update(rows);
       setRevision(m.revision);
-      say(
+      tell(
         good +
-          " de " +
+          t(" de ", " of ") +
           rows.length +
-          " arquivos conferem." +
+          t(" arquivos conferem.", " files match.") +
           (good !== rows.length
-            ? " Repita a verificação antes de usar os resultados."
+            ? t(
+                " Repita a verificação antes de usar os resultados.",
+                " Repeat the check before using the results.",
+              )
             : ""),
       );
     } catch {
-      say("Não foi possível ler a lista desta edição. Tente novamente.");
+      tell(
+        t(
+          "Não foi possível ler a lista desta edição. Tente novamente.",
+          "Could not read the list for this edition. Try again.",
+        ),
+      );
     } finally {
       run(false);
     }
@@ -69,46 +78,55 @@ export function Release() {
   return (
     <section className="edition" id="versao">
       <small>
-        <i className="spectrum" /> Etapa 14 · Asteria 1.0.0
+        {t(
+          <>
+            <i className="spectrum" /> Etapa 14 · Asteria 1.0.0
+          </>,
+          <>
+            <i className="spectrum" /> Stage 14 · Asteria 1.0.0
+          </>,
+        )}
       </small>
-      <h2>Confira os dados</h2>
+      <h2>{t("Confira os dados", "Check the data")}</h2>
       <p>
-        A cada publicação, calculamos uma impressão digital (SHA-256) de treze
-        arquivos do catálogo, mapa, monitor e estudos. Seu navegador pode
-        baixá-los e comparar cada um com a lista desta edição. A conferência
-        detecta diferenças nos arquivos. A interpretação científica continua
-        aberta à revisão.
+        {t(
+          "A cada publicação, calculamos uma impressão digital (SHA-256) de treze arquivos do catálogo, mapa, monitor e estudos. Seu navegador pode baixá-los e comparar cada um com a lista desta edição. A conferência detecta diferenças nos arquivos. A interpretação científica continua aberta à revisão.",
+          "At each publication, we calculate a digital fingerprint (SHA-256) of thirteen files from the catalog, map, monitor and studies. Your browser can download them and compare each one with the list for this edition. The check detects differences in the files. The scientific interpretation remains open to review.",
+        )}
       </p>
       <div>
         <button onClick={check} disabled={busy}>
           {busy
-            ? "Verificando…"
+            ? t("Verificando…", "Checking…")
             : msg
-              ? "Verificar novamente"
-              : "Verificar arquivos"}
+              ? t("Verificar novamente", "Check again")
+              : t("Verificar arquivos", "Check files")}
         </button>
         <a href="./integrity.json" download>
-          Baixar lista
+          {t("Baixar lista", "Download list")}
         </a>
-        <a href="./?codigo=14">Método e código ↗</a>
+        <a href="?codigo=14">{t("Método e código ↗", "Method and code ↗")}</a>
       </div>
       <p role="status">{msg}</p>
       {results.map((r) => (
         <div className="filecheck" key={r.path}>
           <a href={"./" + r.path}>{r.path}</a>
-          <span>{r.status}</span>
+          <span>{say(r.status)}</span>
         </div>
       ))}
       <p>
         {revision && (
           <a href={repo + "/tree/" + revision}>
-            Revisão {revision.slice(0, 8)} ↗ ·{" "}
+            {t(
+              <>Revisão {revision.slice(0, 8)} ↗ ·</>,
+              <>Revision {revision.slice(0, 8)} ↗ ·</>,
+            )}{" "}
           </a>
         )}
         <a href={repo + "/blob/" + (revision || "main") + "/RUNBOOK.md"}>
-          Reproduzir os estudos ↗
+          {t("Reproduzir os estudos ↗", "Reproduce the studies ↗")}
         </a>{" "}
-        · <a href={repo + "/releases"}>Versões ↗</a>
+        · <a href={repo + "/releases"}>{t("Versões ↗", "Versions ↗")}</a>
       </p>
     </section>
   );
