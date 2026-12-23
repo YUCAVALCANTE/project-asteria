@@ -1,0 +1,27 @@
+{
+ "protocol": "22.3",
+ "at": "2026-12-23T04:03:20.140637+00:00",
+ "summary": {
+  "planet": {
+   "n": 236,
+   "found": 197,
+   "two": 40,
+   "review": 26,
+   "strong": 19
+  },
+  "open": {
+   "n": 250,
+   "found": 185,
+   "two": 249,
+   "review": 114,
+   "strong": 55
+  },
+  "false": {
+   "n": 127,
+   "found": 79,
+   "two": 17,
+   "review": 4,
+   "strong": 1
+  }
+ }
+}

@@ -857,3 +857,36 @@ for (const width of [1366, 390]) {
     await expect(page.locator("pre code")).toContainText("def growth_plan");
   });
 }
+
+for (const width of [1366, 390]) {
+  test("Prova da busca " + width, async ({ page }) => {
+    const data = require("./public/research/watch/recovery.json");
+    await page.setViewportSize({ width, height: 920 });
+    await page.goto("http://127.0.0.1:8765/#prova");
+    const s = page.locator("#prova");
+    await expect(s.locator("h2")).toBeInViewport({ timeout: 15000 });
+    const cells = s.locator(".pfMap td button");
+    await expect(cells).toHaveCount(data.cells.length);
+    const c = data.cells[0];
+    const share = (k, t) => String(Math.round((100 * t[k]) / t.n));
+    const first = s.getByRole("button", {
+      name: /^1 a 1,5 Terras, 1 a 3 dias/,
+    });
+    await expect(first).toHaveText(share("found", c.all));
+    await first.click();
+    await expect(s.locator(".pfDetail")).toContainText(
+      "De " + c.all.n + " planetas",
+    );
+    await s.getByText("Mandaria e-mail").click();
+    await expect(first).toHaveText(share("review", c.all));
+    await s.getByText("Só as mais calmas").click();
+    await expect(first).toHaveText(share("review", c.quiet));
+    await expect(s.locator(".pfKnown > div")).toHaveCount(3);
+    await s.screenshot({ path: "test-results/proof" + width + ".png" });
+    expect(
+      await page.evaluate(() => document.documentElement.scrollWidth),
+    ).toBe(width);
+    await s.getByText("Código da etapa 22").click();
+    await expect(page.locator("pre code")).toContainText("def trial");
+  });
+}

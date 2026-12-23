@@ -54,12 +54,11 @@ def snapshot(previous=False):
     return candidates(
         read(WATCH + "anomaly")["items"],
         read(WATCH + "index")["records"],
-        read(WATCH + "dossiers")["items"],
         read(WATCH + "orbits")["targets"],
         read("catalog")["rows"],
         cases,
         optional("candidates").get("targets"),
-        optional("follow").get("cases"),
+        optional("evidence").get("found"),
     )
 
 
@@ -72,38 +71,11 @@ def related(period, listed):
     )
 
 
-def judge(peak, dossier, other, listed, extra):
-    """Explicit gates for a strong signal. All must pass; none is a probability."""
-    main, second = dossier["primary"], dossier["secondary"]
-    windows = [main] + [o["projected"] for o in dossier["others"]]
-    seen = {o["sector"] for o in dossier["others"]}
-    windows += [w for n, w in extra.items() if int(n) not in seen]
-    usable = sum(w["usable"] for w in windows)
-    positive = sum(w["positive"] for w in windows)
-    ratio = other["projected"]["median"] / main["median"]
-    half = second["median"]
-    return [
-        ("Estrela fora das listas de candidatos TOI e CTOI", listed == []),
-        (
-            f"Queda em pelo menos 80% das passagens medidas ({positive} de {usable})",
-            usable >= 6 and positive >= 0.8 * usable,
-        ),
-        ("Profundidade parecida nos dois setores", 0.5 <= ratio <= 2),
-        (
-            "Sem queda relevante a meia órbita, que sugeriria estrela dupla",
-            half is not None and half <= main["median"] / 3,
-        ),
-        ("Profundidade de até 2,5%", peak["depth"] <= 0.025),
-        ("Duração menor que o limite de 6 horas da busca", peak["duration"] < 0.249),
-    ]
-
-
-def package(info, peak, dossier, other, gaia, checks, uid):
+def package(info, peak, depth, other, gaia, checks, uid):
     """Everything needed to review a signal and tell someone else about it."""
     tic = info["tic"]
     strong = all(ok for _, ok in checks)
     ra, dec = gaia["position"]
-    depth = dossier["primary"]["median"]
     epoch = 2457000 + peak["epoch"]
     lines = [
         f"Período {peak['period']:.6f} dias · S{info['sector']} e S{other['sector']}",
@@ -158,8 +130,9 @@ def package(info, peak, dossier, other, gaia, checks, uid):
             f"Coordinates: RA {ra:.6f}, Dec {dec:.6f} (deg)",
             "",
             (
-                "Automated checks passed: consistent odd and even depths, no significant dip at half phase, "
-                "similar depth in both sectors, and a single Gaia DR3 source within 1 arcsec without a listed binary orbit."
+                "Automated checks passed: independent detections in two sectors with the same period and similar depth, "
+                "no alternating depths, no significant dip at half phase, and a single Gaia DR3 source within 1 arcsec "
+                "without a listed binary orbit."
             ),
             "Not done yet: pixel-level centroid analysis and a false positive probability. This is a candidate signal, not a confirmed planet.",
             "",
@@ -171,9 +144,7 @@ def package(info, peak, dossier, other, gaia, checks, uid):
     )
 
 
-def candidates(
-    items, records, dossiers, targets, catalog, cases=None, lists=None, follow=None
-):
+def candidates(items, records, targets, catalog, cases=None, lists=None, evidence=None):
     found = {}
     groups = {}
     for item in items:
@@ -203,20 +174,17 @@ def candidates(
 
     known = {str(r["tic_id"]).removeprefix("TIC ").strip() for r in catalog}
     by_id = {r["row"]["id"]: r for r in records}
-    extra = {str(c["tic"]): c["test"]["sectors"] for c in follow or []}
-    for record in records:
-        row = record["row"]
-        info = row["info"]
-        tic = info["tic"]
-        if row["label"] or str(tic) in known or not record["peaks"]:
+    for tic, proof in sorted((evidence or {}).items()):
+        pair = [by_id.get(proof["id"]), by_id.get(proof["other"])]
+        if not all(pair) or tic in known:
             continue
-        peak = record["peaks"][0]
-        if peak["alerts"] or record["comparison"]["category"] != "Sinal consistente":
+        rows = [r["row"] for r in pair]
+        if any(r["label"] for r in rows) or proof["sha256"] != [
+            r["sha256"] for r in rows
+        ]:
             continue
-        d = dossiers.get(row["id"])
-        gaia = targets.get(row["id"])
-        if not d or d["sha256"] != row["sha256"] or d["period"] != peak["period"]:
-            continue
+        info, second = (r["info"] for r in rows)
+        gaia = targets.get(proof["id"])
         if (
             not gaia
             or len(gaia["close"]) != 1
@@ -224,40 +192,19 @@ def candidates(
             or gaia["raw"] != info["raw_sha256"]
         ):
             continue
-        if not sustained(d["primary"]):
+        peak = pair[0]["peaks"][0]
+        listed = (lists or {}).get(tic)
+        if listed and related(peak["period"], listed):
             continue
-        for other in d["others"]:
-            if other["sector"] == info["sector"] or not sustained(other["projected"]):
-                continue
-            supporting = by_id.get(other["id"])
-            if not supporting or supporting["row"]["sha256"] != other["sha256"]:
-                continue
-            second = supporting["row"]["info"]
-            if second["tic"] != tic or second["sector"] != other["sector"]:
-                continue
-            peaks = supporting["peaks"]
-            if any(
-                m["factor"] == 1
-                and abs(m["delta"]) < 0.01
-                and 1 <= m["rank"] <= len(peaks)
-                and peaks[m["rank"] - 1]["period"] == m["period"]
-                and not peaks[m["rank"] - 1]["alerts"]
-                for m in other["matches"]
-            ):
-                listed = (lists or {}).get(str(tic))
-                if listed and related(peak["period"], listed):
-                    break
-                checks = judge(peak, d, other, listed, extra.get(str(tic), {}))
-                level = STRONG if all(ok for _, ok in checks) else REVIEW
-                found[f"{level}TIC {tic}"] = package(
-                    info, peak, d, other, gaia, checks, row["id"]
-                )
-                break
+        checks = [
+            ("Estrela fora das listas de candidatos TOI e CTOI", listed == []),
+            *proof["checks"],
+        ]
+        level = STRONG if all(ok for _, ok in checks) else REVIEW
+        found[f"{level}TIC {tic}"] = package(
+            info, peak, proof["depth"], second, gaia, checks, proof["id"]
+        )
     return found
-
-
-def sustained(stats):
-    return bool(stats and stats["positive"] >= 3 and (stats["withoutLargest"] or 0) > 0)
 
 
 SECTIONS = [

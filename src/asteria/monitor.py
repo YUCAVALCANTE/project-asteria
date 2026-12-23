@@ -231,6 +231,10 @@ def publish(state):
             "investigations.json",
             "literature.json",
             "candidates.json",
+            "evidence.json",
+            "recovery.json",
+            "benchmark-summary.json",
+            "learning.json",
         ):
             if (OUT / name).exists():
                 write(dest / name, read(OUT / name))
@@ -422,6 +426,9 @@ def daily():
                     from .pipeline import run as analyze_all
 
                     analyze_all()
+                    from .evidence import run as weigh
+
+                    weigh(OUT, read(path))
                     publish(read(path))
         except Exception:
             logging.getLogger(__name__).exception(
@@ -474,4 +481,7 @@ if __name__ == "__main__":
     from .pipeline import run as analyze_all
 
     analyze_all(retrain=args.monthly)
+    from .evidence import run as weigh
+
+    weigh(OUT, read(OUT / "index.json"))
     publish(read(OUT / "index.json"))

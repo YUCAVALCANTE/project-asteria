@@ -1,0 +1,82 @@
+name: Medir a busca e treinar com exemplos confirmados
+on:
+  workflow_dispatch:
+  schedule:
+    # Dia 3 de cada mês. O atraso do GitHub não altera o resultado.
+    - cron: '23 9 3 * *'
+permissions:
+  contents: read
+concurrency:
+  group: asteria-refresh
+  cancel-in-progress: false
+jobs:
+  measure:
+    if: github.ref == 'refs/heads/main'
+    runs-on: ubuntu-24.04
+    timeout-minutes: 90
+    env:
+      OMP_NUM_THREADS: '1'
+    steps:
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
+        with:
+          persist-credentials: false
+      - run: pipx install uv==0.14.0
+      - run: uv sync --frozen --python 3.13 --extra ml
+      - name: Procurar candidatos conhecidos sem ver a resposta
+        run: .venv/bin/python -m asteria.benchmark --limit 60
+      - name: Treinar e comparar com o modelo em uso
+        run: .venv/bin/python -m asteria.learning
+      - name: Esconder planetas simulados em curvas reais
+        run: .venv/bin/python -m asteria.recovery
+      - name: Reavaliar as estrelas do monitor
+        run: .venv/bin/python -m asteria.evidence
+      - run: .venv/bin/python -m pytest -q
+      - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        with:
+          name: proof
+          path: |
+            experiments/tess-model.json
+            web/public/research/watch/benchmark.json
+            web/public/research/watch/benchmark-summary.json
+            web/public/research/watch/learning.json
+            web/public/research/watch/recovery.json
+            web/public/research/watch/evidence.json
+          if-no-files-found: error
+  record:
+    needs: measure
+    runs-on: ubuntu-24.04
+    permissions:
+      contents: write
+    outputs:
+      revision: ${{ steps.save.outputs.revision }}
+    steps:
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
+      - uses: actions/download-artifact@634f93cb2916e3fdff6788551b99b062d0335ce0
+        with:
+          name: proof
+          path: .
+      - id: save
+        run: |
+          git add -- experiments/tess-model.json web/public/research/watch/*.json
+          git -c user.name="github-actions[bot]" -c user.email="41898282+github-actions[bot]@users.noreply.github.com" commit -m "Atualiza a prova da busca e o treino mensal"
+          git push origin HEAD:main
+          echo "revision=$(git rev-parse HEAD)" >> "$GITHUB_OUTPUT"
+  publish:
+    needs: record
+    permissions:
+      contents: read
+      deployments: read
+      pages: write
+      id-token: write
+    uses: ./.github/workflows/pages.yml
+    with:
+      revision: ${{ needs.record.outputs.revision }}
+  alerts:
+    needs: [record, publish]
+    uses: ./.github/workflows/alerts.yml
+    with:
+      revision: ${{ needs.record.outputs.revision }}
+    secrets:
+      RESEND_API_KEY: ${{ secrets.RESEND_API_KEY }}
+      ASTERIA_ALERT_TO: ${{ secrets.ASTERIA_ALERT_TO }}
+      ASTERIA_FROM: ${{ secrets.ASTERIA_FROM }}

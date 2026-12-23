@@ -203,3 +203,31 @@ Os cortes são escolhas operacionais e não medem a probabilidade de um planeta.
 O registro de um CTOI no ExoFOP exige publicação em periódico revisado por pares, conforme a [ajuda oficial](https://exofop.ipac.caltech.edu/tess/help.php) consultada em 23/12/2026. Por isso, o aviso indica primeiro o fórum do Planet Hunters TESS e o contato científico da missão.
 
 A procura por setores é diária. A coleta completa ocorre às segundas ou quando há setor novo ou pendente.
+
+## 22 · Prova da busca, evidências e treino mensal
+
+### 22.1 · Planetas simulados
+
+Escondemos um planeta em duas curvas reais da mesma estrela, com a mesma órbita, e repetimos a busca do monitor sem informar os parâmetros. São sete faixas de tamanho e quatro de período, com 80 planetas em cada combinação. As estrelas têm pelo menos dois setores, sem rótulo e fora do catálogo de planetas e das listas TOI e CTOI. A ordem das estrelas, o período, a época e a altura da passagem vêm de uma semente fixa. Todas as estrelas entram antes de qualquer repetição na mesma combinação.
+
+Um planeta conta como encontrado se um dos cinco picos tiver pelo menos três passagens, sinal/ruído de 7, período a menos de 1% e época a até meia duração. Conta como avisado se o par de setores passar pelas regras 22.3. O tamanho em raios da Terra supõe uma estrela com o raio e a massa do Sol. O sinal é aplicado ao fluxo já corrigido pela missão, com órbita circular e disco uniforme. A probabilidade geométrica do trânsito não entra na conta. As mesmas estrelas sem planeta medem os avisos falsos.
+
+### 22.2 · Candidatos conhecidos
+
+Usamos estrelas com um único registro TOI de período entre 1 e 13 dias e curva SPOC de dois minutos nos setores já consultados pelo projeto. O período publicado só é usado depois da busca. Se a incerteza da época acumulada até o setor superar meia duração, comparamos somente o período. A cada mês entram até 60 estrelas novas de cada grupo: planetas (CP e KP), falsos (FP e FA) e em análise (PC e APC). Uma mudança de classificação atualiza o rótulo da estrela já medida.
+
+Esses alvos foram descobertos em dados do próprio TESS ou de outros levantamentos. A taxa de acerto não estima a chance de achar planetas que ninguém viu.
+
+### 22.3 · Regras do alerta e modelo TESS
+
+A primeira medição mostrou três defeitos nas regras anteriores. O alarme de eclipse usava o erro formal da fotometria, que ignora a variação da estrela, e descartava cerca de metade dos planetas simulados que a busca encontrava. A previsão da época em setores distantes acumulava o erro do período e errava a posição da queda. Os modelos treinados no Kepler ordenavam os sinais do TESS quase ao acaso. As regras novas foram ajustadas somente com estrelas de treino:
+
+- Duas detecções independentes, em setores diferentes, com período a menos de 1% e profundidade entre metade e o dobro. Cada uma precisa de três quedas positivas, sinal/ruído de 7 e mediana positiva sem a maior queda. Não encadeamos datas entre setores.
+- Quedas pares e ímpares só reprovam se a diferença superar 30% da profundidade e quatro vezes o erro medido na dispersão das próprias quedas. A queda a meia órbita reprova acima de 10% da principal e três vezes o seu erro.
+- A média das notas do modelo nos dois setores precisa superar o corte de revisão. O sinal forte exige ainda o corte mais alto, as listas TOI e CTOI sem registro, queda em 80% de pelo menos seis passagens, queda a meia órbita de até um terço, profundidade de até 2,5% e duração abaixo de 6 horas.
+
+O modelo é uma floresta aleatória de 200 árvores com 14 medidas do sinal. Os rótulos vêm do grupo de acompanhamento do TESS. Nenhuma previsão do projeto vira rótulo. Cada estrela pertence ao treino ou ao teste de forma permanente, conforme o SHA-256 do identificador. Os cortes vêm de validação cruzada por estrela dentro do treino. O corte de revisão aceita 90% dos planetas e o corte forte aceita no máximo 10% dos falsos.
+
+Uma vez por mês treinamos de novo com os rótulos atuais. O modelo novo substitui o anterior somente se o limite inferior de 95% do ganho em precisão média, com reamostragem de estrelas, for maior que zero no teste. O teste é consultado todo mês, portanto uma sequência longa de comparações reduz a sua independência. O modelo não vê os pixels e não distingue uma estrela vizinha em eclipse.
+
+Estas regras substituem as condições de quedas periódicas das seções Alertas privados e 21.1. A classificação v1 e os seus limites continuam publicados como referência histórica.

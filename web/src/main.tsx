@@ -235,6 +235,7 @@ function App() {
         "anomalias",
         "rotina",
         "redes",
+        "prova",
         "ampliacao",
         "cobertura",
         "versao",

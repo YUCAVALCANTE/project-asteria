@@ -152,3 +152,9 @@ Para reprocessar somente as curvas arquivadas, use `python -m asteria.pipeline` 
 No ambiente com o extra ml, execute `python -m asteria.anomaly` para ler as curvas locais da última rodada. O campo at referencia a rodada do pipeline, inclusive na reprodução local. Execute `python -m pytest tests/test_anomaly.py -q` e depois `npm run build --prefix web`. O relatório web/public/research/watch/anomaly.json inclui o protocolo, as partições, a escala de cada grupo, índices, tempos, valores observados e reconstruções. Os pesos temporários são refeitos no processamento de cada lote. Pequenas diferenças numéricas entre processadores são possíveis.
 
 A rotina semanal e o monitor local executam essa etapa dentro de asteria.pipeline. A classificação de trânsitos e o histórico de treinos mensais permanecem independentes. O relatório integra a conferência dos 13 arquivos em #versao. A lista skipped identifica as curvas sem janelas contíguas válidas. Falhas de hash impedem publicar a análise.
+
+## Operar a etapa 22
+
+A ação “Medir a busca e treinar com exemplos confirmados” roda no dia 3 de cada mês e pode ser iniciada manualmente. Ela depende do NASA Exoplanet Archive e do MAST. Se mais da metade das coletas falhar, a execução para sem alterar os dados. O treino registra uma linha por mês UTC. Para repetir no mesmo mês, execute `python -m asteria.learning --force` em uma cópia local e revise o resultado antes de publicar.
+
+O modelo em uso está em experiments/tess-model.json, em texto simples. Para voltar a uma versão anterior, restaure esse arquivo pelo histórico do Git, execute `python -m asteria.evidence` e publique em um commit revisado.

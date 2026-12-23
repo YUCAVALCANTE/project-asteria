@@ -1,0 +1,51 @@
+{
+ "protocol": "22.3",
+ "current": "tess-2026-12-23",
+ "history": [
+  {
+   "at": "2026-12-23T04:03:13.603378+00:00",
+   "version": "tess-2026-12-23",
+   "previous": "kepler-v1",
+   "cuts": {
+    "review": 0.4385,
+    "strong": 0.703
+   },
+   "counts": {
+    "train": 311,
+    "test": 117
+   },
+   "stars": {
+    "train": 199,
+    "test": 77
+   },
+   "test": {
+    "candidate": {
+     "ap": 0.9009,
+     "tp": 79,
+     "fp": 23,
+     "tn": 8,
+     "fn": 7
+    },
+    "strong": {
+     "ap": 0.9009,
+     "tp": 57,
+     "fp": 10,
+     "tn": 21,
+     "fn": 29
+    },
+    "current": {
+     "ap": 0.7709,
+     "tp": 44,
+     "fp": 12,
+     "tn": 19,
+     "fn": 42
+    }
+   },
+   "gain": [
+    0.007,
+    0.2473
+   ],
+   "promoted": true
+  }
+ ]
+}

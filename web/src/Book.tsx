@@ -13,11 +13,13 @@ import wf5 from "../../.github/workflows/publish.yml?raw";
 import wf6 from "../../.github/workflows/refresh.yml?raw";
 import wf8 from "../../.github/workflows/deep.yml?raw";
 import wf9 from "../../.github/workflows/candidates.yml?raw";
+import wf10 from "../../.github/workflows/proof.yml?raw";
 import wf7 from "../../.github/workflows/train.yml?raw";
 const sources: Record<string, string> = {
   "../../.github/workflows/alerts.yml": wfAlerts,
   "../../.github/workflows/deep.yml": wf8,
   "../../.github/workflows/candidates.yml": wf9,
+  "../../.github/workflows/proof.yml": wf10,
   "./vite.config.mts": buildConfig,
   ...import.meta.glob<string>(["../../src/asteria/*.py", "./*.tsx", "./*.ts"], {
     query: "?raw",
@@ -231,6 +233,15 @@ const steps = [
     "Consulta a cada coleta · protocolo 21.1",
     "monitoramento",
     "known.py alerts.py monitor.py candidates.yml alerts.yml monitor.yml",
+  ],
+  [
+    "Provar a busca",
+    "O Asteria acharia um planeta se ele estivesse ali?",
+    "Escondemos planetas simulados em curvas reais e repetimos a busca sem informar a resposta. Fazemos o mesmo com candidatos que o TESS já publicou. Só depois comparamos o período e a época.",
+    "O treino mensal usa sinais confirmados ou descartados por astrônomos. Cada estrela fica sempre no treino ou sempre no teste. O modelo novo só entra em uso se for melhor nas estrelas de teste. O alerta privado segue as regras medidas aqui.",
+    "Todo mês · protocolos 22.1 a 22.3",
+    "prova",
+    "recovery.py benchmark.py evidence.py learning.py alerts.py Proof.tsx proof.yml",
   ],
   [
     "Atualizar o site",

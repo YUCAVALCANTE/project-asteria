@@ -18,7 +18,7 @@ def test_anomalies():
         return {"tic": 123, "sector": sector, "url": "fits", "events": [event]}
 
     def run(other):
-        return alerts.candidates([row(1), other], [], {}, {}, [])
+        return alerts.candidates([row(1), other], [], {}, [])
 
     for veto in [
         row(1),
@@ -37,62 +37,25 @@ def test_anomalies():
 
 def test_transit():
     info = {"tic": 42, "sector": 1, "url": "a", "raw_sha256": "raw"}
-    row = {"id": "x", "sha256": "hash", "label": {}, "info": info}
-    peak = {
-        "period": 3,
-        "alerts": [],
-        "depth": 0.001,
-        "duration": 0.1,
-        "epoch": 1.5,
-        "snr": 20,
+    row = {"id": "x", "sha256": "h1", "label": {}, "info": info}
+    peak = {"period": 3, "depth": 0.001, "duration": 0.1, "epoch": 1.5, "snr": 20}
+    support = {"id": "y", "sha256": "h2", "label": {}}
+    support["info"] = {"tic": 42, "sector": 2, "url": "b"}
+    records = [{"row": row, "peaks": [peak]}, {"row": support, "peaks": [peak]}]
+    gate = ["Profundidade de até 2,5%", True]
+    proof = {
+        "id": "x",
+        "other": "y",
+        "sha256": ["h1", "h2"],
+        "depth": 1000,
+        "checks": [gate],
     }
-    record = {
-        "row": row,
-        "peaks": [peak],
-        "comparison": {"category": "Sinal consistente"},
-    }
-    stats = {"positive": 3, "usable": 3, "withoutLargest": 2, "median": 1000}
-    half = {"positive": 1, "usable": 3, "withoutLargest": 0, "median": 10}
-    match = {"factor": 1, "delta": 0.005, "rank": 1, "period": 3.015}
-    second_peak = {"period": 3.015, "alerts": []}
-    support = {
-        "row": {
-            "id": "y",
-            "sha256": "h2",
-            "label": {},
-            "info": {"tic": 42, "sector": 2},
-        },
-        "peaks": [second_peak],
-        "comparison": {"category": "Resultado dividido"},
-    }
-    other = {
-        "id": "y",
-        "sha256": "h2",
-        "projected": stats,
-        "matches": [match],
-        "sector": 2,
-        "url": "b",
-    }
-    d = {
-        "primary": stats,
-        "secondary": half,
-        "period": 3,
-        "sha256": "hash",
-        "others": [other],
-    }
-    g = {"raw": "raw", "close": [{}], "orbits": [], "position": [10.5, -20.25]}
+    gaia = {"raw": "raw", "close": [{}], "orbits": [], "position": [10.5, -20.25]}
     clear = {"42": []}
 
-    def run(catalog=None, lists=clear, follow=None):
+    def run(catalog=None, lists=clear):
         return alerts.candidates(
-            [],
-            [record, support],
-            {"x": d},
-            {"x": g},
-            catalog or [],
-            None,
-            lists,
-            follow,
+            [], records, {"x": gaia}, catalog or [], None, lists, {"42": proof}
         )
 
     strong = run()
@@ -104,19 +67,10 @@ def test_transit():
 
     # Unchecked lists, or any failed gate, never produce a strong signal.
     listing = {"name": "TOI-1", "period": 7.7, "disposition": "PC"}
-    archive = {"tic": "42", "test": {"sectors": {"9": {"positive": 1, "usable": 9}}}}
     weak = [run(lists=None), run(lists={}), run(lists={"42": [listing]})]
-    weak.append(run(follow=[archive]))
-    for obj, key, value in [
-        (half, "median", 400),
-        (half, "median", None),
-        (peak, "depth", 0.03),
-        (peak, "duration", 0.25),
-    ]:
-        old = obj[key]
-        obj[key] = value
-        weak.append(run())
-        obj[key] = old
+    gate[1] = False
+    weak.append(run())
+    gate[1] = True
     for result in weak:
         assert list(result) == ["Queda para revisar · TIC 42"]
         assert "PARA QUEM ENVIAR" not in alerts.digest(result, {})
@@ -128,20 +82,18 @@ def test_transit():
     assert alerts.fresh(strong, weak[0])
     assert not run([{"tic_id": "TIC 42"}])
     for obj, key, value in [
-        (match, "factor", 2),
-        (second_peak, "alerts", ["eclipse"]),
-        (match, "rank", 0),
-        (other, "sha256", "stale"),
-        (other, "sector", 1),
-        (g, "orbits", [1]),
-        (stats, "withoutLargest", 0),
-        (peak, "alerts", ["eclipse"]),
+        (proof, "sha256", ["h1", "stale"]),
+        (proof, "other", "missing"),
+        (gaia, "orbits", [1]),
+        (gaia, "close", [{}, {}]),
+        (gaia, "raw", "stale"),
         (row, "label", {"name": "known"}),
     ]:
         old = obj[key]
         obj[key] = value
         assert not run()
         obj[key] = old
+    assert not alerts.candidates([], records, {"x": gaia}, [], None, clear)
 
 
 def test_mail(monkeypatch, capsys):

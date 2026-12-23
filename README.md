@@ -162,6 +162,12 @@ O monitor cruza cada estrela com as listas públicas TOI e CTOI depois da busca.
 
 O alerta privado tem três níveis: sinal forte, quedas para revisar e outras variações de brilho. O sinal forte traz os parâmetros, as checagens, o que conferir antes de enviar, os destinos e um texto pronto em inglês. Nenhum envio a terceiros é automático. Consulte os critérios em [decisões](docs/decisions.md) e o [código da etapa](https://yucavalcante.com/project-asteria/?codigo=21).
 
+## Etapa 22 · Prova da busca e treino mensal
+
+A [prova da busca](https://yucavalcante.com/project-asteria/#prova) mostra quantos planetas o Asteria consegue achar. Escondemos planetas simulados em curvas reais do TESS e repetimos a busca em candidatos já publicados, sem informar a resposta. O mesmo teste define as regras do alerta privado.
+
+No dia 3 de cada mês, o GitHub inclui estrelas novas com classificação confirmada, treina o modelo e compara com o que está em uso em estrelas separadas. A troca só acontece se o novo for melhor. Para repetir as etapas, execute `python -m asteria.benchmark`, `python -m asteria.learning`, `python -m asteria.recovery` e `python -m asteria.evidence`, nesta ordem e com o extra ml. O método está em [decisões](docs/decisions.md) e no [código da etapa](https://yucavalcante.com/project-asteria/?codigo=22).
+
 ## Licença
 
 O código está sob a [licença Apache 2.0](LICENSE). Os dados da NASA, do MAST, do Gaia e das demais fontes seguem os termos e créditos de cada arquivo, descritos em [Dados e créditos](DATA_SOURCES.md).

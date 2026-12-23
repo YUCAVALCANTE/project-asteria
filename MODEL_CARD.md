@@ -54,3 +54,8 @@ A aplicação aos 24 alvos TESS é exploratória. Em 16 deles, o período do mai
 ## Etapa 3
 
 Consulte [a avaliação v2](docs/stage3.md) para os resultados por classe, missão e tipo de teste. A classificação de eventos medidos pelo pipeline Kepler, a busca nas curvas e a análise de janelas com impulsos são problemas diferentes. Os números dessas tarefas não medem a mesma coisa.
+
+
+## Modelo TESS da etapa 22
+
+O alerta privado usa uma floresta aleatória treinada com sinais do TESS classificados pelo grupo de acompanhamento da missão. Os números do último treino e do teste estão em [learning.json](web/public/research/watch/learning.json). O modelo responde se um sinal parecido com um trânsito se assemelha mais aos planetas confirmados ou aos falsos já descartados. A nota não é a probabilidade de existir um planeta. O protocolo está em [decisões](docs/decisions.md), seção 22.

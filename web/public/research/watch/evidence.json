@@ -1,0 +1,41 @@
+{
+ "protocol": "22.3",
+ "model": "tess-2026-12-23",
+ "stars": 115,
+ "pairs": 13,
+ "found": {
+  "160347548": {
+   "score": 0.6583,
+   "depth": 8771.2,
+   "checks": [
+    [
+     "Queda em pelo menos 80% das passagens medidas (8 de 9)",
+     true
+    ],
+    [
+     "Sem queda relevante a meia \u00f3rbita, que sugeriria estrela dupla",
+     true
+    ],
+    [
+     "Profundidade de at\u00e9 2,5%",
+     true
+    ],
+    [
+     "Dura\u00e7\u00e3o menor que o limite de 6 horas da busca",
+     true
+    ],
+    [
+     "Nota da IA na faixa dos planetas confirmados",
+     false
+    ]
+   ],
+   "id": "TIC160347548-S108-0310",
+   "other": "TIC160347548-S109-0311",
+   "sha256": [
+    "4feaf11002cefb7314821537034836730f69a21475419a9dfd098885612cedd8",
+    "929373d63128d5f68bca9518be0b4d0f19fa944112c756deeb893245ea4e3114"
+   ],
+   "strong": false
+  }
+ }
+}

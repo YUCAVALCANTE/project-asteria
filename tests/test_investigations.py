@@ -68,10 +68,10 @@ def test_case_history_and_reopening():
     assert len(case["history"]) == 3
     assert case["history"][1]["review"]["reason"] == "reviewed"
     assert "#casos/42-up" in next(
-        iter(candidates(items, [], {}, {}, [], reopened["cases"]).values())
+        iter(candidates(items, [], {}, [], reopened["cases"]).values())
     )
     review[key].update(fingerprint=case["fingerprint"], status="Descartada")
-    assert not candidates(items, [], {}, {}, [], run(items, reopened, review)["cases"])
+    assert not candidates(items, [], {}, [], run(items, reopened, review)["cases"])
     review[key]["source"] = ""
     with pytest.raises(ValueError):
         run(items, reopened, review)
