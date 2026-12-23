@@ -346,14 +346,14 @@ def recheck(tic, items, proof, infos):
 
 def picture(result, tic):
     """Star outside the dip and the light that was lost, side by side."""
+    seen = result["images"]
+    if not seen:
+        return None
     import matplotlib as mpl
 
     mpl.use("Agg")
     from matplotlib import pyplot as plt
 
-    seen = result["images"]
-    if not seen:
-        return None
     figure, axes = plt.subplots(
         len(seen), 2, figsize=(8, 3.6 * len(seen)), layout="constrained", squeeze=False
     )

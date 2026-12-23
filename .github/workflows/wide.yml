@@ -56,6 +56,10 @@ jobs:
         run: |
           git add -- web/public/research/watch/wide.json
           git -c user.name="github-actions[bot]" -c user.email="41898282+github-actions[bot]@users.noreply.github.com" commit -m "Registra a busca ampla"
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          # O main pode ter mudado durante a busca, que leva dezenas de minutos.
+          git pull --rebase origin main
           git push origin HEAD:main
           echo "revision=$(git rev-parse HEAD)" >> "$GITHUB_OUTPUT"
   publish:
