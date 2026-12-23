@@ -177,7 +177,7 @@ export function Screening() {
             <a href="./research/screen.json" download>
               Baixar todas as pontuações ↓
             </a>
-            <a href="#validacao">Conferir a validação ↗</a>
+            <a href="#validacao">Conferir a validação →</a>
           </div>
         </>
       ) : (

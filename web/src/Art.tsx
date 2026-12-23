@@ -1,13 +1,15 @@
 import { Term, Glossary } from "./Help";
+import { en, locale, t } from "./i18n";
+import { pageNames, useView, type Page } from "./routes";
 import { useState } from "react";
 import { ArrowUpRight, X } from "lucide-react";
 
 export function Masthead() {
-  const [panel, open] = useState("");
+  const { page } = useView();
   return (
     <header>
       <div className="row wrap">
-        <div className="logo">
+        <a className="logo" href="#aprender">
           <svg viewBox="0 0 68 42" aria-hidden="true">
             {["#006dc6", "#ff1627", "#ffc800"].map((c, i) => (
               <circle
@@ -21,42 +23,24 @@ export function Masthead() {
             ))}
           </svg>
           ASTERIA
-        </div>
-        <nav>
-          {[
-            "Manifesto",
-            "Observações",
-            "Pesquisa",
-            "Descobertas",
-            "Universo",
-            "Catálogo",
-            "Método",
-          ].map((v, i) => (
-            <button
-              key={v}
-              onClick={() => {
-                if (!i) window.scrollTo(0, 0);
-                else if (i === 1)
-                  document.getElementById("observacoes")?.scrollIntoView();
-                else if (i === 2)
-                  document.getElementById("pesquisa")?.scrollIntoView();
-                else if (i === 3)
-                  document.getElementById("descobertas")?.scrollIntoView();
-                else if (i === 4)
-                  document.getElementById("universo")?.scrollIntoView();
-                else if (i === 5)
-                  document.getElementById("catalogo")?.scrollIntoView();
-                else {
-                  open(v);
-                  (
-                    document.getElementById("info") as HTMLDialogElement
-                  ).showModal();
-                }
-              }}
+        </a>
+        <nav aria-label={t("Páginas", "Pages")}>
+          {(Object.keys(pageNames) as Page[]).map((id) => (
+            <a
+              key={id}
+              href={"#" + id}
+              aria-current={page === id ? "page" : undefined}
             >
-              {v}
-            </button>
+              {pageNames[id]}
+            </a>
           ))}
+          <button
+            onClick={() =>
+              (document.getElementById("info") as HTMLDialogElement).showModal()
+            }
+          >
+            {t("Método", "Method")}
+          </button>
         </nav>
         <div className="mono local">
           <span>
@@ -70,11 +54,22 @@ export function Masthead() {
             </a>
           </span>
           <Glossary />
+          <a
+            className="sourceLink"
+            href={en ? "./" : "./en.html"}
+            hrefLang={en ? "pt-BR" : "en"}
+            lang={en ? "pt-BR" : "en"}
+            onClick={(e) => {
+              e.currentTarget.hash = location.hash;
+            }}
+          >
+            {en ? "Português" : "English"}
+          </a>
         </div>
       </div>
       <dialog id="info">
         <div className="row">
-          <h2>{panel}</h2>
+          <h2>{t("Método", "Method")}</h2>
           <form method="dialog">
             <button aria-label="Fechar">
               <X />
@@ -256,7 +251,10 @@ export function System({
         </span>
         <strong>
           {data.duration
-            ? (data.duration * 24).toFixed(2).replace(".", ",") + " h"
+            ? (data.duration * 24).toLocaleString(locale, {
+                minimumFractionDigits: 2,
+                maximumFractionDigits: 2,
+              }) + " h"
             : "—"}
         </strong>
       </div>

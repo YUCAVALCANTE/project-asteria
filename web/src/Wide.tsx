@@ -5,7 +5,7 @@ import "./proof.css";
 type Levels = Record<"review" | "strong" | "slow" | "lone", number>;
 type Counts = Levels & Record<"stars" | "curves", number>;
 type Source = "short" | "faint";
-type Report = {
+export type Report = {
   protocol: string;
   at: string;
   totals: Record<

@@ -322,7 +322,9 @@ function Tracking({ data: d }: { data: Follow }) {
             )}
           </p>
           <div className="xfilters">
-            <a href={"#investigacao/" + c.id}>Dossiê original · S{c.sector}</a>
+            <a href={"#investigacao/" + c.id}>
+              Dossiê original · S{c.sector} →
+            </a>
             {c.products.map((p) => (
               <a key={p.info.sector} href={p.info.url}>
                 FITS · S{p.info.sector} ↓

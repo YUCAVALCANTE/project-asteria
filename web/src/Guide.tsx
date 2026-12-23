@@ -51,18 +51,8 @@ export function Guide() {
       </summary>
       <div>
         {links.map(([id, title, caption], index) => (
-          <a
-            key={id}
-            href={"#" + id}
-            onClick={() => {
-              const target = document.getElementById(id);
-              if (target) {
-                target.tabIndex = -1;
-                target.focus({ preventScroll: true });
-              }
-            }}
-          >
-            <small>{String(index + 1).padStart(2, "0")} ↘</small>
+          <a key={id} href={"#" + id}>
+            <small>{String(index + 1).padStart(2, "0")} →</small>
             <span>{title}</span>
             {caption}
           </a>
@@ -70,12 +60,12 @@ export function Guide() {
       </div>
       <p>
         Toque nos termos sublinhados ou use Tab para ver as explicações. Esc
-        fecha a ajuda. <a href="#casos">Investigações ↓</a> ·{" "}
-        <a href="#anomalias">Anomalias ↓</a> ·{" "}
-        <a href="#rotina">Rotina científica ↓</a> ·{" "}
-        <a href="#redes">Comparar redes ↓</a> ·{" "}
-        <a href="#cobertura">Cobertura TESS ↓</a> ·{" "}
-        <a href="#versao">Conferir dados ↓</a> ·{" "}
+        fecha a ajuda. <a href="#casos">Investigações →</a> ·{" "}
+        <a href="#anomalias">Anomalias →</a> ·{" "}
+        <a href="#rotina">Rotina científica →</a> ·{" "}
+        <a href="#redes">Comparar redes →</a> ·{" "}
+        <a href="#cobertura">Cobertura TESS →</a> ·{" "}
+        <a href="#versao">Conferir dados →</a> ·{" "}
         <a href="./?codigo=13">Como funciona a interface ↗</a>
       </p>
     </details>

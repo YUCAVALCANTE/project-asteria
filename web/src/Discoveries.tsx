@@ -1,12 +1,6 @@
-import { CrossCheck } from "./CrossCheck";
-import { Screening } from "./Screening";
-import { Review as KeplerReview } from "./Review";
-import { Expansion } from "./Expansion";
 import { MultiSector, useMulti } from "./MultiSector";
 import { Dossier } from "./Dossier";
 import { Growth } from "./Growth";
-import { Proof } from "./Proof";
-import { Wide } from "./Wide";
 import { Coverage } from "./Coverage";
 import { Monitor, type Watch } from "./Monitor";
 import { memo, useEffect, useMemo, useRef, useState } from "react";
@@ -29,6 +23,7 @@ import {
   type Entry,
   type Stage,
 } from "./triage";
+import { go, Part } from "./routes";
 import { Term } from "./Help";
 import "./discoveries.css";
 
@@ -79,11 +74,10 @@ export const Discoveries = memo(function Discoveries({
   const all = useMemo(() => triage(data), [data]);
   const items = all.filter((i) => (i.row.group === "watch") === monitoring);
   function open(id: string) {
-    history.replaceState(null, "", "#descobertas");
     clear();
     switchBatch(id.includes("-S"));
     search(id);
-    document.getElementById("descobertas")?.scrollIntoView();
+    go("descobertas");
   }
   const [log, update] = useState<Entry[] | null>(load),
     [warning, warn] = useState(""),
@@ -219,258 +213,230 @@ export const Discoveries = memo(function Discoveries({
   }
   return (
     <>
-      <small>
-        <i className="spectrum" /> Etapa 05 · Observações reais
-      </small>
-      <div className="row">
-        <h2>Central de descobertas</h2>
-        <button
-          onClick={download}
-          disabled={!watch || !log || all.length !== data.rows.length}
-        >
-          <Download />
-          {!watch
-            ? failed
-              ? "Monitor indisponível"
-              : "Carregando fila completa…"
-            : "Exportar fila e histórico"}
-        </button>
-      </div>
-      <p>
-        <Term k="queue">Fila de sinais</Term> · {items.length} curvas · Um{" "}
-        <Term k="peak">pico principal</Term> por curva. A classificação
-        automática é experimental. Nenhum sinal desta fila constitui uma nova
-        confirmação.
-      </p>
-      {all.length !== data.rows.length && (
-        <p role="alert">
-          {data.rows.length - all.length} registros sem correspondência entre
-          curva, pico e pontuações foram omitidos.
-        </p>
-      )}
-      <div className="switches batches">
-        <button
-          aria-pressed={!monitoring}
-          onClick={() => {
-            switchBatch(false);
-            clear();
-          }}
-        >
-          Lote inicial
-        </button>
-        <button
-          disabled={!watch}
-          aria-pressed={monitoring}
-          onClick={() => {
-            switchBatch(true);
-            clear();
-          }}
-        >
-          Coletas TESS
-        </button>
-        <a className="studyjump" href="#prova">
-          O que a busca acha ↓
-        </a>
-        <a className="studyjump" href="#ampla">
-          Busca em milhares de estrelas ↓
-        </a>
-        <a className="studyjump" href="#ampliacao">
-          Mapa de cobertura ↓
-        </a>
-        <a className="studyjump" href="#cobertura">
-          Cobertura TESS ↓
-        </a>
-        <a className="studyjump" href="#monitoramento">
-          Monitoramento ↓
-        </a>
-        <a className="studyjump" href="#investigacao">
-          Dossiês ↓
-        </a>
-        <a className="studyjump" href="#gaia">
-          Comparação com Gaia ↓
-        </a>
-        <a className="studyjump" href="#ia">
-          Análise da IA ↓
-        </a>
-        <a className="studyjump" href="#revisao">
-          Revisão Kepler ↓
-        </a>
-        <a className="studyjump" href="#expansao">
-          Ranking de sinais ↓
-        </a>
-        <a className="studyjump" href="#multissetorial">
-          Teste entre setores ↓
-        </a>
-      </div>
-      <div className="counts">
-        {["", ...stages].map((v) => (
-          <button
-            key={v}
-            aria-pressed={status === v}
-            onClick={() => {
-              show(v);
-              reset();
-            }}
-          >
-            <span>{v || "Todos"}</span>
-            <strong>
-              {v
-                ? log
-                  ? items.filter((i) => state(i) === v).length
-                  : "—"
-                : items.length}
-            </strong>
-          </button>
-        ))}
-      </div>
-      <div className="qfilters">
-        <input
-          type="search"
-          placeholder="Nome, KIC ou TIC"
-          aria-label="Buscar sinal"
-          value={query}
-          onChange={(e) => {
-            search(e.target.value);
-            reset();
-          }}
-        />
-        {select("Missão", scope, filter, ["Kepler", "TESS"])}
-        {select("Amostra", split, group, Object.values(splits))}
-        {select("Referência", source, refine, Object.values(reference))}
-        {select("Prioridade", priority, rank, priorities)}
-        {select("Classificação", kind, classify, categories)}
-        <button onClick={clear}>Redefinir filtros</button>
-      </div>
-      <details>
-        <summary>Como ordenamos os sinais?</summary>
-        <p>
-          O BLS, a floresta aleatória e a rede convolucional usam os limites da
-          validação v1. A prioridade alta exige três ou mais passagens, três
-          resultados acima ou iguais aos limites e nenhum alerta. A média exige
-          pelo menos três passagens e dois resultados favoráveis nos demais
-          casos. Os outros sinais recebem prioridade baixa.
-        </p>
-        <p>
-          Primeiro verificamos se faltam passagens. Depois procuramos alertas de
-          eclipse. Sem alertas, separamos sinais com três, dois ou menos
-          resultados favoráveis. Desempatamos por concordância, sinal sobre
-          ruído e identificador. Catálogo e revisão humana ficam fora do
-          cálculo.
-        </p>
-        <p>
-          O lote inclui estrelas já conhecidas. Use Amostra para separar treino,
-          validação, teste e TESS externo. Os controles mantêm a divisão do lote
-          e ficaram fora do treino supervisionado. A aplicação no TESS é
-          exploratória. A versão 2 tem avaliação separada.
-        </p>
-      </details>
-      {log === null && (
-        <p role="alert">
-          Histórico local inacessível. A gravação está bloqueada para preservar
-          os registros.
-        </p>
-      )}
-      {warning && <p role="alert">{warning}</p>}
-      <div role="status">{saved}</div>
-      {active ? (
-        <div className="queuegrid">
-          <div>
-            <div className="qrow qlabels">
-              <Term k="ids">Identificador</Term>
-              <Term k="period">Período</Term>
-              <Term k="priority">Prioridade</Term>
-            </div>
-            {rows.map((i) => (
+      <Part of="descobertas">
+        <section id="descobertas" className="discoveries">
+          <small>
+            <i className="spectrum" /> Etapa 05 · Observações reais
+          </small>
+          <div className="row">
+            <h2>Central de descobertas</h2>
+            <button
+              onClick={download}
+              disabled={!watch || !log || all.length !== data.rows.length}
+            >
+              <Download />
+              {!watch
+                ? failed
+                  ? "Monitor indisponível"
+                  : "Carregando fila completa…"
+                : "Exportar fila e histórico"}
+            </button>
+          </div>
+          <p>
+            <Term k="queue">Fila de sinais</Term> · {items.length} curvas · Um{" "}
+            <Term k="peak">pico principal</Term> por curva. A classificação
+            automática é experimental. Nenhum sinal desta fila constitui uma
+            nova confirmação.
+          </p>
+          {all.length !== data.rows.length && (
+            <p role="alert">
+              {data.rows.length - all.length} registros sem correspondência
+              entre curva, pico e pontuações foram omitidos.
+            </p>
+          )}
+          <div className="switches batches">
+            <button
+              aria-pressed={!monitoring}
+              onClick={() => {
+                switchBatch(false);
+                clear();
+              }}
+            >
+              Lote inicial
+            </button>
+            <button
+              disabled={!watch}
+              aria-pressed={monitoring}
+              onClick={() => {
+                switchBatch(true);
+                clear();
+              }}
+            >
+              Coletas TESS
+            </button>
+          </div>
+          <div className="counts">
+            {["", ...stages].map((v) => (
               <button
-                className="qrow"
-                key={i.key}
-                aria-pressed={i === active}
+                key={v}
+                aria-pressed={status === v}
                 onClick={() => {
-                  choose(i.key);
-                  notify("");
-                  if (innerWidth < 850) panel.current?.scrollIntoView();
+                  show(v);
+                  reset();
                 }}
               >
-                <span>
-                  {ident(i)}
-                  <small>
-                    {mission(i)} · {splits[i.row.split]}
-                  </small>
-                </span>
-                <span>
-                  {fmt(i.p.period)} d<small>{i.p.events} passagens</small>
-                </span>
-                <span>
-                  <i className={"qdot p" + i.priority} />
-                  {priorities[i.priority]}
-                  <small>{log ? state(i) : "—"}</small>
-                </span>
+                <span>{v || "Todos"}</span>
+                <strong>
+                  {v
+                    ? log
+                      ? items.filter((i) => state(i) === v).length
+                      : "—"
+                    : items.length}
+                </strong>
               </button>
             ))}
-            <div className="qpager mono">
-              <span>
-                {first + 1}–{first + rows.length} de {matches.length}
-              </span>
-              <button
-                aria-label="Sinais anteriores"
-                disabled={!first}
-                onClick={() => {
-                  page(first - size);
-                  choose("");
-                }}
-              >
-                <ChevronLeft />
-              </button>
-              <button
-                aria-label="Próximos sinais"
-                disabled={first + size >= matches.length}
-                onClick={() => {
-                  page(first + size);
-                  choose("");
-                }}
-              >
-                <ChevronRight />
-              </button>
-            </div>
           </div>
-          <div ref={panel} className="qpanel">
-            <Review
-              key={active.key}
-              item={active}
-              history={log?.filter((e) => e.key === active.key).reverse()}
-              thresholds={data.report.thresholds}
-              inspect={inspect}
-              draft={drafts[active.key] ?? ""}
-              change={(v) => edit({ ...drafts, [active.key]: v })}
-              save={(v) => save(active, v)}
+          <div className="qfilters">
+            <input
+              type="search"
+              placeholder="Nome, KIC ou TIC"
+              aria-label="Buscar sinal"
+              value={query}
+              onChange={(e) => {
+                search(e.target.value);
+                reset();
+              }}
             />
+            {select("Missão", scope, filter, ["Kepler", "TESS"])}
+            {select("Amostra", split, group, Object.values(splits))}
+            {select("Referência", source, refine, Object.values(reference))}
+            {select("Prioridade", priority, rank, priorities)}
+            {select("Classificação", kind, classify, categories)}
+            <button onClick={clear}>Redefinir filtros</button>
           </div>
+          <details>
+            <summary>Como ordenamos os sinais?</summary>
+            <p>
+              O BLS, a floresta aleatória e a rede convolucional usam os limites
+              da validação v1. A prioridade alta exige três ou mais passagens,
+              três resultados acima ou iguais aos limites e nenhum alerta. A
+              média exige pelo menos três passagens e dois resultados favoráveis
+              nos demais casos. Os outros sinais recebem prioridade baixa.
+            </p>
+            <p>
+              Primeiro verificamos se faltam passagens. Depois procuramos
+              alertas de eclipse. Sem alertas, separamos sinais com três, dois
+              ou menos resultados favoráveis. Desempatamos por concordância,
+              sinal sobre ruído e identificador. Catálogo e revisão humana ficam
+              fora do cálculo.
+            </p>
+            <p>
+              O lote inclui estrelas já conhecidas. Use Amostra para separar
+              treino, validação, teste e TESS externo. Os controles mantêm a
+              divisão do lote e ficaram fora do treino supervisionado. A
+              aplicação no TESS é exploratória. A versão 2 tem avaliação
+              separada.
+            </p>
+          </details>
+          {log === null && (
+            <p role="alert">
+              Histórico local inacessível. A gravação está bloqueada para
+              preservar os registros.
+            </p>
+          )}
+          {warning && <p role="alert">{warning}</p>}
+          <div role="status">{saved}</div>
+          {active ? (
+            <div className="queuegrid">
+              <div>
+                <div className="qrow qlabels">
+                  <Term k="ids">Identificador</Term>
+                  <Term k="period">Período</Term>
+                  <Term k="priority">Prioridade</Term>
+                </div>
+                {rows.map((i) => (
+                  <button
+                    className="qrow"
+                    key={i.key}
+                    aria-pressed={i === active}
+                    onClick={() => {
+                      choose(i.key);
+                      notify("");
+                      if (innerWidth < 850) panel.current?.scrollIntoView();
+                    }}
+                  >
+                    <span>
+                      {ident(i)}
+                      <small>
+                        {mission(i)} · {splits[i.row.split]}
+                      </small>
+                    </span>
+                    <span>
+                      {fmt(i.p.period)} d<small>{i.p.events} passagens</small>
+                    </span>
+                    <span>
+                      <i className={"qdot p" + i.priority} />
+                      {priorities[i.priority]}
+                      <small>{log ? state(i) : "—"}</small>
+                    </span>
+                  </button>
+                ))}
+                <div className="qpager mono">
+                  <span>
+                    {first + 1}–{first + rows.length} de {matches.length}
+                  </span>
+                  <button
+                    aria-label="Sinais anteriores"
+                    disabled={!first}
+                    onClick={() => {
+                      page(first - size);
+                      choose("");
+                    }}
+                  >
+                    <ChevronLeft />
+                  </button>
+                  <button
+                    aria-label="Próximos sinais"
+                    disabled={first + size >= matches.length}
+                    onClick={() => {
+                      page(first + size);
+                      choose("");
+                    }}
+                  >
+                    <ChevronRight />
+                  </button>
+                </div>
+              </div>
+              <div ref={panel} className="qpanel">
+                <Review
+                  key={active.key}
+                  item={active}
+                  history={log?.filter((e) => e.key === active.key).reverse()}
+                  thresholds={data.report.thresholds}
+                  inspect={inspect}
+                  draft={drafts[active.key] ?? ""}
+                  change={(v) => edit({ ...drafts, [active.key]: v })}
+                  save={(v) => save(active, v)}
+                />
+              </div>
+            </div>
+          ) : (
+            <p>
+              Nenhum sinal corresponde a esses filtros.{" "}
+              <button onClick={clear}>Ver todos os sinais</button>
+            </p>
+          )}
+        </section>
+        <div className="discoveries nested">
+          <Dossier
+            all={all}
+            data={data}
+            watch={watch}
+            review={open}
+            multi={multi.snapshot?.cases}
+          />
         </div>
-      ) : (
-        <p>
-          Nenhum sinal corresponde a esses filtros.{" "}
-          <button onClick={clear}>Ver todos os sinais</button>
-        </p>
-      )}
-      <Monitor watch={watch} failed={failed} open={open} />
-      {watch && <Coverage watch={watch} open={open} />}
-      {watch?.growth && (
-        <Growth watch={watch} growth={watch.growth} open={open} />
-      )}
-      <Proof />
-      <Wide />
-      <Dossier
-        all={all}
-        data={data}
-        watch={watch}
-        review={open}
-        multi={multi.snapshot?.cases}
-      />
-      <MultiSector {...multi} />
-      <Expansion />
-      <KeplerReview />
-      <Screening />
-      <CrossCheck />
+      </Part>
+      <Part of="monitoramento">
+        <div className="discoveries nested">
+          <Monitor watch={watch} failed={failed} open={open} />
+          {watch && <Coverage watch={watch} open={open} />}
+          {watch?.growth && (
+            <Growth watch={watch} growth={watch.growth} open={open} />
+          )}
+          <MultiSector {...multi} />
+        </div>
+      </Part>
     </>
   );
 });

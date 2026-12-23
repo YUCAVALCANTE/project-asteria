@@ -217,12 +217,6 @@ export function Validation() {
       .then(set)
       .catch(() => fail(true));
   }, []);
-  useEffect(() => {
-    if (report && location.hash === "#universo")
-      document.getElementById("universo")?.scrollIntoView();
-    if (report && location.hash === "#validacao")
-      document.getElementById("validacao")?.scrollIntoView();
-  }, [report]);
   if (!report)
     return (
       <p>

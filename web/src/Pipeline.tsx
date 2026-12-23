@@ -394,7 +394,7 @@ export function Pipeline() {
             ))}
           </details>
           <p>
-            <a href="#anomalias">Examinar anomalias ↓</a> ·{" "}
+            <a href="#anomalias">Examinar anomalias →</a> ·{" "}
             <a href={base + "pipeline.json"} download>
               Baixar análises e histórico
             </a>{" "}
@@ -402,7 +402,7 @@ export function Pipeline() {
             <a href={base + "orbits.json"} download>
               Consultas Gaia e respostas
             </a>{" "}
-            · <a href="#gaia">Estudo Kepler ↗</a>
+            · <a href="#gaia">Estudo Kepler →</a>
           </p>
         </>
       )}

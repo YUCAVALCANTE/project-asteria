@@ -1,5 +1,6 @@
 import { merge, useWatch } from "./Monitor";
 import { Discoveries } from "./Discoveries";
+import { go, Part } from "./routes";
 import { Term } from "./Help";
 import { memo, useMemo, useEffect, useState, useRef } from "react";
 import { ArrowUpRight, Download } from "lucide-react";
@@ -251,14 +252,17 @@ function Metrics({ report: r }: { report: Report }) {
   );
 }
 
+// Keeps the choice when the panel has not been opened yet.
+let asked = "TIC289793076";
 export function openResearch(id: string) {
+  asked = id;
+  go("pesquisa");
   window.dispatchEvent(new CustomEvent("asteria-target", { detail: id }));
-  document.getElementById("pesquisa")?.scrollIntoView();
 }
 
 export const Research = memo(function Research() {
   const [base, setData] = useState<SetData>(),
-    [id, select] = useState("TIC289793076"),
+    [id, select] = useState(() => asked),
     [curve, setCurve] = useState<Curve>(),
     [view, setView] = useState(0),
     [error, fail] = useState(""),
@@ -294,12 +298,6 @@ export const Research = memo(function Research() {
       });
     return () => ctrl.abort();
   }, [attempt]);
-  useEffect(() => {
-    if (base && location.hash === "#universo")
-      document.getElementById("universo")?.scrollIntoView();
-    if (base && location.hash === "#validacao")
-      document.getElementById("validacao")?.scrollIntoView();
-  }, [base]);
   const row = data?.rows.find((r) => r.id === id);
   useEffect(() => {
     if (!row) return;
@@ -357,204 +355,197 @@ export const Research = memo(function Research() {
   }
   return (
     <>
-      <section id="pesquisa" className="research">
-        <small>
-          <i className="spectrum" /> Pesquisa &nbsp; / &nbsp; Kepler + TESS
-        </small>
-        <div className="row" style={{ flexWrap: "wrap" }}>
-          <h2>Observatório de sinais</h2>
-          <a className="studyjump" href="#descobertas">
-            Fila de sinais ↓
-          </a>
-          <a className="studyjump" href="#literatura">
-            Literatura ↓
-          </a>
-          <a className="studyjump" href="#casos">
-            Investigações ↓
-          </a>
-          <a className="studyjump" href="#anomalias">
-            Anomalias ↓
-          </a>
-          <a className="studyjump" href="#redes">
-            Comparar redes ↓
-          </a>
-          <a className="studyjump" href="#validacao">
-            Ver validação da IA · v2.0 ↓
-          </a>
-        </div>
-        {error && (
-          <button onClick={() => retry(attempt + 1)}>
-            {error} Tentar novamente
-          </button>
-        )}
-        {!data && !error && <p>Carregando observações…</p>}
-        {data && row && peak && score && (
-          <>
-            <p>
-              {data.rows.length} curvas ·{" "}
-              {fmt(
-                data.rows.reduce((n, item) => n + item.info.usable, 0),
-                0,
-              )}{" "}
-              exposições reais · Busca independente do catálogo
-            </p>
-            <div className="row pick">
-              <select
-                aria-label="Missão e grupo"
-                value={row.group}
-                onChange={(e) => {
-                  select(data.rows.find((r) => r.group === e.target.value)!.id);
-                  setView(0);
-                }}
-              >
-                {Object.entries(groups)
-                  .filter(([k]) => data.rows.some((r) => r.group === k))
-                  .map(([k, v]) => (
-                    <option key={k} value={k}>
-                      {v} ({data.rows.filter((r) => r.group === k).length})
-                    </option>
-                  ))}
-              </select>
-              <select
-                aria-label="Estrela de pesquisa"
-                value={id}
-                onChange={(e) => {
-                  select(e.target.value);
-                  setView(0);
-                }}
-              >
-                {data.rows
-                  .filter((r) => r.group === row.group)
-                  .map((r) => (
-                    <option key={r.id} value={r.id}>
-                      {name(r)} · {ident(r)}
-                    </option>
-                  ))}
-              </select>
-            </div>
-            <div className="analysis">
-              <div className="trace">
-                <div className="row">
-                  <h3>{name(row)}</h3>
-                  <select
-                    aria-label="Vista do sinal"
-                    value={view}
-                    onChange={(e) => setView(Number(e.target.value))}
-                  >
-                    {views.map((v, i) => (
-                      <option value={i} key={i}>
-                        {v}
+      <Part of="pesquisa">
+        <section id="pesquisa" className="research">
+          <small>
+            <i className="spectrum" /> Pesquisa &nbsp; / &nbsp; Kepler + TESS
+          </small>
+          <div className="row" style={{ flexWrap: "wrap" }}>
+            <h2>Observatório de sinais</h2>
+          </div>
+          {error && (
+            <button onClick={() => retry(attempt + 1)}>
+              {error} Tentar novamente
+            </button>
+          )}
+          {!data && !error && <p>Carregando observações…</p>}
+          {data && row && peak && score && (
+            <>
+              <p>
+                {data.rows.length} curvas ·{" "}
+                {fmt(
+                  data.rows.reduce((n, item) => n + item.info.usable, 0),
+                  0,
+                )}{" "}
+                exposições reais · Busca independente do catálogo
+              </p>
+              <div className="row pick">
+                <select
+                  aria-label="Missão e grupo"
+                  value={row.group}
+                  onChange={(e) => {
+                    select(
+                      data.rows.find((r) => r.group === e.target.value)!.id,
+                    );
+                    setView(0);
+                  }}
+                >
+                  {Object.entries(groups)
+                    .filter(([k]) => data.rows.some((r) => r.group === k))
+                    .map(([k, v]) => (
+                      <option key={k} value={k}>
+                        {v} ({data.rows.filter((r) => r.group === k).length})
                       </option>
                     ))}
-                  </select>
-                </div>
-                <p>
-                  {view ? (
-                    <>
-                      <Term k="corrected">Fluxo corrigido (ppm)</Term> ·{" "}
-                      <Term k="phase">Horas desde o centro estimado</Term>
-                    </>
-                  ) : (
-                    <>
-                      <Term k="flux">Fluxo normalizado (ppm)</Term> · Dias desde
-                      a primeira exposição válida
-                    </>
-                  )}
-                </p>
-                {curve?.sha256 === row.sha256 ? (
-                  <Signal curve={curve} peak={peak} view={view} />
-                ) : (
-                  <div className="waiting">
-                    {error ? "Sem dados" : "Preparando curva…"}
+                </select>
+                <select
+                  aria-label="Estrela de pesquisa"
+                  value={id}
+                  onChange={(e) => {
+                    select(e.target.value);
+                    setView(0);
+                  }}
+                >
+                  {data.rows
+                    .filter((r) => r.group === row.group)
+                    .map((r) => (
+                      <option key={r.id} value={r.id}>
+                        {name(r)} · {ident(r)}
+                      </option>
+                    ))}
+                </select>
+              </div>
+              <div className="analysis">
+                <div className="trace">
+                  <div className="row">
+                    <h3>{name(row)}</h3>
+                    <select
+                      aria-label="Vista do sinal"
+                      value={view}
+                      onChange={(e) => setView(Number(e.target.value))}
+                    >
+                      {views.map((v, i) => (
+                        <option value={i} key={i}>
+                          {v}
+                        </option>
+                      ))}
+                    </select>
                   </div>
-                )}
-                <p>
-                  {ident(row)} · {fmt(row.info.usable, 0)}{" "}
-                  <Term k="exposure">exposições</Term> ·{" "}
-                  <Term k="cadence">{fmt(row.info.TIMEDEL * 1440, 2)} min</Term>{" "}
-                  · <Term k="bjd">{tess ? "BTJD" : "BKJD"}</Term>{" "}
-                  {curve?.sha256 === row.sha256 ? fmt(curve.time[0], 5) : "…"}{" "}
-                  no dia zero
-                </p>
-              </div>
-              <div className="score">
-                <small>
-                  <Term k="peak">Pico principal</Term> · v1 ·{" "}
-                  {splits[row.split]}
-                </small>
-                <h3>{fmt(peak.period, 6)} dias</h3>
-                <p>
-                  {peak.events} <Term k="event">eventos</Term> ·{" "}
-                  <Term k="snr">S/R</Term> {fmt(peak.snr, 1)}
-                </p>
-                <p>
-                  {period
-                    ? "Período de referência de " + fmt(period, 6) + " dias. "
-                    : tess
-                      ? "Sem período de referência associado. "
-                      : "Controle sem registro no KOI DR25. "}
-                  {tess
-                    ? "Aplicação exploratória em outra missão."
-                    : score.rank
-                      ? "Associação com o catálogo no pico " + score.rank + "."
-                      : row.group !== "control"
-                        ? "Sem associação entre os cinco picos."
-                        : ""}
-                </p>
-                <div className="row">
-                  <span>
-                    <Term k="trees">Floresta aleatória</Term>
-                  </span>
-                  <strong>{fmt(score.score.RF)}</strong>
-                </div>
-                <div className="row">
-                  <span>
-                    <Term k="cnn">Rede convolucional</Term>
-                  </span>
-                  <strong>{fmt(score.score.CNN)}</strong>
-                </div>
-                <p>
-                  Pontuações do primeiro pico, sem calibração.{" "}
-                  {peak.alerts.join(" · ")}
-                  {row.group === "false" && row.label.koi_fpflag_ss === "1" && (
-                    <>
-                      <br />
-                      <Term k="dr25">Catálogo DR25</Term> ·{" "}
-                      <Term k="eclipse">Indício de eclipse estelar</Term>.
-                    </>
+                  <p>
+                    {view ? (
+                      <>
+                        <Term k="corrected">Fluxo corrigido (ppm)</Term> ·{" "}
+                        <Term k="phase">Horas desde o centro estimado</Term>
+                      </>
+                    ) : (
+                      <>
+                        <Term k="flux">Fluxo normalizado (ppm)</Term> · Dias
+                        desde a primeira exposição válida
+                      </>
+                    )}
+                  </p>
+                  {curve?.sha256 === row.sha256 ? (
+                    <Signal curve={curve} peak={peak} view={view} />
+                  ) : (
+                    <div className="waiting">
+                      {error ? "Sem dados" : "Preparando curva…"}
+                    </div>
                   )}
-                </p>
+                  <p>
+                    {ident(row)} · {fmt(row.info.usable, 0)}{" "}
+                    <Term k="exposure">exposições</Term> ·{" "}
+                    <Term k="cadence">
+                      {fmt(row.info.TIMEDEL * 1440, 2)} min
+                    </Term>{" "}
+                    · <Term k="bjd">{tess ? "BTJD" : "BKJD"}</Term>{" "}
+                    {curve?.sha256 === row.sha256 ? fmt(curve.time[0], 5) : "…"}{" "}
+                    no dia zero
+                  </p>
+                </div>
+                <div className="score">
+                  <small>
+                    <Term k="peak">Pico principal</Term> · v1 ·{" "}
+                    {splits[row.split]}
+                  </small>
+                  <h3>{fmt(peak.period, 6)} dias</h3>
+                  <p>
+                    {peak.events} <Term k="event">eventos</Term> ·{" "}
+                    <Term k="snr">S/R</Term> {fmt(peak.snr, 1)}
+                  </p>
+                  <p>
+                    {period
+                      ? "Período de referência de " + fmt(period, 6) + " dias. "
+                      : tess
+                        ? "Sem período de referência associado. "
+                        : "Controle sem registro no KOI DR25. "}
+                    {tess
+                      ? "Aplicação exploratória em outra missão."
+                      : score.rank
+                        ? "Associação com o catálogo no pico " +
+                          score.rank +
+                          "."
+                        : row.group !== "control"
+                          ? "Sem associação entre os cinco picos."
+                          : ""}
+                  </p>
+                  <div className="row">
+                    <span>
+                      <Term k="trees">Floresta aleatória</Term>
+                    </span>
+                    <strong>{fmt(score.score.RF)}</strong>
+                  </div>
+                  <div className="row">
+                    <span>
+                      <Term k="cnn">Rede convolucional</Term>
+                    </span>
+                    <strong>{fmt(score.score.CNN)}</strong>
+                  </div>
+                  <p>
+                    Pontuações do primeiro pico, sem calibração.{" "}
+                    {peak.alerts.join(" · ")}
+                    {row.group === "false" &&
+                      row.label.koi_fpflag_ss === "1" && (
+                        <>
+                          <br />
+                          <Term k="dr25">Catálogo DR25</Term> ·{" "}
+                          <Term k="eclipse">Indício de eclipse estelar</Term>.
+                        </>
+                      )}
+                  </p>
+                </div>
               </div>
-            </div>
-            <div className="row links">
-              <a href={row.info.url}>
-                FITS original · MAST <ArrowUpRight />
-              </a>
-              <button
-                onClick={download}
-                disabled={curve?.sha256 !== row.sha256}
-              >
-                <Download /> Baixar análise
-              </button>
-            </div>
-            <Metrics report={data.report} />
-          </>
-        )}
-      </section>
-      <section id="descobertas" className="discoveries">
-        {data ? (
-          <Discoveries
-            watch={watch}
-            failed={failed}
-            data={data}
-            inspect={openResearch}
-          />
-        ) : error ? (
-          <button onClick={() => retry(attempt + 1)}>Recarregar fila</button>
-        ) : (
-          "Preparando fila…"
-        )}
-      </section>
+              <div className="row links">
+                <a href={row.info.url}>
+                  FITS original · MAST <ArrowUpRight />
+                </a>
+                <button
+                  onClick={download}
+                  disabled={curve?.sha256 !== row.sha256}
+                >
+                  <Download /> Baixar análise
+                </button>
+              </div>
+              <Metrics report={data.report} />
+            </>
+          )}
+        </section>
+      </Part>
+      {data ? (
+        <Discoveries
+          watch={watch}
+          failed={failed}
+          data={data}
+          inspect={openResearch}
+        />
+      ) : (
+        <section className="discoveries">
+          {error ? (
+            <button onClick={() => retry(attempt + 1)}>Recarregar fila</button>
+          ) : (
+            "Preparando fila…"
+          )}
+        </section>
+      )}
     </>
   );
 });

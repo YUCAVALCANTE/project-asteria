@@ -88,8 +88,8 @@ export function CrossCheck() {
                   do Kepler está arredondado. A proximidade entre os períodos,
                   por si só, não prova que os eventos têm a mesma causa.
                 </p>
-                <a href={"#revisao/" + t.kic}>Examinar o sinal ↗</a> ·{" "}
-                <a href={"#ia/" + t.kic}>Ver triagem ↗</a>
+                <a href={"#revisao/" + t.kic}>Examinar o sinal ↑</a> ·{" "}
+                <a href={"#ia/" + t.kic}>Ver triagem ↑</a>
               </article>
             )),
           )}

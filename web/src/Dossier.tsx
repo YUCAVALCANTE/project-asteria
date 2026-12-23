@@ -459,7 +459,7 @@ function Report({
             janelas reservadas.
           </p>
           <a href={"#multissetorial/" + follow.tic}>
-            Conferir teste entre setores ↓
+            Conferir teste entre setores →
           </a>
         </div>
       )}

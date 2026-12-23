@@ -379,7 +379,7 @@ export function Anomalies() {
             <a href={src} download>
               Baixar trechos e pontuações
             </a>{" "}
-            · <a href="#rotina">Ver rotina científica ↑</a>
+            · <a href="#rotina">Ver rotina científica →</a>
           </p>
         </>
       )}
