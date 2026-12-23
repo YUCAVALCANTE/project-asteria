@@ -2,6 +2,8 @@
 name = "asteria"
 version = "1.0.0"
 requires-python = ">=3.12,<3.14"
+license = "Apache-2.0"
+license-files = ["LICENSE"]
 dependencies = ["numpy>=2,<3","astropy>=7,<8","scipy>=1.15","requests>=2.32","pyarrow>=19"]
 
 [project.optional-dependencies]
@@ -14,7 +16,7 @@ dev = [
 ]
 
 [build-system]
-requires = ["setuptools>=75"]
+requires = ["setuptools>=77"]
 build-backend = "setuptools.build_meta"
 
 [tool.setuptools.packages.find]

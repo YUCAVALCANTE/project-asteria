@@ -161,3 +161,7 @@ O protocolo 20.1 amplia a amostra para até 24 identificadores por setor, preser
 O monitor cruza cada estrela com as listas públicas TOI e CTOI depois da busca. O resultado fica em `web/public/research/watch/candidates.json`. Para repetir somente a consulta, execute `python -m asteria.known`.
 
 O alerta privado tem três níveis: sinal forte, quedas para revisar e outras variações de brilho. O sinal forte traz os parâmetros, as checagens, o que conferir antes de enviar, os destinos e um texto pronto em inglês. Nenhum envio a terceiros é automático. Consulte os critérios em [decisões](docs/decisions.md) e o [código da etapa](https://yucavalcante.com/project-asteria/?codigo=21).
+
+## Licença
+
+O código está sob a [licença Apache 2.0](LICENSE). Os dados da NASA, do MAST, do Gaia e das demais fontes seguem os termos e créditos de cada arquivo, descritos em [Dados e créditos](DATA_SOURCES.md).
