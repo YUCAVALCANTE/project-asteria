@@ -26,29 +26,66 @@
     34,
     40
    ]
+  },
+  {
+   "at": "2026-12-23T14:34:41.427497+00:00",
+   "source": "short",
+   "sector": 108,
+   "pass": 1,
+   "able": 9250,
+   "minutes": 26.2,
+   "magnitude": 12.8,
+   "counts": {
+    "stars": 999,
+    "curves": 2754,
+    "review": 18,
+    "strong": 0,
+    "slow": 0,
+    "lone": 0
+   },
+   "pixels": {
+    "star": 17,
+    "other": 0,
+    "unsure": 1
+   },
+   "mirror": {
+    "review": 14,
+    "strong": 1,
+    "slow": 0,
+    "lone": 3
+   },
+   "controls": [
+    31,
+    40
+   ]
   }
  ],
- "protocol": "23.1",
- "at": "2026-12-23T12:09:35.404686+00:00",
+ "protocol": "24.1",
+ "at": "2026-12-23T14:34:41.427497+00:00",
  "totals": {
   "short": {
-   "sectors": 1,
-   "stars": 999,
-   "curves": 2719,
-   "review": 19,
+   "sectors": 2,
+   "stars": 1998,
+   "curves": 5473,
+   "review": 37,
    "strong": 0,
    "slow": 0,
    "lone": 0,
    "mirror": {
-    "review": 19,
-    "strong": 0,
+    "review": 33,
+    "strong": 1,
     "slow": 0,
-    "lone": 6
+    "lone": 9
    },
    "controls": [
-    34,
-    40
-   ]
+    65,
+    80
+   ],
+   "pixels": {
+    "star": 17,
+    "other": 0,
+    "unsure": 1
+   }
   },
   "faint": {
    "sectors": 0,
@@ -67,7 +104,12 @@
    "controls": [
     0,
     0
-   ]
+   ],
+   "pixels": {
+    "star": 0,
+    "other": 0,
+    "unsure": 0
+   }
   }
  },
  "model": "tess-2026-12-23"
