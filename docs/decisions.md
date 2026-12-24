@@ -346,3 +346,11 @@ Em amostras da lista TOI, ela marcou 47 de 148 alarmes falsos e 10 de 185 planet
 A primeira rodada dividida examinou 9.998 estrelas em 16 minutos, e nenhuma passou em todas as checagens. As imagens gerais têm 805 mil estrelas com pelo menos dois setores, mas elas somam 2,6 milhões de aparições. Agora cada estrela é sorteada somente no seu setor mais novo, e o limite sobe para 20.000 por dia. Nesse ritmo, a primeira passagem leva cerca de seis semanas. Um setor novo muda a vez das estrelas que ele contém, porque traz dados novos.
 
 As estrelas já examinadas nas primeiras rodadas podem ter outra ordem na lista nova. Poucas serão repetidas ou puladas.
+
+### 27.4 · Manchas e estrelas vizinhas
+
+Examinamos à mão os três primeiros sinais fortes da soma de setores. Nenhum serve para enviar, e cada um mostrou uma falha das regras.
+
+Dois eram manchas de uma estrela que gira. O filtro da busca retira a onda lenta, mas sobra a parte mais funda, parecida com uma queda. Agora medimos a onda na luz sem esse filtro, no mesmo período e com as quedas cobertas. Se a onda, do ponto mais alto ao mais baixo, for maior que a queda, o sinal é reprovado. Medimos a regra em 209 planetas conhecidos de até 13 dias: ela perde sete, todos em estrelas muito ativas. Nos períodos maiores, um setor não mostra a onda inteira e a checagem não é feita.
+
+O terceiro tinha 24% de chance de vir de uma estrela vizinha, segundo o TRICERATOPS. Giacalone e colaboradores (2021) já tratam como alarme falso o que passa de 10%, e passamos a usar esse limite. Nos nossos testes, ele não tirou nenhum dos 18 planetas que passavam na regra anterior e tirou um dos seis alarmes falsos. A amostra é pequena.

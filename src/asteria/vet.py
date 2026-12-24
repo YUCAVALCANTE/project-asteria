@@ -22,6 +22,10 @@ from .search import prepare
 # Rules 24.2. Published studies use 1.5% to call a planet validated.
 VALID = 0.015
 WEAK = 0.5
+# Giacalone et al. (2021) reject a signal above this one.
+NEAR = 0.1
+# Longest period, in days, whose wave a sector can show.
+TURN = 13
 TIMEOUT = 900
 # The tool draws random orbits. With a very precise curve almost none of them
 # fits and the answer changes at each try, so the precision given has a ceiling.
@@ -36,6 +40,46 @@ def mass(info):
     if gravity is None:
         return float(np.clip(radius**1.25, 0.1, 3))
     return float(np.clip(10 ** (gravity - 4.438) * radius**2, 0.08, 5))
+
+
+def wave(rows, signals):
+    """Height of a wave with the same period, divided by the depth of the dip.
+
+    The search removes slow changes of the star, and what is left of a rotating
+    spot can look like a dip. Here only the drift of each stretch is removed.
+    The wave is measured with the dips covered, so a planet does not create it.
+    """
+    parts = []
+    for info, curve, *_ in rows:
+        signal = signals.get(info["sector"])
+        if not signal or not signal["period"] or signal["period"] > TURN:
+            continue
+        period, epoch, width = (signal[k] for k in ("period", "epoch", "duration"))
+        t, y = dips.grid(curve[0], curve[1])
+        good = np.isfinite(y)
+        t, y = t[good], y[good]
+        for cut in np.split(np.arange(len(t)), np.flatnonzero(np.diff(t) > 1) + 1):
+            x, v = t[cut], y[cut]
+            phase = (x - epoch + period / 2) % period - period / 2
+            out = abs(phase) > width
+            if out.sum() < 100 or np.ptp(x) < 1.5 * period:
+                continue
+            place = (x - x.mean()) / np.ptp(x)
+            drift = np.polyval(np.polyfit(place[out], v[out], 2), place)
+            parts.append((phase / period, v - drift, out, width / period))
+    if not parts:
+        return None
+    width = parts[0][3]
+    phase, light, out = (
+        np.concatenate(v) for v in zip(*(p[:3] for p in parts), strict=True)
+    )
+    noise = 1.4826 * np.median(abs(light[out]))
+    keep = out & (abs(light) <= 5 * noise)
+    turn = 2 * np.pi * phase
+    model = np.array([np.ones_like(turn), np.sin(turn), np.cos(turn)]).T
+    fit = np.linalg.lstsq(model[keep], light[keep], rcond=None)[0]
+    depth = next(iter(signals.values()))["depth"]
+    return float(2 * np.hypot(*fit[1:]) / depth)
 
 
 def passages(item):
@@ -280,6 +324,12 @@ def checks(result, chance):
             (
                 f"Chance de falso positivo abaixo de {WEAK:.0%} (TRICERATOPS)",
                 chance["fpp"] < WEAK,
+            )
+        )
+        rows.append(
+            (
+                f"Chance de vir de uma estrela vizinha abaixo de {NEAR:.0%} (TRICERATOPS)",
+                chance["nfpp"] < NEAR,
             )
         )
     return rows

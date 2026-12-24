@@ -142,8 +142,31 @@ def test_distant_sectors_refine_the_period():
     assert abs(turns - round(turns)) * period < 5 * found["epochError"]
 
 
+def test_wave_of_spots_is_told_apart_from_a_planet():
+    t = np.arange(0, 26, STEP)
+    turn = (t - 2 + 1.5) % 3 - 1.5
+    dip = np.where(abs(turn) < 0.06, 0.001, 0)
+    spots = 0.002 * np.cos(2 * np.pi * turn / 3)
+    noise = np.random.default_rng(4).normal(size=len(t)) * 3e-4
+    signal = {"period": 3, "epoch": 2, "duration": 0.12, "depth": 0.001}
+
+    def ratio(light, **changes):
+        rows = [({"sector": 5}, (t, light + noise), None)]
+        return vet.wave(rows, {5: signal | changes})
+
+    assert ratio(1 - dip) < 0.1
+    # Spots with another period do not hide the planet.
+    assert ratio(1 - dip + 0.002 * np.sin(2 * np.pi * t / 4.7)) < 0.6
+    assert ratio(1 - spots) > 3
+    assert ratio(1 - spots, period=20) is None
+    assert vet.wave([], {}) is None
+
+
 def test_every_check_has_an_english_name():
-    names = [n for n, _ in vet.checks({"pixels": {"verdict": "star"}}, {"fpp": 0.1})]
+    names = [
+        n
+        for n, _ in vet.checks({"pixels": {"verdict": "star"}}, {"fpp": 0.1, "nfpp": 0})
+    ]
     names += ["Tamanho compatível com um planeta", "Pixels examinados"]
     names += ["Queda em pelo menos 80% das passagens medidas (17 de 17)"]
     names += ["Sem queda relevante a meia órbita, que sugeriria estrela dupla"]
@@ -155,6 +178,7 @@ def test_every_check_has_an_english_name():
     names += ["Estrela fora das listas de candidatos TOI e CTOI"]
     names += ["Uma única fonte Gaia no lugar, sem órbita dupla registrada"]
     names += ["Velocidade estável no Gaia, sem sinal de estrela dupla"]
+    names += ["Queda maior que a onda de manchas da estrela"]
     names += ["Queda presente nas duas metades dos dados"]
     assert all(dossier.translate(n) != n for n in names)
 

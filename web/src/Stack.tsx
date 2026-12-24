@@ -360,6 +360,12 @@ export function Stack() {
             "NASA also adds up sectors in its own searches, so many signals of these stars have already been seen. Orbits longer than 100 days and planets with irregular timing are left out.",
           )}
         </p>
+        <p>
+          {t(
+            "Passar em todas as checagens ainda não é descobrir um planeta. Os três primeiros sinais que passaram foram revisados e nenhum convenceu: dois eram manchas de estrelas girando, e o terceiro parece uma estrela dupla. Eles viraram duas checagens novas.",
+            "Passing every check is not the same as finding a planet. The first three signals that passed were reviewed, and none held up: two were spots on spinning stars, and the third looks like a double star. They led to two new checks.",
+          )}
+        </p>
         <a href="./research/watch/gain.json" download>
           {t("Baixar a medida", "Download the measurement")}
         </a>

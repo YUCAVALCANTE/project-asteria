@@ -25,7 +25,7 @@ from .monitor import now, read
 from .pixels import FAR
 from .search import phase, prepare, search
 
-PROTOCOL = "27.3"
+PROTOCOL = "27.4"
 PATH = ROOT / "watch" / "wide.json"
 # Each day, this many machines search one sector each.
 PARTS = 5
@@ -300,9 +300,10 @@ def refined(row, tested):
     return orbit(found)[0] if found else row["period"]
 
 
-def gates(item, nearby, result, listed=False):
+def gates(item, nearby, result, listed=False, curves=()):
     """Checks before the pixels, in the order of the message."""
     found, radius = item["found"], item["infos"][0]["radius"]
+    wave = vet.wave(curves, vet.passages(item))
     alone = nearby is not None and len(nearby["close"]) == 1 and not nearby["orbits"]
     rows = [
         ("Estrela fora das listas de candidatos TOI e CTOI", not listed),
@@ -315,6 +316,8 @@ def gates(item, nearby, result, listed=False):
                 not nearby.get("moving"),
             )
         )
+    if wave is not None:
+        rows.append(("Queda maior que a onda de manchas da estrela", wave < 1))
     if item["level"] in ("strong", "review"):
         proof, fitted = found["verdict"], result and result["fit"]
         rows += [
@@ -608,7 +611,7 @@ def deliver(items, source, files, folder):
         rows = load(source, tic, files[tic])
         tested = vet.summary(result, chance, tic)
         nearby = gaia(item["infos"][0]["position"])
-        checks = gates(item, nearby, result) + (
+        checks = gates(item, nearby, result, curves=rows) + (
             tested["checks"] if tested else [("Pixels examinados", False)]
         )
         if tested and rows:

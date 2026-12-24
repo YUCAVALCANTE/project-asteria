@@ -27,6 +27,7 @@ CHECKS = (
         "Velocidade estável",
         "No significant Gaia radial velocity variation within 10.5 arcsec",
     ),
+    ("Queda maior que a onda", "Dip deeper than any stellar wave at the same period"),
     ("Tamanho compatível", "Size compatible with a planet (up to 22 Earth radii)"),
     ("Queda em pelo menos 80%", "Dip present in at least 80% of the observed passages"),
     ("Sem queda relevante a meia órbita", "No significant dip at half phase"),
@@ -38,6 +39,7 @@ CHECKS = (
     ("Queda presente nas duas metades", "Dip present in both halves of the data"),
     ("Pixels examinados", "Pixels examined"),
     ("Chance de falso positivo", "TRICERATOPS false positive probability below 50%"),
+    ("Chance de vir", "TRICERATOPS nearby false positive probability below 10%"),
 )
 
 
@@ -429,7 +431,9 @@ def example(folder):
     if not chance:
         raise ValueError("Chance de engano indisponível")
     nearby = wide.gaia(rows[0][0]["position"])
-    checks = wide.gates(item, nearby, result, listed=True) + vet.checks(result, chance)
+    checks = wide.gates(item, nearby, result, listed=True, curves=rows) + vet.checks(
+        result, chance
+    )
     content, _ = build(item, rows, result, chance, checks, case["name"], folder)
     (folder / "dossier-example.pdf").write_bytes(content)
 

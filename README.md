@@ -178,7 +178,7 @@ O repositório guarda somente contagens. A estrela de um sinal inédito segue ap
 
 ## Etapa 24 · Checagem nos pixels, tamanho e chance de engano
 
-A [checagem nos pixels](https://yucavalcante.com/project-asteria/#pixels) compara a imagem do TESS fora e durante a queda para achar de onde a luz sumiu. Depois o Asteria ajusta um trânsito realista, estima o tamanho do objeto e calcula a chance de falso positivo com o [TRICERATOPS](https://github.com/stevengiacalone/triceratops), publicado por Giacalone e colaboradores em 2021. O sinal forte precisa passar por essas provas, e o e-mail traz os resultados e a imagem dos pixels.
+A [checagem nos pixels](https://yucavalcante.com/project-asteria/#pixels) compara a imagem do TESS fora e durante a queda para achar de onde a luz sumiu. Depois o Asteria ajusta um trânsito realista, estima o tamanho do objeto e calcula a chance de falso positivo com o [TRICERATOPS](https://github.com/stevengiacalone/triceratops), publicado por Giacalone e colaboradores em 2021. A queda também precisa ser maior que a onda causada por manchas da estrela. O sinal forte precisa passar por essas provas, e o e-mail traz os resultados e a imagem dos pixels.
 
 O TRICERATOPS pede bibliotecas antigas e roda em um ambiente próprio de Python 3.12, com `.github/odds.txt`. Aponte `ASTERIA_ODDS` para o Python desse ambiente. Sem ele, a busca continua e a mensagem avisa que a chance não foi calculada. Para medir as checagens em candidatos já classificados, execute `python -m asteria.trials`. O método está em [decisões](docs/decisions.md) e no [código da etapa](https://yucavalcante.com/project-asteria/?codigo=24).
 

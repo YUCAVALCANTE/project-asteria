@@ -506,8 +506,8 @@ const steps = [
       "The same search runs with the curves inverted, where no planet can appear. That measures the false alarms. The name of a star with an unlisted signal does not go on the site or in the repository.",
     ),
     t(
-      "Todo dia · protocolos 23.1 e 27.3",
-      "Every day · protocols 23.1 and 27.3",
+      "Todo dia · protocolos 23.1 e 27.4",
+      "Every day · protocols 23.1 and 27.4",
     ),
     "ampla",
     "wide.py dips.py sky.py evidence.py alerts.py Wide.tsx wide.yml",
