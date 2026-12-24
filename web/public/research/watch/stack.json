@@ -1,1 +1,31 @@
-{"batches": [], "cursor": "", "pass": 1}
+{
+ "batches": [
+  {
+   "at": "2026-12-24T00:33:14.830205+00:00",
+   "pass": 1,
+   "able": 34311,
+   "minutes": 91.9,
+   "stars": 800,
+   "curves": 12566,
+   "signals": 11,
+   "strong": 3,
+   "pixels": {
+    "star": 5,
+    "other": 3,
+    "unsure": 3
+   },
+   "mirror": [
+    4,
+    200
+   ],
+   "controls": [
+    38,
+    40
+   ]
+  }
+ ],
+ "cursor": "0614cce7f1ca31b0bb1b11c96fcd2f4eec9d76b7f733b6fea68f38f68b370b02",
+ "pass": 1,
+ "protocol": "26.1",
+ "at": "2026-12-24T00:33:14.830205+00:00"
+}
