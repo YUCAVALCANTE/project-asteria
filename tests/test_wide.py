@@ -106,10 +106,9 @@ def test_queue_and_fixed_draw(monkeypatch):
         ("faint", 78),
         ("short", 109),
     ]
-    monkeypatch.setattr(wide, "LIMIT", 3)
     stars = {t: {1: "", 2: ""} for t in range(10)} | {99: {1: ""}}
-    first, able = wide.pick(stars, 1, 0, {4})
-    second, _ = wide.pick(stars, 1, 1, {4})
+    first, able = wide.pick(stars, 1, 0, {4}, 3)
+    second, _ = wide.pick(stars, 1, 3, {4}, 3)
     assert able == 9 and len(first) == len(second) == 3
     assert not {4, 99} & {*first, *second} and not set(first) & set(second)
     assert 52 in wide.nearest({1: "", 50: "", 52: "", 90: ""}, 52)
@@ -117,6 +116,13 @@ def test_queue_and_fixed_draw(monkeypatch):
         "s0079/target/0000/0000/2102/8102/"
         "hlsp_tess-spoc_tess_phot_0000000021028102-s0079_tess_v1_lc.fits"
     )
+
+
+def run(folder, path):
+    job = {"source": "faint", "sector": 1, "offset": 0}
+    batch, sent = wide.work(job, folder, ([], set()), seen=[8])
+    wide.record([batch], path)
+    return batch, sent
 
 
 CHANCE = {"fpp": 0.004, "nfpp": 0.0002}
@@ -165,7 +171,8 @@ def offline(monkeypatch):
 
 def test_strong_signal_stays_private(offline, tmp_path, capsys):
     path = tmp_path / "public" / "wide.json"
-    batch, sent = wide.run(tmp_path, path, ([], set()), chosen=("faint", 1, 0))
+    batch, sent = run(tmp_path, path)
+    assert batch["fresh"] == 1 and batch["drawn"] == 2
     assert sent == 1 and batch["counts"]["strong"] == 1
     assert batch["counts"]["stars"] == 2 and not any(batch["mirror"].values())
     message = json.loads((tmp_path / "wide.json").read_text())
@@ -186,24 +193,24 @@ def test_strong_signal_stays_private(offline, tmp_path, capsys):
 
 def test_failed_gaia_check_is_not_strong(offline, tmp_path):
     offline.setattr(wide, "gaia", lambda *_: None)
-    batch, _ = wide.run(
-        tmp_path, tmp_path / "p" / "w.json", ([], set()), chosen=("faint", 1, 0)
-    )
+    batch, sent = run(tmp_path, tmp_path / "p" / "w.json")
+    # Without an answer from Gaia the signal still waits for a person.
+    assert sent == 1
     assert batch["counts"]["strong"] == 0 and batch["counts"]["review"] == 1
 
 
 def test_failed_pixel_checks_are_not_strong(offline, tmp_path):
-    def run(name):
+    def attempt(name):
         folder = tmp_path / name
         folder.mkdir()
-        return wide.run(folder, folder / "p.json", ([], set()), chosen=("faint", 1, 0))
+        return run(folder, folder / "p.json")
 
     offline.setitem(CHANCE, "fpp", 0.9)
-    batch, sent = run("odds")
-    assert batch["counts"]["strong"] == 0 and sent == 1
+    batch, sent = attempt("odds")
+    assert batch["counts"]["strong"] == 0 and sent == 0
     # An unreadable image is not proof, so the signal waits for a person.
     offline.setattr(vet, "attempt", lambda _: None)
-    batch, sent = run("unread")
+    batch, sent = attempt("unread")
     assert batch["counts"]["strong"] == 0 and sent == 1
     assert batch["pixels"]["unsure"] == 1
     # A dip on another star leaves the message.
@@ -213,9 +220,47 @@ def test_failed_pixel_checks_are_not_strong(offline, tmp_path):
         "attempt",
         lambda _: {"pixels": away, "images": [], "fit": None, "case": None},
     )
-    batch, sent = run("away")
+    batch, sent = attempt("away")
     assert batch["counts"]["strong"] == 0 and sent == 0
     assert batch["pixels"]["other"] == 1
+
+
+def test_each_machine_gets_its_own_sector():
+    batches = [
+        {"source": "short", "sector": 108, "able": 5000},
+        {"source": "faint", "sector": 80, "able": 1500, "drawn": 1500},
+    ]
+    jobs = wide.plan(
+        batches, {"short": [108, 109], "faint": [79, 80]}, parts=4, limit=2000
+    )
+    places = [(j["source"], j["sector"], j["offset"]) for j in jobs]
+    # The new sector goes first, the finished one never comes back.
+    assert places == [
+        ("short", 109, 0),
+        ("faint", 79, 0),
+        ("short", 108, 1000),
+        ("short", 109, 2000),
+    ]
+
+
+def test_less_studied_stars_go_first():
+    stars = {t: {1: "", 2: ""} for t in range(10)}
+    chosen, _ = wide.pick(stars, 1, 0, set(), 5, seen={0, 1, 2, 3, 4, 5})
+    assert set(chosen[:4]) == {6, 7, 8, 9} and chosen[4] < 6
+
+
+def test_double_star_shows_in_the_velocity(offline, tmp_path):
+    row = {
+        "rv_nb_transits": "27",
+        "rv_chisq_pvalue": "0.0001",
+        "rv_renormalised_gof": "9.1",
+    }
+    assert wide.unsteady(row) and not wide.unsteady(row | {"rv_nb_transits": "4"})
+    assert not wide.unsteady(row | {"rv_chisq_pvalue": ""})
+    moving = {"close": ["1"], "orbits": [], "moving": True}
+    offline.setattr(wide, "gaia", lambda *_: moving)
+    batch, sent = run(tmp_path, tmp_path / "p" / "w.json")
+    assert batch["counts"]["strong"] == 0 and sent == 0
 
 
 def test_monitor_signals_are_reserved():

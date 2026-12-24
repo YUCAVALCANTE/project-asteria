@@ -23,6 +23,10 @@ PAPER = (8.27, 11.69)
 CHECKS = (
     ("Estrela fora das listas", "Not in the TOI or CTOI lists"),
     ("Uma única fonte Gaia", "Single Gaia DR3 source within 1 arcsec, no known orbit"),
+    (
+        "Velocidade estável",
+        "No significant Gaia radial velocity variation within 10.5 arcsec",
+    ),
     ("Tamanho compatível", "Size compatible with a planet (up to 22 Earth radii)"),
     ("Queda em pelo menos 80%", "Dip present in at least 80% of the observed passages"),
     ("Sem queda relevante a meia órbita", "No significant dip at half phase"),

@@ -13,6 +13,7 @@ export type Report = {
     Source,
     Counts & {
       sectors: number;
+      fresh?: number;
       mirror: Levels;
       controls: [number, number];
       pixels?: Record<"star" | "other" | "unsure", number>;
@@ -138,8 +139,8 @@ export function Wide() {
       </div>
       <p>
         {t(
-          "Todo dia, o Asteria sorteia até 1.000 estrelas de um setor do TESS que ainda não estão em nenhuma lista de candidatos. Um setor novo passa na frente. A busca procura quedas que se repetem, períodos longos e quedas únicas.",
-          "Every day, Asteria draws up to 1,000 stars from one TESS sector that are not on any candidate list. A new sector goes first. The search looks for repeating dips, long periods and single dips.",
+          "Todo dia, o Asteria sorteia até 10.000 estrelas de cinco setores do TESS que ainda não estão em nenhuma lista de candidatos. Um setor novo passa na frente, e depois vêm as estrelas que o TESS só registrou nas imagens gerais, que pouca gente examinou. A busca procura quedas que se repetem, períodos longos e quedas únicas.",
+          "Every day, Asteria draws up to 10,000 stars from five TESS sectors that are not on any candidate list. A new sector goes first, followed by stars that TESS recorded only in its wide images, which few people have examined. The search looks for repeating dips, long periods and single dips.",
         )}
       </p>
       <div className="pfKnown">
@@ -152,6 +153,14 @@ export function Wide() {
               <>{fmt(sum("curves"))} light curves</>,
             )}
           </div>
+          {!!faint.fresh && (
+            <div>
+              {t(
+                <>{fmt(faint.fresh)} sem observação dedicada antes</>,
+                <>{fmt(faint.fresh)} with no dedicated observation before</>,
+              )}
+            </div>
+          )}
         </div>
         <div>
           <span>{t("Sinais fortes", "Strong signals")}</span>

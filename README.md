@@ -172,9 +172,9 @@ No dia 3 de cada mês, o GitHub inclui estrelas novas com classificação confir
 
 ## Etapa 23 · Busca ampla
 
-A [busca ampla](https://yucavalcante.com/project-asteria/#ampla) examina até 1.000 estrelas de um setor por dia, fora das listas TOI e CTOI. Ela usa as curvas de 2 minutos dos setores novos e as curvas TESS-SPOC, que incluem estrelas mais fracas. Também une setores vizinhos para alcançar períodos acima de 13 dias e procura quedas únicas.
+A [busca ampla](https://yucavalcante.com/project-asteria/#ampla) examina até 10.000 estrelas de cinco setores por dia, fora das listas TOI e CTOI. Ela usa as curvas de 2 minutos dos setores novos e as curvas TESS-SPOC, que incluem estrelas mais fracas. Também une setores vizinhos para alcançar períodos acima de 13 dias e procura quedas únicas.
 
-O repositório guarda somente contagens. A estrela de um sinal inédito segue apenas no e-mail privado, com imagem, medidas, destinos e texto pronto. Para repetir a busca, instale também `.github/plots.txt`, defina `ASTERIA_PRIVATE` com uma pasta fora do repositório e execute `python -m asteria.wide`. O método está em [decisões](docs/decisions.md) e no [código da etapa](https://yucavalcante.com/project-asteria/?codigo=23).
+O repositório guarda somente contagens. A estrela de um sinal inédito segue apenas no e-mail privado, com imagem, medidas, destinos e texto pronto. Para repetir a busca, instale também `.github/plots.txt`, defina `ASTERIA_PRIVATE` com uma pasta fora do repositório e execute `python -m asteria.wide plan PASTA`, `python -m asteria.wide part PASTA 0` e `python -m asteria.wide merge PASTA`. O método está em [decisões](docs/decisions.md) e no [código da etapa](https://yucavalcante.com/project-asteria/?codigo=23).
 
 ## Etapa 24 · Checagem nos pixels, tamanho e chance de engano
 
@@ -190,9 +190,9 @@ O site mostra um exemplo com um planeta conhecido. Para refazê-lo, instale `.gi
 
 ## Etapa 26 · Soma de setores
 
-A [soma de setores](https://yucavalcante.com/project-asteria/#soma) junta todas as observações da mesma estrela desde 2018. Quedas pequenas demais para um setor aparecem quando dezenas de passagens se somam na órbita certa. A fila diária examina até 800 estrelas com pelo menos oito setores e órbitas de 2 a 100 dias.
+A [soma de setores](https://yucavalcante.com/project-asteria/#soma) junta todas as observações da mesma estrela desde 2018. Quedas pequenas demais para um setor aparecem quando dezenas de passagens se somam na órbita certa. A fila diária examina até 2.400 estrelas com pelo menos oito setores e órbitas de 2 a 100 dias.
 
-Para repetir, instale `.github/plots.txt` e `.github/stack.txt`, defina `ASTERIA_PRIVATE` e execute `python -m asteria.stack`. O comando `python -m asteria.gain` mede o ganho com planetas conhecidos e simulados. O método está em [decisões](docs/decisions.md) e no [código da etapa](https://yucavalcante.com/project-asteria/?codigo=26).
+Para repetir, instale `.github/plots.txt` e `.github/stack.txt`, defina `ASTERIA_PRIVATE` e execute `python -m asteria.stack part PASTA 0` e `python -m asteria.stack merge PASTA`. O comando `python -m asteria.gain` mede o ganho com planetas conhecidos e simulados. O método está em [decisões](docs/decisions.md) e no [código da etapa](https://yucavalcante.com/project-asteria/?codigo=26).
 
 ## Licença
 

@@ -10,10 +10,12 @@ only to the private message, never to the repository, the log or an artifact.
 
 import hashlib
 import os
+import sys
 import time
 import warnings
 from collections import Counter
 from concurrent.futures import ProcessPoolExecutor, ThreadPoolExecutor
+from pathlib import Path
 
 import numpy as np
 from scipy.ndimage import median_filter
@@ -444,11 +446,9 @@ def order(tic):
     return hashlib.sha256(f"26:{tic}".encode()).hexdigest()
 
 
-def pick(stars, excluded, cursor, limit):
-    """The next stars of a fixed draw. New stars fall in place as they appear."""
-    able = sorted((order(t), t) for t in stars if t not in excluded)
-    ahead = [r for r in able if r[0] > cursor][:limit]
-    return [t for _, t in ahead], ahead[-1][0] if ahead else "", len(able)
+def draw(stars, excluded):
+    """Every star in a fixed draw. New stars fall in place as they appear."""
+    return sorted((order(t), t) for t in stars if t not in excluded)
 
 
 def planets(official, stars):
@@ -465,37 +465,35 @@ def planets(official, stars):
     }
 
 
-def run(folder=None, path=PATH, lists=None, limit=LIMIT):
-    from .monitor import now, read
-    from .wide import PLACES, deliver, listed
+def work(state, part=0, folder=None, lists=None, limit=LIMIT):
+    """The search of one machine: its slice of the draw after the last batch."""
+    from .monitor import now
+    from .wide import PLACES, deliver, excluded
 
     begun = time.monotonic()
-    state = read(path) if path.exists() else {"batches": [], "cursor": "", "pass": 1}
-    official, names = lists or listed()
-    catalogue = read(ROOT.parent / "catalog.json")["rows"]
-    names |= {
-        int(t)
-        for r in catalogue
-        if (t := str(r["tic_id"] or "").removeprefix("TIC ").strip()).isdecimal()
-    }
+    official, names = excluded(lists)
     stars = survey()
-    sample, cursor, able = pick(stars, names, state["cursor"], limit)
-    if not sample:
-        state["pass"] += 1
-        sample, cursor, able = pick(stars, names, "", limit)
+    able = draw(stars, names)
+    ahead = [r for r in able if r[0] > state["cursor"]]
+    lap = state["pass"] + (not ahead)
+    chosen = (ahead or able)[part * limit : (part + 1) * limit]
+    if not chosen:
+        # The other machines already reach the end of the list.
+        return None, 0
+    sample = [t for _, t in chosen]
     known = planets(official, stars)
     # Another group of known planets on each run.
-    day = len(state["batches"])
+    day = len(state["batches"]) + part
     tests = sorted(known, key=lambda t: order(f"{day}:{t}"))[:CONTROLS]
     files = {t: spread(stars[t]) for t in sample + tests}
-    print("estrelas", len(sample), "de", able, flush=True)
+    print("estrelas", len(sample), "de", len(able), flush=True)
     jobs = [(t, files[t], None, i % MIRROR == 0) for i, t in enumerate(sample)]
     jobs += [(t, files[t], known[t], False) for t in tests]
     with ProcessPoolExecutor(os.cpu_count(), initializer=start) as pool:
         results = list(pool.map(attempt, jobs, chunksize=2))
     searched, checked = results[: len(sample)], results[len(sample) :]
     valid = [r for r in searched if r["curves"]]
-    if len(valid) < 0.8 * len(sample) or not sample:
+    if len(valid) < 0.8 * len(sample):
         raise ValueError("Muitas curvas indisponíveis")
     hits = [r for r in valid if r["level"]]
     strong, sent, places = (
@@ -503,8 +501,9 @@ def run(folder=None, path=PATH, lists=None, limit=LIMIT):
     )
     batch = {
         "at": now(),
-        "pass": state["pass"],
-        "able": able,
+        "pass": lap,
+        "cursor": chosen[-1][0],
+        "able": len(able),
         "minutes": round((time.monotonic() - begun) / 60, 1),
         "stars": len(valid),
         "curves": sum(r["curves"] for r in valid),
@@ -517,12 +516,44 @@ def run(folder=None, path=PATH, lists=None, limit=LIMIT):
         ],
         "controls": [sum(r.get("hit", False) for r in checked), len(checked)],
     }
-    state["batches"].append(batch)
-    state.update(protocol=PROTOCOL, at=batch["at"], cursor=cursor)
-    write(path, state)
     print("Estrelas", len(valid), "minutos", batch["minutes"], flush=True)
     return batch, sent
 
 
+def current(path=PATH):
+    from .monitor import read
+
+    return read(path) if path.exists() else {"batches": [], "cursor": "", "pass": 1}
+
+
+def record(batches, path=PATH):
+    """Join the machines. The next run starts after the last star of them all."""
+    state = current(path)
+    batches = sorted(batches, key=lambda b: (b["pass"], b["cursor"]))
+    last = batches[-1]
+    state.update(
+        protocol=PROTOCOL,
+        at=last["at"],
+        cursor=last["cursor"],
+        **{"pass": last["pass"]},
+    )
+    state["batches"] += [{k: v for k, v in b.items() if k != "cursor"} for b in batches]
+    write(path, state)
+
+
+def main(step, folder, part=0):
+    from .monitor import read
+
+    folder = Path(folder)
+    if step == "part":
+        batch, _ = work(current(), int(part), os.getenv("ASTERIA_PRIVATE"))
+        write(folder / f"batch-{part}.json", batch)
+    elif step == "merge":
+        found = [read(f) for f in sorted(folder.glob("**/batch-*.json"))]
+        record([b for b in found if b])
+    else:
+        raise SystemExit("Use part ou merge")
+
+
 if __name__ == "__main__":
-    run(os.getenv("ASTERIA_PRIVATE"))
+    main(*sys.argv[1:])

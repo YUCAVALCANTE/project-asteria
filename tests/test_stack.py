@@ -92,14 +92,7 @@ def test_double_star_and_wave_are_refused():
         assert not stack.accept(base | change)
 
 
-def test_draw_continues_where_it_stopped():
-    stars = dict.fromkeys(range(50))
-    first, cursor, able = stack.pick(stars, {3}, "", 20)
-    second, cursor, _ = stack.pick(stars, {3}, cursor, 20)
-    last, cursor, _ = stack.pick(stars, {3}, cursor, 20)
-    assert able == 49 and len(last) == 9
-    assert sorted(first + second + last) == [t for t in range(50) if t != 3]
-    assert stack.pick(stars, {3}, cursor, 20)[0] == []
+def test_spread_covers_the_whole_mission():
     chosen = stack.spread({n: str(n) for n in range(60)})
     assert len(chosen) == stack.MOST and chosen[0][0] == 0 and chosen[-1][0] == 59
 
@@ -165,11 +158,16 @@ def test_run_publishes_only_counts(item, monkeypatch, tmp_path):
     monkeypatch.setattr(wide, "deliver", lambda *_: (1, 1, places))
     official = [{"tic": 10, "period": 9.4, "disposition": "CP"}]
     path = tmp_path / "stack.json"
-    for _ in range(2):
-        batch, sent = stack.run(tmp_path, path, (official, {10}), limit=2)
+    names = (official, {10})
+    for _ in range(3):
+        state = stack.current(path)
+        parts = [stack.work(state, p, tmp_path, names, 1) for p in (1, 0)]
+        batch, sent = parts[1]
+        stack.record([b for b, _ in parts if b], path)
     text = path.read_text()
     state = json.loads(text)
-    assert [b["stars"] for b in state["batches"]] == [2, 1] and sent == 1
+    # Two machines share three stars, then the draw starts again.
+    assert [b["pass"] for b in state["batches"]] == [1, 1, 1, 2, 2] and sent == 1
     assert batch["controls"] == [1, 1] and batch["strong"] == 1
     assert "example.org" not in text and "9.37" not in text
 

@@ -324,3 +324,19 @@ As regras foram escolhidas em 140 estrelas com planetas conhecidos e 120 sem. A 
 Em 200 estrelas novas e fora das listas, as curvas invertidas deram um aviso falso. Na busca diária, uma em cada quatro estrelas é examinada também de cabeça para baixo.
 
 A ordem das estrelas vem do SHA-256 do identificador, e a rodada seguinte continua de onde a anterior parou. Repositório, logs e artefatos seguem a regra de sigilo da etapa 23.
+
+## 27 · Mais estrelas por dia
+
+### 27.1 · Divisão, prioridade e e-mail
+
+A busca ampla passa de 1.000 para até 10.000 estrelas por dia, em cinco máquinas que examinam um setor cada. A soma de setores usa três máquinas de 800 estrelas. As máquinas padrão do GitHub são [gratuitas em repositório público](https://docs.github.com/billing/managing-billing-for-github-actions/about-billing-for-github-actions), com [até 20 trabalhos simultâneos e seis horas cada](https://docs.github.com/en/actions/reference/limits). Usamos uma parte desse limite, porque os [termos](https://docs.github.com/en/site-policy/github-terms/github-terms-for-additional-products-and-features) excluem cargas desproporcionais e tarefas alheias ao projeto.
+
+Um setor novo passa na frente. Depois vêm as estrelas das imagens gerais, começando pelas que nunca tiveram uma observação de 2 minutos em nenhum setor. Elas passaram por menos buscas dedicadas, e cada setor tem mais de 100 mil. Esse critério mede atenção, não a chance de haver um planeta.
+
+Com dez vezes mais estrelas, os avisos falsos também aumentam. O e-mail agora traz somente os sinais que passaram em todas as checagens, além daqueles em que uma checagem não pôde ser feita, por exemplo quando o Gaia está fora do ar. Um sinal reprovado entra apenas na contagem.
+
+### 27.2 · Velocidade no Gaia
+
+O Gaia mede a velocidade de muitas estrelas brilhantes várias vezes. Uma variação maior que os erros sugere uma estrela dupla. Usamos o critério de Katz e colaboradores (2023): pelo menos dez medidas, probabilidade abaixo de 0,01 e ajuste renormalizado acima de 4. A regra vale para a estrela e para vizinhas a até 10,5 segundos de arco, que os pixels não separam.
+
+Em amostras da lista TOI, ela marcou 47 de 148 alarmes falsos e 10 de 185 planetas confirmados com medida disponível. Perder cerca de 5% dos planetas é o preço de retirar quase um terço dessas estrelas duplas.

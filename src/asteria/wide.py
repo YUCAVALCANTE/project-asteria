@@ -8,6 +8,7 @@ import base64
 import hashlib
 import io
 import os
+import sys
 import time
 import warnings
 from collections import Counter
@@ -21,11 +22,16 @@ from .alerts import CONTACTS, RARE, REVIEW, STRONG, letters, orbit, package
 from .batch import ROOT, write
 from .evidence import describe, restore, sustained, verdict
 from .monitor import now, read
+from .pixels import FAR
 from .search import phase, prepare, search
 
-PROTOCOL = "25.2"
+PROTOCOL = "27.1"
 PATH = ROOT / "watch" / "wide.json"
-LIMIT = 1000
+# Each day, this many machines search one sector each.
+PARTS = 5
+LIMIT = 2000
+# Size of the batches before the search was divided.
+FORMER = 1000
 CONTROLS = 40
 SECTORS = 3
 # The 2-minute search starts in the newest sectors and follows the mission.
@@ -46,16 +52,16 @@ def order(sector, tic):
     return hashlib.sha256(f"23:{sector}:{tic}".encode()).digest()
 
 
-def queue(available, done):
+def queue(available, done, spent=()):
     """Next sector: every source gets a first pass, newest first, then a second."""
     options = [
         (done.get(f"{source}-{n}", 0), source != "short", -n)
         for source, numbers in available.items()
         for n in numbers
-        if source == "faint" or n >= FIRST_SHORT
+        if (source == "faint" or n >= FIRST_SHORT) and f"{source}-{n}" not in spent
     ]
-    passes, faint, sector = min(options)
-    return ("faint" if faint else "short"), -sector, passes
+    drawn, faint, sector = min(options)
+    return ("faint" if faint else "short"), -sector, drawn
 
 
 def nearest(seen, sector):
@@ -63,11 +69,12 @@ def nearest(seen, sector):
     return sorted(sorted(seen, key=lambda n: (abs(n - sector), -n))[:SECTORS])
 
 
-def pick(stars, sector, passes, excluded):
-    """Fixed draw among stars with a second sector, the only ones we can confirm."""
+def pick(stars, sector, offset, excluded, limit=LIMIT, seen=()):
+    """Fixed draw among stars with a second sector, the only ones we can confirm.
+    Stars that never had a dedicated observation go first, as few people saw them."""
     able = [t for t, seen in stars.items() if len(seen) > 1 and t not in excluded]
-    able.sort(key=lambda t: order(sector, t))
-    return able[passes * LIMIT : (passes + 1) * LIMIT], len(able)
+    able.sort(key=lambda t: (t in seen, order(sector, t)))
+    return able[offset : offset + limit], len(able)
 
 
 def survey(source, sector, numbers):
@@ -221,22 +228,42 @@ def original(row):
     return ra - across / np.cos(np.radians(dec)), dec - along
 
 
+def unsteady(row):
+    """Velocity that changes more than its errors allow, as in a double star.
+
+    The cuts are the ones that Gaia recommends for DR3 (Katz et al. 2023).
+    """
+    try:
+        return (
+            int(row["rv_nb_transits"]) >= 10
+            and float(row["rv_chisq_pvalue"]) < 0.01
+            and float(row["rv_renormalised_gof"]) > 4
+        )
+    except (KeyError, TypeError, ValueError):
+        return False  # Most faint stars have no such measure.
+
+
 def gaia(position):
-    """Sources within one arcsecond and known binary orbits. None if offline."""
+    """Sources within one arcsecond, known binary orbits and changes of velocity.
+    None if offline."""
     from .gaia_check import query
 
     ra, dec = position
     try:
         rows = query(
-            "SELECT source_id,ra,dec,pmra,pmdec FROM gaiadr3.gaia_source WHERE "
+            "SELECT source_id,ra,dec,pmra,pmdec,rv_nb_transits,rv_chisq_pvalue,"
+            "rv_renormalised_gof FROM gaiadr3.gaia_source WHERE "
             f"1=CONTAINS(POINT('ICRS',ra,dec),CIRCLE('ICRS',{ra},{dec},0.01))",
             [],
         )
-        close = []
+        close, moving = [], False
         for row in rows:
             x, y = original(row)
-            if np.hypot((x - ra) * np.cos(np.radians(dec)), y - dec) * 3600 <= 1:
+            away = np.hypot((x - ra) * np.cos(np.radians(dec)), y - dec) * 3600
+            if away <= 1:
                 close.append(row["source_id"])
+            # The pixels cannot tell a star from another one this close to it.
+            moving = moving or bool(away <= FAR and unsteady(row))
         if not all(i.isdecimal() for i in close):
             return None
         orbits = close and query(
@@ -247,7 +274,7 @@ def gaia(position):
         )
     except (OSError, ValueError, KeyError):
         return None
-    return {"close": close, "orbits": orbits}
+    return {"close": close, "orbits": orbits, "moving": moving}
 
 
 def flagged(source, tic, files):
@@ -276,6 +303,13 @@ def gates(item, nearby, result, listed=False):
         ("Estrela fora das listas de candidatos TOI e CTOI", not listed),
         ("Uma única fonte Gaia no lugar, sem órbita dupla registrada", alone),
     ]
+    if nearby:
+        rows.append(
+            (
+                "Velocidade estável no Gaia, sem sinal de estrela dupla",
+                not nearby.get("moving"),
+            )
+        )
     if item["level"] in ("strong", "review"):
         proof, fitted = found["verdict"], result and result["fit"]
         rows += [
@@ -568,7 +602,8 @@ def deliver(items, source, files, folder):
         result, chance = tests[tic], chances.get(tic)
         rows = load(source, tic, files[tic])
         tested = vet.summary(result, chance, tic)
-        checks = gates(item, gaia(item["infos"][0]["position"]), result) + (
+        nearby = gaia(item["infos"][0]["position"])
+        checks = gates(item, nearby, result) + (
             tested["checks"] if tested else [("Pixels examinados", False)]
         )
         if tested and rows:
@@ -579,6 +614,9 @@ def deliver(items, source, files, folder):
             item, source, checks, flagged(source, tic, files[tic]), tested
         )
         strong += level == STRONG
+        if level == REVIEW and tested and nearby is not None:
+            # A signal that failed a complete check would only cost time.
+            continue
         message["found"][f"{level}TIC {tic}"] = text
         message["files"].append(
             {
@@ -612,6 +650,7 @@ def totals(batches):
         result[source] = {
             "sectors": len({b["sector"] for b in rows}),
             **{k: sum(b["counts"][k] for b in rows) for k in COUNTS},
+            "fresh": sum(b.get("fresh", 0) for b in rows),
             "mirror": {
                 k: sum(b["mirror"][k] for b in rows)
                 for k in ("review", "strong", "slow", "lone")
@@ -624,22 +663,58 @@ def totals(batches):
     return result
 
 
-def run(folder=None, path=PATH, lists=None, limit=LIMIT, chosen=None):
-    begun = time.monotonic()
-    state = read(path) if path.exists() else {"batches": []}
-    done = Counter(f"{b['source']}-{b['sector']}" for b in state["batches"])
-    available = {s: sky.sectors(s) for s in ("short", "faint")}
-    source, sector, passes = chosen or queue(available, done)
+def excluded(lists=None):
+    """Official list and every star that somebody already has in a list."""
     official, names = lists or listed()
     catalogue = read(ROOT.parent / "catalog.json")["rows"]
-    names |= {
+    return official, names | {
         int(t)
         for r in catalogue
         if (t := str(r["tic_id"] or "").removeprefix("TIC ").strip()).isdecimal()
     }
-    stars = survey(source, sector, available[source])
-    sample, able = pick(stars, sector, passes, names)
-    sample = sample[:limit]
+
+
+def progress(batches):
+    """How many stars of each sector were already drawn, and which ones ended."""
+    done, spent = Counter(), set()
+    for b in batches:
+        key = f"{b['source']}-{b['sector']}"
+        done[key] += b.get("drawn", FORMER)
+        if done[key] >= b["able"]:
+            spent.add(key)
+        else:
+            spent.discard(key)
+    return done, spent
+
+
+def plan(batches, available, parts=PARTS, limit=LIMIT):
+    """One sector for each machine, as if they ran one after the other."""
+    done, spent = progress(batches)
+    jobs = []
+    for _ in range(parts):
+        source, sector, offset = queue(available, done, spent)
+        jobs.append({"source": source, "sector": sector, "offset": offset})
+        done[f"{source}-{sector}"] += limit
+    return jobs
+
+
+def studied(numbers):
+    """Stars that had a dedicated 2-minute observation in any sector."""
+    with ThreadPoolExecutor(4) as pool:
+        lists = pool.map(sky.curves, numbers)
+        return np.unique(np.concatenate([list(found) for found in lists]))
+
+
+def work(job, folder=None, lists=None, limit=LIMIT, seen=()):
+    """The search of one machine. Returns counts and the number of signals sent."""
+    begun = time.monotonic()
+    source, sector, offset = job["source"], job["sector"], job["offset"]
+    official, names = excluded(lists)
+    stars = survey(source, sector, sky.sectors(source))
+    seen = {int(t) for t in seen} if source == "faint" else set()
+    sample, able = pick(stars, sector, offset, names, limit, seen)
+    if not sample:
+        raise ValueError("Setor sem estrelas")
     orbits = Counter(r["tic"] for r in official)
     controls = {
         r["tic"]: r["period"]
@@ -661,7 +736,7 @@ def run(folder=None, path=PATH, lists=None, limit=LIMIT, chosen=None):
         results = list(pool.map(attempt, jobs, chunksize=4))
     searched, checked = results[: len(sample)], results[len(sample) :]
     valid = [r for r in searched if r["curves"]]
-    if len(valid) < 0.8 * len(sample) or not sample:
+    if len(valid) < 0.8 * len(sample):
         raise ValueError("Muitas curvas indisponíveis")
     levels = tally(valid)
     hits = [r for r in valid if r["level"]]
@@ -676,8 +751,9 @@ def run(folder=None, path=PATH, lists=None, limit=LIMIT, chosen=None):
         "at": now(),
         "source": source,
         "sector": sector,
-        "pass": passes + 1,
+        "pass": offset // limit + 1,
         "able": able,
+        "drawn": len(sample),
         "minutes": round((time.monotonic() - begun) / 60, 1),
         "magnitude": round(
             float(np.median([r["magnitude"] for r in valid if r["magnitude"]])), 1
@@ -687,18 +763,11 @@ def run(folder=None, path=PATH, lists=None, limit=LIMIT, chosen=None):
             "curves": sum(r["curves"] for r in valid),
             **levels,
         },
+        **({"fresh": sum(r["tic"] not in seen for r in valid)} if seen else {}),
         **({"pixels": places} if places else {}),
         "mirror": tally(valid, "mirror"),
         "controls": [sum(r.get("hit", False) for r in checked), len(checked)],
     }
-    state["batches"].append(batch)
-    state.update(
-        protocol=PROTOCOL,
-        at=batch["at"],
-        model=restore()["version"],
-        totals=totals(state["batches"]),
-    )
-    write(path, state)
     print(
         "Estrelas",
         len(valid),
@@ -711,5 +780,36 @@ def run(folder=None, path=PATH, lists=None, limit=LIMIT, chosen=None):
     return batch, sent
 
 
+def record(batches, path=PATH):
+    state = read(path) if path.exists() else {"batches": []}
+    state["batches"] += batches
+    state.update(
+        protocol=PROTOCOL,
+        at=max(b["at"] for b in state["batches"]),
+        model=restore()["version"],
+        totals=totals(state["batches"]),
+    )
+    write(path, state)
+
+
+def main(step, folder, part=0):
+    """Steps of the daily run. Only `plan` and `merge` see the public report."""
+    folder = Path(folder)
+    if step == "plan":
+        available = {s: sky.sectors(s) for s in ("short", "faint")}
+        batches = read(PATH)["batches"] if PATH.exists() else []
+        write(folder / "plan.json", plan(batches, available))
+        np.save(folder / "studied.npy", studied(available["short"]))
+    elif step == "part":
+        job = read(folder / "plan.json")[int(part)]
+        seen = np.load(folder / "studied.npy")
+        batch, _ = work(job, os.getenv("ASTERIA_PRIVATE"), seen=seen)
+        write(folder / f"batch-{part}.json", batch)
+    elif step == "merge":
+        record([read(f) for f in sorted(folder.glob("**/batch-*.json"))])
+    else:
+        raise SystemExit("Use plan, part ou merge")
+
+
 if __name__ == "__main__":
-    run(os.getenv("ASTERIA_PRIVATE"))
+    main(*sys.argv[1:])

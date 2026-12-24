@@ -494,8 +494,8 @@ const steps = [
   [
     t("Ampliar a busca", "Widen the search"),
     t(
-      "E se olharmos mil estrelas por dia?",
-      "What if we looked at a thousand stars a day?",
+      "E se olharmos dez mil estrelas por dia?",
+      "What if we looked at ten thousand stars a day?",
     ),
     t(
       "Sorteamos estrelas com pelo menos dois setores, fora das listas de candidatos. Cada curva passa pela mesma busca da prova. Depois unimos setores vizinhos para achar períodos longos e procuramos quedas únicas.",
@@ -505,7 +505,10 @@ const steps = [
       "A mesma busca roda com as curvas invertidas, onde nenhum planeta pode aparecer. Isso mede os avisos falsos. O nome de uma estrela com sinal inédito não entra no site nem no repositório.",
       "The same search runs with the curves inverted, where no planet can appear. That measures the false alarms. The name of a star with an unlisted signal does not go on the site or in the repository.",
     ),
-    t("Todo dia · protocolo 23.1", "Every day · protocol 23.1"),
+    t(
+      "Todo dia · protocolos 23.1 e 27.1",
+      "Every day · protocols 23.1 and 27.1",
+    ),
     "ampla",
     "wide.py dips.py sky.py evidence.py alerts.py Wide.tsx wide.yml",
   ],

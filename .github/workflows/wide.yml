@@ -1,8 +1,8 @@
-name: Busca ampla em 1.000 estrelas
+name: Busca ampla em 10.000 estrelas
 on:
   workflow_dispatch:
   schedule:
-    # Todo dia, um setor. Setor novo do TESS passa na frente.
+    # Todo dia, cinco máquinas e um setor em cada uma. Setor novo do TESS passa na frente.
     - cron: '7 3 * * *'
 permissions:
   contents: read
@@ -10,10 +10,33 @@ concurrency:
   group: asteria-wide
   cancel-in-progress: false
 jobs:
-  search:
+  plan:
     if: github.ref == 'refs/heads/main'
     runs-on: ubuntu-24.04
+    timeout-minutes: 30
+    steps:
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
+        with:
+          persist-credentials: false
+      - run: pipx install uv==0.14.0
+      - run: uv sync --frozen --python 3.13
+      - name: Escolher um setor para cada máquina
+        run: .venv/bin/python -m asteria.wide plan cache/plan
+      # Só setores e a lista pública de estrelas com observação dedicada.
+      - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        with:
+          name: plan
+          path: cache/plan
+          if-no-files-found: error
+  search:
+    needs: plan
+    runs-on: ubuntu-24.04
     timeout-minutes: 150
+    strategy:
+      # Uma máquina com problema não derruba as outras.
+      fail-fast: false
+      matrix:
+        part: [0, 1, 2, 3, 4]
     env:
       OMP_NUM_THREADS: '1'
       ASTERIA_PRIVATE: ${{ github.workspace }}/../private
@@ -24,9 +47,13 @@ jobs:
       - run: pipx install uv==0.14.0
       - run: uv sync --frozen --python 3.13
       - uses: ./.github/actions/odds
+      - uses: actions/download-artifact@634f93cb2916e3fdff6788551b99b062d0335ce0
+        with:
+          name: plan
+          path: cache/plan
       - run: mkdir -p "$ASTERIA_PRIVATE"
       - name: Procurar quedas em um setor
-        run: .venv/bin/python -m asteria.wide
+        run: .venv/bin/python -m asteria.wide part cache/plan ${{ matrix.part }}
       - name: Enviar os sinais reservados só por e-mail
         env:
           RESEND_API_KEY: ${{ secrets.RESEND_API_KEY }}
@@ -36,11 +63,13 @@ jobs:
       # Só contagens. O nome de uma estrela com sinal inédito nunca entra aqui.
       - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
         with:
-          name: wide
-          path: web/public/research/watch/wide.json
+          name: batch-${{ matrix.part }}
+          path: cache/plan/batch-${{ matrix.part }}.json
           if-no-files-found: error
   record:
     needs: search
+    # As partes que terminaram entram, mesmo que outra tenha falhado.
+    if: ${{ !cancelled() && github.ref == 'refs/heads/main' }}
     runs-on: ubuntu-24.04
     permissions:
       contents: write
@@ -50,8 +79,11 @@ jobs:
       - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
       - uses: actions/download-artifact@634f93cb2916e3fdff6788551b99b062d0335ce0
         with:
-          name: wide
-          path: web/public/research/watch
+          pattern: batch-*
+          path: cache/parts
+      - run: pipx install uv==0.14.0
+      - run: uv sync --frozen --python 3.13
+      - run: .venv/bin/python -m asteria.wide merge cache/parts
       - id: save
         run: |
           git add -- web/public/research/watch/wide.json
@@ -64,6 +96,7 @@ jobs:
           echo "revision=$(git rev-parse HEAD)" >> "$GITHUB_OUTPUT"
   publish:
     needs: record
+    if: ${{ !cancelled() && needs.record.result == 'success' }}
     permissions:
       contents: read
       deployments: read

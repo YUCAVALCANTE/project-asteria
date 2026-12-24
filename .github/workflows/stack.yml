@@ -14,6 +14,11 @@ jobs:
     if: github.ref == 'refs/heads/main'
     runs-on: ubuntu-24.04
     timeout-minutes: 240
+    strategy:
+      # Uma máquina com problema não derruba as outras.
+      fail-fast: false
+      matrix:
+        part: [0, 1, 2]
     env:
       OMP_NUM_THREADS: '1'
       ASTERIA_PRIVATE: ${{ github.workspace }}/../private
@@ -28,7 +33,7 @@ jobs:
       - run: uv pip install --no-deps --require-hashes -r .github/stack.txt
       - run: mkdir -p "$ASTERIA_PRIVATE"
       - name: Somar as passagens de cada estrela
-        run: .venv/bin/python -m asteria.stack
+        run: .venv/bin/python -m asteria.stack part cache/parts ${{ matrix.part }}
       - name: Enviar os sinais reservados só por e-mail
         env:
           RESEND_API_KEY: ${{ secrets.RESEND_API_KEY }}
@@ -38,11 +43,13 @@ jobs:
       # Só contagens. O nome de uma estrela com sinal inédito nunca entra aqui.
       - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
         with:
-          name: stack
-          path: web/public/research/watch/stack.json
+          name: batch-${{ matrix.part }}
+          path: cache/parts/batch-${{ matrix.part }}.json
           if-no-files-found: error
   record:
     needs: search
+    # As partes que terminaram entram, mesmo que outra tenha falhado.
+    if: ${{ !cancelled() && github.ref == 'refs/heads/main' }}
     runs-on: ubuntu-24.04
     permissions:
       contents: write
@@ -52,8 +59,11 @@ jobs:
       - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
       - uses: actions/download-artifact@634f93cb2916e3fdff6788551b99b062d0335ce0
         with:
-          name: stack
-          path: web/public/research/watch
+          pattern: batch-*
+          path: cache/parts
+      - run: pipx install uv==0.14.0
+      - run: uv sync --frozen --python 3.13
+      - run: .venv/bin/python -m asteria.stack merge cache/parts
       - id: save
         run: |
           git add -- web/public/research/watch/stack.json
@@ -66,6 +76,7 @@ jobs:
           echo "revision=$(git rev-parse HEAD)" >> "$GITHUB_OUTPUT"
   publish:
     needs: record
+    if: ${{ !cancelled() && needs.record.result == 'success' }}
     permissions:
       contents: read
       deployments: read

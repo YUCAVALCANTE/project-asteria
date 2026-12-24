@@ -161,7 +161,9 @@ O modelo em uso está em experiments/tess-model.json, em texto simples. Para vol
 
 ## Busca ampla
 
-O fluxo `wide.yml` roda todo dia às 3h07 UTC e aceita disparo manual em main. Ele envia o e-mail antes de guardar o artefato, e o artefato contém só `wide.json`. Nunca imprima o conteúdo de `ASTERIA_PRIVATE`, que tem os nomes das estrelas. Se a etapa de envio falhar, confira os segredos do Resend e repita a rodada. Nenhum resultado é registrado nesse caso.
+O fluxo `wide.yml` roda todo dia às 3h07 UTC e aceita disparo manual em main. Ele envia o e-mail antes de guardar o artefato, e o artefato contém só `wide.json`. Nunca imprima o conteúdo de `ASTERIA_PRIVATE`, que tem os nomes das estrelas. Se a etapa de envio falhar, confira os segredos do Resend e repita a rodada. Nenhum resultado dessa parte é registrado.
+
+A busca roda em cinco máquinas ao mesmo tempo. O passo `plan` escolhe os setores, cada `part` examina até 2.000 estrelas e envia o próprio e-mail, e `merge` junta as contagens que terminaram. Para mudar o ritmo, altere `PARTS` e `LIMIT` em `src/asteria/wide.py` e a lista `part` no fluxo. As máquinas padrão são gratuitas em repositório público, com até 20 ao mesmo tempo e 6 horas cada. Os termos do GitHub pedem uso proporcional ao benefício do projeto, portanto não use o limite inteiro.
 
 ## Checagens da etapa 24
 

@@ -1044,7 +1044,7 @@ for (const width of [1366, 390]) {
     }
     await page.goto("http://127.0.0.1:8765/en.html?codigo=23");
     await expect(page.locator("h2")).toHaveText(
-      "What if we looked at a thousand stars a day?",
+      "What if we looked at ten thousand stars a day?",
     );
   });
 }
