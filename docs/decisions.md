@@ -354,3 +354,9 @@ Examinamos à mão os três primeiros sinais fortes da soma de setores. Nenhum s
 Dois eram manchas de uma estrela que gira. O filtro da busca retira a onda lenta, mas sobra a parte mais funda, parecida com uma queda. Agora medimos a onda na luz sem esse filtro, no mesmo período e com as quedas cobertas. Se a onda, do ponto mais alto ao mais baixo, for maior que a queda, o sinal é reprovado. Medimos a regra em 209 planetas conhecidos de até 13 dias: ela perde sete, todos em estrelas muito ativas. Nos períodos maiores, um setor não mostra a onda inteira e a checagem não é feita.
 
 O terceiro tinha 24% de chance de vir de uma estrela vizinha, segundo o TRICERATOPS. Giacalone e colaboradores (2021) já tratam como alarme falso o que passa de 10%, e passamos a usar esse limite. Nos nossos testes, ele não tirou nenhum dos 18 planetas que passavam na regra anterior e tirou um dos seis alarmes falsos. A amostra é pequena.
+
+### 27.5 · Abaixo do brilho normal
+
+A segunda rodada da soma examinou 2.400 estrelas e deu um sinal forte. Era ruído em uma estrela fraca: a luz subia dos dois lados da passagem e quase não caía no meio. A profundidade compara a passagem com a luz logo ao lado, e por isso confundiu as duas coisas.
+
+Agora a luz durante a passagem também precisa ficar abaixo do brilho normal da estrela, medido até 12 horas antes e depois. Essa queda deve ser de pelo menos metade da profundidade. O sinal reprovado tinha um quarto. Em 200 planetas conhecidos, nove ficaram abaixo do limite, contando os que têm período ou horário desatualizado no catálogo.

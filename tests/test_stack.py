@@ -92,6 +92,17 @@ def test_double_star_and_wave_are_refused():
         assert not stack.accept(base | change)
 
 
+def test_dip_must_fall_below_the_normal_light():
+    found = {"period": PLANET.period, "epoch": 4, "hours": 4, "depth": 560}
+    assert stack.below(sectors(PLANET), found) > 0.7
+    rows = sectors()
+    for _, (t, flux, *_), _ in rows:
+        x = abs((t - 4 + PLANET.period / 2) % PLANET.period - PLANET.period / 2) * 24
+        flux[(x > 2) & (x < 6)] += 560e-6
+    assert stack.below(rows, found) < 0.3
+    assert stack.below([], found) is None
+
+
 def test_spread_covers_the_whole_mission():
     chosen = stack.spread({n: str(n) for n in range(60)})
     assert len(chosen) == stack.MOST and chosen[0][0] == 0 and chosen[-1][0] == 59
@@ -118,7 +129,7 @@ def test_message_is_strong_only_when_all_checks_pass(item, monkeypatch):
     result["pixels"]["verdict"] = "star"
     chance = {"fpp": 0.01, "nfpp": 0.0}
     tested = vet.summary(result, chance, 7)
-    checks = wide.gates(found, {"close": ["1"], "orbits": []}, result)
+    checks = wide.gates(found, {"close": ["1"], "orbits": []}, result, curves=rows)
     checks += tested["checks"]
     tested["dossier"], tested["ephemeris"] = wide.dossier.attach(
         found, rows, result, chance, checks

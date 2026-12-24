@@ -178,6 +178,7 @@ def test_every_check_has_an_english_name():
     names += ["Estrela fora das listas de candidatos TOI e CTOI"]
     names += ["Uma única fonte Gaia no lugar, sem órbita dupla registrada"]
     names += ["Velocidade estável no Gaia, sem sinal de estrela dupla"]
+    names += ["Queda abaixo do brilho normal da estrela"]
     names += ["Queda maior que a onda de manchas da estrela"]
     names += ["Queda presente nas duas metades dos dados"]
     assert all(dossier.translate(n) != n for n in names)

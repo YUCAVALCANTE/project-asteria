@@ -25,7 +25,7 @@ from .monitor import now, read
 from .pixels import FAR
 from .search import phase, prepare, search
 
-PROTOCOL = "27.4"
+PROTOCOL = "27.5"
 PATH = ROOT / "watch" / "wide.json"
 # Each day, this many machines search one sector each.
 PARTS = 5
@@ -330,7 +330,12 @@ def gates(item, nearby, result, listed=False, curves=()):
             *proof["checks"],
         ]
     if item["level"] == "stack":
+        from .stack import below
+
         fitted = result and result["fit"]
+        fall = below(curves, found["slow"])
+        if fall is not None:
+            rows.append(("Queda abaixo do brilho normal da estrela", fall >= 0.5))
         rows += [
             (
                 "Tamanho compatível com um planeta",

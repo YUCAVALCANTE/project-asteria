@@ -446,6 +446,26 @@ def order(tic):
     return hashlib.sha256(f"26:{tic}".encode()).hexdigest()
 
 
+def below(rows, found):
+    """Fall under the normal light of the star, divided by the depth.
+
+    The depth compares each passage with the light right beside it, so noise
+    that rises on both sides also looks like a dip.
+    """
+    parts = clean(binned(rows))
+    if not parts:
+        return None
+    t, y = (np.concatenate(v) for v in zip(*parts, strict=True))
+    period, hours = found["period"], found["hours"]
+    x = abs((t - found["epoch"] + period / 2) % period - period / 2) * 24
+    good = np.isfinite(y)
+    inside = y[good & (x < 0.4 * hours)]
+    normal = y[good & (x > 1.5 * hours) & (x < max(12, 3 * hours))]
+    if min(len(inside), len(normal)) < 10:
+        return None
+    return float((np.median(normal) - inside.mean()) * 1e6 / found["depth"])
+
+
 def draw(stars, excluded):
     """Every star in a fixed draw. New stars fall in place as they appear."""
     return sorted((order(t), t) for t in stars if t not in excluded)

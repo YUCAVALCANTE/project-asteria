@@ -362,8 +362,8 @@ export function Stack() {
         </p>
         <p>
           {t(
-            "Passar em todas as checagens ainda não é descobrir um planeta. Os três primeiros sinais que passaram foram revisados e nenhum convenceu: dois eram manchas de estrelas girando, e o terceiro parece uma estrela dupla. Eles viraram duas checagens novas.",
-            "Passing every check is not the same as finding a planet. The first three signals that passed were reviewed, and none held up: two were spots on spinning stars, and the third looks like a double star. They led to two new checks.",
+            "Passar em todas as checagens ainda não é descobrir um planeta. Os quatro primeiros sinais que passaram foram revisados e nenhum convenceu: dois eram manchas de estrelas girando, um parece uma estrela dupla e outro era ruído. Eles viraram três checagens novas.",
+            "Passing every check is not the same as finding a planet. The first four signals that passed were reviewed, and none held up: two were spots on spinning stars, one looks like a double star, and another was noise. They led to three new checks.",
           )}
         </p>
         <a href="./research/watch/gain.json" download>
