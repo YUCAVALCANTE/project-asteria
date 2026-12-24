@@ -25,11 +25,11 @@ from .monitor import now, read
 from .pixels import FAR
 from .search import phase, prepare, search
 
-PROTOCOL = "27.1"
+PROTOCOL = "27.3"
 PATH = ROOT / "watch" / "wide.json"
 # Each day, this many machines search one sector each.
 PARTS = 5
-LIMIT = 2000
+LIMIT = 4000
 # Size of the batches before the search was divided.
 FORMER = 1000
 CONTROLS = 40
@@ -71,8 +71,13 @@ def nearest(seen, sector):
 
 def pick(stars, sector, offset, excluded, limit=LIMIT, seen=()):
     """Fixed draw among stars with a second sector, the only ones we can confirm.
-    Stars that never had a dedicated observation go first, as few people saw them."""
-    able = [t for t, seen in stars.items() if len(seen) > 1 and t not in excluded]
+    Each star belongs to its newest sector only, or it would be searched again in
+    every other one. Stars that never had a dedicated observation go first."""
+    able = [
+        t
+        for t, sectors in stars.items()
+        if len(sectors) > 1 and max(sectors) == sector and t not in excluded
+    ]
     able.sort(key=lambda t: (t in seen, order(sector, t)))
     return able[offset : offset + limit], len(able)
 
@@ -714,7 +719,11 @@ def work(job, folder=None, lists=None, limit=LIMIT, seen=()):
     seen = {int(t) for t in seen} if source == "faint" else set()
     sample, able = pick(stars, sector, offset, names, limit, seen)
     if not sample:
-        raise ValueError("Setor sem estrelas")
+        # The sector ended. This record keeps it out of the next plans.
+        zero = dict.fromkeys(COUNTS, 0)
+        batch = {"at": now(), "source": source, "sector": sector, "able": able}
+        batch |= {"drawn": 0, "minutes": 0, "magnitude": 0, "counts": zero}
+        return batch | {"mirror": tally([]), "controls": [0, 0]}, 0
     orbits = Counter(r["tic"] for r in official)
     controls = {
         r["tic"]: r["period"]

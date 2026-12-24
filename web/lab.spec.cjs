@@ -975,7 +975,7 @@ for (const width of [1366, 390]) {
       ).toHaveCount(4);
       await s.getByText("Setores já examinados").click();
       await expect(s.locator("details tbody tr")).toHaveCount(
-        report.batches.length,
+        report.batches.filter((b) => b.counts.stars).length,
       );
       await s.screenshot({ path: "test-results/wide" + width + ".png" });
     } else await expect(s).toContainText("primeira rodada");
@@ -1044,7 +1044,7 @@ for (const width of [1366, 390]) {
     }
     await page.goto("http://127.0.0.1:8765/en.html?codigo=23");
     await expect(page.locator("h2")).toHaveText(
-      "What if we looked at ten thousand stars a day?",
+      "What if we looked at twenty thousand stars a day?",
     );
   });
 }

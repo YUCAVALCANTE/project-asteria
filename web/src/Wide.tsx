@@ -139,8 +139,8 @@ export function Wide() {
       </div>
       <p>
         {t(
-          "Todo dia, o Asteria sorteia até 10.000 estrelas de cinco setores do TESS que ainda não estão em nenhuma lista de candidatos. Um setor novo passa na frente, e depois vêm as estrelas que o TESS só registrou nas imagens gerais, que pouca gente examinou. A busca procura quedas que se repetem, períodos longos e quedas únicas.",
-          "Every day, Asteria draws up to 10,000 stars from five TESS sectors that are not on any candidate list. A new sector goes first, followed by stars that TESS recorded only in its wide images, which few people have examined. The search looks for repeating dips, long periods and single dips.",
+          "Todo dia, o Asteria sorteia até 20.000 estrelas de cinco setores do TESS que ainda não estão em nenhuma lista de candidatos. Um setor novo passa na frente, e depois vêm as estrelas que o TESS só registrou nas imagens gerais, que pouca gente examinou. A busca procura quedas que se repetem, períodos longos e quedas únicas.",
+          "Every day, Asteria draws up to 20,000 stars from five TESS sectors that are not on any candidate list. A new sector goes first, followed by stars that TESS recorded only in its wide images, which few people have examined. The search looks for repeating dips, long periods and single dips.",
         )}
       </p>
       <div className="pfKnown">
@@ -251,15 +251,18 @@ export function Wide() {
               </tr>
             </thead>
             <tbody>
-              {[...data.batches].reverse().map((b) => (
-                <tr key={b.at}>
-                  <th scope="row">{b.sector}</th>
-                  <td>{names[b.source]}</td>
-                  <td>{fmt(b.counts.stars)}</td>
-                  <td>{fmt(b.magnitude)}</td>
-                  <td>{fmt(b.minutes)}</td>
-                </tr>
-              ))}
+              {[...data.batches]
+                .filter((b) => b.counts.stars)
+                .reverse()
+                .map((b) => (
+                  <tr key={b.at}>
+                    <th scope="row">{b.sector}</th>
+                    <td>{names[b.source]}</td>
+                    <td>{fmt(b.counts.stars)}</td>
+                    <td>{fmt(b.magnitude)}</td>
+                    <td>{fmt(b.minutes)}</td>
+                  </tr>
+                ))}
             </tbody>
           </table>
         </div>

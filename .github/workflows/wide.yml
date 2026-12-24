@@ -1,4 +1,4 @@
-name: Busca ampla em 10.000 estrelas
+name: Busca ampla em 20.000 estrelas
 on:
   workflow_dispatch:
   schedule:

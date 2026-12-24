@@ -107,8 +107,9 @@ def test_queue_and_fixed_draw(monkeypatch):
         ("short", 109),
     ]
     stars = {t: {1: "", 2: ""} for t in range(10)} | {99: {1: ""}}
-    first, able = wide.pick(stars, 1, 0, {4}, 3)
-    second, _ = wide.pick(stars, 1, 3, {4}, 3)
+    first, able = wide.pick(stars, 2, 0, {4}, 3)
+    second, _ = wide.pick(stars, 2, 3, {4}, 3)
+    assert wide.pick(stars, 1, 0, {4}, 3) == ([], 0)
     assert able == 9 and len(first) == len(second) == 3
     assert not {4, 99} & {*first, *second} and not set(first) & set(second)
     assert 52 in wide.nearest({1: "", 50: "", 52: "", 90: ""}, 52)
@@ -119,7 +120,7 @@ def test_queue_and_fixed_draw(monkeypatch):
 
 
 def run(folder, path):
-    job = {"source": "faint", "sector": 1, "offset": 0}
+    job = {"source": "faint", "sector": 2, "offset": 0}
     batch, sent = wide.work(job, folder, ([], set()), seen=[8])
     wide.record([batch], path)
     return batch, sent
@@ -243,9 +244,20 @@ def test_each_machine_gets_its_own_sector():
     ]
 
 
+def test_finished_sector_leaves_the_plan(offline, tmp_path):
+    job = {"source": "faint", "sector": 2, "offset": 9}
+    batch, sent = wide.work(job, tmp_path, ([], set()))
+    path = tmp_path / "p" / "w.json"
+    wide.record([batch], path)
+    old = [{"source": "faint", "sector": 2, "able": 9000, "drawn": 9}]
+    assert sent == 0 and json.loads(path.read_text())["totals"]["faint"]["stars"] == 0
+    (job,) = wide.plan([*old, batch], {"short": [], "faint": [1, 2]}, parts=1)
+    assert job["sector"] == 1
+
+
 def test_less_studied_stars_go_first():
     stars = {t: {1: "", 2: ""} for t in range(10)}
-    chosen, _ = wide.pick(stars, 1, 0, set(), 5, seen={0, 1, 2, 3, 4, 5})
+    chosen, _ = wide.pick(stars, 2, 0, set(), 5, seen={0, 1, 2, 3, 4, 5})
     assert set(chosen[:4]) == {6, 7, 8, 9} and chosen[4] < 6
 
 

@@ -172,7 +172,7 @@ No dia 3 de cada mês, o GitHub inclui estrelas novas com classificação confir
 
 ## Etapa 23 · Busca ampla
 
-A [busca ampla](https://yucavalcante.com/project-asteria/#ampla) examina até 10.000 estrelas de cinco setores por dia, fora das listas TOI e CTOI. Ela usa as curvas de 2 minutos dos setores novos e as curvas TESS-SPOC, que incluem estrelas mais fracas. Também une setores vizinhos para alcançar períodos acima de 13 dias e procura quedas únicas.
+A [busca ampla](https://yucavalcante.com/project-asteria/#ampla) examina até 20.000 estrelas de cinco setores por dia, fora das listas TOI e CTOI. Ela usa as curvas de 2 minutos dos setores novos e as curvas TESS-SPOC, que incluem estrelas mais fracas. Também une setores vizinhos para alcançar períodos acima de 13 dias e procura quedas únicas.
 
 O repositório guarda somente contagens. A estrela de um sinal inédito segue apenas no e-mail privado, com imagem, medidas, destinos e texto pronto. Para repetir a busca, instale também `.github/plots.txt`, defina `ASTERIA_PRIVATE` com uma pasta fora do repositório e execute `python -m asteria.wide plan PASTA`, `python -m asteria.wide part PASTA 0` e `python -m asteria.wide merge PASTA`. O método está em [decisões](docs/decisions.md) e no [código da etapa](https://yucavalcante.com/project-asteria/?codigo=23).
 

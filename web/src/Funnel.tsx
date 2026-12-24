@@ -84,8 +84,8 @@ export function Funnel() {
         <>
           <p>
             {t(
-              "Todo dia o Asteria examina até 10.000 estrelas novas. Quase todas ficam pelo caminho, e isso é o esperado.",
-              "Every day Asteria examines up to 10,000 new stars. Almost all of them drop out along the way, which is expected.",
+              "Todo dia o Asteria examina até 20.000 estrelas novas. Quase todas ficam pelo caminho, e isso é o esperado.",
+              "Every day Asteria examines up to 20,000 new stars. Almost all of them drop out along the way, which is expected.",
             )}
           </p>
           <ol>

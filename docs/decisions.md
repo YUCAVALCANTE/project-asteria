@@ -340,3 +340,9 @@ Com dez vezes mais estrelas, os avisos falsos também aumentam. O e-mail agora t
 O Gaia mede a velocidade de muitas estrelas brilhantes várias vezes. Uma variação maior que os erros sugere uma estrela dupla. Usamos o critério de Katz e colaboradores (2023): pelo menos dez medidas, probabilidade abaixo de 0,01 e ajuste renormalizado acima de 4. A regra vale para a estrela e para vizinhas a até 10,5 segundos de arco, que os pixels não separam.
 
 Em amostras da lista TOI, ela marcou 47 de 148 alarmes falsos e 10 de 185 planetas confirmados com medida disponível. Perder cerca de 5% dos planetas é o preço de retirar quase um terço dessas estrelas duplas.
+
+### 27.3 · Uma vez por estrela
+
+A primeira rodada dividida examinou 9.998 estrelas em 16 minutos, e nenhuma passou em todas as checagens. As imagens gerais têm 805 mil estrelas com pelo menos dois setores, mas elas somam 2,6 milhões de aparições. Agora cada estrela é sorteada somente no seu setor mais novo, e o limite sobe para 20.000 por dia. Nesse ritmo, a primeira passagem leva cerca de seis semanas. Um setor novo muda a vez das estrelas que ele contém, porque traz dados novos.
+
+As estrelas já examinadas nas primeiras rodadas podem ter outra ordem na lista nova. Poucas serão repetidas ou puladas.
