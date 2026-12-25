@@ -25,7 +25,7 @@ from .monitor import now, read
 from .pixels import FAR
 from .search import phase, prepare, search
 
-PROTOCOL = "27.5"
+PROTOCOL = "27.6"
 PATH = ROOT / "watch" / "wide.json"
 # Each day, this many machines search one sector each.
 PARTS = 5
@@ -248,25 +248,55 @@ def unsteady(row):
         return False  # Most faint stars have no such measure.
 
 
+def girth(row):
+    """Radius of a star, in Suns, from its light, color and distance in Gaia.
+
+    Color gives the temperature (Mucciarelli et al. 2021) and the light outside
+    the Gaia band (Andrae et al. 2018). Dust is ignored: it dims and reddens the
+    star, and the two errors nearly cancel.
+    """
+    try:
+        light, color, near, error = (
+            float(row[k])
+            for k in ("phot_g_mean_mag", "bp_rp", "parallax", "parallax_error")
+        )
+    except (KeyError, TypeError, ValueError):
+        return None
+    if near < 5 * error or near <= 0:
+        return None
+    heat = 5040 / (0.4929 + 0.5092 * color - 0.0353 * color**2)
+    curve = (
+        (6e-2, 6.731e-5, -6.647e-8, 2.859e-11, -7.197e-15)
+        if heat >= 4000
+        else (1.749, 1.977e-3, 3.737e-7, -8.966e-11, -4.183e-14)
+    )
+    x = float(np.clip(heat, 3300, 8000)) - 5772
+    total = (
+        light + 5 * np.log10(near / 100) + sum(a * x**n for n, a in enumerate(curve))
+    )
+    return float(10 ** ((4.74 - total) / 5) * (5772 / heat) ** 2)
+
+
 def gaia(position):
-    """Sources within one arcsecond, known binary orbits and changes of velocity.
-    None if offline."""
+    """Sources within one arcsecond, known binary orbits, changes of velocity and
+    size of the star. None if offline."""
     from .gaia_check import query
 
     ra, dec = position
     try:
         rows = query(
             "SELECT source_id,ra,dec,pmra,pmdec,rv_nb_transits,rv_chisq_pvalue,"
-            "rv_renormalised_gof FROM gaiadr3.gaia_source WHERE "
+            "rv_renormalised_gof,phot_g_mean_mag,bp_rp,parallax,parallax_error FROM gaiadr3.gaia_source WHERE "
             f"1=CONTAINS(POINT('ICRS',ra,dec),CIRCLE('ICRS',{ra},{dec},0.01))",
             [],
         )
-        close, moving = [], False
+        close, moving, sizes = [], False, []
         for row in rows:
             x, y = original(row)
             away = np.hypot((x - ra) * np.cos(np.radians(dec)), y - dec) * 3600
             if away <= 1:
                 close.append(row["source_id"])
+                sizes.append(girth(row))
             # The pixels cannot tell a star from another one this close to it.
             moving = moving or bool(away <= FAR and unsteady(row))
         if not all(i.isdecimal() for i in close):
@@ -279,7 +309,8 @@ def gaia(position):
         )
     except (OSError, ValueError, KeyError):
         return None
-    return {"close": close, "orbits": orbits, "moving": moving}
+    radius = sizes[0] if len(sizes) == 1 else None
+    return {"close": close, "orbits": orbits, "moving": moving, "radius": radius}
 
 
 def flagged(source, tic, files):
@@ -329,6 +360,12 @@ def gates(item, nearby, result, listed=False, curves=()):
             ),
             *proof["checks"],
         ]
+    if item["level"] in ("slow", "lone"):
+        row = found["slow"] or found["lone"][0]
+        known = radius or (nearby or {}).get("radius")
+        if known:
+            fits = planetary(row["depth"], known)
+            rows.append(("Tamanho compatível com um planeta", fits))
     if item["level"] == "stack":
         from .stack import below
 
@@ -351,11 +388,12 @@ def gates(item, nearby, result, listed=False, curves=()):
     return rows
 
 
-def note(item, source, checks, marked, tested=None):
+def note(item, source, checks, marked, tested=None, nearby=None):
     """Text of the private message for one star."""
     found, infos = item["found"], {i["sector"]: i for i in item["infos"]}
     first = item["infos"][0]
-    radius = first["radius"]
+    guess = None if first["radius"] else (nearby or {}).get("radius")
+    radius = first["radius"] or guess
     depth = (
         found["verdict"]["depth"]
         if item["level"] in ("strong", "review")
@@ -370,6 +408,7 @@ def note(item, source, checks, marked, tested=None):
     facts = [
         f"Magnitude no TESS: {item['magnitude'] or 0:.1f}",
         f"Tamanho estimado do objeto: {planet:.1f} vezes a Terra"
+        + (", com o raio da estrela estimado pelo Gaia" if guess else "")
         if planet
         else "Tamanho do objeto desconhecido, porque falta o raio da estrela",
         seen,
@@ -624,7 +663,7 @@ def deliver(items, source, files, folder):
                 item, rows, result, chance, checks
             )
         level, text = note(
-            item, source, checks, flagged(source, tic, files[tic]), tested
+            item, source, checks, flagged(source, tic, files[tic]), tested, nearby
         )
         strong += level == STRONG
         if level == REVIEW and tested and nearby is not None:

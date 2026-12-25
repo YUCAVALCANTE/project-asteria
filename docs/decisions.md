@@ -360,3 +360,11 @@ O terceiro tinha 24% de chance de vir de uma estrela vizinha, segundo o TRICERAT
 A segunda rodada da soma examinou 2.400 estrelas e deu um sinal forte. Era ruído em uma estrela fraca: a luz subia dos dois lados da passagem e quase não caía no meio. A profundidade compara a passagem com a luz logo ao lado, e por isso confundiu as duas coisas.
 
 Agora a luz durante a passagem também precisa ficar abaixo do brilho normal da estrela, medido até 12 horas antes e depois. Essa queda deve ser de pelo menos metade da profundidade. O sinal reprovado tinha um quarto. Em 200 planetas conhecidos, nove ficaram abaixo do limite, contando os que têm período ou horário desatualizado no catálogo.
+
+### 27.6 · Estrelas sem raio no catálogo
+
+Um trânsito raro passou nas checagens sem que o tamanho do objeto fosse testado, porque o catálogo do TESS não traz o raio da estrela. A queda era real, mas a estrela é quente e grande, e o objeto teria mais de 22 raios da Terra. A queda em V, que se repete depois de anos, também indica uma estrela dupla.
+
+Agora, quando falta o raio, ele é estimado com a cor, o brilho e a paralaxe do Gaia, desde que a paralaxe seja pelo menos cinco vezes maior que o erro. A temperatura vem da relação de Mucciarelli e colaboradores (2021), e a correção de brilho, da de Andrae e colaboradores (2018). Comparada com 1.981 estrelas do arquivo de exoplanetas da NASA, a estimativa ficou entre 0,92 e 1,5 vez o raio publicado em 90% dos casos. A poeira é ignorada, e o raio de estrelas muito quentes é menos preciso.
+
+O sinal forte da soma de setores continua exigindo o raio do catálogo.

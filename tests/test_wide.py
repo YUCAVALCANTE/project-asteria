@@ -275,6 +275,27 @@ def test_double_star_shows_in_the_velocity(offline, tmp_path):
     assert batch["counts"]["strong"] == 0 and sent == 0
 
 
+def test_size_of_a_star_missing_from_the_catalogue():
+    # The Sun as Gaia would see it at 100 parsecs, and a hot star far away.
+    sun = {"phot_g_mean_mag": "9.67", "bp_rp": "0.82", "parallax": "10"}
+    sun["parallax_error"] = "0.02"
+    assert abs(wide.girth(sun) - 1) < 0.06
+    hot = {"phot_g_mean_mag": "9", "bp_rp": "0.1", "parallax": "1.2"}
+    hot["parallax_error"] = "0.02"
+    assert wide.girth(hot) > 3.5
+    assert wide.girth(hot | {"parallax_error": "0.3"}) is None
+    assert wide.girth(hot | {"bp_rp": ""}) is None
+    item = {"level": "lone", "infos": [{"radius": None, "sector": 1}]}
+    item["found"] = {"slow": None, "lone": [{"depth": 4500, "sector": 1}]}
+    item["found"]["lone"][0] |= {"time": 5, "hours": 2}
+    for star, fits in ((sun, True), (hot, False)):
+        nearby = {"close": ["1"], "orbits": [], "radius": wide.girth(star)}
+        assert (
+            dict(wide.gates(item, nearby, None))["Tamanho compatível com um planeta"]
+            is fits
+        )
+
+
 def test_monitor_signals_are_reserved():
     proof = {"id": "a", "other": "b"}
     state = {

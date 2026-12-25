@@ -277,8 +277,8 @@ export function Wide() {
         </p>
         <p>
           {t(
-            "O tamanho do objeto depende do raio da estrela no catálogo do TESS. Objetos com mais de 22 vezes o raio da Terra saem da conta, porque costumam ser estrelas.",
-            "The size of the object depends on the radius of the star in the TESS catalog. Objects larger than 22 Earth radii are left out, because they are usually stars.",
+            "O tamanho do objeto depende do raio da estrela no catálogo do TESS. Quando ele falta em um trânsito raro, o Asteria o estima pela cor, pelo brilho e pela distância medidos pelo Gaia. Objetos com mais de 22 vezes o raio da Terra saem da conta, porque costumam ser estrelas.",
+            "The size of the object depends on the radius of the star in the TESS catalog. When it is missing for a rare transit, Asteria estimates it from the color, brightness and distance measured by Gaia. Objects larger than 22 Earth radii are left out, because they are usually stars.",
           )}
         </p>
         <a href="./research/watch/wide.json" download>
