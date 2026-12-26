@@ -229,10 +229,79 @@
     39,
     40
    ]
+  },
+  {
+   "at": "2026-12-26T13:40:48.176233+00:00",
+   "pass": 1,
+   "able": 34311,
+   "minutes": 107.1,
+   "stars": 800,
+   "curves": 12975,
+   "signals": 10,
+   "strong": 0,
+   "pixels": {
+    "star": 3,
+    "other": 1,
+    "unsure": 6
+   },
+   "mirror": [
+    0,
+    200
+   ],
+   "controls": [
+    38,
+    40
+   ]
+  },
+  {
+   "at": "2026-12-26T13:45:16.553230+00:00",
+   "pass": 1,
+   "able": 34311,
+   "minutes": 111.5,
+   "stars": 800,
+   "curves": 12794,
+   "signals": 11,
+   "strong": 0,
+   "pixels": {
+    "star": 4,
+    "other": 7,
+    "unsure": 0
+   },
+   "mirror": [
+    2,
+    200
+   ],
+   "controls": [
+    40,
+    40
+   ]
+  },
+  {
+   "at": "2026-12-26T13:39:33.147761+00:00",
+   "pass": 1,
+   "able": 34311,
+   "minutes": 105.8,
+   "stars": 800,
+   "curves": 12586,
+   "signals": 6,
+   "strong": 0,
+   "pixels": {
+    "star": 3,
+    "other": 3,
+    "unsure": 0
+   },
+   "mirror": [
+    0,
+    200
+   ],
+   "controls": [
+    39,
+    40
+   ]
   }
  ],
- "cursor": "3c08999025f0862d5e1bf522085a36ac00207563b2faa764e8b39be48c763ac6",
+ "cursor": "4e1e2d3581455442d8f006a0ec7ab9dee064dbf0596caa66fea714e4e8621fea",
  "pass": 1,
  "protocol": "26.1",
- "at": "2026-12-25T14:20:30.425185+00:00"
+ "at": "2026-12-26T13:39:33.147761+00:00"
 }
