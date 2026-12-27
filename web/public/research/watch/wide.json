@@ -925,59 +925,227 @@
     34,
     40
    ]
+  },
+  {
+   "at": "2026-12-27T11:08:19.397917+00:00",
+   "source": "short",
+   "sector": 108,
+   "pass": 1,
+   "able": 4150,
+   "drawn": 3150,
+   "minutes": 62.6,
+   "magnitude": 12.3,
+   "counts": {
+    "stars": 3150,
+    "curves": 8828,
+    "review": 75,
+    "strong": 0,
+    "slow": 0,
+    "lone": 2
+   },
+   "pixels": {
+    "star": 65,
+    "other": 4,
+    "unsure": 8
+   },
+   "mirror": {
+    "review": 52,
+    "strong": 0,
+    "slow": 0,
+    "lone": 8
+   },
+   "controls": [
+    31,
+    40
+   ]
+  },
+  {
+   "at": "2026-12-27T11:52:23.196811+00:00",
+   "source": "short",
+   "sector": 107,
+   "pass": 1,
+   "able": 6093,
+   "drawn": 4000,
+   "minutes": 106.7,
+   "magnitude": 12.7,
+   "counts": {
+    "stars": 4000,
+    "curves": 11012,
+    "review": 143,
+    "strong": 2,
+    "slow": 0,
+    "lone": 2
+   },
+   "pixels": {
+    "star": 134,
+    "other": 8,
+    "unsure": 5
+   },
+   "mirror": {
+    "review": 108,
+    "strong": 1,
+    "slow": 0,
+    "lone": 4
+   },
+   "controls": [
+    31,
+    40
+   ]
+  },
+  {
+   "at": "2026-12-27T10:31:34.212750+00:00",
+   "source": "faint",
+   "sector": 79,
+   "pass": 1,
+   "able": 121328,
+   "drawn": 4000,
+   "minutes": 25.9,
+   "magnitude": 11.0,
+   "counts": {
+    "stars": 4000,
+    "curves": 10990,
+    "review": 33,
+    "strong": 0,
+    "slow": 0,
+    "lone": 5
+   },
+   "fresh": 4000,
+   "pixels": {
+    "star": 29,
+    "other": 3,
+    "unsure": 6
+   },
+   "mirror": {
+    "review": 29,
+    "strong": 0,
+    "slow": 0,
+    "lone": 2
+   },
+   "controls": [
+    31,
+    40
+   ]
+  },
+  {
+   "at": "2026-12-27T10:24:25.348479+00:00",
+   "source": "faint",
+   "sector": 78,
+   "pass": 1,
+   "able": 53846,
+   "drawn": 4000,
+   "minutes": 18.7,
+   "magnitude": 10.7,
+   "counts": {
+    "stars": 4000,
+    "curves": 10090,
+    "review": 26,
+    "strong": 0,
+    "slow": 2,
+    "lone": 3
+   },
+   "fresh": 4000,
+   "pixels": {
+    "star": 23,
+    "other": 2,
+    "unsure": 6
+   },
+   "mirror": {
+    "review": 24,
+    "strong": 0,
+    "slow": 0,
+    "lone": 1
+   },
+   "controls": [
+    29,
+    40
+   ]
+  },
+  {
+   "at": "2026-12-27T10:24:35.960576+00:00",
+   "source": "faint",
+   "sector": 77,
+   "pass": 1,
+   "able": 49395,
+   "drawn": 4000,
+   "minutes": 18.8,
+   "magnitude": 10.4,
+   "counts": {
+    "stars": 3999,
+    "curves": 9927,
+    "review": 32,
+    "strong": 0,
+    "slow": 0,
+    "lone": 10
+   },
+   "fresh": 3999,
+   "pixels": {
+    "star": 26,
+    "other": 3,
+    "unsure": 13
+   },
+   "mirror": {
+    "review": 30,
+    "strong": 1,
+    "slow": 0,
+    "lone": 13
+   },
+   "controls": [
+    28,
+    40
+   ]
   }
  ],
  "protocol": "27.6",
- "at": "2026-12-26T11:23:21.410281+00:00",
+ "at": "2026-12-27T11:52:23.196811+00:00",
  "totals": {
   "short": {
    "sectors": 3,
-   "stars": 6995,
-   "curves": 19156,
-   "review": 159,
-   "strong": 0,
+   "stars": 14145,
+   "curves": 38996,
+   "review": 377,
+   "strong": 2,
    "slow": 0,
-   "lone": 3,
+   "lone": 7,
    "fresh": 0,
    "mirror": {
-    "review": 125,
-    "strong": 3,
+    "review": 285,
+    "strong": 4,
     "slow": 0,
-    "lone": 14
+    "lone": 26
    },
    "controls": [
-    130,
-    160
+    192,
+    240
    ],
    "pixels": {
-    "star": 116,
-    "other": 11,
-    "unsure": 16
+    "star": 315,
+    "other": 23,
+    "unsure": 29
    }
   },
   "faint": {
    "sectors": 24,
-   "stars": 73670,
-   "curves": 164578,
-   "review": 577,
+   "stars": 85669,
+   "curves": 195585,
+   "review": 668,
    "strong": 0,
-   "slow": 6,
-   "lone": 38,
-   "fresh": 72073,
+   "slow": 8,
+   "lone": 56,
+   "fresh": 84072,
    "mirror": {
-    "review": 532,
-    "strong": 5,
+    "review": 615,
+    "strong": 6,
     "slow": 0,
-    "lone": 143
+    "lone": 159
    },
    "controls": [
-    619,
-    862
+    707,
+    982
    ],
    "pixels": {
-    "star": 475,
-    "other": 83,
-    "unsure": 63
+    "star": 553,
+    "other": 91,
+    "unsure": 88
    }
   }
  },
