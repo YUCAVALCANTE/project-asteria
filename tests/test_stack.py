@@ -94,13 +94,19 @@ def test_double_star_and_wave_are_refused():
 
 def test_dip_must_fall_below_the_normal_light():
     found = {"period": PLANET.period, "epoch": 4, "hours": 4, "depth": 560}
-    assert stack.below(sectors(PLANET), found) > 0.7
+    fall, step = stack.level(sectors(PLANET), found)
+    assert fall > 0.7 and step < 0.3
     rows = sectors()
     for _, (t, flux, *_), _ in rows:
         x = abs((t - 4 + PLANET.period / 2) % PLANET.period - PLANET.period / 2) * 24
         flux[(x > 2) & (x < 6)] += 560e-6
-    assert stack.below(rows, found) < 0.3
-    assert stack.below([], found) is None
+    assert stack.level(rows, found)[0] < 0.3
+    rows = sectors(PLANET)
+    for _, (t, flux, *_), _ in rows:
+        x = ((t - 4 + PLANET.period / 2) % PLANET.period - PLANET.period / 2) * 24
+        flux[(x > 2) & (x < 12)] += 560e-6
+    assert stack.level(rows, found)[1] > 0.5
+    assert stack.level([], found) is None
 
 
 def test_spread_covers_the_whole_mission():

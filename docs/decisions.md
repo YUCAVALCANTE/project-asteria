@@ -368,3 +368,13 @@ Um trânsito raro passou nas checagens sem que o tamanho do objeto fosse testado
 Agora, quando falta o raio, ele é estimado com a cor, o brilho e a paralaxe do Gaia, desde que a paralaxe seja pelo menos cinco vezes maior que o erro. A temperatura vem da relação de Mucciarelli e colaboradores (2021), e a correção de brilho, da de Andrae e colaboradores (2018). Comparada com 1.981 estrelas do arquivo de exoplanetas da NASA, a estimativa ficou entre 0,92 e 1,5 vez o raio publicado em 90% dos casos. A poeira é ignorada, e o raio de estrelas muito quentes é menos preciso.
 
 O sinal forte da soma de setores continua exigindo o raio do catálogo.
+
+### 27.7 · Ondas duplas, rampas e Gaia fora do ar
+
+Dois novos sinais fortes da soma foram revisados, e nenhum serve para enviar.
+
+O primeiro era a própria estrela variando, com dois picos por volta. A regra 27.4 media uma onda simples e via só parte dela. Agora ela mede também a onda com metade do período. Em 195 planetas conhecidos de até 13 dias, a regra perde nove, contra sete da versão anterior.
+
+O segundo juntava três passagens diferentes entre si, com rampas de luz perto do fim dos setores. Agora o brilho antes e depois da passagem precisa ser parecido: a diferença deve ser menor que metade da profundidade. Em 260 planetas conhecidos, a regra perde um.
+
+Outros dois sinais chegaram ao e-mail porque o Gaia não respondeu, e ele já indicava que ambos eram estrelas duplas. Agora a consulta é repetida depois de 30 segundos e de mais dois minutos. Se o Gaia continuar fora do ar, o e-mail segue como antes e avisa que falta essa checagem.

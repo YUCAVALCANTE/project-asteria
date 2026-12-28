@@ -446,24 +446,29 @@ def order(tic):
     return hashlib.sha256(f"26:{tic}".encode()).hexdigest()
 
 
-def below(rows, found):
-    """Fall under the normal light of the star, divided by the depth.
+def level(rows, found):
+    """Fall under the normal light of the star, and difference between the light
+    before and after the passage. Both are divided by the depth.
 
     The depth compares each passage with the light right beside it, so noise
-    that rises on both sides also looks like a dip.
+    that rises on both sides also looks like a dip. So does a ramp of stray light.
     """
     parts = clean(binned(rows))
     if not parts:
         return None
     t, y = (np.concatenate(v) for v in zip(*parts, strict=True))
     period, hours = found["period"], found["hours"]
-    x = abs((t - found["epoch"] + period / 2) % period - period / 2) * 24
+    x = ((t - found["epoch"] + period / 2) % period - period / 2) * 24
     good = np.isfinite(y)
-    inside = y[good & (x < 0.4 * hours)]
-    normal = y[good & (x > 1.5 * hours) & (x < max(12, 3 * hours))]
-    if min(len(inside), len(normal)) < 10:
+    reach = max(12, 3 * hours)
+    inside = y[good & (abs(x) < 0.4 * hours)]
+    normal = y[good & (abs(x) > 1.5 * hours) & (abs(x) < reach)]
+    sides = [y[good & (s * x > 0.75 * hours) & (s * x < reach)] for s in (-1, 1)]
+    if min(len(v) for v in (inside, normal, *sides)) < 10:
         return None
-    return float((np.median(normal) - inside.mean()) * 1e6 / found["depth"])
+    unit = found["depth"] / 1e6
+    step = abs(np.median(sides[0]) - np.median(sides[1]))
+    return float((np.median(normal) - inside.mean()) / unit), float(step / unit)
 
 
 def draw(stars, excluded):

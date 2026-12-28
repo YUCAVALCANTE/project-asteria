@@ -25,7 +25,7 @@ from .monitor import now, read
 from .pixels import FAR
 from .search import phase, prepare, search
 
-PROTOCOL = "27.6"
+PROTOCOL = "27.7"
 PATH = ROOT / "watch" / "wide.json"
 # Each day, this many machines search one sector each.
 PARTS = 5
@@ -278,6 +278,15 @@ def girth(row):
 
 
 def gaia(position):
+    """Ask again when the archive is down, which can last some minutes."""
+    for wait in (30, 120, 0):
+        found = lookup(position)
+        if found is not None or not wait:
+            return found
+        time.sleep(wait)
+
+
+def lookup(position):
     """Sources within one arcsecond, known binary orbits, changes of velocity and
     size of the star. None if offline."""
     from .gaia_check import query
@@ -367,12 +376,15 @@ def gates(item, nearby, result, listed=False, curves=()):
             fits = planetary(row["depth"], known)
             rows.append(("Tamanho compatível com um planeta", fits))
     if item["level"] == "stack":
-        from .stack import below
+        from .stack import level
 
         fitted = result and result["fit"]
-        fall = below(curves, found["slow"])
-        if fall is not None:
-            rows.append(("Queda abaixo do brilho normal da estrela", fall >= 0.5))
+        light = level(curves, found["slow"])
+        if light is not None:
+            rows += [
+                ("Queda abaixo do brilho normal da estrela", light[0] >= 0.5),
+                ("Mesmo brilho antes e depois da passagem", light[1] < 0.5),
+            ]
         rows += [
             (
                 "Tamanho compatível com um planeta",

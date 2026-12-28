@@ -275,6 +275,13 @@ def test_double_star_shows_in_the_velocity(offline, tmp_path):
     assert batch["counts"]["strong"] == 0 and sent == 0
 
 
+def test_gaia_is_asked_again(monkeypatch):
+    answers, waits = [None, None, {"close": ["1"]}], []
+    monkeypatch.setattr(wide, "lookup", lambda _: answers.pop(0))
+    monkeypatch.setattr(wide.time, "sleep", waits.append)
+    assert wide.gaia([1, 2]) == {"close": ["1"]} and waits == [30, 120]
+
+
 def test_size_of_a_star_missing_from_the_catalogue():
     # The Sun as Gaia would see it at 100 parsecs, and a hot star far away.
     sun = {"phot_g_mean_mag": "9.67", "bp_rp": "0.82", "parallax": "10"}

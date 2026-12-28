@@ -158,6 +158,8 @@ def test_wave_of_spots_is_told_apart_from_a_planet():
     # Spots with another period do not hide the planet.
     assert ratio(1 - dip + 0.002 * np.sin(2 * np.pi * t / 4.7)) < 0.6
     assert ratio(1 - spots) > 3
+    twice = 0.001 * np.cos(4 * np.pi * turn / 3)
+    assert ratio(1 - twice) > 1.5
     assert ratio(1 - spots, period=20) is None
     assert vet.wave([], {}) is None
 
@@ -179,6 +181,7 @@ def test_every_check_has_an_english_name():
     names += ["Uma única fonte Gaia no lugar, sem órbita dupla registrada"]
     names += ["Velocidade estável no Gaia, sem sinal de estrela dupla"]
     names += ["Queda abaixo do brilho normal da estrela"]
+    names += ["Mesmo brilho antes e depois da passagem"]
     names += ["Queda maior que a onda de manchas da estrela"]
     names += ["Queda presente nas duas metades dos dados"]
     assert all(dossier.translate(n) != n for n in names)

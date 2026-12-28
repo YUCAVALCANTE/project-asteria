@@ -29,6 +29,7 @@ CHECKS = (
     ),
     ("Queda maior que a onda", "Dip deeper than any stellar wave at the same period"),
     ("Queda abaixo do brilho", "Light falls below the normal level of the star"),
+    ("Mesmo brilho antes", "Same light level before and after the passage"),
     ("Tamanho compatível", "Size compatible with a planet (up to 22 Earth radii)"),
     ("Queda em pelo menos 80%", "Dip present in at least 80% of the observed passages"),
     ("Sem queda relevante a meia órbita", "No significant dip at half phase"),

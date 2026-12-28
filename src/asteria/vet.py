@@ -75,11 +75,17 @@ def wave(rows, signals):
     )
     noise = 1.4826 * np.median(abs(light[out]))
     keep = out & (abs(light) <= 5 * noise)
-    turn = 2 * np.pi * phase
-    model = np.array([np.ones_like(turn), np.sin(turn), np.cos(turn)]).T
-    fit = np.linalg.lstsq(model[keep], light[keep], rcond=None)[0]
+    # Two terms, because spots on both sides of a star draw two waves per turn.
+    fit = np.linalg.lstsq(waves(phase[keep]), light[keep], rcond=None)[0]
+    seen = np.linspace(width, 1 - width, 300)
     depth = next(iter(signals.values()))["depth"]
-    return float(2 * np.hypot(*fit[1:]) / depth)
+    return float(np.ptp(waves(seen) @ fit) / depth)
+
+
+def waves(phase):
+    turn = 2 * np.pi * phase
+    terms = [f(n * turn) for n in (1, 2) for f in (np.sin, np.cos)]
+    return np.array([np.ones_like(turn), *terms]).T
 
 
 def passages(item):
