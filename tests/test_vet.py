@@ -160,6 +160,10 @@ def test_wave_of_spots_is_told_apart_from_a_planet():
     assert ratio(1 - spots) > 3
     twice = 0.001 * np.cos(4 * np.pi * turn / 3)
     assert ratio(1 - twice) > 1.5
+    # Five turns of the star, or two waves that meet again, taken as one period.
+    assert ratio(1 - 0.001 * np.cos(10 * np.pi * turn / 3)) > 1.5
+    pair = np.cos(12 * np.pi * turn / 3) + np.cos(14 * np.pi * turn / 3)
+    assert ratio(1 - 0.0005 * pair) > 1.2
     assert ratio(1 - spots, period=20) is None
     assert vet.wave([], {}) is None
 

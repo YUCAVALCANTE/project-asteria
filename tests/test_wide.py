@@ -158,6 +158,8 @@ def offline(monkeypatch):
     monkeypatch.setattr(wide, "load", lambda _, tic, __: stars[tic])
     monkeypatch.setattr(wide, "picture", lambda *_: "UE5H")
     monkeypatch.setattr(wide, "flagged", lambda *_: False)
+    # A real clock can show the digits that the privacy test looks for.
+    monkeypatch.setattr(wide, "now", lambda: "2026-01-01T00:00:00+00:00")
     alone = {"close": [{"id": "1"}], "orbits": []}
     monkeypatch.setattr(wide, "gaia", lambda *_: alone)
     seen = {"verdict": "star", "offset": 2.0, "error": 1.9, "sectors": 2}

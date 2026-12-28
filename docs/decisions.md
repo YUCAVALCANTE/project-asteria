@@ -378,3 +378,11 @@ O primeiro era a própria estrela variando, com dois picos por volta. A regra 27
 O segundo juntava três passagens diferentes entre si, com rampas de luz perto do fim dos setores. Agora o brilho antes e depois da passagem precisa ser parecido: a diferença deve ser menor que metade da profundidade. Em 260 planetas conhecidos, a regra perde um.
 
 Outros dois sinais chegaram ao e-mail porque o Gaia não respondeu, e ele já indicava que ambos eram estrelas duplas. Agora a consulta é repetida depois de 30 segundos e de mais dois minutos. Se o Gaia continuar fora do ar, o e-mail segue como antes e avisa que falta essa checagem.
+
+### 27.8 · Várias voltas em um período
+
+Mais dois sinais fortes e uma queda para revisar eram a variação contínua da própria estrela. A busca tomou três ou cinco voltas da estrela como um período só. No terceiro caso, havia duas ondas diferentes, e o período era o intervalo em que elas se reencontram.
+
+A regra 27.7 media a onda no período do sinal e na metade dele. Agora ela mede juntas até oito ondas que cabem no período, desde que cada uma dure pelo menos o dobro da queda. Os três sinais passam a ser reprovados. Em 195 planetas conhecidos de até 13 dias, a regra perde 13, contra nove da versão anterior. Todos os perdidos têm quedas menores que 0,2%.
+
+O teste de privacidade falhava às vezes porque o relógio podia mostrar os mesmos números que ele procura. O teste agora usa um horário fixo.

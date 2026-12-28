@@ -25,7 +25,7 @@ from .monitor import now, read
 from .pixels import FAR
 from .search import phase, prepare, search
 
-PROTOCOL = "27.7"
+PROTOCOL = "27.8"
 PATH = ROOT / "watch" / "wide.json"
 # Each day, this many machines search one sector each.
 PARTS = 5

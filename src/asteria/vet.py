@@ -26,6 +26,8 @@ WEAK = 0.5
 NEAR = 0.1
 # Longest period, in days, whose wave a sector can show.
 TURN = 13
+# Waves tried in one period: the whole period, its half, its third and so on.
+WAVES = 8
 TIMEOUT = 900
 # The tool draws random orbits. With a very precise curve almost none of them
 # fits and the answer changes at each try, so the precision given has a ceiling.
@@ -43,7 +45,7 @@ def mass(info):
 
 
 def wave(rows, signals):
-    """Height of a wave with the same period, divided by the depth of the dip.
+    """Height of the waves that fit in the period, divided by the depth of the dip.
 
     The search removes slow changes of the star, and what is left of a rotating
     spot can look like a dip. Here only the drift of each stretch is removed.
@@ -75,16 +77,18 @@ def wave(rows, signals):
     )
     noise = 1.4826 * np.median(abs(light[out]))
     keep = out & (abs(light) <= 5 * noise)
-    # Two terms, because spots on both sides of a star draw two waves per turn.
-    fit = np.linalg.lstsq(waves(phase[keep]), light[keep], rcond=None)[0]
+    # The search can take several turns of a star, or the moment when two waves
+    # meet again, as one period. Waves shorter than two dips are left out.
+    count = int(np.clip(1 / (2 * width), 2, WAVES))
+    fit = np.linalg.lstsq(waves(phase[keep], count), light[keep], rcond=None)[0]
     seen = np.linspace(width, 1 - width, 300)
     depth = next(iter(signals.values()))["depth"]
-    return float(np.ptp(waves(seen) @ fit) / depth)
+    return float(np.ptp(waves(seen, count) @ fit) / depth)
 
 
-def waves(phase):
+def waves(phase, count):
     turn = 2 * np.pi * phase
-    terms = [f(n * turn) for n in (1, 2) for f in (np.sin, np.cos)]
+    terms = [f(n * turn) for n in range(1, count + 1) for f in (np.sin, np.cos)]
     return np.array([np.ones_like(turn), *terms]).T
 
 
