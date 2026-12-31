@@ -1601,59 +1601,221 @@
     32,
     40
    ]
+  },
+  {
+   "at": "2026-12-31T11:00:39.779067+00:00",
+   "source": "faint",
+   "sector": 63,
+   "pass": 2,
+   "able": 21993,
+   "drawn": 4000,
+   "minutes": 22.4,
+   "magnitude": 10.0,
+   "counts": {
+    "stars": 4000,
+    "curves": 8579,
+    "review": 36,
+    "strong": 0,
+    "slow": 1,
+    "lone": 3
+   },
+   "fresh": 4000,
+   "pixels": {
+    "star": 34,
+    "other": 4,
+    "unsure": 2
+   },
+   "mirror": {
+    "review": 47,
+    "strong": 0,
+    "slow": 0,
+    "lone": 2
+   },
+   "controls": [
+    31,
+    40
+   ]
+  },
+  {
+   "at": "2026-12-31T11:02:41.971573+00:00",
+   "source": "faint",
+   "sector": 62,
+   "pass": 2,
+   "able": 20729,
+   "drawn": 4000,
+   "minutes": 24.3,
+   "magnitude": 10.0,
+   "counts": {
+    "stars": 4000,
+    "curves": 7998,
+    "review": 52,
+    "strong": 0,
+    "slow": 3,
+    "lone": 2
+   },
+   "fresh": 4000,
+   "pixels": {
+    "star": 41,
+    "other": 15,
+    "unsure": 1
+   },
+   "mirror": {
+    "review": 46,
+    "strong": 1,
+    "slow": 0,
+    "lone": 1
+   },
+   "controls": [
+    30,
+    40
+   ]
+  },
+  {
+   "at": "2026-12-31T10:38:54.377878+00:00",
+   "source": "short",
+   "sector": 109,
+   "able": 3884,
+   "drawn": 0,
+   "minutes": 0,
+   "magnitude": 0,
+   "counts": {
+    "stars": 0,
+    "curves": 0,
+    "review": 0,
+    "strong": 0,
+    "slow": 0,
+    "lone": 0
+   },
+   "mirror": {
+    "review": 0,
+    "strong": 0,
+    "slow": 0,
+    "lone": 0
+   },
+   "controls": [
+    0,
+    0
+   ]
+  },
+  {
+   "at": "2026-12-31T11:02:49.990201+00:00",
+   "source": "short",
+   "sector": 107,
+   "pass": 2,
+   "able": 6046,
+   "drawn": 1046,
+   "minutes": 24.5,
+   "magnitude": 12.8,
+   "counts": {
+    "stars": 1046,
+    "curves": 2891,
+    "review": 35,
+    "strong": 1,
+    "slow": 0,
+    "lone": 0
+   },
+   "pixels": {
+    "star": 33,
+    "other": 2,
+    "unsure": 1
+   },
+   "mirror": {
+    "review": 33,
+    "strong": 0,
+    "slow": 0,
+    "lone": 0
+   },
+   "controls": [
+    31,
+    40
+   ]
+  },
+  {
+   "at": "2026-12-31T10:57:57.450775+00:00",
+   "source": "faint",
+   "sector": 79,
+   "pass": 2,
+   "able": 121328,
+   "drawn": 4000,
+   "minutes": 19.7,
+   "magnitude": 11.0,
+   "counts": {
+    "stars": 4000,
+    "curves": 11001,
+    "review": 25,
+    "strong": 0,
+    "slow": 0,
+    "lone": 3
+   },
+   "fresh": 4000,
+   "pixels": {
+    "star": 18,
+    "other": 4,
+    "unsure": 6
+   },
+   "mirror": {
+    "review": 32,
+    "strong": 0,
+    "slow": 0,
+    "lone": 4
+   },
+   "controls": [
+    31,
+    40
+   ]
   }
  ],
  "protocol": "27.8",
- "at": "2026-12-30T11:11:27.723987+00:00",
+ "at": "2026-12-31T11:02:49.990201+00:00",
  "totals": {
   "short": {
    "sectors": 4,
-   "stars": 22135,
-   "curves": 60854,
-   "review": 555,
-   "strong": 2,
+   "stars": 23181,
+   "curves": 63745,
+   "review": 590,
+   "strong": 3,
    "slow": 0,
    "lone": 10,
    "fresh": 0,
    "mirror": {
-    "review": 432,
+    "review": 465,
     "strong": 5,
     "slow": 0,
     "lone": 35
    },
    "controls": [
-    264,
-    320
+    295,
+    360
    ],
    "pixels": {
-    "star": 433,
-    "other": 44,
-    "unsure": 71
+    "star": 466,
+    "other": 46,
+    "unsure": 72
    }
   },
   "faint": {
    "sectors": 24,
-   "stars": 137667,
-   "curves": 311946,
-   "review": 991,
+   "stars": 149667,
+   "curves": 339524,
+   "review": 1104,
    "strong": 0,
-   "slow": 8,
-   "lone": 90,
-   "fresh": 136070,
+   "slow": 12,
+   "lone": 98,
+   "fresh": 148070,
    "mirror": {
-    "review": 915,
-    "strong": 8,
+    "review": 1040,
+    "strong": 9,
     "slow": 0,
-    "lone": 298
+    "lone": 305
    },
    "controls": [
-    1050,
-    1484
+    1142,
+    1604
    ],
    "pixels": {
-    "star": 822,
-    "other": 123,
-    "unsure": 144
+    "star": 915,
+    "other": 146,
+    "unsure": 153
    }
   }
  },
