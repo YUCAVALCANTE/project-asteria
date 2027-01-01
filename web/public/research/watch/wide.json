@@ -1763,59 +1763,228 @@
     31,
     40
    ]
+  },
+  {
+   "at": "2027-01-01T11:14:36.076545+00:00",
+   "source": "faint",
+   "sector": 78,
+   "pass": 2,
+   "able": 53846,
+   "drawn": 4000,
+   "minutes": 18.2,
+   "magnitude": 10.8,
+   "counts": {
+    "stars": 4000,
+    "curves": 10092,
+    "review": 29,
+    "strong": 0,
+    "slow": 1,
+    "lone": 4
+   },
+   "fresh": 4000,
+   "pixels": {
+    "star": 25,
+    "other": 2,
+    "unsure": 7
+   },
+   "mirror": {
+    "review": 28,
+    "strong": 0,
+    "slow": 0,
+    "lone": 2
+   },
+   "controls": [
+    29,
+    40
+   ]
+  },
+  {
+   "at": "2027-01-01T11:15:38.900643+00:00",
+   "source": "faint",
+   "sector": 77,
+   "pass": 2,
+   "able": 49395,
+   "drawn": 4000,
+   "minutes": 19.2,
+   "magnitude": 10.4,
+   "counts": {
+    "stars": 3999,
+    "curves": 9865,
+    "review": 31,
+    "strong": 0,
+    "slow": 0,
+    "lone": 12
+   },
+   "fresh": 3999,
+   "pixels": {
+    "star": 24,
+    "other": 7,
+    "unsure": 12
+   },
+   "mirror": {
+    "review": 38,
+    "strong": 0,
+    "slow": 0,
+    "lone": 1
+   },
+   "controls": [
+    28,
+    40
+   ]
+  },
+  {
+   "at": "2027-01-01T11:15:41.043112+00:00",
+   "source": "faint",
+   "sector": 76,
+   "pass": 2,
+   "able": 47240,
+   "drawn": 4000,
+   "minutes": 19.3,
+   "magnitude": 10.3,
+   "counts": {
+    "stars": 4000,
+    "curves": 9851,
+    "review": 29,
+    "strong": 0,
+    "slow": 0,
+    "lone": 2
+   },
+   "fresh": 4000,
+   "pixels": {
+    "star": 23,
+    "other": 5,
+    "unsure": 3
+   },
+   "mirror": {
+    "review": 29,
+    "strong": 0,
+    "slow": 0,
+    "lone": 4
+   },
+   "controls": [
+    31,
+    40
+   ]
+  },
+  {
+   "at": "2027-01-01T11:14:21.976414+00:00",
+   "source": "faint",
+   "sector": 75,
+   "pass": 2,
+   "able": 34965,
+   "drawn": 4000,
+   "minutes": 18.0,
+   "magnitude": 10.5,
+   "counts": {
+    "stars": 4000,
+    "curves": 8867,
+    "review": 29,
+    "strong": 0,
+    "slow": 0,
+    "lone": 13
+   },
+   "fresh": 4000,
+   "pixels": {
+    "star": 27,
+    "other": 1,
+    "unsure": 14
+   },
+   "mirror": {
+    "review": 27,
+    "strong": 1,
+    "slow": 0,
+    "lone": 12
+   },
+   "controls": [
+    25,
+    40
+   ]
+  },
+  {
+   "at": "2027-01-01T11:22:28.851198+00:00",
+   "source": "short",
+   "sector": 110,
+   "pass": 3,
+   "able": 9453,
+   "drawn": 1453,
+   "minutes": 26.1,
+   "magnitude": 13.8,
+   "counts": {
+    "stars": 1450,
+    "curves": 3952,
+    "review": 28,
+    "strong": 0,
+    "slow": 0,
+    "lone": 1
+   },
+   "pixels": {
+    "star": 20,
+    "other": 5,
+    "unsure": 4
+   },
+   "mirror": {
+    "review": 22,
+    "strong": 0,
+    "slow": 0,
+    "lone": 0
+   },
+   "controls": [
+    36,
+    40
+   ]
   }
  ],
  "protocol": "27.8",
- "at": "2026-12-31T11:02:49.990201+00:00",
+ "at": "2027-01-01T11:22:28.851198+00:00",
  "totals": {
   "short": {
    "sectors": 4,
-   "stars": 23181,
-   "curves": 63745,
-   "review": 590,
+   "stars": 24631,
+   "curves": 67697,
+   "review": 618,
    "strong": 3,
    "slow": 0,
-   "lone": 10,
+   "lone": 11,
    "fresh": 0,
    "mirror": {
-    "review": 465,
+    "review": 487,
     "strong": 5,
     "slow": 0,
     "lone": 35
    },
    "controls": [
-    295,
-    360
+    331,
+    400
    ],
    "pixels": {
-    "star": 466,
-    "other": 46,
-    "unsure": 72
+    "star": 486,
+    "other": 51,
+    "unsure": 76
    }
   },
   "faint": {
    "sectors": 24,
-   "stars": 149667,
-   "curves": 339524,
-   "review": 1104,
+   "stars": 165666,
+   "curves": 378199,
+   "review": 1222,
    "strong": 0,
-   "slow": 12,
-   "lone": 98,
-   "fresh": 148070,
+   "slow": 13,
+   "lone": 129,
+   "fresh": 164069,
    "mirror": {
-    "review": 1040,
-    "strong": 9,
+    "review": 1162,
+    "strong": 10,
     "slow": 0,
-    "lone": 305
+    "lone": 324
    },
    "controls": [
-    1142,
-    1604
+    1255,
+    1764
    ],
    "pixels": {
-    "star": 915,
-    "other": 146,
-    "unsure": 153
+    "star": 1014,
+    "other": 161,
+    "unsure": 189
    }
   }
  },
