@@ -25,7 +25,7 @@ from .monitor import now, read
 from .pixels import FAR
 from .search import phase, prepare, search
 
-PROTOCOL = "27.8"
+PROTOCOL = "27.9"
 PATH = ROOT / "watch" / "wide.json"
 # Each day, this many machines search one sector each.
 PARTS = 5
@@ -376,7 +376,7 @@ def gates(item, nearby, result, listed=False, curves=()):
             fits = planetary(row["depth"], known)
             rows.append(("Tamanho compatível com um planeta", fits))
     if item["level"] == "stack":
-        from .stack import level
+        from .stack import POWER, level, steady
 
         fitted = result and result["fit"]
         light = level(curves, found["slow"])
@@ -385,6 +385,9 @@ def gates(item, nearby, result, listed=False, curves=()):
                 ("Queda abaixo do brilho normal da estrela", light[0] >= 0.5),
                 ("Mesmo brilho antes e depois da passagem", light[1] < 0.5),
             ]
+        rest = steady(curves, found["slow"])
+        if rest is not None:
+            rows.append(("Sinal forte mesmo sem rampas de luz", rest >= POWER))
         rows += [
             (
                 "Tamanho compatível com um planeta",

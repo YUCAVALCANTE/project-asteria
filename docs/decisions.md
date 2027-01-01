@@ -386,3 +386,9 @@ Mais dois sinais fortes e uma queda para revisar eram a variação contínua da 
 A regra 27.7 media a onda no período do sinal e na metade dele. Agora ela mede juntas até oito ondas que cabem no período, desde que cada uma dure pelo menos o dobro da queda. Os três sinais passam a ser reprovados. Em 195 planetas conhecidos de até 13 dias, a regra perde 13, contra nove da versão anterior. Todos os perdidos têm quedas menores que 0,2%.
 
 O teste de privacidade falhava às vezes porque o relógio podia mostrar os mesmos números que ele procura. O teste agora usa um horário fixo.
+
+### 27.9 · Uma passagem em rampa
+
+Um novo sinal forte da soma foi revisado e não serve para enviar. A última passagem ficava perto do começo de um setor, e logo depois a luz subia como uma rampa. Sem ela, o sinal ficava abaixo do mínimo da busca, no mesmo nível que a curva invertida da estrela alcança.
+
+A regra 27.7 compara o brilho antes e depois na média de todas as passagens, e uma só passou despercebida. Agora cada passagem é medida separada. Sai da soma aquela em que o brilho antes e depois difere mais do que a profundidade média, e o que sobra precisa manter a força mínima de 8. Em 224 planetas conhecidos que passam nesse mínimo, a regra perde cinco.

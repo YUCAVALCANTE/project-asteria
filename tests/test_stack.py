@@ -109,6 +109,22 @@ def test_dip_must_fall_below_the_normal_light():
     assert stack.level([], found) is None
 
 
+def test_sum_cannot_rest_on_a_ramp_of_light():
+    found = {"period": PLANET.period, "epoch": 4, "hours": 4, "depth": 560}
+    rows = sectors(PLANET)
+    clear = stack.steady(rows, found)
+    assert clear > stack.POWER
+    # A ramp after a single passage takes only that passage out of the sum.
+    t, flux, *_ = rows[0][1]
+    flux[(t > 4 + 2 / 24) & (t < 4 + 12 / 24)] += 1500e-6
+    assert 0 < stack.steady(rows, found) < clear
+    for _, (t, flux, *_), _ in rows:
+        x = ((t - 4 + PLANET.period / 2) % PLANET.period - PLANET.period / 2) * 24
+        flux[(x > 2) & (x < 12)] += 1500e-6
+    assert stack.steady(rows, found) < stack.POWER
+    assert stack.steady([], found) is None
+
+
 def test_spread_covers_the_whole_mission():
     chosen = stack.spread({n: str(n) for n in range(60)})
     assert len(chosen) == stack.MOST and chosen[0][0] == 0 and chosen[-1][0] == 59

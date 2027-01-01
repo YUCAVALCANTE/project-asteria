@@ -471,6 +471,36 @@ def level(rows, found):
     return float((np.median(normal) - inside.mean()) / unit), float(step / unit)
 
 
+def steady(rows, found):
+    """Strength of the sum without the passages on a ramp of light: those where
+    the light before and after differs by more than the depth.
+
+    `level` looks at the mean of all passages and can miss a ramp in only one.
+    """
+    parts = clean(binned(rows))
+    series = windows(parts, found["hours"]) if parts else None
+    if series is None:
+        return None
+    _, times, depth, error = passages(series, found["period"], found["epoch"])
+    if len(depth) < 3:
+        return None
+    t, y = (np.concatenate(v) for v in zip(*parts, strict=True))
+    good, hours = np.isfinite(y), found["hours"]
+    keep = []
+    for center in times:
+        x = (t - center) * 24
+        sides = [
+            y[good & (s * x > 0.75 * hours) & (s * x < max(12, 3 * hours))]
+            for s in (-1, 1)
+        ]
+        # Too little light on one side cannot show a ramp.
+        known = min(len(v) for v in sides) >= 6
+        step = abs(np.median(sides[1]) - np.median(sides[0])) if known else 0
+        keep.append(step <= found["depth"] / 1e6)
+    keep = np.array(keep)
+    return total(depth[keep], error[keep]) if keep.sum() >= 3 else 0.0
+
+
 def draw(stars, excluded):
     """Every star in a fixed draw. New stars fall in place as they appear."""
     return sorted((order(t), t) for t in stars if t not in excluded)

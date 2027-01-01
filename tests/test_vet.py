@@ -186,6 +186,7 @@ def test_every_check_has_an_english_name():
     names += ["Velocidade estável no Gaia, sem sinal de estrela dupla"]
     names += ["Queda abaixo do brilho normal da estrela"]
     names += ["Mesmo brilho antes e depois da passagem"]
+    names += ["Sinal forte mesmo sem rampas de luz"]
     names += ["Queda maior que a onda de manchas da estrela"]
     names += ["Queda presente nas duas metades dos dados"]
     assert all(dossier.translate(n) != n for n in names)
